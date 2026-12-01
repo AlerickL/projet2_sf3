@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="429" height="418" viewBox="0 0 429 418">
+<title>UML : view-traffic</title>
+<desc>[Diagramme UML : view-traffic]
+QSimulationView[S] (abstraite)
+  + __init__(stateType : type[S], parent : QWidget | None = None)
+  + showSnapshot(snapshot : Snapshot[Any])
+  + paintState(painter : QPainter, state : S) (en italique : abstrait)
+  ...
+QTrafficView
+  -- constantes --
+  + BackgroundColor : QColor {readOnly} (souligné : de classe ou de module)
+  + RoadColor : QColor {readOnly} (souligné : de classe ou de module)
+  + SpeedColors : tuple[QColor, ...] {readOnly} (souligné : de classe ou de module)
+  + __init__(parent : QWidget | None = None)
+  + paintState(painter : QPainter, state : TrafficState)
+  + sizeHint() : QSize {query}
+QTrafficView hérite de QSimulationView (S = TrafficState)</desc>
+<rect x="0" y="0" width="429" height="418" fill="#FFFFFF"/>
+<polyline points="214.6,222.0 214.6,173.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<polygon points="214.6,162.0 221.2,173.0 208.0,173.0" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<text x="220.6" y="196.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">S = TrafficState</text>
+<rect x="46.2" y="22.0" width="336.7" height="140.0" rx="4" fill="#f8f5fc" stroke="none" stroke-width="1"/>
+<path d="M46.2,62.0 V26.0 Q46.2,22.0 50.2,22.0 H378.9 Q382.9,22.0 382.9,26.0 V62.0 Z" fill="#ded5f3"/>
+<rect x="46.2" y="22.0" width="336.7" height="140.0" rx="4" fill="none" stroke="#6A3FC8" stroke-width="1.6"/>
+<text x="152.1" y="48.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold; font-style: italic;">QSimulationView</text>
+<line x1="46.2" y1="62.0" x2="382.9" y2="62.0" stroke="#6A3FC8" stroke-width="1"/>
+<text x="56.2" y="79.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ __init__(stateType : type[S],</text>
+<text x="133.2" y="97.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">parent : QWidget | None = None)</text>
+<text x="56.2" y="115.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ showSnapshot(snapshot : Snapshot[Any])</text>
+<text x="56.2" y="133.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ paintState(painter : QPainter, state : S)</text>
+<text x="56.2" y="151.0" fill="#5C636E" style="font-family: Consolas; font-size: 13px;">...</text>
+<rect x="359.6" y="10.0" width="17.3" height="20.0" rx="0" fill="#FFFFFF" stroke="#6A3FC8" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="364.6" y="24.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">S</text>
+<rect x="8.0" y="222.0" width="413.1" height="188.0" rx="4" fill="#f7f8f8" stroke="none" stroke-width="1"/>
+<path d="M8.0,262.0 V226.0 Q8.0,222.0 12.0,222.0 H417.1 Q421.1,222.0 421.1,226.0 V262.0 Z" fill="#dcdee2"/>
+<rect x="8.0" y="222.0" width="413.1" height="188.0" rx="4" fill="none" stroke="#5F6B7A" stroke-width="1.6"/>
+<text x="170.1" y="248.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QTrafficView</text>
+<line x1="8.0" y1="262.0" x2="421.1" y2="262.0" stroke="#5F6B7A" stroke-width="1"/>
+<text x="185.6" y="281.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">constantes</text>
+<text x="18.0" y="299.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ BackgroundColor : QColor {readOnly}</text>
+<line x1="18.0" y1="302.0" x2="277.0" y2="302.0" stroke="#1E2228" stroke-width="1"/>
+<text x="18.0" y="317.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ RoadColor : QColor {readOnly}</text>
+<line x1="18.0" y1="320.0" x2="235.0" y2="320.0" stroke="#1E2228" stroke-width="1"/>
+<text x="18.0" y="335.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ SpeedColors : tuple[QColor, ...] {readOnly}</text>
+<line x1="18.0" y1="338.0" x2="333.0" y2="338.0" stroke="#1E2228" stroke-width="1"/>
+<line x1="8.0" y1="346.0" x2="421.1" y2="346.0" stroke="#5F6B7A" stroke-width="1"/>
+<text x="18.0" y="363.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ __init__(parent : QWidget | None = None)</text>
+<text x="18.0" y="381.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ paintState(painter : QPainter, state : TrafficState)</text>
+<text x="18.0" y="399.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ sizeHint() : QSize {query}</text>
+</svg>

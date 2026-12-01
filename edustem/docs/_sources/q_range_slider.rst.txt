@@ -1,0 +1,4 @@
+Curseurs à intervalle
+=====================
+
+.. qtmodule:: edustem.pyside6.widgets.q_range_slider

@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="682" height="963" viewBox="0 0 682 963">
+<title>UML : synthesis-overview</title>
+<desc>[Diagramme UML : synthesis-overview] Disposition : 4 colonnes, de gauche à droite, une par partie : colonne 1, le contrat, en vert sarcelle ; colonne 2, l'instantané, en ocre ; colonne 3, le moteur, en rose ; colonne 4, le panneau de commande, en bleu. Chaque classe est suivie de sa colonne, de sa couleur et de ce qui est juste au-dessus d'elle dans sa colonne.
+[Bloc : Classes fondamentales]
+ABC (de abc) : colonne 1, contour pointillé, en haut
+QObject (de PySide6.QtCore) : colonne 3, contour pointillé, en haut
+QWidget (de PySide6.QtWidgets) : colonne 4, contour pointillé, en haut
+Simulation (abstraite) : colonne 1, en vert sarcelle, sous ABC
+«dataclass» Snapshot {frozen=True} : colonne 2, en ocre, rien au-dessus
+QSimulationEngine : colonne 3, en rose, sous QObject
+QSimulationControlPanel : colonne 4, en bleu, sous QWidget
+[Bloc : Énumérations imbriquées]
+«enumeration» RunState : colonne 3, en rose, sous QSimulationEngine
+«enumeration» Block : colonne 4, en bleu, 1re boîte d'une pile de 5, sous QSimulationControlPanel
+«enumeration» Detail : colonne 4, en bleu, 2e boîte d'une pile de 5, sous Block
+«enumeration» Setting : colonne 4, en bleu, 3e boîte d'une pile de 5, sous Detail
+«enumeration» CompactGroup : colonne 4, en bleu, 4e boîte d'une pile de 5, sous Setting
+«enumeration» ZoneStyle : colonne 4, en bleu, 5e boîte d'une pile de 5, sous CompactGroup
+[Bloc : Fonctions utilitaires]
+«utility» simulation_contract : colonne 1, en vert sarcelle, 1re boîte d'une pile de 2, case vide juste au-dessus
+«utility» simulation_check : colonne 1, en vert sarcelle, 2e boîte d'une pile de 2, sous simulation_contract
+[Bloc : Classes de l'exemple]
+ClockHand : colonne 1, en gris, sous simulation_check
+«dataclass» ClockHandState {frozen=True} : colonne 2, en gris, case vide juste au-dessus
+MultiClockHand : colonne 3, en gris, case vide juste au-dessus
+«dataclass» MultiClockHandState {frozen=True} : colonne 4, en gris, case vide juste au-dessus
+Légende : vert sarcelle, le contrat ; ocre, l'instantané ; rose, le moteur ; bleu, le panneau de commande ; gris, le code de l'exemple ; contour pointillé, une classe de Qt, de Python ou d'un autre paquet d'edustem</desc>
+<rect x="0" y="0" width="682" height="963" fill="#FFFFFF"/>
+<text x="8.0" y="20.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 12px; font-weight: bold;">Classes fondamentales</text>
+<line x1="140.0" y1="16.0" x2="673.8" y2="16.0" stroke="#D8DCE0" stroke-width="1"/>
+<text x="8.0" y="220.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 12px; font-weight: bold;">Énumérations imbriquées</text>
+<line x1="157.0" y1="216.0" x2="673.8" y2="216.0" stroke="#D8DCE0" stroke-width="1"/>
+<text x="8.0" y="611.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 12px; font-weight: bold;">Fonctions utilitaires</text>
+<line x1="124.0" y1="607.0" x2="673.8" y2="607.0" stroke="#D8DCE0" stroke-width="1"/>
+<text x="8.0" y="789.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 12px; font-weight: bold;">Classes de l'exemple</text>
+<line x1="130.0" y1="785.0" x2="673.8" y2="785.0" stroke="#D8DCE0" stroke-width="1"/>
+<rect x="8.0" y="32.0" width="145.8" height="57.0" rx="4" fill="#FFFFFF" stroke="#7A7F87" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="68.4" y="56.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px; font-weight: bold;">ABC</text>
+<text x="70.9" y="76.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">abc</text>
+<rect x="322.7" y="32.0" width="143.8" height="57.0" rx="4" fill="#FFFFFF" stroke="#7A7F87" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="369.6" y="56.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px; font-weight: bold;">QObject</text>
+<text x="352.1" y="76.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">PySide6.QtCore</text>
+<rect x="490.5" y="32.0" width="183.3" height="57.0" rx="4" fill="#FFFFFF" stroke="#7A7F87" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="554.6" y="56.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px; font-weight: bold;">QWidget</text>
+<text x="530.6" y="76.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">PySide6.QtWidgets</text>
+<rect x="8.0" y="105.0" width="145.8" height="37.0" rx="4" fill="#f2f8f8" stroke="none" stroke-width="1"/>
+<path d="M8.0,142.0 V109.0 Q8.0,105.0 12.0,105.0 H149.8 Q153.8,105.0 153.8,109.0 V142.0 Z" fill="#c7e2de"/>
+<rect x="8.0" y="105.0" width="145.8" height="37.0" rx="4" fill="none" stroke="#00796B" stroke-width="1.6"/>
+<text x="47.4" y="129.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px; font-weight: bold; font-style: italic;">Simulation</text>
+<rect x="177.8" y="105.0" width="120.9" height="77.0" rx="4" fill="#fbf8f2" stroke="none" stroke-width="1"/>
+<path d="M177.8,182.0 V109.0 Q177.8,105.0 181.8,105.0 H294.7 Q298.7,105.0 298.7,109.0 V182.0 Z" fill="#eedec7"/>
+<rect x="177.8" y="105.0" width="120.9" height="77.0" rx="4" fill="none" stroke="#B26A00" stroke-width="1.6"/>
+<text x="205.8" y="129.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«dataclass»</text>
+<text x="209.8" y="149.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px; font-weight: bold;">Snapshot</text>
+<text x="199.8" y="169.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">{frozen=True}</text>
+<rect x="322.7" y="105.0" width="143.8" height="37.0" rx="4" fill="#fcf3f7" stroke="none" stroke-width="1"/>
+<path d="M322.7,142.0 V109.0 Q322.7,105.0 326.7,105.0 H462.5 Q466.5,105.0 466.5,109.0 V142.0 Z" fill="#f2ccdb"/>
+<rect x="322.7" y="105.0" width="143.8" height="37.0" rx="4" fill="none" stroke="#C2185B" stroke-width="1.6"/>
+<text x="335.1" y="129.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px; font-weight: bold;">QSimulationEngine</text>
+<rect x="490.5" y="105.0" width="183.3" height="37.0" rx="4" fill="#f4f7fd" stroke="none" stroke-width="1"/>
+<path d="M490.5,142.0 V109.0 Q490.5,105.0 494.5,105.0 H669.8 Q673.8,105.0 673.8,109.0 V142.0 Z" fill="#cddcf8"/>
+<rect x="490.5" y="105.0" width="183.3" height="37.0" rx="4" fill="none" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="503.6" y="129.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px; font-weight: bold;">QSimulationControlPanel</text>
+<rect x="322.7" y="232.0" width="143.8" height="57.0" rx="4" fill="#fcf3f7" stroke="none" stroke-width="1"/>
+<path d="M322.7,289.0 V236.0 Q322.7,232.0 326.7,232.0 H462.5 Q466.5,232.0 466.5,236.0 V289.0 Z" fill="#f2ccdb"/>
+<rect x="322.7" y="232.0" width="143.8" height="57.0" rx="4" fill="none" stroke="#C2185B" stroke-width="1.6"/>
+<text x="352.6" y="256.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="367.1" y="276.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px; font-weight: bold;">RunState</text>
+<rect x="490.5" y="232.0" width="183.3" height="57.0" rx="4" fill="#f4f7fd" stroke="none" stroke-width="1"/>
+<path d="M490.5,289.0 V236.0 Q490.5,232.0 494.5,232.0 H669.8 Q673.8,232.0 673.8,236.0 V289.0 Z" fill="#cddcf8"/>
+<rect x="490.5" y="232.0" width="183.3" height="57.0" rx="4" fill="none" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="540.1" y="256.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="565.6" y="276.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px; font-weight: bold;">Block</text>
+<rect x="490.5" y="303.0" width="183.3" height="57.0" rx="4" fill="#f4f7fd" stroke="none" stroke-width="1"/>
+<path d="M490.5,360.0 V307.0 Q490.5,303.0 494.5,303.0 H669.8 Q673.8,303.0 673.8,307.0 V360.0 Z" fill="#cddcf8"/>
+<rect x="490.5" y="303.0" width="183.3" height="57.0" rx="4" fill="none" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="540.1" y="327.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="563.6" y="347.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px; font-weight: bold;">Detail</text>
+<rect x="490.5" y="374.0" width="183.3" height="57.0" rx="4" fill="#f4f7fd" stroke="none" stroke-width="1"/>
+<path d="M490.5,431.0 V378.0 Q490.5,374.0 494.5,374.0 H669.8 Q673.8,374.0 673.8,378.0 V431.0 Z" fill="#cddcf8"/>
+<rect x="490.5" y="374.0" width="183.3" height="57.0" rx="4" fill="none" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="540.1" y="398.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="560.1" y="418.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px; font-weight: bold;">Setting</text>
+<rect x="490.5" y="445.0" width="183.3" height="57.0" rx="4" fill="#f4f7fd" stroke="none" stroke-width="1"/>
+<path d="M490.5,502.0 V449.0 Q490.5,445.0 494.5,445.0 H669.8 Q673.8,445.0 673.8,449.0 V502.0 Z" fill="#cddcf8"/>
+<rect x="490.5" y="445.0" width="183.3" height="57.0" rx="4" fill="none" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="540.1" y="469.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="536.1" y="489.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px; font-weight: bold;">CompactGroup</text>
+<rect x="490.5" y="516.0" width="183.3" height="57.0" rx="4" fill="#f4f7fd" stroke="none" stroke-width="1"/>
+<path d="M490.5,573.0 V520.0 Q490.5,516.0 494.5,516.0 H669.8 Q673.8,516.0 673.8,520.0 V573.0 Z" fill="#cddcf8"/>
+<rect x="490.5" y="516.0" width="183.3" height="57.0" rx="4" fill="none" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="540.1" y="540.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="551.6" y="560.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px; font-weight: bold;">ZoneStyle</text>
+<rect x="8.0" y="623.0" width="145.8" height="57.0" rx="4" fill="#f2f8f8" stroke="none" stroke-width="1"/>
+<path d="M8.0,680.0 V627.0 Q8.0,623.0 12.0,623.0 H149.8 Q153.8,623.0 153.8,627.0 V680.0 Z" fill="#c7e2de"/>
+<rect x="8.0" y="623.0" width="145.8" height="57.0" rx="4" fill="none" stroke="#00796B" stroke-width="1.6"/>
+<text x="58.9" y="647.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«utility»</text>
+<text x="20.4" y="667.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px; font-weight: bold;">simulation_contract</text>
+<rect x="8.0" y="694.0" width="145.8" height="57.0" rx="4" fill="#f2f8f8" stroke="none" stroke-width="1"/>
+<path d="M8.0,751.0 V698.0 Q8.0,694.0 12.0,694.0 H149.8 Q153.8,694.0 153.8,698.0 V751.0 Z" fill="#c7e2de"/>
+<rect x="8.0" y="694.0" width="145.8" height="57.0" rx="4" fill="none" stroke="#00796B" stroke-width="1.6"/>
+<text x="58.9" y="718.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«utility»</text>
+<text x="28.4" y="738.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px; font-weight: bold;">simulation_check</text>
+<rect x="8.0" y="801.0" width="145.8" height="37.0" rx="4" fill="#f7f8f8" stroke="none" stroke-width="1"/>
+<path d="M8.0,838.0 V805.0 Q8.0,801.0 12.0,801.0 H149.8 Q153.8,801.0 153.8,805.0 V838.0 Z" fill="#dcdee2"/>
+<rect x="8.0" y="801.0" width="145.8" height="37.0" rx="4" fill="none" stroke="#5F6B7A" stroke-width="1.6"/>
+<text x="47.9" y="825.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px; font-weight: bold;">ClockHand</text>
+<rect x="177.8" y="801.0" width="120.9" height="77.0" rx="4" fill="#f7f8f8" stroke="none" stroke-width="1"/>
+<path d="M177.8,878.0 V805.0 Q177.8,801.0 181.8,801.0 H294.7 Q298.7,801.0 298.7,805.0 V878.0 Z" fill="#dcdee2"/>
+<rect x="177.8" y="801.0" width="120.9" height="77.0" rx="4" fill="none" stroke="#5F6B7A" stroke-width="1.6"/>
+<text x="205.8" y="825.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«dataclass»</text>
+<text x="189.8" y="845.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px; font-weight: bold;">ClockHandState</text>
+<text x="199.8" y="865.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">{frozen=True}</text>
+<rect x="322.7" y="801.0" width="143.8" height="37.0" rx="4" fill="#f7f8f8" stroke="none" stroke-width="1"/>
+<path d="M322.7,838.0 V805.0 Q322.7,801.0 326.7,801.0 H462.5 Q466.5,801.0 466.5,805.0 V838.0 Z" fill="#dcdee2"/>
+<rect x="322.7" y="801.0" width="143.8" height="37.0" rx="4" fill="none" stroke="#5F6B7A" stroke-width="1.6"/>
+<text x="345.1" y="825.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px; font-weight: bold;">MultiClockHand</text>
+<rect x="490.5" y="801.0" width="183.3" height="77.0" rx="4" fill="#f7f8f8" stroke="none" stroke-width="1"/>
+<path d="M490.5,878.0 V805.0 Q490.5,801.0 494.5,801.0 H669.8 Q673.8,801.0 673.8,805.0 V878.0 Z" fill="#dcdee2"/>
+<rect x="490.5" y="801.0" width="183.3" height="77.0" rx="4" fill="none" stroke="#5F6B7A" stroke-width="1.6"/>
+<text x="549.6" y="825.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«dataclass»</text>
+<text x="517.1" y="845.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px; font-weight: bold;">MultiClockHandState</text>
+<text x="543.6" y="865.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">{frozen=True}</text>
+<rect x="8.0" y="909.0" width="14.0" height="14.0" rx="2" fill="#c7e2de" stroke="#00796B" stroke-width="1.6"/>
+<text x="28.0" y="922.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">le contrat</text>
+<rect x="107.2" y="909.0" width="14.0" height="14.0" rx="2" fill="#eedec7" stroke="#B26A00" stroke-width="1.6"/>
+<text x="127.2" y="922.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">l'instantané</text>
+<rect x="216.8" y="909.0" width="14.0" height="14.0" rx="2" fill="#f2ccdb" stroke="#C2185B" stroke-width="1.6"/>
+<text x="236.8" y="922.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">le moteur</text>
+<rect x="317.0" y="909.0" width="14.0" height="14.0" rx="2" fill="#cddcf8" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="337.0" y="922.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">le panneau de commande</text>
+<rect x="517.1" y="909.0" width="14.0" height="14.0" rx="2" fill="#dcdee2" stroke="#5F6B7A" stroke-width="1.6"/>
+<text x="537.1" y="922.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">le code de l'exemple</text>
+<rect x="8.0" y="935.0" width="14.0" height="14.0" rx="2" fill="#FFFFFF" stroke="#7A7F87" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="28.0" y="948.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">une classe de Qt, de Python ou d'un autre paquet d'edustem</text>
+</svg>

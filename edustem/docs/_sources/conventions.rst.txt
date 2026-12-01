@@ -1,0 +1,69 @@
+Conventions de lecture
+======================
+
+Les pages de classe suivent le plan de la documentation de Qt : un résumé,
+le sommaire de l'interface, la description détaillée, puis la documentation
+de chaque type, propriété et fonction.
+
+Signatures
+----------
+
+Les signatures sont celles de Python. Le type de retour figure après la
+flèche ``→`` ; ``None`` signifie que la fonction ne retourne rien, comme
+``void`` en C++.
+
+Mentions devant une signature
+-----------------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
+
+   * - Mention
+     - Sens
+   * - ``[slot]``
+     - La fonction est un slot (``@Slot``) : on peut la relier à un signal.
+   * - ``[signal]``
+     - Un signal de la classe. On s'y connecte avec ``connect``.
+   * - ``[override]``
+     - La fonction redéfinit celle d'une classe de base (``@override``).
+   * - ``[override protected]``
+     - Une redéfinition d'une fonction protégée en C++. Voir plus bas.
+
+Propriétés
+----------
+
+Une propriété regroupe trois membres, nommés comme dans Qt : un accesseur
+(``x``, ``isX`` ou ``hasX``), un mutateur (``setX``) et, souvent, un signal
+de notification (``xChanged``). Ce signal n'est émis que si la valeur change
+vraiment : redonner la même valeur ne l'émet pas. Sans mutateur, la
+propriété est en lecture seule.
+
+Une propriété peut aussi être déclarée au système de propriétés de Qt
+(``Property``), qui la rend visible à Qt Designer, aux feuilles de style et
+aux animations. Son nom Qt diffère parfois de l'accesseur, pour que
+``label.latex()`` reste une méthode. La page l'indique alors : « Propriété
+Qt : ``latexSource`` ».
+
+.. _conventions-protected:
+
+Fonctions protégées
+-------------------
+
+En Python, edustem suit une convention simple. Un nom qui commence par un
+soulignement (``_nom``) est protégé : il sert aux classes dérivées, qui le
+redéfinissent ou l'appellent. On ne s'en sert pas de l'extérieur. Ces pages
+le publient dans la section « Fonctions protégées ». Un nom qui commence par
+deux soulignements (``__nom``) est privé à sa classe : ces pages ne le
+montrent pas.
+
+Qt est écrit en C++, où l'accès protégé fait partie du langage. Qt y déclare
+protégées les fonctions que l'on redéfinit dans une sous-classe, surtout les
+gestionnaires d'événements (``paintEvent``, ``mousePressEvent``, ``event``).
+PySide6 les expose sous leur nom C++, sans soulignement : en Python, elles
+sont donc publiques.
+
+Elles gardent pourtant leur rôle protégé. On les redéfinit dans une
+sous-classe ; on ne les appelle pas soi-même, c'est Qt qui le fait. Ces pages
+les regroupent dans la section « Fonctions protégées redéfinies » et les
+marquent ``[override protected]``.

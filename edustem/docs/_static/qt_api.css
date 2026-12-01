@@ -1,0 +1,119 @@
+/* Qt-like class pages produced by the qtclass directive (_ext/qt_api.py). */
+
+table.qt-header,
+table.qt-summary,
+table.qt-enum {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.5rem 0 1.25rem;
+  font-size: 0.9em;
+}
+
+table.qt-header td,
+table.qt-summary td,
+table.qt-enum td,
+table.qt-enum th {
+  padding: 0.3rem 0.6rem;
+  vertical-align: top;
+  border: none;
+  border-bottom: 1px solid var(--color-background-border);
+}
+
+table.qt-header th.stub {
+  width: 10rem;
+  text-align: left;
+  font-weight: 600;
+  background: var(--color-background-secondary);
+}
+
+/* Return types sit right-aligned against the signature, as in Qt. */
+table.qt-summary td:first-child {
+  text-align: right;
+  white-space: nowrap;
+  color: var(--color-foreground-secondary);
+}
+
+table.qt-enum thead th {
+  text-align: left;
+  background: var(--color-background-secondary);
+}
+
+/* Inside the summaries, names read as plain links, as in Qt, not as code boxes. */
+table.qt-summary code,
+ul.qt-properties code {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* The main class of a module page stands out from its support classes. */
+p.qt-main-class {
+  font-size: 1.15em;
+}
+
+p.qt-main-class a {
+  font-weight: 600;
+}
+
+ul.qt-properties {
+  columns: 2;
+  column-gap: 2rem;
+}
+
+@media (max-width: 40rem) {
+  ul.qt-properties {
+    columns: 1;
+  }
+}
+
+/* Code blocks stand out from the page: a border and a slight shadow around their own background. */
+div.highlight {
+  border: 1px solid var(--color-background-border);
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+}
+
+div.highlight pre {
+  border-radius: 6px;
+}
+
+/* The chain link of a heading or a signature, and the message shown once its address is copied
+   (_static/permalink.js). */
+a.headerlink svg.qt-permalink-icon {
+  width: 0.75em;
+  height: 0.75em;
+  vertical-align: middle;
+}
+
+.qt-permalink-toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  background: var(--color-brand-primary);
+  color: var(--color-background-primary);
+  font-size: 0.9em;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
+  transition: opacity 0.4s;
+}
+
+.qt-permalink-toast-hidden {
+  opacity: 0;
+}
+
+/* The [slot], [signal] and [override] marks in front of a signature. */
+dl.py .sig .sig-prefix + .property,
+dl.py .sig > .property:first-child {
+  color: var(--color-foreground-muted);
+}
+
+/* The lines of inherited members under a summary table, as in Qt: small, close to the table. */
+ul.qt-inherited {
+  margin-top: 0;
+  font-size: 0.9em;
+}

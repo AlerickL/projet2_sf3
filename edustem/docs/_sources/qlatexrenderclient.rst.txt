@@ -1,0 +1,4 @@
+Classe QLatexRenderClient
+=========================
+
+.. qtclass:: edustem.pyside6.widgets.q_latex_label.QLatexRenderClient

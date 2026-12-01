@@ -1,0 +1,4 @@
+Exploration d'un domaine
+========================
+
+.. qtmodule:: edustem.pyside6.widgets.q_domain_explorer_box

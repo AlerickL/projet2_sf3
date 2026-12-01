@@ -1,0 +1,4 @@
+Classe QImageLabel
+==================
+
+.. qtclass:: edustem.pyside6.widgets.q_image_label.QImageLabel

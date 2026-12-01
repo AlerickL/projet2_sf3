@@ -1,0 +1,4 @@
+Images à l'échelle
+==================
+
+.. qtmodule:: edustem.pyside6.widgets.q_image_label

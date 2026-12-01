@@ -1,0 +1,4 @@
+Simulation du trafic
+====================
+
+.. qtmodule:: edustem.pyside6.simulation.examples.traffic.traffic

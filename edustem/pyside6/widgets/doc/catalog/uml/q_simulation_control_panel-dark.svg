@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="695" height="1709" viewBox="0 0 695 1709">
+<title>UML : q_simulation_control_panel</title>
+<desc>QSimulationControlPanel hérite de QWidget et déclare sept énumérations : Detail, Block, Setting, SpeedEditor, ZoneStyle, CompactGroup et ColorRole. Block, Setting et CompactGroup sont des drapeaux, qui se combinent. Le panneau pilote un QSimulationEngine qu'il garde sans le posséder, générique en Sim, nommé seulement, dans le module q_simulation_engine de la couche core.</desc>
+<rect x="0" y="0" width="695" height="1709" fill="#1F232A"/>
+<path d="M4.0,104.0 H113.6 V121.0 H690.9 V1654.0 H4.0 Z" fill="none" stroke="#A4ABB6" stroke-width="1"/>
+<text x="12.0" y="116.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 11px; font-weight: bold;">edustem.pyside6</text>
+<path d="M16.0,133.0 H94.4 V150.0 H678.9 V1642.0 H16.0 Z" fill="none" stroke="#A4ABB6" stroke-width="1"/>
+<text x="24.0" y="145.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 11px; font-weight: bold;">simulation</text>
+<path d="M28.0,162.0 H87.7 V179.0 H666.9 V1472.0 H28.0 Z" fill="none" stroke="#A4ABB6" stroke-width="1"/>
+<text x="36.0" y="174.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 11px; font-weight: bold;">widgets</text>
+<path d="M40.0,191.0 H218.2 V208.0 H654.9 V1460.0 H40.0 Z" fill="none" stroke="#A4ABB6" stroke-width="1"/>
+<text x="48.0" y="203.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 11px; font-weight: bold;">q_simulation_control_panel</text>
+<path d="M28.0,1496.0 H69.0 V1513.0 H481.8 V1630.0 H28.0 Z" fill="none" stroke="#A4ABB6" stroke-width="1"/>
+<text x="36.0" y="1508.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 11px; font-weight: bold;">core</text>
+<path d="M40.0,1525.0 H174.6 V1542.0 H469.8 V1618.0 H40.0 Z" fill="none" stroke="#A4ABB6" stroke-width="1"/>
+<text x="48.0" y="1537.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 11px; font-weight: bold;">q_simulation_engine</text>
+<polyline points="254.9,220.0 254.9,79.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<polygon points="254.9,68.0 261.5,79.0 248.3,79.0" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
+<polyline points="491.8,282.0 469.8,282.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<circle cx="463.8" cy="282.0" r="6" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="457.8" y1="282.0" x2="469.8" y2="282.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="463.8" y1="276.0" x2="463.8" y2="288.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<polyline points="491.8,457.0 469.8,457.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<circle cx="463.8" cy="457.0" r="6" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="457.8" y1="457.0" x2="469.8" y2="457.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="463.8" y1="451.0" x2="463.8" y2="463.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<polyline points="491.8,632.0 469.8,632.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<circle cx="463.8" cy="632.0" r="6" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="457.8" y1="632.0" x2="469.8" y2="632.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="463.8" y1="626.0" x2="463.8" y2="638.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<polyline points="491.8,780.0 469.8,780.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<circle cx="463.8" cy="780.0" r="6" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="457.8" y1="780.0" x2="469.8" y2="780.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="463.8" y1="774.0" x2="463.8" y2="786.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<polyline points="491.8,919.0 469.8,919.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<circle cx="463.8" cy="919.0" r="6" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="457.8" y1="919.0" x2="469.8" y2="919.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="463.8" y1="913.0" x2="463.8" y2="925.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<polyline points="491.8,1067.0 469.8,1067.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<circle cx="463.8" cy="1067.0" r="6" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="457.8" y1="1067.0" x2="469.8" y2="1067.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="463.8" y1="1061.0" x2="463.8" y2="1073.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<polyline points="491.8,1239.0 469.8,1239.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<circle cx="463.8" cy="1239.0" r="6" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="457.8" y1="1239.0" x2="469.8" y2="1239.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="463.8" y1="1233.0" x2="463.8" y2="1245.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<polyline points="254.9,1316.0 254.9,1566.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="254.9" y1="1566.0" x2="259.4" y2="1557.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="254.9" y1="1566.0" x2="250.4" y2="1557.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<text x="260.9" y="1445.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">pilote</text>
+<text x="229.9" y="1557.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">0..1</text>
+<rect x="52.0" y="8.0" width="405.8" height="60.0" rx="4" fill="#1F232A" stroke="#8D939C" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="223.9" y="34.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QWidget</text>
+<text x="203.4" y="55.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">PySide6.QtWidgets</text>
+<rect x="52.0" y="220.0" width="405.8" height="1096.0" rx="4" fill="#29313d" stroke="none" stroke-width="1"/>
+<path d="M52.0,260.0 V224.0 Q52.0,220.0 56.0,220.0 H453.8 Q457.8,220.0 457.8,224.0 V260.0 Z" fill="#354660"/>
+<rect x="52.0" y="220.0" width="405.8" height="1096.0" rx="4" fill="none" stroke="#6AA6FF" stroke-width="1.6"/>
+<text x="166.9" y="246.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QSimulationControlPanel</text>
+<line x1="52.0" y1="260.0" x2="457.8" y2="260.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="225.9" y="279.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">constantes</text>
+<text x="62.0" y="297.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ TickRates : tuple[int, ...]</text>
+<line x1="62.0" y1="300.0" x2="265.0" y2="300.0" stroke="#E8EAED" stroke-width="1"/>
+<text x="90.0" y="315.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">= (10, 30, 60, 120) {readOnly}</text>
+<line x1="90.0" y1="318.0" x2="300.0" y2="318.0" stroke="#E8EAED" stroke-width="1"/>
+<text x="62.0" y="333.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ DeliveryRates : tuple[int, ...]</text>
+<line x1="62.0" y1="336.0" x2="293.0" y2="336.0" stroke="#E8EAED" stroke-width="1"/>
+<text x="90.0" y="351.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">= (15, 30, 60) {readOnly}</text>
+<line x1="90.0" y1="354.0" x2="265.0" y2="354.0" stroke="#E8EAED" stroke-width="1"/>
+<text x="62.0" y="369.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ RefreshIntervalMs : int = 250 {readOnly}</text>
+<line x1="62.0" y1="372.0" x2="356.0" y2="372.0" stroke="#E8EAED" stroke-width="1"/>
+<line x1="52.0" y1="380.0" x2="457.8" y2="380.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="233.9" y="399.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">signaux</text>
+<text x="62.0" y="417.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ speedEditorChanged : Signal(SpeedEditor)</text>
+<line x1="52.0" y1="428.0" x2="457.8" y2="428.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="220.9" y="447.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">construction</text>
+<text x="62.0" y="465.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ __init__(parent : QWidget | None = None)</text>
+<text x="62.0" y="483.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ __init__(engine : QSimulationEngine | None,</text>
+<text x="139.0" y="501.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">parent : QWidget | None = None)</text>
+<line x1="52.0" y1="512.0" x2="457.8" y2="512.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="216.4" y="531.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">moteur et vue</text>
+<text x="62.0" y="549.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ engine() : QSimulationEngine | None {query}</text>
+<text x="62.0" y="567.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setEngine(engine : QSimulationEngine | None)</text>
+<text x="62.0" y="585.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ view() : QSimulationView[Any] | None {query}</text>
+<text x="62.0" y="603.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setView(view : QSimulationView[Any] | None)</text>
+<line x1="52.0" y1="614.0" x2="457.8" y2="614.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="196.9" y="633.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">réglages du panneau</text>
+<text x="62.0" y="651.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ visibleBlocks() : Block {query}</text>
+<text x="62.0" y="669.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setVisibleBlocks(blocks : Block)</text>
+<text x="62.0" y="687.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ detail() : Detail | None {query}</text>
+<text x="62.0" y="705.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setDetail(detail : Detail)</text>
+<text x="62.0" y="723.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ visibleSettings() : Setting {query}</text>
+<text x="62.0" y="741.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setVisibleSettings(settings : Setting)</text>
+<text x="62.0" y="759.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ speedEditor() : SpeedEditor {query}</text>
+<text x="62.0" y="777.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setSpeedEditor(editor : SpeedEditor)</text>
+<text x="62.0" y="795.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ orientation() : Qt.Orientation {query}</text>
+<text x="62.0" y="813.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setOrientation(orientation : Qt.Orientation)</text>
+<text x="62.0" y="831.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ zoneStyle() : ZoneStyle {query}</text>
+<text x="62.0" y="849.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setZoneStyle(style : ZoneStyle)</text>
+<text x="62.0" y="867.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ compactGroups() : CompactGroup {query}</text>
+<text x="62.0" y="885.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setCompactGroups(groups : CompactGroup)</text>
+<text x="62.0" y="903.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ isCompact() : bool {query}</text>
+<text x="62.0" y="921.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setCompact(compact : bool)</text>
+<text x="62.0" y="939.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ color(role : ColorRole) : QColor {query}</text>
+<text x="62.0" y="957.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setColor(role : ColorRole, color : QColor)</text>
+<text x="62.0" y="975.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ highLoadThreshold() : float {query}</text>
+<text x="62.0" y="993.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setHighLoadThreshold(threshold : float)</text>
+<text x="62.0" y="1011.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ refreshRate() : float {query}</text>
+<text x="62.0" y="1029.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setRefreshRate(hertz : float)</text>
+<line x1="52.0" y1="1040.0" x2="457.8" y2="1040.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="179.9" y="1059.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">commandes vers le moteur</text>
+<text x="62.0" y="1077.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ togglePause()</text>
+<text x="62.0" y="1095.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ stepOnce()</text>
+<text x="62.0" y="1113.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ reset()</text>
+<text x="62.0" y="1131.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ applySpeed(factor : float)</text>
+<text x="62.0" y="1149.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ applyTickChoice(index : int)</text>
+<text x="62.0" y="1167.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ applyDeliveryChoice(index : int)</text>
+<line x1="52.0" y1="1178.0" x2="457.8" y2="1178.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="130.4" y="1197.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">réception des signaux du moteur et de la vue</text>
+<text x="62.0" y="1215.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ showRunState(runState : QSimulationEngine.RunState)</text>
+<text x="62.0" y="1233.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ showSettings()</text>
+<text x="62.0" y="1251.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ showSnapshot(snapshot : Snapshot[Any])</text>
+<text x="62.0" y="1269.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ showError(message : str)</text>
+<text x="62.0" y="1287.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ countFrame(seconds : float)</text>
+<text x="62.0" y="1305.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ refreshMeasures()</text>
+<rect x="491.8" y="220.0" width="151.0" height="124.0" rx="4" fill="#29313d" stroke="none" stroke-width="1"/>
+<path d="M491.8,280.0 V224.0 Q491.8,220.0 495.8,220.0 H638.9 Q642.9,220.0 642.9,224.0 V280.0 Z" fill="#354660"/>
+<rect x="491.8" y="220.0" width="151.0" height="124.0" rx="4" fill="none" stroke="#6AA6FF" stroke-width="1.6"/>
+<text x="525.4" y="244.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="546.9" y="266.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">Detail</text>
+<line x1="491.8" y1="280.0" x2="642.9" y2="280.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="501.8" y="297.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Minimal = 0</text>
+<text x="501.8" y="315.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Partial = 1</text>
+<text x="501.8" y="333.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Extended = 2</text>
+<rect x="491.8" y="368.0" width="151.0" height="178.0" rx="4" fill="#29313d" stroke="none" stroke-width="1"/>
+<path d="M491.8,428.0 V372.0 Q491.8,368.0 495.8,368.0 H638.9 Q642.9,368.0 642.9,372.0 V428.0 Z" fill="#354660"/>
+<rect x="491.8" y="368.0" width="151.0" height="178.0" rx="4" fill="none" stroke="#6AA6FF" stroke-width="1.6"/>
+<text x="525.4" y="392.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="548.4" y="414.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">Block</text>
+<line x1="491.8" y1="428.0" x2="642.9" y2="428.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="501.8" y="445.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Simulation = 1</text>
+<text x="501.8" y="463.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">EffectiveSpeed = 2</text>
+<text x="501.8" y="481.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Loads = 4</text>
+<text x="501.8" y="499.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Rates = 8</text>
+<text x="501.8" y="517.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Configuration = 16</text>
+<text x="501.8" y="535.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">ErrorTrace = 32</text>
+<rect x="491.8" y="570.0" width="151.0" height="124.0" rx="4" fill="#29313d" stroke="none" stroke-width="1"/>
+<path d="M491.8,630.0 V574.0 Q491.8,570.0 495.8,570.0 H638.9 Q642.9,570.0 642.9,574.0 V630.0 Z" fill="#354660"/>
+<rect x="491.8" y="570.0" width="151.0" height="124.0" rx="4" fill="none" stroke="#6AA6FF" stroke-width="1.6"/>
+<text x="525.4" y="594.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="542.4" y="616.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">Setting</text>
+<line x1="491.8" y1="630.0" x2="642.9" y2="630.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="501.8" y="647.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Speed = 1</text>
+<text x="501.8" y="665.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">TickPeriod = 2</text>
+<text x="501.8" y="683.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">DeliveryPeriod = 4</text>
+<rect x="491.8" y="718.0" width="151.0" height="124.0" rx="4" fill="#29313d" stroke="none" stroke-width="1"/>
+<path d="M491.8,778.0 V722.0 Q491.8,718.0 495.8,718.0 H638.9 Q642.9,718.0 642.9,722.0 V778.0 Z" fill="#354660"/>
+<rect x="491.8" y="718.0" width="151.0" height="124.0" rx="4" fill="none" stroke="#6AA6FF" stroke-width="1.6"/>
+<text x="525.4" y="742.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="525.4" y="764.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">SpeedEditor</text>
+<line x1="491.8" y1="778.0" x2="642.9" y2="778.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="501.8" y="795.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">SpinBox = 0</text>
+<text x="501.8" y="813.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Slider = 1</text>
+<text x="501.8" y="831.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Presets = 2</text>
+<rect x="491.8" y="866.0" width="151.0" height="106.0" rx="4" fill="#29313d" stroke="none" stroke-width="1"/>
+<path d="M491.8,926.0 V870.0 Q491.8,866.0 495.8,866.0 H638.9 Q642.9,866.0 642.9,870.0 V926.0 Z" fill="#354660"/>
+<rect x="491.8" y="866.0" width="151.0" height="106.0" rx="4" fill="none" stroke="#6AA6FF" stroke-width="1.6"/>
+<text x="525.4" y="890.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="532.9" y="912.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">ZoneStyle</text>
+<line x1="491.8" y1="926.0" x2="642.9" y2="926.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="501.8" y="943.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Headings = 0</text>
+<text x="501.8" y="961.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">GroupBoxes = 1</text>
+<rect x="491.8" y="996.0" width="151.0" height="142.0" rx="4" fill="#29313d" stroke="none" stroke-width="1"/>
+<path d="M491.8,1056.0 V1000.0 Q491.8,996.0 495.8,996.0 H638.9 Q642.9,996.0 642.9,1000.0 V1056.0 Z" fill="#354660"/>
+<rect x="491.8" y="996.0" width="151.0" height="142.0" rx="4" fill="none" stroke="#6AA6FF" stroke-width="1.6"/>
+<text x="525.4" y="1020.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="514.4" y="1042.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">CompactGroup</text>
+<line x1="491.8" y1="1056.0" x2="642.9" y2="1056.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="501.8" y="1073.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Bars = 1</text>
+<text x="501.8" y="1091.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Details = 2</text>
+<text x="501.8" y="1109.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Buttons = 4</text>
+<text x="501.8" y="1127.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Spacing = 8</text>
+<rect x="491.8" y="1162.0" width="151.0" height="286.0" rx="4" fill="#29313d" stroke="none" stroke-width="1"/>
+<path d="M491.8,1222.0 V1166.0 Q491.8,1162.0 495.8,1162.0 H638.9 Q642.9,1162.0 642.9,1166.0 V1222.0 Z" fill="#354660"/>
+<rect x="491.8" y="1162.0" width="151.0" height="286.0" rx="4" fill="none" stroke="#6AA6FF" stroke-width="1.6"/>
+<text x="525.4" y="1186.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="533.4" y="1208.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">ColorRole</text>
+<line x1="491.8" y1="1222.0" x2="642.9" y2="1222.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="501.8" y="1239.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Inactive = 0</text>
+<text x="501.8" y="1257.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Stopped = 1</text>
+<text x="501.8" y="1275.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Running = 2</text>
+<text x="501.8" y="1293.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Lagging = 3</text>
+<text x="501.8" y="1311.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Error = 4</text>
+<text x="501.8" y="1329.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Compute = 5</text>
+<text x="501.8" y="1347.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Copy = 6</text>
+<text x="501.8" y="1365.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Slots = 7</text>
+<text x="501.8" y="1383.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Drawing = 8</text>
+<text x="501.8" y="1401.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">NormalLoad = 9</text>
+<text x="501.8" y="1419.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">HighLoad = 10</text>
+<text x="501.8" y="1437.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">SaturatedLoad = 11</text>
+<rect x="52.0" y="1566.0" width="405.8" height="40.0" rx="4" fill="#28333a" stroke="none" stroke-width="1"/>
+<path d="M52.0,1606.0 V1570.0 Q52.0,1566.0 56.0,1566.0 H453.8 Q457.8,1566.0 457.8,1570.0 V1606.0 Z" fill="#2f4f52"/>
+<rect x="52.0" y="1566.0" width="405.8" height="40.0" rx="4" fill="none" stroke="#4DD0C0" stroke-width="1.6"/>
+<text x="188.4" y="1592.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QSimulationEngine</text>
+<rect x="289.0" y="1554.0" width="162.9" height="20.0" rx="0" fill="#262B33" stroke="#4DD0C0" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="294.0" y="1568.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Sim : Simulation[Any]</text>
+<rect x="8.0" y="1681.0" width="14.0" height="14.0" rx="2" fill="#354660" stroke="#6AA6FF" stroke-width="1.6"/>
+<text x="28.0" y="1694.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">la classe de la fiche</text>
+<rect x="167.5" y="1681.0" width="14.0" height="14.0" rx="2" fill="#2f4f52" stroke="#4DD0C0" stroke-width="1.6"/>
+<text x="187.5" y="1694.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">une classe d'edustem qui l'accompagne</text>
+<rect x="450.8" y="1681.0" width="14.0" height="14.0" rx="2" fill="#1F232A" stroke="#8D939C" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="470.8" y="1694.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">une classe de Qt ou de Python</text>
+</svg>

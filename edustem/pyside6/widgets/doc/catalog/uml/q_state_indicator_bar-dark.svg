@@ -1,0 +1,312 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="766" height="3346" viewBox="0 0 766 3346">
+<title>UML : q_state_indicator_bar</title>
+<desc>QStateIndicatorBar hérite de QWidget et déclare six énumérations : Shape, Bevel, Finish, MarkerPosition, TextMode et BlinkTransition. Elle possède une copie d'un QStateSet par indicateur, une classe valeur du même module, qui décrit les états possibles d'un indicateur ; QStateSet déclare la classe State, un état, et State déclare l'énumération ImageMode.</desc>
+<rect x="0" y="0" width="766" height="3346" fill="#1F232A"/>
+<path d="M4.0,104.0 H113.6 V121.0 H761.5 V3291.0 H4.0 Z" fill="none" stroke="#A4ABB6" stroke-width="1"/>
+<text x="12.0" y="116.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 11px; font-weight: bold;">edustem.pyside6</text>
+<path d="M16.0,133.0 H75.7 V150.0 H749.5 V3279.0 H16.0 Z" fill="none" stroke="#A4ABB6" stroke-width="1"/>
+<text x="24.0" y="145.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 11px; font-weight: bold;">widgets</text>
+<path d="M28.0,162.0 H175.0 V179.0 H737.5 V3267.0 H28.0 Z" fill="none" stroke="#A4ABB6" stroke-width="1"/>
+<text x="36.0" y="174.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 11px; font-weight: bold;">q_state_indicator_bar</text>
+<polyline points="297.5,191.0 297.5,79.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<polygon points="297.5,68.0 304.1,79.0 290.9,79.0" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
+<polyline points="589.0,271.0 534.3,271.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<circle cx="528.3" cy="271.0" r="6" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="522.3" y1="271.0" x2="534.3" y2="271.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="528.3" y1="265.0" x2="528.3" y2="277.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<polyline points="603.6,437.0 534.3,437.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<circle cx="528.3" cy="437.0" r="6" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="522.3" y1="437.0" x2="534.3" y2="437.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="528.3" y1="431.0" x2="528.3" y2="443.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<polyline points="603.6,585.0 534.3,585.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<circle cx="528.3" cy="585.0" r="6" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="522.3" y1="585.0" x2="534.3" y2="585.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="528.3" y1="579.0" x2="528.3" y2="591.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<polyline points="591.6,742.0 534.3,742.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<circle cx="528.3" cy="742.0" r="6" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="522.3" y1="742.0" x2="534.3" y2="742.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="528.3" y1="736.0" x2="528.3" y2="748.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<polyline points="592.7,899.0 534.3,899.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<circle cx="528.3" cy="899.0" r="6" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="522.3" y1="899.0" x2="534.3" y2="899.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="528.3" y1="893.0" x2="528.3" y2="905.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<polyline points="592.7,1038.0 534.3,1038.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<circle cx="528.3" cy="1038.0" r="6" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="522.3" y1="1038.0" x2="534.3" y2="1038.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="528.3" y1="1032.0" x2="528.3" y2="1044.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<polyline points="297.5,2041.0 297.5,2085.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<polygon points="297.5,2025.0 292.5,2033.0 297.5,2041.0 302.5,2033.0" fill="#A4ABB6" stroke="#A4ABB6" stroke-width="1.3"/>
+<text x="285.5" y="2050.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">1</text>
+<text x="274.5" y="2070.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">0..*</text>
+<polyline points="297.5,2779.0 297.5,2731.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<circle cx="297.5" cy="2725.0" r="6" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="291.5" y1="2725.0" x2="303.5" y2="2725.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="297.5" y1="2719.0" x2="297.5" y2="2731.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<polyline points="596.3,2832.0 567.0,2832.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<circle cx="561.0" cy="2832.0" r="6" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="555.0" y1="2832.0" x2="567.0" y2="2832.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="561.0" y1="2826.0" x2="561.0" y2="2838.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<rect x="234.0" y="8.0" width="127.1" height="60.0" rx="4" fill="#1F232A" stroke="#8D939C" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="266.5" y="34.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QWidget</text>
+<text x="246.0" y="55.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">PySide6.QtWidgets</text>
+<rect x="72.8" y="191.0" width="449.5" height="1834.0" rx="4" fill="#29313d" stroke="none" stroke-width="1"/>
+<path d="M72.8,231.0 V195.0 Q72.8,191.0 76.8,191.0 H518.3 Q522.3,191.0 522.3,195.0 V231.0 Z" fill="#354660"/>
+<rect x="72.8" y="191.0" width="449.5" height="1834.0" rx="4" fill="none" stroke="#6AA6FF" stroke-width="1.6"/>
+<text x="230.5" y="217.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QStateIndicatorBar</text>
+<line x1="72.8" y1="231.0" x2="522.3" y2="231.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="268.5" y="250.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">constantes</text>
+<text x="82.8" y="268.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ NoState : int = -1 {readOnly}</text>
+<line x1="82.8" y1="271.0" x2="299.8" y2="271.0" stroke="#E8EAED" stroke-width="1"/>
+<text x="82.8" y="286.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ MinimumBlinkPeriod : int = 334 {readOnly}</text>
+<line x1="82.8" y1="289.0" x2="383.8" y2="289.0" stroke="#E8EAED" stroke-width="1"/>
+<line x1="72.8" y1="297.0" x2="522.3" y2="297.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="276.5" y="316.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">signaux</text>
+<text x="82.8" y="334.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ stateChanged : Signal(int, int)</text>
+<text x="82.8" y="352.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ statesChanged : Signal()</text>
+<text x="82.8" y="370.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ indicatorClicked : Signal(int)</text>
+<line x1="72.8" y1="381.0" x2="522.3" y2="381.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="263.5" y="400.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">construction</text>
+<text x="82.8" y="418.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ __init__(parent : QWidget | None = None)</text>
+<text x="82.8" y="436.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ __init__(orientation : Qt.Orientation,</text>
+<text x="159.8" y="454.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">parent : QWidget | None = None)</text>
+<line x1="72.8" y1="465.0" x2="522.3" y2="465.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="267.5" y="484.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">indicateurs</text>
+<text x="82.8" y="502.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ count() : int {query}</text>
+<text x="82.8" y="520.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ addIndicator(name : str, stateSet : QStateSet,</text>
+<text x="187.8" y="538.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">state : int = NoState,</text>
+<text x="187.8" y="556.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">shape : Shape = Shape.Circular) : int</text>
+<text x="82.8" y="574.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ insertIndicator(index : int, name : str,</text>
+<text x="208.8" y="592.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">stateSet : QStateSet,</text>
+<text x="208.8" y="610.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">state : int = NoState,</text>
+<text x="208.8" y="628.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">shape : Shape = Shape.Circular) : int</text>
+<text x="82.8" y="646.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ addIndicators(names : Sequence[str],</text>
+<text x="194.8" y="664.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">stateSet : QStateSet,</text>
+<text x="194.8" y="682.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">state : int = NoState,</text>
+<text x="194.8" y="700.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">shape : Shape = Shape.Circular) : list[int]</text>
+<text x="82.8" y="718.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ removeIndicator(index : int)</text>
+<text x="82.8" y="736.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ clear()</text>
+<text x="82.8" y="754.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ indexOf(name : str) : int {query}</text>
+<line x1="72.8" y1="765.0" x2="522.3" y2="765.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="242.5" y="784.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">noms et jeux d'états</text>
+<text x="82.8" y="802.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ indicatorName(index : int) : str {query}</text>
+<text x="82.8" y="820.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setIndicatorName(index : int, name : str)</text>
+<text x="82.8" y="838.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ indicatorNames() : list[str] {query}</text>
+<text x="82.8" y="856.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setIndicatorNames(names : Sequence[str])</text>
+<text x="82.8" y="874.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ indicatorStateSet(index : int) : QStateSet {query}</text>
+<text x="82.8" y="892.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setIndicatorStateSet(index : int,</text>
+<text x="243.8" y="910.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">stateSet : QStateSet)</text>
+<text x="82.8" y="928.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ indicatorStateSets() : list[QStateSet] {query}</text>
+<text x="82.8" y="946.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setIndicatorStateSets(stateSets : Sequence[QStateSet])</text>
+<text x="82.8" y="964.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setAllIndicatorStateSets(stateSet : QStateSet)</text>
+<text x="82.8" y="982.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ indicatorStateNames(index : int) : list[str] {query}</text>
+<text x="82.8" y="1000.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ stateIndexOf(index : int,</text>
+<text x="187.8" y="1018.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">stateName : str) : int {query}</text>
+<line x1="72.8" y1="1029.0" x2="522.3" y2="1029.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="242.5" y="1048.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">formes et activation</text>
+<text x="82.8" y="1066.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ indicatorShape(index : int) : Shape {query}</text>
+<text x="82.8" y="1084.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setIndicatorShape(index : int, shape : Shape)</text>
+<text x="82.8" y="1102.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ indicatorShapes() : list[Shape] {query}</text>
+<text x="82.8" y="1120.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setIndicatorShapes(shapes : Sequence[Shape])</text>
+<text x="82.8" y="1138.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setAllIndicatorShapes(shape : Shape)</text>
+<text x="82.8" y="1156.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ isIndicatorEnabled(index : int) : bool {query}</text>
+<text x="82.8" y="1174.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setIndicatorEnabled(index : int, enabled : bool)</text>
+<text x="82.8" y="1192.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ indicatorsEnabled() : list[bool] {query}</text>
+<text x="82.8" y="1210.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setIndicatorsEnabled(enabled : Sequence[bool])</text>
+<text x="82.8" y="1228.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setAllIndicatorsEnabled(enabled : bool)</text>
+<line x1="72.8" y1="1239.0" x2="522.3" y2="1239.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="263.5" y="1258.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">état courant</text>
+<text x="82.8" y="1276.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ state(index : int) : int {query}</text>
+<text x="82.8" y="1294.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setState(index : int, state : int)</text>
+<text x="82.8" y="1312.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ states() : list[int] {query}</text>
+<text x="82.8" y="1330.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setStates(states : Sequence[int])</text>
+<text x="82.8" y="1348.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ clearStates()</text>
+<text x="82.8" y="1366.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ stateName(index : int) : str {query}</text>
+<text x="82.8" y="1384.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ summaryText() : str {query}</text>
+<line x1="72.8" y1="1395.0" x2="522.3" y2="1395.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="246.5" y="1414.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">disposition et texte</text>
+<text x="82.8" y="1432.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ orientation() : Qt.Orientation {query}</text>
+<text x="82.8" y="1450.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setOrientation(orientation : Qt.Orientation)</text>
+<text x="82.8" y="1468.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ alignment() : Qt.AlignmentFlag {query}</text>
+<text x="82.8" y="1486.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setAlignment(alignment : Qt.AlignmentFlag)</text>
+<text x="82.8" y="1504.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ markerPosition() : MarkerPosition {query}</text>
+<text x="82.8" y="1522.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setMarkerPosition(position : MarkerPosition)</text>
+<text x="82.8" y="1540.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ spacing() : int {query}</text>
+<text x="82.8" y="1558.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setSpacing(spacing : int)</text>
+<text x="82.8" y="1576.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ textSpacing() : int {query}</text>
+<text x="82.8" y="1594.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setTextSpacing(spacing : int)</text>
+<text x="82.8" y="1612.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ textMode() : TextMode {query}</text>
+<text x="82.8" y="1630.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setTextMode(mode : TextMode)</text>
+<text x="82.8" y="1648.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ isTextShown() : bool {query}</text>
+<line x1="72.8" y1="1659.0" x2="522.3" y2="1659.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="224.0" y="1678.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">apparence et clignotement</text>
+<text x="82.8" y="1696.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ bevel() : Bevel {query}</text>
+<text x="82.8" y="1714.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setBevel(bevel : Bevel)</text>
+<text x="82.8" y="1732.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ finish() : Finish {query}</text>
+<text x="82.8" y="1750.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setFinish(finish : Finish)</text>
+<text x="82.8" y="1768.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ isBlinkEnabled() : bool {query}</text>
+<text x="82.8" y="1786.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setBlinkEnabled(enabled : bool)</text>
+<text x="82.8" y="1804.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ blinkPeriod() : int {query}</text>
+<text x="82.8" y="1822.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setBlinkPeriod(period : int)</text>
+<text x="82.8" y="1840.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ blinkTransition() : BlinkTransition {query}</text>
+<text x="82.8" y="1858.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setBlinkTransition(transition : BlinkTransition)</text>
+<text x="82.8" y="1876.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ blinkDarkening() : int {query}</text>
+<text x="82.8" y="1894.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setBlinkDarkening(factor : int)</text>
+<line x1="72.8" y1="1905.0" x2="522.3" y2="1905.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="237.5" y="1924.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">géométrie et infobulle</text>
+<text x="82.8" y="1942.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ indicatorRect(index : int) : QRect {query}</text>
+<text x="82.8" y="1960.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ markerRect(index : int) : QRect {query}</text>
+<text x="82.8" y="1978.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ textRect(index : int) : QRect {query}</text>
+<text x="82.8" y="1996.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ indicatorAt(position : QPoint) : int {query}</text>
+<text x="82.8" y="2014.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ toolTipText(index : int) : str {query}</text>
+<rect x="589.0" y="191.0" width="136.5" height="160.0" rx="4" fill="#29313d" stroke="none" stroke-width="1"/>
+<path d="M589.0,251.0 V195.0 Q589.0,191.0 593.0,191.0 H721.5 Q725.5,191.0 725.5,195.0 V251.0 Z" fill="#354660"/>
+<rect x="589.0" y="191.0" width="136.5" height="160.0" rx="4" fill="none" stroke="#6AA6FF" stroke-width="1.6"/>
+<text x="615.3" y="215.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="636.3" y="237.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">Shape</text>
+<line x1="589.0" y1="251.0" x2="725.5" y2="251.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="599.0" y="268.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Circular = 0</text>
+<text x="599.0" y="286.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Rectangular = 1</text>
+<text x="599.0" y="304.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Diamond = 2</text>
+<text x="599.0" y="322.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">TriangleUp = 3</text>
+<text x="599.0" y="340.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">TriangleDown = 4</text>
+<rect x="603.6" y="375.0" width="107.4" height="124.0" rx="4" fill="#29313d" stroke="none" stroke-width="1"/>
+<path d="M603.6,435.0 V379.0 Q603.6,375.0 607.6,375.0 H707.0 Q711.0,375.0 711.0,379.0 V435.0 Z" fill="#354660"/>
+<rect x="603.6" y="375.0" width="107.4" height="124.0" rx="4" fill="none" stroke="#6AA6FF" stroke-width="1.6"/>
+<text x="615.3" y="399.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="638.3" y="421.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">Bevel</text>
+<line x1="603.6" y1="435.0" x2="711.0" y2="435.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="613.6" y="452.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Flat = 0</text>
+<text x="613.6" y="470.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Raised = 1</text>
+<text x="613.6" y="488.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Sunken = 2</text>
+<rect x="603.6" y="523.0" width="107.4" height="124.0" rx="4" fill="#29313d" stroke="none" stroke-width="1"/>
+<path d="M603.6,583.0 V527.0 Q603.6,523.0 607.6,523.0 H707.0 Q711.0,523.0 711.0,527.0 V583.0 Z" fill="#354660"/>
+<rect x="603.6" y="523.0" width="107.4" height="124.0" rx="4" fill="none" stroke="#6AA6FF" stroke-width="1.6"/>
+<text x="615.3" y="547.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="636.8" y="569.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">Finish</text>
+<line x1="603.6" y1="583.0" x2="711.0" y2="583.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="613.6" y="600.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Matte = 0</text>
+<text x="613.6" y="618.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Glossy = 1</text>
+<text x="613.6" y="636.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Specular = 2</text>
+<rect x="591.6" y="671.0" width="131.3" height="142.0" rx="4" fill="#29313d" stroke="none" stroke-width="1"/>
+<path d="M591.6,731.0 V675.0 Q591.6,671.0 595.6,671.0 H718.9 Q722.9,671.0 722.9,675.0 V731.0 Z" fill="#354660"/>
+<rect x="591.6" y="671.0" width="131.3" height="142.0" rx="4" fill="none" stroke="#6AA6FF" stroke-width="1.6"/>
+<text x="615.3" y="695.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="603.8" y="717.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">MarkerPosition</text>
+<line x1="591.6" y1="731.0" x2="722.9" y2="731.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="601.6" y="748.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">BeforeText = 0</text>
+<text x="601.6" y="766.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">AfterText = 1</text>
+<text x="601.6" y="784.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">AboveText = 2</text>
+<text x="601.6" y="802.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">BelowText = 3</text>
+<rect x="592.7" y="837.0" width="129.2" height="124.0" rx="4" fill="#29313d" stroke="none" stroke-width="1"/>
+<path d="M592.7,897.0 V841.0 Q592.7,837.0 596.7,837.0 H717.9 Q721.9,837.0 721.9,841.0 V897.0 Z" fill="#354660"/>
+<rect x="592.7" y="837.0" width="129.2" height="124.0" rx="4" fill="none" stroke="#6AA6FF" stroke-width="1.6"/>
+<text x="615.3" y="861.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="622.3" y="883.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">TextMode</text>
+<line x1="592.7" y1="897.0" x2="721.9" y2="897.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="602.7" y="914.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Hidden = 0</text>
+<text x="602.7" y="932.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Visible = 1</text>
+<text x="602.7" y="950.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Collapsible = 2</text>
+<rect x="592.7" y="985.0" width="129.2" height="106.0" rx="4" fill="#29313d" stroke="none" stroke-width="1"/>
+<path d="M592.7,1045.0 V989.0 Q592.7,985.0 596.7,985.0 H717.9 Q721.9,985.0 721.9,989.0 V1045.0 Z" fill="#354660"/>
+<rect x="592.7" y="985.0" width="129.2" height="106.0" rx="4" fill="none" stroke="#6AA6FF" stroke-width="1.6"/>
+<text x="615.3" y="1009.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="604.8" y="1031.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">BlinkTransition</text>
+<line x1="592.7" y1="1045.0" x2="721.9" y2="1045.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="602.7" y="1062.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Step = 0</text>
+<text x="602.7" y="1080.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Fade = 1</text>
+<rect x="61.8" y="2085.0" width="471.4" height="634.0" rx="4" fill="#28333a" stroke="none" stroke-width="1"/>
+<path d="M61.8,2125.0 V2089.0 Q61.8,2085.0 65.8,2085.0 H529.2 Q533.2,2085.0 533.2,2089.0 V2125.0 Z" fill="#2f4f52"/>
+<rect x="61.8" y="2085.0" width="471.4" height="634.0" rx="4" fill="none" stroke="#4DD0C0" stroke-width="1.6"/>
+<text x="263.0" y="2111.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QStateSet</text>
+<line x1="61.8" y1="2125.0" x2="533.2" y2="2125.0" stroke="#4DD0C0" stroke-width="1"/>
+<text x="263.5" y="2144.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">construction</text>
+<text x="71.8" y="2162.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ __init__(states : Iterable[State] = ())</text>
+<line x1="61.8" y1="2173.0" x2="533.2" y2="2173.0" stroke="#4DD0C0" stroke-width="1"/>
+<text x="275.5" y="2192.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">contenu</text>
+<text x="71.8" y="2210.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ count() : int {query}</text>
+<text x="71.8" y="2228.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ isEmpty() : bool {query}</text>
+<text x="71.8" y="2246.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ state(index : int) : State {query}</text>
+<text x="71.8" y="2264.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ states() : list[State] {query}</text>
+<text x="71.8" y="2282.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ names() : list[str] {query}</text>
+<text x="71.8" y="2300.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ colors() : list[QColor] {query}</text>
+<text x="71.8" y="2318.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ indexOf(name : str) : int {query}</text>
+<text x="71.8" y="2336.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ append(state : State)</text>
+<text x="71.8" y="2354.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ insert(index : int, state : State)</text>
+<text x="71.8" y="2372.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ replace(index : int, state : State)</text>
+<text x="71.8" y="2390.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ removeAt(index : int)</text>
+<text x="71.8" y="2408.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ clear()</text>
+<text x="71.8" y="2426.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ copy() : QStateSet {query}</text>
+<line x1="61.8" y1="2437.0" x2="533.2" y2="2437.0" stroke="#4DD0C0" stroke-width="1"/>
+<text x="230.0" y="2456.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">jeux courants et calculés</text>
+<text x="71.8" y="2474.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ fromColors(colors : Sequence[QColor | Qt.GlobalColor | str],</text>
+<line x1="71.8" y1="2477.0" x2="505.8" y2="2477.0" stroke="#E8EAED" stroke-width="1"/>
+<text x="162.8" y="2492.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">names : Sequence[str]) : QStateSet</text>
+<line x1="162.8" y1="2495.0" x2="400.8" y2="2495.0" stroke="#E8EAED" stroke-width="1"/>
+<text x="71.8" y="2510.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ onOff() : QStateSet</text>
+<line x1="71.8" y1="2513.0" x2="218.8" y2="2513.0" stroke="#E8EAED" stroke-width="1"/>
+<text x="71.8" y="2528.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ connection() : QStateSet</text>
+<line x1="71.8" y1="2531.0" x2="253.8" y2="2531.0" stroke="#E8EAED" stroke-width="1"/>
+<text x="71.8" y="2546.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ trafficLight() : QStateSet</text>
+<line x1="71.8" y1="2549.0" x2="267.8" y2="2549.0" stroke="#E8EAED" stroke-width="1"/>
+<text x="71.8" y="2564.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ severity() : QStateSet</text>
+<line x1="71.8" y1="2567.0" x2="239.8" y2="2567.0" stroke="#E8EAED" stroke-width="1"/>
+<text x="71.8" y="2582.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ activity() : QStateSet</text>
+<line x1="71.8" y1="2585.0" x2="239.8" y2="2585.0" stroke="#E8EAED" stroke-width="1"/>
+<text x="71.8" y="2600.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ passFail() : QStateSet</text>
+<line x1="71.8" y1="2603.0" x2="239.8" y2="2603.0" stroke="#E8EAED" stroke-width="1"/>
+<text x="71.8" y="2618.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ gradient(start : QColor | Qt.GlobalColor | str,</text>
+<line x1="71.8" y1="2621.0" x2="414.8" y2="2621.0" stroke="#E8EAED" stroke-width="1"/>
+<text x="148.8" y="2636.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">end : QColor | Qt.GlobalColor | str,</text>
+<line x1="148.8" y1="2639.0" x2="400.8" y2="2639.0" stroke="#E8EAED" stroke-width="1"/>
+<text x="148.8" y="2654.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">names : Sequence[str]) : QStateSet</text>
+<line x1="148.8" y1="2657.0" x2="386.8" y2="2657.0" stroke="#E8EAED" stroke-width="1"/>
+<text x="71.8" y="2672.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ categorical(names : Sequence[str],</text>
+<line x1="71.8" y1="2675.0" x2="323.8" y2="2675.0" stroke="#E8EAED" stroke-width="1"/>
+<text x="169.8" y="2690.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">saturation : float = 0.65,</text>
+<line x1="169.8" y1="2693.0" x2="351.8" y2="2693.0" stroke="#E8EAED" stroke-width="1"/>
+<text x="169.8" y="2708.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">lightness : float = 0.45) : QStateSet</text>
+<line x1="169.8" y1="2711.0" x2="428.8" y2="2711.0" stroke="#E8EAED" stroke-width="1"/>
+<rect x="40.0" y="2779.0" width="515.0" height="476.0" rx="4" fill="#28333a" stroke="none" stroke-width="1"/>
+<path d="M40.0,2819.0 V2783.0 Q40.0,2779.0 44.0,2779.0 H551.0 Q555.0,2779.0 555.0,2783.0 V2819.0 Z" fill="#2f4f52"/>
+<rect x="40.0" y="2779.0" width="515.0" height="476.0" rx="4" fill="none" stroke="#4DD0C0" stroke-width="1.6"/>
+<text x="279.5" y="2805.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">State</text>
+<line x1="40.0" y1="2819.0" x2="555.0" y2="2819.0" stroke="#4DD0C0" stroke-width="1"/>
+<text x="263.5" y="2838.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">construction</text>
+<text x="50.0" y="2856.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ __init__(name : str,</text>
+<text x="127.0" y="2874.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">color : QColor | Qt.GlobalColor | str,</text>
+<text x="127.0" y="2892.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">blinking : bool = False,</text>
+<text x="127.0" y="2910.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">blinkColor : QColor | Qt.GlobalColor | str | None = None,</text>
+<text x="127.0" y="2928.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">icon : QIcon | None = None,</text>
+<text x="127.0" y="2946.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">blinkIcon : QIcon | None = None,</text>
+<text x="127.0" y="2964.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">imageMode : ImageMode = ImageMode.Standalone)</text>
+<line x1="40.0" y1="2975.0" x2="555.0" y2="2975.0" stroke="#4DD0C0" stroke-width="1"/>
+<text x="50.0" y="2992.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ name() : str {query}</text>
+<text x="50.0" y="3010.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setName(name : str)</text>
+<text x="50.0" y="3028.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ color() : QColor {query}</text>
+<text x="50.0" y="3046.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setColor(color : QColor | Qt.GlobalColor | str)</text>
+<text x="50.0" y="3064.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ isBlinking() : bool {query}</text>
+<text x="50.0" y="3082.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setBlinking(blinking : bool)</text>
+<text x="50.0" y="3100.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ blinkColor() : QColor {query}</text>
+<text x="50.0" y="3118.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setBlinkColor(color : QColor | Qt.GlobalColor | str | None)</text>
+<text x="50.0" y="3136.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ icon() : QIcon {query}</text>
+<text x="50.0" y="3154.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setIcon(icon : QIcon | None)</text>
+<text x="50.0" y="3172.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ blinkIcon() : QIcon {query}</text>
+<text x="50.0" y="3190.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setBlinkIcon(icon : QIcon | None)</text>
+<text x="50.0" y="3208.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ imageMode() : ImageMode {query}</text>
+<text x="50.0" y="3226.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setImageMode(mode : ImageMode)</text>
+<text x="50.0" y="3244.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ copy() : State {query}</text>
+<rect x="596.3" y="2779.0" width="121.9" height="106.0" rx="4" fill="#28333a" stroke="none" stroke-width="1"/>
+<path d="M596.3,2839.0 V2783.0 Q596.3,2779.0 600.3,2779.0 H714.2 Q718.2,2779.0 718.2,2783.0 V2839.0 Z" fill="#2f4f52"/>
+<rect x="596.3" y="2779.0" width="121.9" height="106.0" rx="4" fill="none" stroke="#4DD0C0" stroke-width="1.6"/>
+<text x="615.3" y="2803.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="615.3" y="2825.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">ImageMode</text>
+<line x1="596.3" y1="2839.0" x2="718.2" y2="2839.0" stroke="#4DD0C0" stroke-width="1"/>
+<text x="606.3" y="2856.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Standalone = 0</text>
+<text x="606.3" y="2874.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Framed = 1</text>
+<rect x="8.0" y="3318.0" width="14.0" height="14.0" rx="2" fill="#354660" stroke="#6AA6FF" stroke-width="1.6"/>
+<text x="28.0" y="3331.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">la classe de la fiche</text>
+<rect x="167.5" y="3318.0" width="14.0" height="14.0" rx="2" fill="#2f4f52" stroke="#4DD0C0" stroke-width="1.6"/>
+<text x="187.5" y="3331.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">une classe d'edustem qui l'accompagne</text>
+<rect x="450.8" y="3318.0" width="14.0" height="14.0" rx="2" fill="#1F232A" stroke="#8D939C" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="470.8" y="3331.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">une classe de Qt ou de Python</text>
+</svg>

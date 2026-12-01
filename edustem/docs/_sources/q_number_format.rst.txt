@@ -1,0 +1,4 @@
+Notation des nombres
+====================
+
+.. qtmodule:: edustem.pyside6.core.q_number_format

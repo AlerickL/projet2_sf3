@@ -1,0 +1,4 @@
+Classe QNumberFormat
+====================
+
+.. qtclass:: edustem.pyside6.core.q_number_format.QNumberFormat

@@ -1,0 +1,4 @@
+Classe QBouncingBallsWindow
+===========================
+
+.. qtclass:: edustem.pyside6.simulation.examples.bouncing_balls.q_bouncing_balls_window.QBouncingBallsWindow

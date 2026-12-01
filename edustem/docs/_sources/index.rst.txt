@@ -1,0 +1,44 @@
+edustem
+=======
+
+edustem est une bibliothèque Python pour l'éducation en sciences,
+technologies, ingénierie et mathématiques. Cette documentation en couvre la
+partie PySide6, ``edustem.pyside6`` : des widgets et des outils pour écrire
+des interfaces Qt.
+
+.. toctree::
+   :maxdepth: 1
+
+   conventions
+
+.. toctree::
+   :caption: Bibliothèque
+   :maxdepth: 2
+
+   q_latex_label
+   q_text_label
+   q_image_label
+   q_interval_format
+   q_number_format
+   q_abstract_widget
+   q_abstract_object
+   q_range_slider
+   q_range_spin_box
+   q_real_slider
+   q_slider_spin_box
+   q_domain_explorer_box
+   q_color_box
+   q_color_edit
+   q_screen_color_picker
+   q_python_code_view
+   q_state_indicator_bar
+   q_segmented_bar
+   simulation_overview
+
+.. toctree::
+   :caption: Exemples
+   :maxdepth: 1
+
+   clock_hand_example
+   bouncing_balls_example
+   traffic_example

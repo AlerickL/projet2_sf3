@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="429" height="408" viewBox="0 0 429 408">
+<title>UML : view-slow</title>
+<desc>[Diagramme UML : view-slow]
+QSimulationView[S] (abstraite)
+  + showSnapshot(snapshot : Snapshot[Any])
+  + paintState(painter : QPainter, state : S) (en italique : abstrait)
+  ...
+QTrafficView
+  + paintState(painter : QPainter, state : TrafficState)
+  ...
+QSlowDiagramView
+  + paintState(painter : QPainter, state : TrafficState)
+QTrafficView hérite de QSimulationView (S = TrafficState)
+QSlowDiagramView hérite de QTrafficView</desc>
+<rect x="0" y="0" width="429" height="408" fill="#1F232A"/>
+<polyline points="214.6,186.0 214.6,137.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<polygon points="214.6,126.0 221.2,137.0 208.0,137.0" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
+<text x="220.6" y="160.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">S = TrafficState</text>
+<polyline points="214.6,332.0 214.6,283.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<polygon points="214.6,272.0 221.2,283.0 208.0,283.0" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
+<rect x="46.2" y="22.0" width="336.7" height="104.0" rx="4" fill="#2d313d" stroke="none" stroke-width="1"/>
+<path d="M46.2,62.0 V26.0 Q46.2,22.0 50.2,22.0 H378.9 Q382.9,22.0 382.9,26.0 V62.0 Z" fill="#454460"/>
+<rect x="46.2" y="22.0" width="336.7" height="104.0" rx="4" fill="none" stroke="#B39DFF" stroke-width="1.6"/>
+<text x="152.1" y="48.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold; font-style: italic;">QSimulationView</text>
+<line x1="46.2" y1="62.0" x2="382.9" y2="62.0" stroke="#B39DFF" stroke-width="1"/>
+<text x="56.2" y="79.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ showSnapshot(snapshot : Snapshot[Any])</text>
+<text x="56.2" y="97.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ paintState(painter : QPainter, state : S)</text>
+<text x="56.2" y="115.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 13px;">...</text>
+<rect x="359.6" y="10.0" width="17.3" height="20.0" rx="0" fill="#262B33" stroke="#B39DFF" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="364.6" y="24.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">S</text>
+<rect x="8.0" y="186.0" width="413.1" height="86.0" rx="4" fill="#2c323a" stroke="none" stroke-width="1"/>
+<path d="M8.0,226.0 V190.0 Q8.0,186.0 12.0,186.0 H417.1 Q421.1,186.0 421.1,190.0 V226.0 Z" fill="#424852"/>
+<rect x="8.0" y="186.0" width="413.1" height="86.0" rx="4" fill="none" stroke="#A7B1BF" stroke-width="1.6"/>
+<text x="170.1" y="212.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QTrafficView</text>
+<line x1="8.0" y1="226.0" x2="421.1" y2="226.0" stroke="#A7B1BF" stroke-width="1"/>
+<text x="18.0" y="243.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ paintState(painter : QPainter, state : TrafficState)</text>
+<text x="18.0" y="261.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 13px;">...</text>
+<rect x="8.0" y="332.0" width="413.1" height="68.0" rx="4" fill="#2c323a" stroke="none" stroke-width="1"/>
+<path d="M8.0,372.0 V336.0 Q8.0,332.0 12.0,332.0 H417.1 Q421.1,332.0 421.1,336.0 V372.0 Z" fill="#424852"/>
+<rect x="8.0" y="332.0" width="413.1" height="68.0" rx="4" fill="none" stroke="#A7B1BF" stroke-width="1.6"/>
+<text x="145.6" y="358.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QSlowDiagramView</text>
+<line x1="8.0" y1="372.0" x2="421.1" y2="372.0" stroke="#A7B1BF" stroke-width="1"/>
+<text x="18.0" y="389.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ paintState(painter : QPainter, state : TrafficState)</text>
+</svg>

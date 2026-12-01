@@ -1,0 +1,4 @@
+Classe QSliderDomainBinding
+===========================
+
+.. qtclass:: edustem.pyside6.widgets.q_domain_explorer_box.QSliderDomainBinding

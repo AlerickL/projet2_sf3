@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="756" height="386" viewBox="0 0 756 386">
+<title>UML : synthesis-chapter4-relations</title>
+<desc>[Diagramme UML : synthesis-chapter4-relations]
+QSimulationControlPanel
+QSimulabWindow
+PanelTestCase
+QSimulationPanel (abstraite)
+QSimulationEngine
+QMinimalBallsPanel
+QBouncingBallsView
+QCompleteBallsPanel
+QSimulabWindow possède (composition) QSimulationControlPanel (multiplicité 1 du côté de QSimulabWindow ; multiplicité 1 du côté de QSimulationControlPanel ; rôle - control)
+QSimulabWindow possède (composition) QSimulationPanel (un onglet par panneau ; multiplicité 1 du côté de QSimulabWindow ; multiplicité 0..* du côté de QSimulationPanel)
+QSimulationPanel possède (composition) QSimulationEngine (multiplicité 1 du côté de QSimulationPanel ; multiplicité 1 du côté de QSimulationEngine ; rôle - engine)
+PanelTestCase est associée à QSimulationPanel (multiplicité 0..* du côté de QSimulationPanel ; rôle - panels)
+QMinimalBallsPanel hérite de QSimulationPanel (Sim = BouncingBalls)
+QMinimalBallsPanel possède (composition) QBouncingBallsView (multiplicité 1 du côté de QMinimalBallsPanel ; multiplicité 1 du côté de QBouncingBallsView ; rôle - view)
+QCompleteBallsPanel hérite de QMinimalBallsPanel</desc>
+<rect x="0" y="0" width="756" height="386" fill="#1F232A"/>
+<polyline points="303.5,28.0 211.0,28.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<polygon points="319.5,28.0 311.5,23.0 303.5,28.0 311.5,33.0" fill="#A4ABB6" stroke="#A4ABB6" stroke-width="1.3"/>
+<text x="300.5" y="23.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">1</text>
+<text x="223.0" y="23.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">1</text>
+<text x="223.0" y="43.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px;">- control</text>
+<polyline points="394.5,64.0 394.5,138.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<polygon points="394.5,48.0 389.5,56.0 394.5,64.0 399.5,56.0" fill="#A4ABB6" stroke="#A4ABB6" stroke-width="1.3"/>
+<text x="400.5" y="97.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">un onglet par panneau</text>
+<text x="382.5" y="73.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">1</text>
+<text x="371.5" y="123.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">0..*</text>
+<polyline points="488.1,158.0 583.7,158.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<polygon points="472.1,158.0 480.1,163.0 488.1,158.0 480.1,153.0" fill="#A4ABB6" stroke="#A4ABB6" stroke-width="1.3"/>
+<text x="484.1" y="153.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">1</text>
+<text x="564.7" y="153.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">1</text>
+<text x="523.7" y="173.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px;">- engine</text>
+<polyline points="171.0,158.0 316.9,158.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="316.9" y1="158.0" x2="307.9" y2="153.5" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="316.9" y1="158.0" x2="307.9" y2="162.5" stroke="#A4ABB6" stroke-width="1.3"/>
+<text x="286.9" y="153.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">0..*</text>
+<text x="257.9" y="173.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px;">- panels</text>
+<polyline points="394.5,238.0 394.5,189.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<polygon points="394.5,178.0 401.1,189.0 387.9,189.0" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
+<text x="400.5" y="212.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">Sim = BouncingBalls</text>
+<polyline points="492.8,258.0 578.0,258.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<polygon points="476.8,258.0 484.8,263.0 492.8,258.0 484.8,253.0" fill="#A4ABB6" stroke="#A4ABB6" stroke-width="1.3"/>
+<text x="488.8" y="253.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">1</text>
+<text x="559.0" y="253.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">1</text>
+<text x="532.0" y="273.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px;">- view</text>
+<polyline points="394.5,338.0 394.5,289.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<polygon points="394.5,278.0 401.1,289.0 387.9,289.0" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
+<rect x="8.0" y="8.0" width="203.0" height="40.0" rx="4" fill="#29313d" stroke="none" stroke-width="1"/>
+<path d="M8.0,48.0 V12.0 Q8.0,8.0 12.0,8.0 H207.0 Q211.0,8.0 211.0,12.0 V48.0 Z" fill="#354660"/>
+<rect x="8.0" y="8.0" width="203.0" height="40.0" rx="4" fill="none" stroke="#6AA6FF" stroke-width="1.6"/>
+<text x="21.5" y="34.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QSimulationControlPanel</text>
+<rect x="319.5" y="8.0" width="150.0" height="40.0" rx="4" fill="#2e3434" stroke="none" stroke-width="1"/>
+<path d="M319.5,48.0 V12.0 Q319.5,8.0 323.5,8.0 H465.5 Q469.5,8.0 469.5,12.0 V48.0 Z" fill="#495138"/>
+<rect x="319.5" y="8.0" width="150.0" height="40.0" rx="4" fill="none" stroke="#C5D64A" stroke-width="1.6"/>
+<text x="332.0" y="34.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QSimulabWindow</text>
+<rect x="48.0" y="138.0" width="123.0" height="40.0" rx="4" fill="#2e3434" stroke="none" stroke-width="1"/>
+<path d="M48.0,178.0 V142.0 Q48.0,138.0 52.0,138.0 H167.0 Q171.0,138.0 171.0,142.0 V178.0 Z" fill="#495138"/>
+<rect x="48.0" y="138.0" width="123.0" height="40.0" rx="4" fill="none" stroke="#C5D64A" stroke-width="1.6"/>
+<text x="60.0" y="164.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">PanelTestCase</text>
+<rect x="316.9" y="138.0" width="155.2" height="40.0" rx="4" fill="#2e3434" stroke="none" stroke-width="1"/>
+<path d="M316.9,178.0 V142.0 Q316.9,138.0 320.9,138.0 H468.1 Q472.1,138.0 472.1,142.0 V178.0 Z" fill="#495138"/>
+<rect x="316.9" y="138.0" width="155.2" height="40.0" rx="4" fill="none" stroke="#C5D64A" stroke-width="1.6"/>
+<text x="329.5" y="164.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold; font-style: italic;">QSimulationPanel</text>
+<rect x="583.7" y="138.0" width="158.3" height="40.0" rx="4" fill="#312e39" stroke="none" stroke-width="1"/>
+<path d="M583.7,178.0 V142.0 Q583.7,138.0 587.7,138.0 H738.0 Q742.0,138.0 742.0,142.0 V178.0 Z" fill="#56394e"/>
+<rect x="583.7" y="138.0" width="158.3" height="40.0" rx="4" fill="none" stroke="#FF6AAE" stroke-width="1.6"/>
+<text x="596.4" y="164.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QSimulationEngine</text>
+<rect x="312.2" y="238.0" width="164.6" height="40.0" rx="4" fill="#2c323a" stroke="none" stroke-width="1"/>
+<path d="M312.2,278.0 V242.0 Q312.2,238.0 316.2,238.0 H472.8 Q476.8,238.0 476.8,242.0 V278.0 Z" fill="#424852"/>
+<rect x="312.2" y="238.0" width="164.6" height="40.0" rx="4" fill="none" stroke="#A7B1BF" stroke-width="1.6"/>
+<text x="325.0" y="264.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QMinimalBallsPanel</text>
+<rect x="578.0" y="238.0" width="169.8" height="40.0" rx="4" fill="#2c323a" stroke="none" stroke-width="1"/>
+<path d="M578.0,278.0 V242.0 Q578.0,238.0 582.0,238.0 H743.8 Q747.8,238.0 747.8,242.0 V278.0 Z" fill="#424852"/>
+<rect x="578.0" y="238.0" width="169.8" height="40.0" rx="4" fill="none" stroke="#A7B1BF" stroke-width="1.6"/>
+<text x="590.9" y="264.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QBouncingBallsView</text>
+<rect x="307.0" y="338.0" width="175.0" height="40.0" rx="4" fill="#2c323a" stroke="none" stroke-width="1"/>
+<path d="M307.0,378.0 V342.0 Q307.0,338.0 311.0,338.0 H478.0 Q482.0,338.0 482.0,342.0 V378.0 Z" fill="#424852"/>
+<rect x="307.0" y="338.0" width="175.0" height="40.0" rx="4" fill="none" stroke="#A7B1BF" stroke-width="1.6"/>
+<text x="320.0" y="364.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QCompleteBallsPanel</text>
+</svg>

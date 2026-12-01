@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="546" height="466" viewBox="0 0 546 466">
+<title>UML : minimal-panel</title>
+<desc>[Diagramme UML : minimal-panel]
+QSimulationPanel (abstraite)
+QMinimalBallsPanel
+  + __init__(parent : QWidget | None = None)
+  + ballCount() : int {query}
+  + setBallCount(count : int)
+  - __applyBallCount(count : int)
+  -- redéfinitions --
+  + shortTitle() : str {query}
+  + longTitle() : str {query}
+  + summary() : str {query}
+  + description() : str {query}
+  + view() : QBouncingBallsView {query}
+  + updateSettings(runState : QSimulationEngine.RunState)
+  + exportStateTable(state : Any) : dict[str, np.ndarray] | None {query}
+  + exportPlotTables() : dict[str, dict[str, np.ndarray]] | None {query}
+  + exportImages() : dict[str, QImage] | None {query}
+  + exportParameters() : dict[str, object] | None {query}
+  + importParameters(values : dict[str, object])
+QMinimalBallsPanel hérite de QSimulationPanel (Sim = BouncingBalls)</desc>
+<rect x="0" y="0" width="546" height="466" fill="#FFFFFF"/>
+<polyline points="272.8,108.0 272.8,59.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<polygon points="272.8,48.0 279.4,59.0 266.2,59.0" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<text x="278.8" y="82.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">Sim = BouncingBalls</text>
+<rect x="195.2" y="8.0" width="155.2" height="40.0" rx="4" fill="#f8f8f2" stroke="none" stroke-width="1"/>
+<path d="M195.2,48.0 V12.0 Q195.2,8.0 199.2,8.0 H346.4 Q350.4,8.0 350.4,12.0 V48.0 Z" fill="#dee2c7"/>
+<rect x="195.2" y="8.0" width="155.2" height="40.0" rx="4" fill="none" stroke="#6B7D00" stroke-width="1.6"/>
+<text x="207.8" y="34.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold; font-style: italic;">QSimulationPanel</text>
+<rect x="8.0" y="108.0" width="529.6" height="350.0" rx="4" fill="#f7f8f8" stroke="none" stroke-width="1"/>
+<path d="M8.0,148.0 V112.0 Q8.0,108.0 12.0,108.0 H533.6 Q537.6,108.0 537.6,112.0 V148.0 Z" fill="#dcdee2"/>
+<rect x="8.0" y="108.0" width="529.6" height="350.0" rx="4" fill="none" stroke="#5F6B7A" stroke-width="1.6"/>
+<text x="203.3" y="134.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QMinimalBallsPanel</text>
+<line x1="8.0" y1="148.0" x2="537.6" y2="148.0" stroke="#5F6B7A" stroke-width="1"/>
+<text x="18.0" y="165.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ __init__(parent : QWidget | None = None)</text>
+<text x="18.0" y="183.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ ballCount() : int {query}</text>
+<text x="18.0" y="201.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setBallCount(count : int)</text>
+<text x="18.0" y="219.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">- __applyBallCount(count : int)</text>
+<line x1="8.0" y1="230.0" x2="537.6" y2="230.0" stroke="#5F6B7A" stroke-width="1"/>
+<text x="239.3" y="249.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">redéfinitions</text>
+<text x="18.0" y="267.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ shortTitle() : str {query}</text>
+<text x="18.0" y="285.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ longTitle() : str {query}</text>
+<text x="18.0" y="303.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ summary() : str {query}</text>
+<text x="18.0" y="321.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ description() : str {query}</text>
+<text x="18.0" y="339.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ view() : QBouncingBallsView {query}</text>
+<text x="18.0" y="357.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ updateSettings(runState : QSimulationEngine.RunState)</text>
+<text x="18.0" y="375.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ exportStateTable(state : Any) : dict[str, np.ndarray] | None {query}</text>
+<text x="18.0" y="393.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ exportPlotTables() : dict[str, dict[str, np.ndarray]] | None {query}</text>
+<text x="18.0" y="411.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ exportImages() : dict[str, QImage] | None {query}</text>
+<text x="18.0" y="429.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ exportParameters() : dict[str, object] | None {query}</text>
+<text x="18.0" y="447.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ importParameters(values : dict[str, object])</text>
+</svg>

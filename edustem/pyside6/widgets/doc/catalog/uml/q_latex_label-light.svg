@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="707" height="2444" viewBox="0 0 707 2444">
+<title>UML : q_latex_label</title>
+<desc>QLatexLabel hérite de QWidget et déclare les énumérations RenderState, ScaleMode et ErrorMode ; il confie le rendu à un QAbstractLatexRenderer. QMathJaxRenderer, le moteur par défaut, en hérite et déclare l'énumération Source ; la fonction defaultLatexRenderer rend le moteur partagé.</desc>
+<rect x="0" y="0" width="707" height="2444" fill="#FFFFFF"/>
+<path d="M4.0,104.0 H113.6 V121.0 H703.3 V2389.0 H4.0 Z" fill="none" stroke="#5C636E" stroke-width="1"/>
+<text x="12.0" y="116.0" fill="#5C636E" style="font-family: Consolas; font-size: 11px; font-weight: bold;">edustem.pyside6</text>
+<path d="M16.0,133.0 H75.7 V150.0 H691.3 V2377.0 H16.0 Z" fill="none" stroke="#5C636E" stroke-width="1"/>
+<text x="24.0" y="145.0" fill="#5C636E" style="font-family: Consolas; font-size: 11px; font-weight: bold;">widgets</text>
+<path d="M28.0,162.0 H125.1 V179.0 H679.3 V2365.0 H28.0 Z" fill="none" stroke="#5C636E" stroke-width="1"/>
+<text x="36.0" y="174.0" fill="#5C636E" style="font-family: Consolas; font-size: 11px; font-weight: bold;">q_latex_label</text>
+<polyline points="264.8,191.0 264.8,79.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<polygon points="264.8,68.0 271.4,79.0 258.2,79.0" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="540.7,262.0 501.5,262.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<circle cx="495.5" cy="262.0" r="6" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="489.5" y1="262.0" x2="501.5" y2="262.0" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="495.5" y1="256.0" x2="495.5" y2="268.0" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="530.8,419.0 501.5,419.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<circle cx="495.5" cy="419.0" r="6" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="489.5" y1="419.0" x2="501.5" y2="419.0" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="495.5" y1="413.0" x2="495.5" y2="425.0" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="523.5,576.0 501.5,576.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<circle cx="495.5" cy="576.0" r="6" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="489.5" y1="576.0" x2="501.5" y2="576.0" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="495.5" y1="570.0" x2="495.5" y2="582.0" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="264.8,1395.0 264.8,1455.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="264.8" y1="1455.0" x2="269.3" y2="1446.0" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="264.8" y1="1455.0" x2="260.3" y2="1446.0" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="264.8,1685.0 264.8,1636.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<polygon points="264.8,1625.0 271.4,1636.0 258.2,1636.0" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="530.8,1738.0 461.5,1738.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<circle cx="455.5" cy="1738.0" r="6" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="449.5" y1="1738.0" x2="461.5" y2="1738.0" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="455.5" y1="1732.0" x2="455.5" y2="1744.0" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="264.8,2265.0 264.8,2205.0" fill="none" stroke="#5C636E" stroke-width="1.3" stroke-dasharray="5 3"/>
+<line x1="264.8" y1="2205.0" x2="260.3" y2="2214.0" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="264.8" y1="2205.0" x2="269.3" y2="2214.0" stroke="#5C636E" stroke-width="1.3"/>
+<rect x="201.2" y="8.0" width="127.1" height="60.0" rx="4" fill="#FFFFFF" stroke="#7A7F87" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="233.8" y="34.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QWidget</text>
+<text x="213.3" y="55.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">PySide6.QtWidgets</text>
+<rect x="40.0" y="191.0" width="449.5" height="1204.0" rx="4" fill="#f4f7fd" stroke="none" stroke-width="1"/>
+<path d="M40.0,231.0 V195.0 Q40.0,191.0 44.0,191.0 H485.5 Q489.5,191.0 489.5,195.0 V231.0 Z" fill="#cddcf8"/>
+<rect x="40.0" y="191.0" width="449.5" height="1204.0" rx="4" fill="none" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="221.8" y="217.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QLatexLabel</text>
+<line x1="40.0" y1="231.0" x2="489.5" y2="231.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="243.8" y="250.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">signaux</text>
+<text x="50.0" y="268.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ latexChanged : Signal(str)</text>
+<text x="50.0" y="286.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ rendererChanged : Signal(QObject)</text>
+<text x="50.0" y="304.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ displayModeChanged : Signal(bool)</text>
+<text x="50.0" y="322.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ alignmentChanged : Signal(Qt.AlignmentFlag)</text>
+<text x="50.0" y="340.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ scaleModeChanged : Signal(ScaleMode)</text>
+<text x="50.0" y="358.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ errorModeChanged : Signal(ErrorMode)</text>
+<text x="50.0" y="376.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ zoomFactorChanged : Signal(float)</text>
+<text x="50.0" y="394.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ updateIntervalChanged : Signal(int)</text>
+<text x="50.0" y="412.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ foregroundColorChanged : Signal(QColor)</text>
+<text x="50.0" y="430.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ renderStateChanged : Signal(RenderState)</text>
+<text x="50.0" y="448.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ errorChanged : Signal(str)</text>
+<text x="50.0" y="466.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ renderStarted : Signal()</text>
+<text x="50.0" y="484.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ renderFinished : Signal()</text>
+<text x="50.0" y="502.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ renderFailed : Signal(str)</text>
+<line x1="40.0" y1="513.0" x2="489.5" y2="513.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="230.8" y="532.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">construction</text>
+<text x="50.0" y="550.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ __init__(parent : QWidget | None = None, *,</text>
+<text x="127.0" y="568.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">renderer : QAbstractLatexRenderer | None = None,</text>
+<text x="127.0" y="586.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">errorMode : ErrorMode = ErrorMode.Message)</text>
+<text x="50.0" y="604.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ __init__(latex : str,</text>
+<text x="127.0" y="622.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">parent : QWidget | None = None, *,</text>
+<text x="127.0" y="640.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">renderer : QAbstractLatexRenderer | None = None,</text>
+<text x="127.0" y="658.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">errorMode : ErrorMode = ErrorMode.Message)</text>
+<line x1="40.0" y1="669.0" x2="489.5" y2="669.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="217.8" y="688.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">source et moteur</text>
+<text x="50.0" y="706.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ latex() : str {query}</text>
+<text x="50.0" y="724.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setLatex(latex : str)</text>
+<text x="50.0" y="742.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ clear()</text>
+<text x="50.0" y="760.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ renderer() : QAbstractLatexRenderer | None {query}</text>
+<text x="50.0" y="778.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setRenderer(renderer : QAbstractLatexRenderer)</text>
+<text x="50.0" y="796.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ refresh()</text>
+<line x1="40.0" y1="807.0" x2="489.5" y2="807.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="230.8" y="826.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">présentation</text>
+<text x="50.0" y="844.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ displayMode() : bool {query}</text>
+<text x="50.0" y="862.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setDisplayMode(display : bool)</text>
+<text x="50.0" y="880.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ alignment() : Qt.AlignmentFlag {query}</text>
+<text x="50.0" y="898.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setAlignment(alignment : Qt.AlignmentFlag)</text>
+<text x="50.0" y="916.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ scaleMode() : ScaleMode {query}</text>
+<text x="50.0" y="934.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setScaleMode(mode : ScaleMode)</text>
+<text x="50.0" y="952.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ zoomFactor() : float {query}</text>
+<text x="50.0" y="970.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setZoomFactor(zoom : float)</text>
+<text x="50.0" y="988.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ foregroundColor() : QColor {query}</text>
+<text x="50.0" y="1006.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setForegroundColor(color : QColor)</text>
+<text x="50.0" y="1024.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ updateInterval() : int {query}</text>
+<text x="50.0" y="1042.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setUpdateInterval(milliseconds : int)</text>
+<line x1="40.0" y1="1053.0" x2="489.5" y2="1053.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="218.3" y="1072.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">rendu impossible</text>
+<text x="50.0" y="1090.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ errorMode() : ErrorMode {query}</text>
+<text x="50.0" y="1108.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setErrorMode(mode : ErrorMode)</text>
+<text x="50.0" y="1126.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ errorString() : str {query}</text>
+<text x="50.0" y="1144.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ fallbackText() : str {query}</text>
+<line x1="40.0" y1="1155.0" x2="489.5" y2="1155.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="227.8" y="1174.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">état et export</text>
+<text x="50.0" y="1192.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ renderState() : RenderState {query}</text>
+<text x="50.0" y="1210.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ svgData() : bytes {query}</text>
+<text x="50.0" y="1228.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ mathML() : str {query}</text>
+<text x="50.0" y="1246.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ saveSvg(filename : str | Path) : bool</text>
+<text x="50.0" y="1264.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ copyLatex()</text>
+<text x="50.0" y="1282.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ copySvg()</text>
+<text x="50.0" y="1300.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ copyMathML()</text>
+<line x1="40.0" y1="1311.0" x2="489.5" y2="1311.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="237.3" y="1330.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">géométrie</text>
+<text x="50.0" y="1348.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ ascent() : float {query}</text>
+<text x="50.0" y="1366.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ descent() : float {query}</text>
+<text x="50.0" y="1384.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ baselineOffset() : int {query}</text>
+<rect x="540.7" y="191.0" width="109.4" height="142.0" rx="4" fill="#f4f7fd" stroke="none" stroke-width="1"/>
+<path d="M540.7,251.0 V195.0 Q540.7,191.0 544.7,191.0 H646.1 Q650.1,191.0 650.1,195.0 V251.0 Z" fill="#cddcf8"/>
+<rect x="540.7" y="191.0" width="109.4" height="142.0" rx="4" fill="none" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="553.4" y="215.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="552.4" y="237.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">RenderState</text>
+<line x1="540.7" y1="251.0" x2="650.1" y2="251.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="550.7" y="268.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Empty = 0</text>
+<text x="550.7" y="286.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Pending = 1</text>
+<text x="550.7" y="304.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Ready = 2</text>
+<text x="550.7" y="322.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Error = 3</text>
+<rect x="530.8" y="357.0" width="129.2" height="124.0" rx="4" fill="#f4f7fd" stroke="none" stroke-width="1"/>
+<path d="M530.8,417.0 V361.0 Q530.8,357.0 534.8,357.0 H656.0 Q660.0,357.0 660.0,361.0 V417.0 Z" fill="#cddcf8"/>
+<rect x="530.8" y="357.0" width="129.2" height="124.0" rx="4" fill="none" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="553.4" y="381.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="557.9" y="403.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">ScaleMode</text>
+<line x1="530.8" y1="417.0" x2="660.0" y2="417.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="540.8" y="434.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Natural = 0</text>
+<text x="540.8" y="452.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">ShrinkToFit = 1</text>
+<text x="540.8" y="470.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Fit = 2</text>
+<rect x="523.5" y="505.0" width="143.8" height="142.0" rx="4" fill="#f4f7fd" stroke="none" stroke-width="1"/>
+<path d="M523.5,565.0 V509.0 Q523.5,505.0 527.5,505.0 H663.3 Q667.3,505.0 667.3,509.0 V565.0 Z" fill="#cddcf8"/>
+<rect x="523.5" y="505.0" width="143.8" height="142.0" rx="4" fill="none" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="553.4" y="529.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="557.9" y="551.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">ErrorMode</text>
+<line x1="523.5" y1="565.0" x2="667.3" y2="565.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="533.5" y="582.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Message = 0</text>
+<text x="533.5" y="600.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Raw = 1</text>
+<text x="533.5" y="618.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">HideAndReport = 2</text>
+<text x="533.5" y="636.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Hide = 3</text>
+<rect x="61.8" y="1455.0" width="405.8" height="170.0" rx="4" fill="#f2f8f8" stroke="none" stroke-width="1"/>
+<path d="M61.8,1495.0 V1459.0 Q61.8,1455.0 65.8,1455.0 H463.7 Q467.7,1455.0 467.7,1459.0 V1495.0 Z" fill="#c7e2de"/>
+<rect x="61.8" y="1455.0" width="405.8" height="170.0" rx="4" fill="none" stroke="#00796B" stroke-width="1.6"/>
+<text x="177.3" y="1481.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold; font-style: italic;">QAbstractLatexRenderer</text>
+<line x1="61.8" y1="1495.0" x2="467.7" y2="1495.0" stroke="#00796B" stroke-width="1"/>
+<text x="243.8" y="1514.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">signaux</text>
+<text x="71.8" y="1532.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ readyChanged : Signal(bool)</text>
+<line x1="61.8" y1="1543.0" x2="467.7" y2="1543.0" stroke="#00796B" stroke-width="1"/>
+<text x="71.8" y="1560.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ submit(client : QLatexRenderClient, revision : int,</text>
+<text x="134.8" y="1578.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px; font-style: italic;">request : QLatexRenderRequest)</text>
+<text x="71.8" y="1596.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ cancel(client : QLatexRenderClient)</text>
+<text x="71.8" y="1614.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ isReady() : bool {query}</text>
+<rect x="80.0" y="1685.0" width="369.4" height="520.0" rx="4" fill="#f2f8f8" stroke="none" stroke-width="1"/>
+<path d="M80.0,1725.0 V1689.0 Q80.0,1685.0 84.0,1685.0 H445.5 Q449.5,1685.0 449.5,1689.0 V1725.0 Z" fill="#c7e2de"/>
+<rect x="80.0" y="1685.0" width="369.4" height="520.0" rx="4" fill="none" stroke="#00796B" stroke-width="1.6"/>
+<text x="197.3" y="1711.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QMathJaxRenderer</text>
+<line x1="80.0" y1="1725.0" x2="449.5" y2="1725.0" stroke="#00796B" stroke-width="1"/>
+<text x="243.8" y="1744.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">signaux</text>
+<text x="90.0" y="1762.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ engineFailed : Signal(str)</text>
+<line x1="80.0" y1="1773.0" x2="449.5" y2="1773.0" stroke="#00796B" stroke-width="1"/>
+<text x="230.8" y="1792.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">construction</text>
+<text x="90.0" y="1810.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ __init__(parent : QObject | None = None, *,</text>
+<text x="167.0" y="1828.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">source : Source = Source.Local,</text>
+<text x="167.0" y="1846.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">localPath : str | Path | None = None,</text>
+<text x="167.0" y="1864.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">timeoutMs : int = 15000,</text>
+<text x="167.0" y="1882.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">cacheEntries : int = 128,</text>
+<text x="167.0" y="1900.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">cacheBytes : int = 8 * 1024 * 1024)</text>
+<line x1="80.0" y1="1911.0" x2="449.5" y2="1911.0" stroke="#00796B" stroke-width="1"/>
+<text x="244.8" y="1930.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">moteur</text>
+<text x="90.0" y="1948.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ source() : Source {query}</text>
+<text x="90.0" y="1966.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ scriptPath() : Path {query}</text>
+<text x="90.0" y="1984.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ timeout() : int {query}</text>
+<text x="90.0" y="2002.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setTimeout(milliseconds : int)</text>
+<text x="90.0" y="2020.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ errorString() : str {query}</text>
+<text x="90.0" y="2038.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ isClosed() : bool {query}</text>
+<text x="90.0" y="2056.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ reload()</text>
+<text x="90.0" y="2074.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ close()</text>
+<line x1="80.0" y1="2085.0" x2="449.5" y2="2085.0" stroke="#00796B" stroke-width="1"/>
+<text x="231.8" y="2104.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">file et cache</text>
+<text x="90.0" y="2122.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ pendingCount() : int {query}</text>
+<text x="90.0" y="2140.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ conversionCount() : int {query}</text>
+<text x="90.0" y="2158.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ cacheEntryCount() : int {query}</text>
+<text x="90.0" y="2176.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ cacheByteCount() : int {query}</text>
+<text x="90.0" y="2194.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ clearCache()</text>
+<rect x="530.8" y="1685.0" width="129.2" height="106.0" rx="4" fill="#f2f8f8" stroke="none" stroke-width="1"/>
+<path d="M530.8,1745.0 V1689.0 Q530.8,1685.0 534.8,1685.0 H656.0 Q660.0,1685.0 660.0,1689.0 V1745.0 Z" fill="#c7e2de"/>
+<rect x="530.8" y="1685.0" width="129.2" height="106.0" rx="4" fill="none" stroke="#00796B" stroke-width="1.6"/>
+<text x="553.4" y="1709.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="571.9" y="1731.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">Source</text>
+<line x1="530.8" y1="1745.0" x2="660.0" y2="1745.0" stroke="#00796B" stroke-width="1"/>
+<text x="540.8" y="1762.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Local = "local"</text>
+<text x="540.8" y="1780.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Cdn = "cdn"</text>
+<rect x="98.2" y="2265.0" width="333.0" height="88.0" rx="4" fill="#f2f8f8" stroke="none" stroke-width="1"/>
+<path d="M98.2,2325.0 V2269.0 Q98.2,2265.0 102.2,2265.0 H427.3 Q431.3,2265.0 431.3,2269.0 V2325.0 Z" fill="#c7e2de"/>
+<rect x="98.2" y="2265.0" width="333.0" height="88.0" rx="4" fill="none" stroke="#00796B" stroke-width="1.6"/>
+<text x="242.8" y="2289.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«utility»</text>
+<text x="220.8" y="2311.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">q_latex_label</text>
+<line x1="98.2" y1="2325.0" x2="431.3" y2="2325.0" stroke="#00796B" stroke-width="1"/>
+<text x="108.2" y="2342.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ defaultLatexRenderer() : QMathJaxRenderer</text>
+<line x1="108.2" y1="2345.0" x2="409.2" y2="2345.0" stroke="#1E2228" stroke-width="1"/>
+<rect x="8.0" y="2416.0" width="14.0" height="14.0" rx="2" fill="#cddcf8" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="28.0" y="2429.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">la classe de la fiche</text>
+<rect x="167.5" y="2416.0" width="14.0" height="14.0" rx="2" fill="#c7e2de" stroke="#00796B" stroke-width="1.6"/>
+<text x="187.5" y="2429.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">une classe d'edustem qui l'accompagne</text>
+<rect x="450.8" y="2416.0" width="14.0" height="14.0" rx="2" fill="#FFFFFF" stroke="#7A7F87" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="470.8" y="2429.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">une classe de Qt ou de Python</text>
+</svg>

@@ -1,0 +1,4 @@
+Classe QRealScrollBar
+=====================
+
+.. qtclass:: edustem.pyside6.widgets.q_real_slider.QRealScrollBar

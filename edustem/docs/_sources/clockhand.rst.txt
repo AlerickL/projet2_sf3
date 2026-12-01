@@ -1,0 +1,4 @@
+Classe ClockHand
+================
+
+.. qtclass:: edustem.pyside6.simulation.examples.clock_hand.clock_hand.ClockHand

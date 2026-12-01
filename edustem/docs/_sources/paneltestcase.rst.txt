@@ -1,0 +1,4 @@
+Classe PanelTestCase
+====================
+
+.. qtclass:: edustem.pyside6.simulation.widgets.panel_test_case.PanelTestCase

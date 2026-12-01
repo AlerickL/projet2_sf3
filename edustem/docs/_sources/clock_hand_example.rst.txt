@@ -1,0 +1,13 @@
+Exemple : une aiguille des secondes
+===================================
+
+.. qtmodule:: edustem.pyside6.simulation.examples.clock_hand
+
+Modules de l'exemple
+--------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   clock_hand
+   q_clock_hand_window

@@ -1,0 +1,260 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="2732" viewBox="0 0 830 2732">
+<title>UML : q_domain_explorer_box</title>
+<desc>QDomainExplorerBox hérite de QWidget et déclare quatre énumérations : AnimationMode, AnimationState, Action et CollapseButtonPosition. Il possède sa liaison, un QDomainBinding, classe abstraite et générique en T et V, montrée en extrait par ses trois fonctions abstraites et sa valeur par défaut. Douze liaisons en héritent : QCallbackDomainBinding, faite de fonctions, et celles des widgets de Qt, dans le même module ; QRealSliderDomainBinding, QSliderSpinBoxDomainBinding et QRangeDomainBinding, chacune dans son propre module.</desc>
+<rect x="0" y="0" width="830" height="2732" fill="#FFFFFF"/>
+<path d="M4.0,104.0 H113.6 V121.0 H826.0 V2677.0 H4.0 Z" fill="none" stroke="#5C636E" stroke-width="1"/>
+<text x="12.0" y="116.0" fill="#5C636E" style="font-family: Consolas; font-size: 11px; font-weight: bold;">edustem.pyside6</text>
+<path d="M16.0,133.0 H75.7 V150.0 H814.0 V2665.0 H16.0 Z" fill="none" stroke="#5C636E" stroke-width="1"/>
+<text x="24.0" y="145.0" fill="#5C636E" style="font-family: Consolas; font-size: 11px; font-weight: bold;">widgets</text>
+<path d="M28.0,162.0 H175.0 V179.0 H802.0 V2419.0 H28.0 Z" fill="none" stroke="#5C636E" stroke-width="1"/>
+<text x="36.0" y="174.0" fill="#5C636E" style="font-family: Consolas; font-size: 11px; font-weight: bold;">q_domain_explorer_box</text>
+<path d="M28.0,2455.0 H218.7 V2472.0 H308.1 V2536.0 H28.0 Z" fill="none" stroke="#5C636E" stroke-width="1"/>
+<text x="36.0" y="2467.0" fill="#5C636E" style="font-family: Consolas; font-size: 11px; font-weight: bold;">q_real_slider_domain_binding</text>
+<path d="M533.4,2455.0 H749.0 V2472.0 H802.0 V2536.0 H533.4 Z" fill="none" stroke="#5C636E" stroke-width="1"/>
+<text x="541.4" y="2467.0" fill="#5C636E" style="font-family: Consolas; font-size: 11px; font-weight: bold;">q_slider_spin_box_domain_binding</text>
+<path d="M28.0,2572.0 H181.3 V2589.0 H308.1 V2653.0 H28.0 Z" fill="none" stroke="#5C636E" stroke-width="1"/>
+<text x="36.0" y="2584.0" fill="#5C636E" style="font-family: Consolas; font-size: 11px; font-weight: bold;">q_range_domain_binding</text>
+<polyline points="275.7,191.0 275.7,79.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<polygon points="275.7,68.0 282.3,79.0 269.1,79.0" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="545.4,244.0 523.4,244.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<circle cx="517.4" cy="244.0" r="6" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="511.4" y1="244.0" x2="523.4" y2="244.0" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="517.4" y1="238.0" x2="517.4" y2="250.0" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="545.4,374.0 523.4,374.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<circle cx="517.4" cy="374.0" r="6" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="511.4" y1="374.0" x2="523.4" y2="374.0" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="517.4" y1="368.0" x2="517.4" y2="380.0" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="545.4,522.0 523.4,522.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<circle cx="517.4" cy="522.0" r="6" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="511.4" y1="522.0" x2="523.4" y2="522.0" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="517.4" y1="516.0" x2="517.4" y2="528.0" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="545.4,670.0 523.4,670.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<circle cx="517.4" cy="670.0" r="6" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="511.4" y1="670.0" x2="523.4" y2="670.0" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="517.4" y1="664.0" x2="517.4" y2="676.0" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="398.1,1687.0 398.1,1731.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<polygon points="398.1,1671.0 393.1,1679.0 398.1,1687.0 403.1,1679.0" fill="#5C636E" stroke="#5C636E" stroke-width="1.3"/>
+<text x="386.1" y="1696.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">1</text>
+<text x="373.1" y="1716.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">0..1</text>
+<polyline points="168.0,1967.0 168.0,1937.0 415.0,1937.0 415.0,1918.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<polygon points="415.0,1907.0 421.6,1918.0 408.4,1918.0" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="667.7,1967.0 667.7,1937.0 415.0,1937.0 415.0,1918.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<polygon points="415.0,1907.0 421.6,1918.0 408.4,1918.0" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="168.0,2067.0 168.0,2037.0 415.0,2037.0 415.0,1918.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<polygon points="415.0,1907.0 421.6,1918.0 408.4,1918.0" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="667.7,2067.0 667.7,2037.0 415.0,2037.0 415.0,1918.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<polygon points="415.0,1907.0 421.6,1918.0 408.4,1918.0" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="168.0,2167.0 168.0,2137.0 415.0,2137.0 415.0,1918.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<polygon points="415.0,1907.0 421.6,1918.0 408.4,1918.0" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="667.7,2167.0 667.7,2137.0 415.0,2137.0 415.0,1918.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<polygon points="415.0,1907.0 421.6,1918.0 408.4,1918.0" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="168.0,2267.0 168.0,2237.0 415.0,2237.0 415.0,1918.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<polygon points="415.0,1907.0 421.6,1918.0 408.4,1918.0" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="667.7,2267.0 667.7,2237.0 415.0,2237.0 415.0,1918.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<polygon points="415.0,1907.0 421.6,1918.0 408.4,1918.0" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="168.0,2367.0 168.0,2337.0 415.0,2337.0 415.0,1918.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<polygon points="415.0,1907.0 421.6,1918.0 408.4,1918.0" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="168.0,2484.0 168.0,2437.0 415.0,2437.0 415.0,1918.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<polygon points="415.0,1907.0 421.6,1918.0 408.4,1918.0" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="667.7,2484.0 667.7,2437.0 415.0,2437.0 415.0,1918.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<polygon points="415.0,1907.0 421.6,1918.0 408.4,1918.0" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="168.0,2601.0 168.0,2554.0 415.0,2554.0 415.0,1918.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<polygon points="415.0,1907.0 421.6,1918.0 408.4,1918.0" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<rect x="212.1" y="8.0" width="127.1" height="60.0" rx="4" fill="#FFFFFF" stroke="#7A7F87" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="244.7" y="34.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QWidget</text>
+<text x="224.2" y="55.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">PySide6.QtWidgets</text>
+<rect x="40.0" y="191.0" width="471.4" height="1480.0" rx="4" fill="#f4f7fd" stroke="none" stroke-width="1"/>
+<path d="M40.0,231.0 V195.0 Q40.0,191.0 44.0,191.0 H507.4 Q511.4,191.0 511.4,195.0 V231.0 Z" fill="#cddcf8"/>
+<rect x="40.0" y="191.0" width="471.4" height="1480.0" rx="4" fill="none" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="200.2" y="217.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QDomainExplorerBox</text>
+<line x1="40.0" y1="231.0" x2="511.4" y2="231.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="246.7" y="250.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">constantes</text>
+<text x="50.0" y="268.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ DefaultMarkerCount : int = 3 {readOnly}</text>
+<line x1="50.0" y1="271.0" x2="337.0" y2="271.0" stroke="#1E2228" stroke-width="1"/>
+<text x="50.0" y="286.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ DefaultButtonWidth : int = 18 {readOnly}</text>
+<line x1="50.0" y1="289.0" x2="344.0" y2="289.0" stroke="#1E2228" stroke-width="1"/>
+<text x="50.0" y="304.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ MinimumButtonWidth : int = 16 {readOnly}</text>
+<line x1="50.0" y1="307.0" x2="344.0" y2="307.0" stroke="#1E2228" stroke-width="1"/>
+<text x="50.0" y="322.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ RecommendedButtonWidthRange : tuple[int, int]</text>
+<line x1="50.0" y1="325.0" x2="379.0" y2="325.0" stroke="#1E2228" stroke-width="1"/>
+<text x="78.0" y="340.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">= (16, 24) {readOnly}</text>
+<line x1="78.0" y1="343.0" x2="225.0" y2="343.0" stroke="#1E2228" stroke-width="1"/>
+<line x1="40.0" y1="351.0" x2="511.4" y2="351.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="254.7" y="370.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">signaux</text>
+<text x="50.0" y="388.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ markerActivated : Signal(int)</text>
+<text x="50.0" y="406.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ positionRequested : Signal(float)</text>
+<text x="50.0" y="424.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ triggered : Signal(Action)</text>
+<text x="50.0" y="442.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ animationStepped : Signal(AnimationMode)</text>
+<text x="50.0" y="460.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ animationStateChanged : Signal(AnimationState)</text>
+<text x="50.0" y="478.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ speedFactorChanged : Signal(float)</text>
+<text x="50.0" y="496.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ collapsedChanged : Signal(bool)</text>
+<line x1="40.0" y1="507.0" x2="511.4" y2="507.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="241.7" y="526.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">construction</text>
+<text x="50.0" y="544.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ __init__(parent : QWidget | None = None)</text>
+<line x1="40.0" y1="555.0" x2="511.4" y2="555.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="255.7" y="574.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">repères</text>
+<text x="50.0" y="592.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ markerCount() : int {query}</text>
+<text x="50.0" y="610.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setMarkerCount(count : int)</text>
+<text x="50.0" y="628.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ markerPosition(index : int) : float {query}</text>
+<text x="50.0" y="646.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ isMarkerVisible(index : int) : bool {query}</text>
+<text x="50.0" y="664.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setMarkerVisible(index : int, visible : bool)</text>
+<text x="50.0" y="682.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ isMarkerEnabled(index : int) : bool {query}</text>
+<text x="50.0" y="700.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setMarkerEnabled(index : int, enabled : bool)</text>
+<text x="50.0" y="718.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ markerToolTip(index : int) : str {query}</text>
+<text x="50.0" y="736.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setMarkerToolTips(toolTips : Sequence[str])</text>
+<text x="50.0" y="754.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ resetMarkerToolTips()</text>
+<text x="50.0" y="772.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ activateMarker(index : int)</text>
+<line x1="40.0" y1="783.0" x2="511.4" y2="783.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="256.2" y="802.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">actions</text>
+<text x="50.0" y="820.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ isActionVisible(action : Action) : bool {query}</text>
+<text x="50.0" y="838.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setActionVisible(action : Action, visible : bool)</text>
+<text x="50.0" y="856.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ isActionEnabled(action : Action) : bool {query}</text>
+<text x="50.0" y="874.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setActionEnabled(action : Action, enabled : bool)</text>
+<text x="50.0" y="892.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ actionToolTip(action : Action) : str {query}</text>
+<text x="50.0" y="910.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setActionToolTip(action : Action, text : str)</text>
+<text x="50.0" y="928.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ resetActionToolTips()</text>
+<text x="50.0" y="946.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ activateAction(action : Action)</text>
+<line x1="40.0" y1="957.0" x2="511.4" y2="957.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="247.7" y="976.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">animation</text>
+<text x="50.0" y="994.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ animationState() : AnimationState {query}</text>
+<text x="50.0" y="1012.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ animationMode() : AnimationMode | None {query}</text>
+<text x="50.0" y="1030.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ startAnimation(mode : AnimationMode) : bool</text>
+<text x="50.0" y="1048.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ stopAnimation()</text>
+<text x="50.0" y="1066.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ stepInterval() : float {query}</text>
+<text x="50.0" y="1084.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setStepInterval(ms : float)</text>
+<text x="50.0" y="1102.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ speedFactor() : float {query}</text>
+<text x="50.0" y="1120.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setSpeedFactor(factor : float)</text>
+<text x="50.0" y="1138.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ speedFactorStep() : float {query}</text>
+<text x="50.0" y="1156.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setSpeedFactorStep(step : float)</text>
+<text x="50.0" y="1174.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ speedFactorRange() : tuple[float, float] {query}</text>
+<text x="50.0" y="1192.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setSpeedFactorRange(minimum : float,</text>
+<text x="204.0" y="1210.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">maximum : float)</text>
+<line x1="40.0" y1="1221.0" x2="511.4" y2="1221.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="229.7" y="1240.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">pilote et suiveurs</text>
+<text x="50.0" y="1258.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ leader() : QDomainExplorerBox | None {query}</text>
+<text x="50.0" y="1276.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ isLeader() : bool {query}</text>
+<text x="50.0" y="1294.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ isFollower() : bool {query}</text>
+<text x="50.0" y="1312.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ followers() : list[QDomainExplorerBox] {query}</text>
+<text x="50.0" y="1330.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ addFollower(follower : QDomainExplorerBox)</text>
+<text x="50.0" y="1348.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ removeFollower(follower : QDomainExplorerBox)</text>
+<line x1="40.0" y1="1359.0" x2="511.4" y2="1359.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="258.2" y="1378.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">liaison</text>
+<text x="50.0" y="1396.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ binding() : QDomainBinding[object, Any] | None {query}</text>
+<text x="50.0" y="1414.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setBinding(binding : QDomainBinding[object, Any] | None)</text>
+<line x1="40.0" y1="1425.0" x2="511.4" y2="1425.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="207.2" y="1444.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">repliement et dimensions</text>
+<text x="50.0" y="1462.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ isCollapsible() : bool {query}</text>
+<text x="50.0" y="1480.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setCollapsible(collapsible : bool)</text>
+<text x="50.0" y="1498.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ isCollapsed() : bool {query}</text>
+<text x="50.0" y="1516.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setCollapsed(collapsed : bool)</text>
+<text x="50.0" y="1534.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ collapseButtonPosition() : CollapseButtonPosition {query}</text>
+<text x="50.0" y="1552.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setCollapseButtonPosition(position : CollapseButtonPosition)</text>
+<text x="50.0" y="1570.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ preferredWidth() : int | None {query}</text>
+<text x="50.0" y="1588.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setPreferredWidth(width : int | None)</text>
+<text x="50.0" y="1606.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ buttonWidth() : int {query}</text>
+<text x="50.0" y="1624.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setButtonWidth(width : int | None)</text>
+<text x="50.0" y="1642.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ markerWidth() : int {query}</text>
+<text x="50.0" y="1660.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setMarkerWidth(width : int | None)</text>
+<rect x="545.4" y="191.0" width="244.6" height="106.0" rx="4" fill="#f4f7fd" stroke="none" stroke-width="1"/>
+<path d="M545.4,251.0 V195.0 Q545.4,191.0 549.4,191.0 H786.0 Q790.0,191.0 790.0,195.0 V251.0 Z" fill="#cddcf8"/>
+<rect x="545.4" y="191.0" width="244.6" height="106.0" rx="4" fill="none" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="625.7" y="215.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="610.7" y="237.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">AnimationMode</text>
+<line x1="545.4" y1="251.0" x2="790.0" y2="251.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="555.4" y="268.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Wrap = 1</text>
+<text x="555.4" y="286.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Bounce = 2</text>
+<rect x="545.4" y="321.0" width="244.6" height="106.0" rx="4" fill="#f4f7fd" stroke="none" stroke-width="1"/>
+<path d="M545.4,381.0 V325.0 Q545.4,321.0 549.4,321.0 H786.0 Q790.0,321.0 790.0,325.0 V381.0 Z" fill="#cddcf8"/>
+<rect x="545.4" y="321.0" width="244.6" height="106.0" rx="4" fill="none" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="625.7" y="345.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="612.7" y="367.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">AnimationState</text>
+<line x1="545.4" y1="381.0" x2="790.0" y2="381.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="555.4" y="398.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Idle = 1</text>
+<text x="555.4" y="416.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Running = 2</text>
+<rect x="545.4" y="451.0" width="244.6" height="142.0" rx="4" fill="#f4f7fd" stroke="none" stroke-width="1"/>
+<path d="M545.4,511.0 V455.0 Q545.4,451.0 549.4,451.0 H786.0 Q790.0,451.0 790.0,455.0 V511.0 Z" fill="#cddcf8"/>
+<rect x="545.4" y="451.0" width="244.6" height="142.0" rx="4" fill="none" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="625.7" y="475.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="644.7" y="497.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">Action</text>
+<line x1="545.4" y1="511.0" x2="790.0" y2="511.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="555.4" y="528.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">ResetToDefault = 1</text>
+<text x="555.4" y="546.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Randomize = 2</text>
+<text x="555.4" y="564.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">AnimWrap = 3</text>
+<text x="555.4" y="582.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">AnimBounce = 4</text>
+<rect x="545.4" y="617.0" width="244.6" height="106.0" rx="4" fill="#f4f7fd" stroke="none" stroke-width="1"/>
+<path d="M545.4,677.0 V621.0 Q545.4,617.0 549.4,617.0 H786.0 Q790.0,617.0 790.0,621.0 V677.0 Z" fill="#cddcf8"/>
+<rect x="545.4" y="617.0" width="244.6" height="106.0" rx="4" fill="none" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="625.7" y="641.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="585.7" y="663.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">CollapseButtonPosition</text>
+<line x1="545.4" y1="677.0" x2="790.0" y2="677.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="555.4" y="694.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Left = 1</text>
+<text x="555.4" y="712.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Right = 2</text>
+<rect x="284.9" y="1731.0" width="260.2" height="176.0" rx="4" fill="#f2f8f8" stroke="none" stroke-width="1"/>
+<path d="M284.9,1771.0 V1735.0 Q284.9,1731.0 288.9,1731.0 H541.1 Q545.1,1731.0 545.1,1735.0 V1771.0 Z" fill="#c7e2de"/>
+<rect x="284.9" y="1731.0" width="260.2" height="176.0" rx="4" fill="none" stroke="#00796B" stroke-width="1.6"/>
+<text x="353.0" y="1757.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold; font-style: italic;">QDomainBinding</text>
+<line x1="284.9" y1="1771.0" x2="545.1" y2="1771.0" stroke="#00796B" stroke-width="1"/>
+<text x="294.9" y="1788.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ index() : int {query}</text>
+<text x="294.9" y="1806.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ setIndex(index : int)</text>
+<text x="294.9" y="1824.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ size() : int {query}</text>
+<text x="294.9" y="1842.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ defaultValue() : V {query}</text>
+<text x="294.9" y="1860.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setDefaultValue(value : V)</text>
+<text x="294.9" y="1878.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ resetToDefault()</text>
+<text x="294.9" y="1896.0" fill="#5C636E" style="font-family: Consolas; font-size: 13px;">...</text>
+<rect x="456.3" y="1719.0" width="82.8" height="20.0" rx="0" fill="#FFFFFF" stroke="#00796B" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="461.3" y="1733.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">T, V = int</text>
+<rect x="40.0" y="1967.0" width="256.1" height="40.0" rx="4" fill="#f2f8f8" stroke="none" stroke-width="1"/>
+<path d="M40.0,2007.0 V1971.0 Q40.0,1967.0 44.0,1967.0 H292.1 Q296.1,1967.0 296.1,1971.0 V2007.0 Z" fill="#c7e2de"/>
+<rect x="40.0" y="1967.0" width="256.1" height="40.0" rx="4" fill="none" stroke="#00796B" stroke-width="1.6"/>
+<text x="79.5" y="1993.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QCallbackDomainBinding</text>
+<rect x="545.4" y="1967.0" width="244.6" height="40.0" rx="4" fill="#f2f8f8" stroke="none" stroke-width="1"/>
+<path d="M545.4,2007.0 V1971.0 Q545.4,1967.0 549.4,1967.0 H786.0 Q790.0,1967.0 790.0,1971.0 V2007.0 Z" fill="#c7e2de"/>
+<rect x="545.4" y="1967.0" width="244.6" height="40.0" rx="4" fill="none" stroke="#00796B" stroke-width="1.6"/>
+<text x="588.2" y="1993.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QSliderDomainBinding</text>
+<rect x="40.0" y="2067.0" width="256.1" height="40.0" rx="4" fill="#f2f8f8" stroke="none" stroke-width="1"/>
+<path d="M40.0,2107.0 V2071.0 Q40.0,2067.0 44.0,2067.0 H292.1 Q296.1,2067.0 296.1,2071.0 V2107.0 Z" fill="#c7e2de"/>
+<rect x="40.0" y="2067.0" width="256.1" height="40.0" rx="4" fill="none" stroke="#00796B" stroke-width="1.6"/>
+<text x="54.5" y="2093.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QDoubleSpinBoxDomainBinding</text>
+<rect x="545.4" y="2067.0" width="244.6" height="40.0" rx="4" fill="#f2f8f8" stroke="none" stroke-width="1"/>
+<path d="M545.4,2107.0 V2071.0 Q545.4,2067.0 549.4,2067.0 H786.0 Q790.0,2067.0 790.0,2071.0 V2107.0 Z" fill="#c7e2de"/>
+<rect x="545.4" y="2067.0" width="244.6" height="40.0" rx="4" fill="none" stroke="#00796B" stroke-width="1.6"/>
+<text x="579.2" y="2093.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QSpinBoxDomainBinding</text>
+<rect x="40.0" y="2167.0" width="256.1" height="40.0" rx="4" fill="#f2f8f8" stroke="none" stroke-width="1"/>
+<path d="M40.0,2207.0 V2171.0 Q40.0,2167.0 44.0,2167.0 H292.1 Q296.1,2167.0 296.1,2171.0 V2207.0 Z" fill="#c7e2de"/>
+<rect x="40.0" y="2167.0" width="256.1" height="40.0" rx="4" fill="none" stroke="#00796B" stroke-width="1.6"/>
+<text x="69.5" y="2193.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QComboBoxDomainBinding</text>
+<rect x="545.4" y="2167.0" width="244.6" height="40.0" rx="4" fill="#f2f8f8" stroke="none" stroke-width="1"/>
+<path d="M545.4,2207.0 V2171.0 Q545.4,2167.0 549.4,2167.0 H786.0 Q790.0,2167.0 790.0,2171.0 V2207.0 Z" fill="#c7e2de"/>
+<rect x="545.4" y="2167.0" width="244.6" height="40.0" rx="4" fill="none" stroke="#00796B" stroke-width="1.6"/>
+<text x="578.2" y="2193.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QListViewDomainBinding</text>
+<rect x="40.0" y="2267.0" width="256.1" height="40.0" rx="4" fill="#f2f8f8" stroke="none" stroke-width="1"/>
+<path d="M40.0,2307.0 V2271.0 Q40.0,2267.0 44.0,2267.0 H292.1 Q296.1,2267.0 296.1,2271.0 V2307.0 Z" fill="#c7e2de"/>
+<rect x="40.0" y="2267.0" width="256.1" height="40.0" rx="4" fill="none" stroke="#00796B" stroke-width="1.6"/>
+<text x="62.0" y="2293.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QCurrentIndexDomainBinding</text>
+<rect x="545.4" y="2267.0" width="244.6" height="40.0" rx="4" fill="#f2f8f8" stroke="none" stroke-width="1"/>
+<path d="M545.4,2307.0 V2271.0 Q545.4,2267.0 549.4,2267.0 H786.0 Q790.0,2267.0 790.0,2271.0 V2307.0 Z" fill="#c7e2de"/>
+<rect x="545.4" y="2267.0" width="244.6" height="40.0" rx="4" fill="none" stroke="#00796B" stroke-width="1.6"/>
+<text x="583.2" y="2293.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QButtonDomainBinding</text>
+<rect x="40.0" y="2367.0" width="256.1" height="40.0" rx="4" fill="#f2f8f8" stroke="none" stroke-width="1"/>
+<path d="M40.0,2407.0 V2371.0 Q40.0,2367.0 44.0,2367.0 H292.1 Q296.1,2367.0 296.1,2371.0 V2407.0 Z" fill="#c7e2de"/>
+<rect x="40.0" y="2367.0" width="256.1" height="40.0" rx="4" fill="none" stroke="#00796B" stroke-width="1.6"/>
+<text x="61.5" y="2393.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QButtonGroupDomainBinding</text>
+<rect x="40.0" y="2484.0" width="256.1" height="40.0" rx="4" fill="#f2f8f8" stroke="none" stroke-width="1"/>
+<path d="M40.0,2524.0 V2488.0 Q40.0,2484.0 44.0,2484.0 H292.1 Q296.1,2484.0 296.1,2488.0 V2524.0 Z" fill="#c7e2de"/>
+<rect x="40.0" y="2484.0" width="256.1" height="40.0" rx="4" fill="none" stroke="#00796B" stroke-width="1.6"/>
+<text x="73.5" y="2510.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QRealSliderDomainBinding</text>
+<rect x="545.4" y="2484.0" width="244.6" height="40.0" rx="4" fill="#f2f8f8" stroke="none" stroke-width="1"/>
+<path d="M545.4,2524.0 V2488.0 Q545.4,2484.0 549.4,2484.0 H786.0 Q790.0,2484.0 790.0,2488.0 V2524.0 Z" fill="#c7e2de"/>
+<rect x="545.4" y="2484.0" width="244.6" height="40.0" rx="4" fill="none" stroke="#00796B" stroke-width="1.6"/>
+<text x="559.7" y="2510.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QSliderSpinBoxDomainBinding</text>
+<rect x="40.0" y="2601.0" width="256.1" height="40.0" rx="4" fill="#f2f8f8" stroke="none" stroke-width="1"/>
+<path d="M40.0,2641.0 V2605.0 Q40.0,2601.0 44.0,2601.0 H292.1 Q296.1,2601.0 296.1,2605.0 V2641.0 Z" fill="#c7e2de"/>
+<rect x="40.0" y="2601.0" width="256.1" height="40.0" rx="4" fill="none" stroke="#00796B" stroke-width="1.6"/>
+<text x="86.0" y="2627.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QRangeDomainBinding</text>
+<rect x="8.0" y="2704.0" width="14.0" height="14.0" rx="2" fill="#cddcf8" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="28.0" y="2717.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">la classe de la fiche</text>
+<rect x="167.5" y="2704.0" width="14.0" height="14.0" rx="2" fill="#c7e2de" stroke="#00796B" stroke-width="1.6"/>
+<text x="187.5" y="2717.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">une classe d'edustem qui l'accompagne</text>
+<rect x="450.8" y="2704.0" width="14.0" height="14.0" rx="2" fill="#FFFFFF" stroke="#7A7F87" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="470.8" y="2717.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">une classe de Qt ou de Python</text>
+</svg>

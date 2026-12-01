@@ -1,0 +1,4 @@
+Barre segmentée
+===============
+
+.. qtmodule:: edustem.pyside6.widgets.q_segmented_bar

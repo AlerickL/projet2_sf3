@@ -1,0 +1,4 @@
+Barre d'indicateurs d'état
+==========================
+
+.. qtmodule:: edustem.pyside6.widgets.q_state_indicator_bar

@@ -1,0 +1,4 @@
+Classe QClockHandWindow
+=======================
+
+.. qtclass:: edustem.pyside6.simulation.examples.clock_hand.q_clock_hand_window.QClockHandWindow

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="774" height="368" viewBox="0 0 774 368">
+<title>UML : q_python_code_view</title>
+<desc>QPythonCodeView hérite de QPlainTextEdit ; il crée, pour son document, un QPythonSyntaxHighlighter, qui hérite de QSyntaxHighlighter.</desc>
+<rect x="0" y="0" width="774" height="368" fill="#FFFFFF"/>
+<path d="M4.0,104.0 H113.6 V121.0 H769.7 V313.0 H4.0 Z" fill="none" stroke="#5C636E" stroke-width="1"/>
+<text x="12.0" y="116.0" fill="#5C636E" style="font-family: Consolas; font-size: 11px; font-weight: bold;">edustem.pyside6</text>
+<path d="M16.0,133.0 H75.7 V150.0 H757.7 V301.0 H16.0 Z" fill="none" stroke="#5C636E" stroke-width="1"/>
+<text x="24.0" y="145.0" fill="#5C636E" style="font-family: Consolas; font-size: 11px; font-weight: bold;">widgets</text>
+<path d="M28.0,162.0 H156.3 V179.0 H745.7 V289.0 H28.0 Z" fill="none" stroke="#5C636E" stroke-width="1"/>
+<text x="36.0" y="174.0" fill="#5C636E" style="font-family: Consolas; font-size: 11px; font-weight: bold;">q_python_code_view</text>
+<polyline points="213.8,191.0 213.8,79.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<polygon points="213.8,68.0 220.4,79.0 207.2,79.0" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="592.6,191.0 592.6,79.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<polygon points="592.6,68.0 599.2,79.0 586.0,79.0" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="403.6,225.0 451.6,225.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<polygon points="387.6,225.0 395.6,230.0 403.6,225.0 395.6,220.0" fill="#5C636E" stroke="#5C636E" stroke-width="1.3"/>
+<text x="399.6" y="220.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">1</text>
+<text x="432.6" y="220.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">1</text>
+<rect x="150.2" y="8.0" width="127.1" height="60.0" rx="4" fill="#FFFFFF" stroke="#7A7F87" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="162.8" y="34.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QPlainTextEdit</text>
+<text x="162.3" y="55.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">PySide6.QtWidgets</text>
+<rect x="511.4" y="8.0" width="162.5" height="60.0" rx="4" fill="#FFFFFF" stroke="#7A7F87" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="524.1" y="34.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QSyntaxHighlighter</text>
+<text x="553.6" y="55.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">PySide6.QtGui</text>
+<rect x="40.0" y="191.0" width="347.6" height="86.0" rx="4" fill="#f4f7fd" stroke="none" stroke-width="1"/>
+<path d="M40.0,231.0 V195.0 Q40.0,191.0 44.0,191.0 H383.6 Q387.6,191.0 387.6,195.0 V231.0 Z" fill="#cddcf8"/>
+<rect x="40.0" y="191.0" width="347.6" height="86.0" rx="4" fill="none" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="148.8" y="217.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QPythonCodeView</text>
+<line x1="40.0" y1="231.0" x2="387.6" y2="231.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="50.0" y="248.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ __init__(parent : QWidget | None = None, *,</text>
+<text x="127.0" y="266.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">showLineNumbers : bool = True)</text>
+<rect x="451.6" y="191.0" width="282.1" height="68.0" rx="4" fill="#f2f8f8" stroke="none" stroke-width="1"/>
+<path d="M451.6,231.0 V195.0 Q451.6,191.0 455.6,191.0 H729.7 Q733.7,191.0 733.7,195.0 V231.0 Z" fill="#c7e2de"/>
+<rect x="451.6" y="191.0" width="282.1" height="68.0" rx="4" fill="none" stroke="#00796B" stroke-width="1.6"/>
+<text x="499.1" y="217.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QPythonSyntaxHighlighter</text>
+<line x1="451.6" y1="231.0" x2="733.7" y2="231.0" stroke="#00796B" stroke-width="1"/>
+<text x="461.6" y="248.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ __init__(document : QTextDocument)</text>
+<rect x="8.0" y="340.0" width="14.0" height="14.0" rx="2" fill="#cddcf8" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="28.0" y="353.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">la classe de la fiche</text>
+<rect x="167.5" y="340.0" width="14.0" height="14.0" rx="2" fill="#c7e2de" stroke="#00796B" stroke-width="1.6"/>
+<text x="187.5" y="353.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">une classe d'edustem qui l'accompagne</text>
+<rect x="450.8" y="340.0" width="14.0" height="14.0" rx="2" fill="#FFFFFF" stroke="#7A7F87" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="470.8" y="353.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">une classe de Qt ou de Python</text>
+</svg>

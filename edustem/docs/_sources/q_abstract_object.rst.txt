@@ -1,0 +1,4 @@
+Objets abstraits
+================
+
+.. qtmodule:: edustem.pyside6.core.q_abstract_object

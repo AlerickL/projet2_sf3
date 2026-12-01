@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="617" viewBox="0 0 500 617">
+<title>UML : synthesis-chapter4-window</title>
+<desc>[Diagramme UML : synthesis-chapter4-window] Cadres des modules : edustem.pyside6.simulation › widgets › q_simulab_window : QSimulabWindow ; hors cadre : QMainWindow.
+QMainWindow (de PySide6.QtWidgets)
+QSimulabWindow
+  -- panneaux --
+  + __init__(parent : QWidget | None = None)
+  + addSimulationPanel(panel : QSimulationPanel[Any])
+  + panels() : list[QSimulationPanel[Any]] {query}
+  + currentPanel() : QSimulationPanel[Any] | None {query}
+  + setCurrentPanel(panel : QSimulationPanel[Any])
+  -- panneau de commande --
+  + controlPanel() : QSimulationControlPanel {query}
+  -- exportations et configuration --
+  + exportDirectory() : Path {query}
+  + setExportDirectory(directory : Path | str)
+  + restoreSettings() : bool
+  + saveSettings()
+  -- événements --
+  + closeEvent(event : QCloseEvent)
+  ...
+QSimulabWindow hérite de QMainWindow</desc>
+<rect x="0" y="0" width="500" height="617" fill="#1F232A"/>
+<path d="M4.0,104.0 H182.2 V121.0 H496.4 V613.0 H4.0 Z" fill="none" stroke="#A4ABB6" stroke-width="1"/>
+<text x="12.0" y="116.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 11px; font-weight: bold;">edustem.pyside6.simulation</text>
+<path d="M16.0,133.0 H75.7 V150.0 H484.4 V601.0 H16.0 Z" fill="none" stroke="#A4ABB6" stroke-width="1"/>
+<text x="24.0" y="145.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 11px; font-weight: bold;">widgets</text>
+<path d="M28.0,162.0 H143.8 V179.0 H472.4 V589.0 H28.0 Z" fill="none" stroke="#A4ABB6" stroke-width="1"/>
+<text x="36.0" y="174.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 11px; font-weight: bold;">q_simulab_window</text>
+<polyline points="250.2,191.0 250.2,79.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<polygon points="250.2,68.0 256.8,79.0 243.6,79.0" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
+<rect x="186.1" y="8.0" width="128.2" height="60.0" rx="4" fill="#1F232A" stroke="#8D939C" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="198.2" y="34.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QMainWindow</text>
+<text x="198.7" y="55.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">PySide6.QtWidgets</text>
+<rect x="40.0" y="191.0" width="420.4" height="386.0" rx="4" fill="#2e3434" stroke="none" stroke-width="1"/>
+<path d="M40.0,231.0 V195.0 Q40.0,191.0 44.0,191.0 H456.4 Q460.4,191.0 460.4,195.0 V231.0 Z" fill="#495138"/>
+<rect x="40.0" y="191.0" width="420.4" height="386.0" rx="4" fill="none" stroke="#C5D64A" stroke-width="1.6"/>
+<text x="187.7" y="217.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QSimulabWindow</text>
+<line x1="40.0" y1="231.0" x2="460.4" y2="231.0" stroke="#C5D64A" stroke-width="1"/>
+<text x="223.2" y="250.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">panneaux</text>
+<text x="50.0" y="268.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ __init__(parent : QWidget | None = None)</text>
+<text x="50.0" y="286.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ addSimulationPanel(panel : QSimulationPanel[Any])</text>
+<text x="50.0" y="304.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ panels() : list[QSimulationPanel[Any]] {query}</text>
+<text x="50.0" y="322.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ currentPanel() : QSimulationPanel[Any] | None {query}</text>
+<text x="50.0" y="340.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setCurrentPanel(panel : QSimulationPanel[Any])</text>
+<line x1="40.0" y1="351.0" x2="460.4" y2="351.0" stroke="#C5D64A" stroke-width="1"/>
+<text x="184.7" y="370.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">panneau de commande</text>
+<text x="50.0" y="388.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ controlPanel() : QSimulationControlPanel {query}</text>
+<line x1="40.0" y1="399.0" x2="460.4" y2="399.0" stroke="#C5D64A" stroke-width="1"/>
+<text x="170.2" y="418.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">exportations et configuration</text>
+<text x="50.0" y="436.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ exportDirectory() : Path {query}</text>
+<text x="50.0" y="454.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setExportDirectory(directory : Path | str)</text>
+<text x="50.0" y="472.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ restoreSettings() : bool</text>
+<text x="50.0" y="490.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ saveSettings()</text>
+<line x1="40.0" y1="501.0" x2="460.4" y2="501.0" stroke="#C5D64A" stroke-width="1"/>
+<text x="218.2" y="520.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">événements</text>
+<text x="50.0" y="538.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ closeEvent(event : QCloseEvent)</text>
+<line x1="40.0" y1="549.0" x2="460.4" y2="549.0" stroke="#C5D64A" stroke-width="1"/>
+<text x="50.0" y="566.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 13px;">...</text>
+</svg>

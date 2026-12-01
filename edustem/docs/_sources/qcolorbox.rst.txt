@@ -1,0 +1,4 @@
+Classe QColorBox
+================
+
+.. qtclass:: edustem.pyside6.widgets.q_color_box.QColorBox

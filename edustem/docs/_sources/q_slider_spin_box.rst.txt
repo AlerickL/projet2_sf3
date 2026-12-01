@@ -1,0 +1,4 @@
+Curseur et boîte numérique
+==========================
+
+.. qtmodule:: edustem.pyside6.widgets.q_slider_spin_box

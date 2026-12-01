@@ -1,0 +1,4 @@
+Classe QTextLabel
+=================
+
+.. qtclass:: edustem.pyside6.widgets.q_text_label.QTextLabel

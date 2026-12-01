@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="686" height="934" viewBox="0 0 686 934">
+<title>UML : synthesis-chapter4-panel</title>
+<desc>[Diagramme UML : synthesis-chapter4-panel] Cadres des modules : edustem.pyside6.simulation › widgets › q_simulation_panel : QSimulationPanel ; edustem.pyside6.simulation › widgets › panel_check : panel_check ; hors cadre : QAbstractWidget.
+QAbstractWidget (de edustem.pyside6.widgets)
+QSimulationPanel[Sim : Simulation[Any]] (abstraite)
+  -- signaux --
+  + parameterChanged : Signal(str, str)
+  + messageRequested : Signal(str)
+  + __init__(simulation : Sim, parent : QWidget | None = None)
+  -- abstraites --
+  + shortTitle() : str {query} (en italique : abstrait)
+  + longTitle() : str {query} (en italique : abstrait)
+  + summary() : str {query} (en italique : abstrait)
+  + description() : str {query} (en italique : abstrait)
+  + view() : QSimulationView[Any] | None {query} (en italique : abstrait)
+  + updateSettings(runState : QSimulationEngine.RunState) (en italique : abstrait)
+  + exportStateTable(state : Any) : dict[str, np.ndarray] | None {query} (en italique : abstrait)
+  + exportPlotTables() : dict[str, dict[str, np.ndarray]] | None {query} (en italique : abstrait)
+  + exportImages() : dict[str, QImage] | None {query} (en italique : abstrait)
+  + exportParameters() : dict[str, object] | None {query} (en italique : abstrait)
+  + importParameters(values : dict[str, object]) (en italique : abstrait)
+  -- redéfinissables --
+  + icon() : QIcon | None {query}
+  + exportedFilePrefix() : str {query}
+  -- fournies --
+  + engine() : QSimulationEngine[Sim] {query}
+  + checkSimulation() : list[str] {query}
+  + shutdown()
+«utility» panel_check
+  + check_panel(panel : QSimulationPanel[Any], changes : dict[str, object] | None = None) : list[str] (souligné : de classe ou de module)
+QSimulationPanel hérite de QAbstractWidget</desc>
+<rect x="0" y="0" width="686" height="934" fill="#FFFFFF"/>
+<path d="M4.0,92.0 H182.2 V109.0 H682.0 V930.0 H4.0 Z" fill="none" stroke="#5C636E" stroke-width="1"/>
+<text x="12.0" y="104.0" fill="#5C636E" style="font-family: Consolas; font-size: 11px; font-weight: bold;">edustem.pyside6.simulation</text>
+<path d="M16.0,121.0 H75.7 V138.0 H670.0 V918.0 H16.0 Z" fill="none" stroke="#5C636E" stroke-width="1"/>
+<text x="24.0" y="133.0" fill="#5C636E" style="font-family: Consolas; font-size: 11px; font-weight: bold;">widgets</text>
+<path d="M28.0,150.0 H156.3 V167.0 H658.0 V733.0 H28.0 Z" fill="none" stroke="#5C636E" stroke-width="1"/>
+<text x="36.0" y="162.0" fill="#5C636E" style="font-family: Consolas; font-size: 11px; font-weight: bold;">q_simulation_panel</text>
+<path d="M73.5,759.0 H158.1 V776.0 H612.5 V906.0 H73.5 Z" fill="none" stroke="#5C636E" stroke-width="1"/>
+<text x="81.5" y="771.0" fill="#5C636E" style="font-family: Consolas; font-size: 11px; font-weight: bold;">panel_check</text>
+<polyline points="343.0,191.0 343.0,79.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<polygon points="343.0,68.0 349.6,79.0 336.4,79.0" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<rect x="263.3" y="8.0" width="159.4" height="60.0" rx="4" fill="#FFFFFF" stroke="#7A7F87" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="282.0" y="34.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QAbstractWidget</text>
+<text x="276.0" y="55.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">edustem.pyside6.widgets</text>
+<rect x="40.0" y="191.0" width="606.0" height="530.0" rx="4" fill="#f8f8f2" stroke="none" stroke-width="1"/>
+<path d="M40.0,231.0 V195.0 Q40.0,191.0 44.0,191.0 H642.0 Q646.0,191.0 646.0,195.0 V231.0 Z" fill="#dee2c7"/>
+<rect x="40.0" y="191.0" width="606.0" height="530.0" rx="4" fill="none" stroke="#6B7D00" stroke-width="1.6"/>
+<text x="278.0" y="217.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold; font-style: italic;">QSimulationPanel</text>
+<line x1="40.0" y1="231.0" x2="646.0" y2="231.0" stroke="#6B7D00" stroke-width="1"/>
+<text x="322.0" y="250.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">signaux</text>
+<text x="50.0" y="268.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ parameterChanged : Signal(str, str)</text>
+<text x="50.0" y="286.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ messageRequested : Signal(str)</text>
+<line x1="40.0" y1="297.0" x2="646.0" y2="297.0" stroke="#6B7D00" stroke-width="1"/>
+<text x="50.0" y="314.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ __init__(simulation : Sim,</text>
+<text x="127.0" y="332.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">parent : QWidget | None = None)</text>
+<line x1="40.0" y1="343.0" x2="646.0" y2="343.0" stroke="#6B7D00" stroke-width="1"/>
+<text x="316.5" y="362.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">abstraites</text>
+<text x="50.0" y="380.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ shortTitle() : str {query}</text>
+<text x="50.0" y="398.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ longTitle() : str {query}</text>
+<text x="50.0" y="416.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ summary() : str {query}</text>
+<text x="50.0" y="434.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ description() : str {query}</text>
+<text x="50.0" y="452.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ view() : QSimulationView[Any] | None {query}</text>
+<text x="50.0" y="470.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ updateSettings(runState : QSimulationEngine.RunState)</text>
+<text x="50.0" y="488.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ exportStateTable(state : Any) : dict[str, np.ndarray] | None {query}</text>
+<text x="50.0" y="506.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ exportPlotTables() : dict[str, dict[str, np.ndarray]] | None {query}</text>
+<text x="50.0" y="524.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ exportImages() : dict[str, QImage] | None {query}</text>
+<text x="50.0" y="542.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ exportParameters() : dict[str, object] | None {query}</text>
+<text x="50.0" y="560.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ importParameters(values : dict[str, object])</text>
+<line x1="40.0" y1="571.0" x2="646.0" y2="571.0" stroke="#6B7D00" stroke-width="1"/>
+<text x="303.5" y="590.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">redéfinissables</text>
+<text x="50.0" y="608.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ icon() : QIcon | None {query}</text>
+<text x="50.0" y="626.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ exportedFilePrefix() : str {query}</text>
+<line x1="40.0" y1="637.0" x2="646.0" y2="637.0" stroke="#6B7D00" stroke-width="1"/>
+<text x="321.0" y="656.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">fournies</text>
+<text x="50.0" y="674.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ engine() : QSimulationEngine[Sim] {query}</text>
+<text x="50.0" y="692.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ checkSimulation() : list[str] {query}</text>
+<text x="50.0" y="710.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ shutdown()</text>
+<rect x="477.2" y="179.0" width="162.9" height="20.0" rx="0" fill="#FFFFFF" stroke="#6B7D00" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="482.2" y="193.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Sim : Simulation[Any]</text>
+<rect x="85.5" y="788.0" width="515.0" height="106.0" rx="4" fill="#f8f8f2" stroke="none" stroke-width="1"/>
+<path d="M85.5,848.0 V792.0 Q85.5,788.0 89.5,788.0 H596.5 Q600.5,788.0 600.5,792.0 V848.0 Z" fill="#dee2c7"/>
+<rect x="85.5" y="788.0" width="515.0" height="106.0" rx="4" fill="none" stroke="#6B7D00" stroke-width="1.6"/>
+<text x="321.0" y="812.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«utility»</text>
+<text x="301.5" y="834.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">panel_check</text>
+<line x1="85.5" y1="848.0" x2="600.5" y2="848.0" stroke="#6B7D00" stroke-width="1"/>
+<text x="95.5" y="865.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ check_panel(panel : QSimulationPanel[Any],</text>
+<line x1="95.5" y1="868.0" x2="403.5" y2="868.0" stroke="#1E2228" stroke-width="1"/>
+<text x="193.5" y="883.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">changes : dict[str, object] | None = None) : list[str]</text>
+<line x1="193.5" y1="886.0" x2="571.5" y2="886.0" stroke="#1E2228" stroke-width="1"/>
+</svg>

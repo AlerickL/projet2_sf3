@@ -1,0 +1,4 @@
+Classe QIntervalFormat
+======================
+
+.. qtclass:: edustem.pyside6.core.q_interval_format.QIntervalFormat

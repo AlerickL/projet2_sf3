@@ -1,0 +1,4 @@
+Classe QAbstractWidget
+======================
+
+.. qtclass:: edustem.pyside6.widgets.q_abstract_widget.QAbstractWidget

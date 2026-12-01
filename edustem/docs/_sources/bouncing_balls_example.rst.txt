@@ -1,0 +1,14 @@
+Exemple : des balles qui rebondissent
+=====================================
+
+.. qtmodule:: edustem.pyside6.simulation.examples.bouncing_balls
+
+Modules de l'exemple
+--------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   bouncing_balls
+   q_bouncing_balls_view
+   q_bouncing_balls_window

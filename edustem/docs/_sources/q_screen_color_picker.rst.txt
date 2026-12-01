@@ -1,0 +1,4 @@
+Pipette à l'écran
+=================
+
+.. qtmodule:: edustem.pyside6.widgets.q_screen_color_picker

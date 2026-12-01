@@ -1,0 +1,4 @@
+Boîtes numériques à intervalle
+==============================
+
+.. qtmodule:: edustem.pyside6.widgets.q_range_spin_box

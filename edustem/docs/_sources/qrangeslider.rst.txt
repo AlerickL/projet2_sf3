@@ -1,0 +1,4 @@
+Classe QRangeSlider
+===================
+
+.. qtclass:: edustem.pyside6.widgets.q_range_slider.QRangeSlider

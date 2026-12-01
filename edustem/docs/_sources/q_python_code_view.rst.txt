@@ -1,0 +1,4 @@
+Code Python coloré
+===================
+
+.. qtmodule:: edustem.pyside6.widgets.q_python_code_view

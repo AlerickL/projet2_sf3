@@ -1,0 +1,4 @@
+Notation des intervalles
+========================
+
+.. qtmodule:: edustem.pyside6.core.q_interval_format

@@ -1,0 +1,4 @@
+Classe QAbstractObject
+======================
+
+.. qtclass:: edustem.pyside6.core.q_abstract_object.QAbstractObject

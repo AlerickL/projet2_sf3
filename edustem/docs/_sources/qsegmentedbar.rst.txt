@@ -1,0 +1,4 @@
+Classe QSegmentedBar
+====================
+
+.. qtclass:: edustem.pyside6.widgets.q_segmented_bar.QSegmentedBar

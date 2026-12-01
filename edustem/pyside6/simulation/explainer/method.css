@@ -1,0 +1,173 @@
+/* The light method (T-208, refonte; method.js): one column, the blocks of a page titled in the flow,
+   without the margin column of the routes, as wide as the head of the page (the map and its
+   buttons), as the pages of the routes. The tokens of :root only, in light and dark. The current
+   page is marked with the accent (--fresh), never with the yellow of the new, which marks only the
+   members a page introduces in its table of methods. */
+
+.method { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+
+/* The head: the map of the routes (.map, .head-row, .map-part of explainer.css, filled by mapHtml),
+   then the button of the new and the arrows; on a phone, the line of the current part, as in the
+   routes (the gap of .step-head). */
+.m-top { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+/* Eleven parts of one segment (T-231): a narrower gap between them than in a route, so that a name
+   of a part shows whole, its number and its short title. */
+.map.m-map { --part-gap: 8px; }
+
+/* The page: the whole width of the head, as a page of a route. */
+.m-sheet { min-width: 0; }
+.m-page { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.m-head { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.m-where { margin: 0; font: 600 0.72rem var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.m-title { margin: 0; font: 720 1.7rem/1.15 var(--font-display); font-stretch: 85%; text-wrap: balance; }
+.m-title .step-num { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 0.15em; }
+.m-subtitle { margin: 0; font: 600 1.05rem var(--font-display); color: var(--muted); }
+.m-head .link.back { font-size: 0.86rem; color: var(--muted); }
+
+/* A block: its title in the flow, small, then its content. */
+.m-block { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.m-block > p { margin: 0; }
+.m-label { margin: 0; font: 600 0.7rem var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.m-intent p { font-size: 1.02rem; font-weight: 500; }
+/* Démarche: a few short items, in the imperative. */
+.m-step-list { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 3px; }
+/* La suite : la mise en oeuvre: one button, its subjects named. */
+.m-more-btn {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; max-width: 100%;
+  padding: 8px 14px; font: inherit; text-align: left; color: var(--ink); background: var(--panel);
+  border: 1px solid var(--line); border-left: 3px solid var(--fresh); border-radius: 6px; cursor: pointer;
+}
+.m-more-btn:hover { border-color: var(--fresh); }
+.m-more-head { font-weight: 600; color: var(--fresh); }
+.m-more-topics { color: var(--muted); font-size: 0.88rem; }
+
+/* The figures: an excerpt in UML, the sketch of the window; their caption under them. */
+.m-figure { margin: 0; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.m-figure figcaption, .m-slot figcaption { font-size: 0.84rem; color: var(--muted); }
+/* The key of the notation of UML, folded under the first excerpt. */
+.m-uml-key { font-size: 0.84rem; color: var(--muted); }
+.m-uml-key summary { cursor: pointer; color: var(--fresh); width: fit-content; }
+.m-uml-key p { margin: 4px 0 0; }
+/* A figure not there yet: a discreet frame, its caption only. */
+.m-slot { margin: 0; min-height: 64px; padding: 10px 12px; display: flex; align-items: flex-end; border: 1px dashed var(--line); border-radius: 6px; }
+.m-slot-note, .m-none { color: var(--muted); font-size: 0.88rem; }
+
+/* The tables: the subject, the symptoms, the methods, the summary. */
+.m-table { border-collapse: collapse; font-size: 0.86rem; width: 100%; }
+.m-table th { text-align: left; font: 600 0.66rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding: 4px 8px; border-bottom: 1px solid var(--line); vertical-align: bottom; }
+.m-table td { padding: 5px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+.m-table .m-group th { padding-top: 12px; color: var(--ink); }
+.m-api-table td:first-child { white-space: nowrap; }
+/* A member the page introduces: new, as a word of a text (the yellow of the new, gone with the box
+   Nouveauté of the page); a member it uses again: plain. */
+.m-api-table tr.is-fresh td:first-child code { text-decoration: underline 3px var(--novelty); text-underline-offset: 4px; text-decoration-skip-ink: none; background: var(--novelty-bg); font-weight: 600; }
+.no-novelty .m-api-table tr.is-fresh td:first-child code { text-decoration: none; background: var(--code-bg); font-weight: inherit; }
+/* The summary: a title per class, a line per part of the engine. */
+.m-group-title { margin: 10px 0 0; font: 700 1rem var(--font-display); }
+.m-part-title { margin: 4px 0 0; font: 600 0.72rem var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.m-api-table td:nth-child(3) { white-space: nowrap; color: var(--muted); }
+/* A member the page uses again: the muted ink, with the page that introduced it. */
+.m-api-table tr.is-again td { color: var(--muted); }
+.m-again { font-size: 0.82rem; white-space: nowrap; }
+
+/* The presentation. */
+.m-lead { display: flex; flex-direction: column; gap: 6px; }
+.m-lead p { margin: 0; font-size: 0.98rem; }
+.m-lead .m-before { font-size: 0.9rem; color: var(--muted); }
+.m-flow { margin: 0; padding: 14px; overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+.m-flow svg { display: block; margin: 0 auto; flex: none; }
+.m-flow [data-page] { cursor: pointer; }
+.m-start { margin: 0; }
+.m-start-btn { font: inherit; font-weight: 600; color: var(--bg); background: var(--fresh); border: 0; border-radius: 6px; padding: 8px 16px; cursor: pointer; }
+
+/* An implementation page (T-231): the overview at the top, at its own size, never scaled down. */
+.m-overview { padding: 14px; justify-items: center; }
+.m-overview.is-empty { display: none; }
+.m-overview [data-step] { cursor: pointer; }
+/* Fourni, écrit, branché: three rows, their name in bold, without a head. */
+.m-parts-table thead { display: none; }
+.m-parts-table td:first-child { width: 1%; white-space: nowrap; font-weight: 600; }
+/* À écrire: a numbered list; its last item, the result expected. */
+.m-todo-list { margin: 0; padding-left: 1.5em; display: flex; flex-direction: column; gap: 4px; }
+.m-todo-list .m-expected { margin-top: 2px; }
+.m-sketch { margin: 6px 0 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; min-width: 0; }
+.m-sketch svg { display: block; max-width: 100%; height: auto; }
+.m-sketch figcaption { font-size: 0.84rem; color: var(--muted); }
+/* The structure of the code: each block numbered from 1, the numbers apart from the code; the
+   comments in the muted ink; a decorator of a line added at this step, in bold. */
+pre.code.m-struct { counter-reset: line; margin-bottom: 4px; }
+.m-struct .ln::before { counter-increment: line; content: counter(line); display: inline-block; width: 2ch; margin-right: 1.2ch; text-align: right; color: var(--muted); user-select: none; }
+.m-struct .m-comment { color: var(--muted); }
+.m-struct .m-deco { font-weight: 700; }
+/* Détails et considérations: a compact list; a symptom tagged. */
+.m-detail-list { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; }
+.m-detail-table { list-style: none; margin-left: -1.2em; }
+.m-tag { font: 600 0.66rem var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
+/* The eight questions of the record (T-308): at step 1, the link « un peu plus » of each row, in a
+   small column; at implementation 1, one section per question, its parts tagged, briefly framed
+   when a link brings it to the top. */
+.m-image-table td:last-child { width: 1%; white-space: nowrap; }
+.m-question-link { font-size: 0.84rem; }
+.m-question-list { display: flex; flex-direction: column; gap: 14px; }
+.m-question { display: flex; flex-direction: column; gap: 4px; padding: 6px 10px; margin: 0 -10px; border-radius: 6px; scroll-margin-top: 12px; transition: background-color 0.3s; }
+.m-question.is-target { background: var(--gui-soft); }
+.m-question-title { margin: 0; font: 650 1rem var(--font-display); }
+.m-question-num { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 0.2em; }
+.m-question-part { margin: 0; }
+.m-question-traps { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 2px; }
+
+/* Références: a theme per line, its links after it. */
+.m-ref-list { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; font-size: 0.88rem; }
+.m-ref-list > div { display: contents; }
+.m-ref-list dt { font-weight: 600; color: var(--muted); }
+.m-ref-list dd { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.m-ref-list .m-detailed-link { color: var(--fresh); }
+
+/* The summary. */
+.m-lead-one { margin: 0; }
+.m-rule-list { margin: 0; padding-left: 20px; }
+/* The discreet link to the detailed method, at the very end of the summary. */
+.m-detailed { margin: 8px 0 0; font-size: 0.78rem; color: var(--muted); }
+.m-detailed .m-detailed-link { color: var(--muted); }
+.m-detailed-link:hover { color: var(--fresh); }
+
+@media (max-width: 480px) {
+  .m-title { font-size: 1.45rem; }
+  /* Eleven segments on a phone: narrower gaps between the parts, wider segments. */
+  .map.m-map { --part-gap: 4px; }
+  /* Fourni, écrit, branché: the name of the row above its text, without the name of the column. */
+  .m-table.m-parts-table td:first-child { width: auto; }
+  .m-table.m-parts-table td::before { content: none; }
+  /* The references: the theme above its links. */
+  .m-ref-list { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .m-ref-list dd { margin-bottom: 6px; }
+  /* The diagram of the steps in a column of 343 px, the width of a phone of 375 px less its gutters: its
+     frame without side padding nor side border, so that the page never scrolls sideways. */
+  .m-flow { padding: 12px 0; border-left: 0; border-right: 0; border-radius: 0; background: none; }
+  /* The page keeps 327 px of a phone of 375 px (the margin of the body, 8 px, and the gutter, 16 px):
+     the diagram takes back the margin of the body on each side, to show its 343 px whole, the « + »
+     of each step included (revue_allegee_pedagogie, n° 28). */
+  .m-flow { margin-inline: -8px; }
+  /* A table becomes one card per row, its cells named. */
+  .m-table, .m-table tbody, .m-table tr, .m-table td { display: block; width: auto; }
+  .m-table thead { display: none; }
+  .m-table tr { border-top: 1px solid var(--line); padding: 6px 0; }
+  .m-table .m-group { border-top: 0; }
+  .m-table .m-group th { display: block; padding: 10px 0 0; }
+  .m-table td { border: 0; padding: 1px 0; white-space: normal !important; }
+  .m-table td::before { content: attr(data-label) " : "; color: var(--muted); font-style: normal; }
+  .m-table td:first-child { font-weight: 600; }
+  .m-table td:first-child::before { content: none; }
+  .m-api-table td:first-child code { white-space: normal; overflow-wrap: anywhere; }
+  /* The link « un peu plus » of a question: under its row, without the name of its column. */
+  .m-table.m-image-table td:last-child::before { content: none; }
+  /* A section of a question keeps the width of the page: no negative margin on a phone. */
+  .m-question { margin: 0; padding: 6px 0; }
+}
+
+/* The page of a row of the summary, on one line. */
+@media (min-width: 481px) {
+  .m-api-table td:nth-child(4) { white-space: nowrap; }
+}
+/* The key of the overview, under it, at implementation 1 (relecture 54). */
+.m-overview-key { margin: 0; font-size: 0.84rem; color: var(--muted); }

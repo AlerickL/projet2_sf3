@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="736" height="1864" viewBox="0 0 736 1864">
+<title>UML : q_segmented_bar</title>
+<desc>QSegmentedBar hérite de QWidget et déclare sept énumérations : Level, LevelIndication, ThresholdMark, TextContent, DisplayMode, LegendOverflow et TrackStyle. ThresholdMark et TextContent sont des drapeaux, qui se combinent.</desc>
+<rect x="0" y="0" width="736" height="1864" fill="#FFFFFF"/>
+<path d="M4.0,104.0 H113.6 V121.0 H732.4 V1809.0 H4.0 Z" fill="none" stroke="#5C636E" stroke-width="1"/>
+<text x="12.0" y="116.0" fill="#5C636E" style="font-family: Consolas; font-size: 11px; font-weight: bold;">edustem.pyside6</text>
+<path d="M16.0,133.0 H75.7 V150.0 H720.4 V1797.0 H16.0 Z" fill="none" stroke="#5C636E" stroke-width="1"/>
+<text x="24.0" y="145.0" fill="#5C636E" style="font-family: Consolas; font-size: 11px; font-weight: bold;">widgets</text>
+<path d="M28.0,162.0 H137.6 V179.0 H708.4 V1785.0 H28.0 Z" fill="none" stroke="#5C636E" stroke-width="1"/>
+<text x="36.0" y="174.0" fill="#5C636E" style="font-family: Consolas; font-size: 11px; font-weight: bold;">q_segmented_bar</text>
+<polyline points="268.4,191.0 268.4,79.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<polygon points="268.4,68.0 275.0,79.0 261.8,79.0" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="559.9,253.0 508.8,253.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<circle cx="502.8" cy="253.0" r="6" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="496.8" y1="253.0" x2="508.8" y2="253.0" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="502.8" y1="247.0" x2="502.8" y2="259.0" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="548.5,401.0 508.8,401.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<circle cx="502.8" cy="401.0" r="6" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="496.8" y1="401.0" x2="508.8" y2="401.0" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="502.8" y1="395.0" x2="502.8" y2="407.0" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="548.5,540.0 508.8,540.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<circle cx="502.8" cy="540.0" r="6" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="496.8" y1="540.0" x2="508.8" y2="540.0" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="502.8" y1="534.0" x2="502.8" y2="546.0" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="530.8,697.0 508.8,697.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<circle cx="502.8" cy="697.0" r="6" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="496.8" y1="697.0" x2="508.8" y2="697.0" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="502.8" y1="691.0" x2="502.8" y2="703.0" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="556.3,854.0 508.8,854.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<circle cx="502.8" cy="854.0" r="6" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="496.8" y1="854.0" x2="508.8" y2="854.0" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="502.8" y1="848.0" x2="502.8" y2="860.0" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="543.8,993.0 508.8,993.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<circle cx="502.8" cy="993.0" r="6" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="496.8" y1="993.0" x2="508.8" y2="993.0" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="502.8" y1="987.0" x2="502.8" y2="999.0" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="559.9,1132.0 508.8,1132.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<circle cx="502.8" cy="1132.0" r="6" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="496.8" y1="1132.0" x2="508.8" y2="1132.0" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="502.8" y1="1126.0" x2="502.8" y2="1138.0" stroke="#5C636E" stroke-width="1.3"/>
+<rect x="204.8" y="8.0" width="127.1" height="60.0" rx="4" fill="#FFFFFF" stroke="#7A7F87" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="237.4" y="34.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QWidget</text>
+<text x="216.9" y="55.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">PySide6.QtWidgets</text>
+<rect x="40.0" y="191.0" width="456.8" height="1582.0" rx="4" fill="#f4f7fd" stroke="none" stroke-width="1"/>
+<path d="M40.0,231.0 V195.0 Q40.0,191.0 44.0,191.0 H492.8 Q496.8,191.0 496.8,195.0 V231.0 Z" fill="#cddcf8"/>
+<rect x="40.0" y="191.0" width="456.8" height="1582.0" rx="4" fill="none" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="211.4" y="217.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QSegmentedBar</text>
+<line x1="40.0" y1="231.0" x2="496.8" y2="231.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="247.4" y="250.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">signaux</text>
+<text x="50.0" y="268.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ levelChanged : Signal(Level)</text>
+<line x1="40.0" y1="279.0" x2="496.8" y2="279.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="234.4" y="298.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">construction</text>
+<text x="50.0" y="316.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ __init__(parent : QWidget | None = None)</text>
+<text x="50.0" y="334.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ __init__(title : str,</text>
+<text x="127.0" y="352.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">parent : QWidget | None = None)</text>
+<line x1="40.0" y1="363.0" x2="496.8" y2="363.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="242.9" y="382.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">segments</text>
+<text x="50.0" y="400.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ count() : int {query}</text>
+<text x="50.0" y="418.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ addSegment(name : str,</text>
+<text x="141.0" y="436.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">color : QColor | Qt.GlobalColor | str) : int</text>
+<text x="50.0" y="454.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ insertSegment(index : int, name : str,</text>
+<text x="162.0" y="472.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">color : QColor | Qt.GlobalColor | str) : int</text>
+<text x="50.0" y="490.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ removeSegment(index : int)</text>
+<text x="50.0" y="508.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ clear()</text>
+<text x="50.0" y="526.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ indexOf(name : str) : int {query}</text>
+<text x="50.0" y="544.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ segmentName(index : int) : str {query}</text>
+<text x="50.0" y="562.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setSegmentName(index : int, name : str)</text>
+<text x="50.0" y="580.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ segmentColor(index : int) : QColor {query}</text>
+<text x="50.0" y="598.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setSegmentColor(index : int,</text>
+<text x="176.0" y="616.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">color : QColor | Qt.GlobalColor | str)</text>
+<text x="50.0" y="634.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ segmentPrefix(index : int) : str | None {query}</text>
+<text x="50.0" y="652.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setSegmentPrefix(index : int, prefix : str | None)</text>
+<text x="50.0" y="670.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ segmentSuffix(index : int) : str | None {query}</text>
+<text x="50.0" y="688.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setSegmentSuffix(index : int, suffix : str | None)</text>
+<text x="50.0" y="706.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ segmentText(index : int) : str {query}</text>
+<line x1="40.0" y1="717.0" x2="496.8" y2="717.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="221.4" y="736.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">valeurs et échelle</text>
+<text x="50.0" y="754.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ values() : list[float] {query}</text>
+<text x="50.0" y="772.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setValues(values : Sequence[float])</text>
+<text x="50.0" y="790.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ value(index : int) : float {query}</text>
+<text x="50.0" y="808.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setValue(index : int, value : float)</text>
+<text x="50.0" y="826.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ clearValues()</text>
+<text x="50.0" y="844.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ hasValues() : bool {query}</text>
+<text x="50.0" y="862.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ total() : float {query}</text>
+<text x="50.0" y="880.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ maximum() : float {query}</text>
+<text x="50.0" y="898.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setMaximum(maximum : float)</text>
+<line x1="40.0" y1="909.0" x2="496.8" y2="909.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="250.4" y="928.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">niveau</text>
+<text x="50.0" y="946.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ level() : Level {query}</text>
+<text x="50.0" y="964.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ warningThreshold() : float {query}</text>
+<text x="50.0" y="982.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setWarningThreshold(threshold : float)</text>
+<text x="50.0" y="1000.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ criticalThreshold() : float {query}</text>
+<text x="50.0" y="1018.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setCriticalThreshold(threshold : float)</text>
+<text x="50.0" y="1036.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ levelOverride() : Level | None {query}</text>
+<text x="50.0" y="1054.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setLevelOverride(level : Level | None)</text>
+<text x="50.0" y="1072.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ levelColor(level : Level) : QColor {query}</text>
+<text x="50.0" y="1090.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setLevelColor(level : Level,</text>
+<text x="162.0" y="1108.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">color : QColor | Qt.GlobalColor | str)</text>
+<text x="50.0" y="1126.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ levelText(level : Level) : str {query}</text>
+<text x="50.0" y="1144.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setLevelText(level : Level, text : str)</text>
+<text x="50.0" y="1162.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ levelIndication() : LevelIndication {query}</text>
+<text x="50.0" y="1180.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setLevelIndication(indication : LevelIndication)</text>
+<text x="50.0" y="1198.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ hasLevelShapes() : bool {query}</text>
+<text x="50.0" y="1216.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setLevelShapes(shapes : bool)</text>
+<text x="50.0" y="1234.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ thresholdMarks() : ThresholdMark {query}</text>
+<text x="50.0" y="1252.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setThresholdMarks(marks : ThresholdMark)</text>
+<line x1="40.0" y1="1263.0" x2="496.8" y2="1263.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="255.4" y="1282.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">texte</text>
+<text x="50.0" y="1300.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ title() : str {query}</text>
+<text x="50.0" y="1318.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setTitle(title : str)</text>
+<text x="50.0" y="1336.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ decimals() : int {query}</text>
+<text x="50.0" y="1354.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setDecimals(decimals : int)</text>
+<text x="50.0" y="1372.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ textFromValue(value : float) : str {query}</text>
+<text x="50.0" y="1390.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ prefix() : str {query}</text>
+<text x="50.0" y="1408.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setPrefix(prefix : str)</text>
+<text x="50.0" y="1426.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ suffix() : str {query}</text>
+<text x="50.0" y="1444.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setSuffix(suffix : str)</text>
+<text x="50.0" y="1462.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ totalContent() : TextContent {query}</text>
+<text x="50.0" y="1480.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setTotalContent(content : TextContent)</text>
+<text x="50.0" y="1498.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ summaryText() : str {query}</text>
+<text x="50.0" y="1516.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ toolTipText() : str {query}</text>
+<line x1="40.0" y1="1527.0" x2="496.8" y2="1527.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="239.4" y="1546.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">disposition</text>
+<text x="50.0" y="1564.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ displayMode() : DisplayMode {query}</text>
+<text x="50.0" y="1582.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setDisplayMode(mode : DisplayMode)</text>
+<text x="50.0" y="1600.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ legendContent() : TextContent {query}</text>
+<text x="50.0" y="1618.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setLegendContent(content : TextContent)</text>
+<text x="50.0" y="1636.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ legendOverflow() : LegendOverflow {query}</text>
+<text x="50.0" y="1654.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setLegendOverflow(overflow : LegendOverflow)</text>
+<text x="50.0" y="1672.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ legendSpacing() : int {query}</text>
+<text x="50.0" y="1690.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setLegendSpacing(spacing : int)</text>
+<text x="50.0" y="1708.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ legendAlignment() : Qt.AlignmentFlag {query}</text>
+<text x="50.0" y="1726.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setLegendAlignment(alignment : Qt.AlignmentFlag)</text>
+<text x="50.0" y="1744.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ trackStyle() : TrackStyle {query}</text>
+<text x="50.0" y="1762.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setTrackStyle(style : TrackStyle)</text>
+<rect x="559.9" y="191.0" width="107.4" height="124.0" rx="4" fill="#f4f7fd" stroke="none" stroke-width="1"/>
+<path d="M559.9,251.0 V195.0 Q559.9,191.0 563.9,191.0 H663.3 Q667.3,191.0 667.3,195.0 V251.0 Z" fill="#cddcf8"/>
+<rect x="559.9" y="191.0" width="107.4" height="124.0" rx="4" fill="none" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="571.6" y="215.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="595.6" y="237.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">Level</text>
+<line x1="559.9" y1="251.0" x2="667.3" y2="251.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="569.9" y="268.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Normal = 0</text>
+<text x="569.9" y="286.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Warning = 1</text>
+<text x="569.9" y="304.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Critical = 2</text>
+<rect x="548.5" y="339.0" width="130.2" height="124.0" rx="4" fill="#f4f7fd" stroke="none" stroke-width="1"/>
+<path d="M548.5,399.0 V343.0 Q548.5,339.0 552.5,339.0 H674.7 Q678.7,339.0 678.7,343.0 V399.0 Z" fill="#cddcf8"/>
+<rect x="548.5" y="339.0" width="130.2" height="124.0" rx="4" fill="none" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="571.6" y="363.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="560.6" y="385.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">LevelIndication</text>
+<line x1="548.5" y1="399.0" x2="678.7" y2="399.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="558.5" y="416.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Hidden = 0</text>
+<text x="558.5" y="434.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Dot = 1</text>
+<text x="558.5" y="452.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">DotAndTrack = 2</text>
+<rect x="548.5" y="487.0" width="130.2" height="106.0" rx="4" fill="#f4f7fd" stroke="none" stroke-width="1"/>
+<path d="M548.5,547.0 V491.0 Q548.5,487.0 552.5,487.0 H674.7 Q678.7,487.0 678.7,491.0 V547.0 Z" fill="#cddcf8"/>
+<rect x="548.5" y="487.0" width="130.2" height="106.0" rx="4" fill="none" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="571.6" y="511.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="560.6" y="533.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">ThresholdMark</text>
+<line x1="548.5" y1="547.0" x2="678.7" y2="547.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="558.5" y="564.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Warning = 1</text>
+<text x="558.5" y="582.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Critical = 2</text>
+<rect x="530.8" y="617.0" width="165.6" height="160.0" rx="4" fill="#f4f7fd" stroke="none" stroke-width="1"/>
+<path d="M530.8,677.0 V621.0 Q530.8,617.0 534.8,617.0 H692.4 Q696.4,617.0 696.4,621.0 V677.0 Z" fill="#cddcf8"/>
+<rect x="530.8" y="617.0" width="165.6" height="160.0" rx="4" fill="none" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="571.6" y="641.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="570.6" y="663.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">TextContent</text>
+<line x1="530.8" y1="677.0" x2="696.4" y2="677.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="540.8" y="694.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Name = 1</text>
+<text x="540.8" y="712.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Value = 2</text>
+<text x="540.8" y="730.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Affixes = 4</text>
+<text x="540.8" y="748.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">PercentOfMaximum = 8</text>
+<text x="540.8" y="766.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">PercentOfTotal = 16</text>
+<rect x="556.3" y="801.0" width="114.6" height="106.0" rx="4" fill="#f4f7fd" stroke="none" stroke-width="1"/>
+<path d="M556.3,861.0 V805.0 Q556.3,801.0 560.3,801.0 H666.9 Q670.9,801.0 670.9,805.0 V861.0 Z" fill="#cddcf8"/>
+<rect x="556.3" y="801.0" width="114.6" height="106.0" rx="4" fill="none" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="571.6" y="825.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="568.1" y="847.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">DisplayMode</text>
+<line x1="556.3" y1="861.0" x2="670.9" y2="861.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="566.3" y="878.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Detailed = 0</text>
+<text x="566.3" y="896.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Compact = 1</text>
+<rect x="543.8" y="931.0" width="139.6" height="124.0" rx="4" fill="#f4f7fd" stroke="none" stroke-width="1"/>
+<path d="M543.8,991.0 V935.0 Q543.8,931.0 547.8,931.0 H679.4 Q683.4,931.0 683.4,935.0 V991.0 Z" fill="#cddcf8"/>
+<rect x="543.8" y="931.0" width="139.6" height="124.0" rx="4" fill="none" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="571.6" y="955.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="556.1" y="977.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">LegendOverflow</text>
+<line x1="543.8" y1="991.0" x2="683.4" y2="991.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="553.8" y="1008.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Collapse = 0</text>
+<text x="553.8" y="1026.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Wrap = 1</text>
+<text x="553.8" y="1044.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Elide = 2</text>
+<rect x="559.9" y="1079.0" width="107.4" height="106.0" rx="4" fill="#f4f7fd" stroke="none" stroke-width="1"/>
+<path d="M559.9,1139.0 V1083.0 Q559.9,1079.0 563.9,1079.0 H663.3 Q667.3,1079.0 667.3,1083.0 V1139.0 Z" fill="#cddcf8"/>
+<rect x="559.9" y="1079.0" width="107.4" height="106.0" rx="4" fill="none" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="571.6" y="1103.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="578.1" y="1125.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">TrackStyle</text>
+<line x1="559.9" y1="1139.0" x2="667.3" y2="1139.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="569.9" y="1156.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Native = 0</text>
+<text x="569.9" y="1174.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Block = 1</text>
+<rect x="8.0" y="1836.0" width="14.0" height="14.0" rx="2" fill="#cddcf8" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="28.0" y="1849.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">la classe de la fiche</text>
+<rect x="167.5" y="1836.0" width="14.0" height="14.0" rx="2" fill="#FFFFFF" stroke="#7A7F87" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="187.5" y="1849.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">une classe de Qt ou de Python</text>
+</svg>

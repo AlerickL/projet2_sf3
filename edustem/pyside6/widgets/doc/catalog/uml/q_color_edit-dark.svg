@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="809" height="2501" viewBox="0 0 809 2501">
+<title>UML : q_color_edit</title>
+<desc>QColorEdit hérite de QWidget et déclare les énumérations ColorSpace, ValueNotation et TextDirection ; il possède une pipette, QScreenColorPicker, et choisit sa commande par l'énumération EyedropperButton, qu'il reprend sous son nom. La pipette et l'énumération sont déclarées dans le module q_screen_color_picker.</desc>
+<rect x="0" y="0" width="809" height="2501" fill="#1F232A"/>
+<path d="M4.0,104.0 H113.6 V121.0 H805.2 V2446.0 H4.0 Z" fill="none" stroke="#A4ABB6" stroke-width="1"/>
+<text x="12.0" y="116.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 11px; font-weight: bold;">edustem.pyside6</text>
+<path d="M16.0,133.0 H75.7 V150.0 H793.2 V2434.0 H16.0 Z" fill="none" stroke="#A4ABB6" stroke-width="1"/>
+<text x="24.0" y="145.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 11px; font-weight: bold;">widgets</text>
+<path d="M28.0,162.0 H118.9 V179.0 H781.2 V2139.0 H28.0 Z" fill="none" stroke="#A4ABB6" stroke-width="1"/>
+<text x="36.0" y="174.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 11px; font-weight: bold;">q_color_edit</text>
+<path d="M28.0,2175.0 H175.0 V2192.0 H548.3 V2422.0 H28.0 Z" fill="none" stroke="#A4ABB6" stroke-width="1"/>
+<text x="36.0" y="2187.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 11px; font-weight: bold;">q_screen_color_picker</text>
+<polyline points="315.7,191.0 315.7,79.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<polygon points="315.7,68.0 322.3,79.0 309.1,79.0" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
+<polyline points="643.6,262.0 603.4,262.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<circle cx="597.4" cy="262.0" r="6" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="591.4" y1="262.0" x2="603.4" y2="262.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="597.4" y1="256.0" x2="597.4" y2="268.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<polyline points="632.7,419.0 603.4,419.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<circle cx="597.4" cy="419.0" r="6" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="591.4" y1="419.0" x2="603.4" y2="419.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="597.4" y1="413.0" x2="597.4" y2="425.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<polyline points="625.4,567.0 603.4,567.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<circle cx="597.4" cy="567.0" r="6" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="591.4" y1="567.0" x2="603.4" y2="567.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="597.4" y1="561.0" x2="597.4" y2="573.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<polyline points="166.5,2143.0 166.5,2204.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<polygon points="166.5,2127.0 161.5,2135.0 166.5,2143.0 171.5,2135.0" fill="#A4ABB6" stroke="#A4ABB6" stroke-width="1.3"/>
+<text x="154.5" y="2152.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">1</text>
+<text x="141.5" y="2171.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">0..1</text>
+<polyline points="459.2,2127.0 459.2,2204.0" fill="none" stroke="#A4ABB6" stroke-width="1.3" stroke-dasharray="5 3"/>
+<line x1="459.2" y1="2204.0" x2="463.7" y2="2195.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="459.2" y1="2204.0" x2="454.7" y2="2195.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<rect x="252.2" y="8.0" width="127.1" height="60.0" rx="4" fill="#1F232A" stroke="#8D939C" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="284.7" y="34.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QWidget</text>
+<text x="264.2" y="55.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">PySide6.QtWidgets</text>
+<rect x="40.0" y="191.0" width="551.4" height="1936.0" rx="4" fill="#29313d" stroke="none" stroke-width="1"/>
+<path d="M40.0,231.0 V195.0 Q40.0,191.0 44.0,191.0 H587.4 Q591.4,191.0 591.4,195.0 V231.0 Z" fill="#354660"/>
+<rect x="40.0" y="191.0" width="551.4" height="1936.0" rx="4" fill="none" stroke="#6AA6FF" stroke-width="1.6"/>
+<text x="278.2" y="217.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QColorEdit</text>
+<line x1="40.0" y1="231.0" x2="591.4" y2="231.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="303.2" y="250.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">alias</text>
+<text x="50.0" y="268.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ EyedropperButton : type[EyedropperButton] {readOnly}</text>
+<line x1="50.0" y1="271.0" x2="428.0" y2="271.0" stroke="#E8EAED" stroke-width="1"/>
+<line x1="40.0" y1="279.0" x2="591.4" y2="279.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="294.7" y="298.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">signaux</text>
+<text x="50.0" y="316.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ colorChanged : Signal(QColor)</text>
+<text x="50.0" y="334.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ colorSpaceChanged : Signal(ColorSpace)</text>
+<text x="50.0" y="352.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ valueNotationChanged : Signal(ValueNotation)</text>
+<text x="50.0" y="370.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ useAlphaChanged : Signal(bool)</text>
+<text x="50.0" y="388.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ expandedChanged : Signal(bool)</text>
+<text x="50.0" y="406.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ alphaVisibleChanged : Signal(bool)</text>
+<text x="50.0" y="424.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ planeVisibleChanged : Signal(bool)</text>
+<text x="50.0" y="442.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ planeChanged : Signal(int, int)</text>
+<text x="50.0" y="460.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ textVisibleChanged : Signal(bool)</text>
+<text x="50.0" y="478.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ textWidthChanged : Signal(int)</text>
+<text x="50.0" y="496.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ eyedropperButtonChanged : Signal(EyedropperButton)</text>
+<line x1="40.0" y1="507.0" x2="591.4" y2="507.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="281.7" y="526.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">construction</text>
+<text x="50.0" y="544.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ __init__(parent : QWidget | None = None, *,</text>
+<text x="127.0" y="562.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">orientation : Qt.Orientation = Qt.Orientation.Horizontal,</text>
+<text x="127.0" y="580.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">eyedropperButton : EyedropperButton = EyedropperButton.Corner)</text>
+<text x="50.0" y="598.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ __init__(color : QColor,</text>
+<text x="127.0" y="616.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">orientation : Qt.Orientation = Qt.Orientation.Horizontal,</text>
+<text x="127.0" y="634.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">parent : QWidget | None = None, *,</text>
+<text x="127.0" y="652.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">eyedropperButton : EyedropperButton = EyedropperButton.Corner)</text>
+<line x1="40.0" y1="663.0" x2="591.4" y2="663.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="266.2" y="682.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">couleur et canaux</text>
+<text x="50.0" y="700.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ color() : QColor {query}</text>
+<text x="50.0" y="718.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setColor(color : QColor)</text>
+<text x="50.0" y="736.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ channelCount() : int {query}</text>
+<text x="50.0" y="754.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ channelValues() : tuple[float, ...] {query}</text>
+<text x="50.0" y="772.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setChannelValue(channel : int, value : float)</text>
+<text x="50.0" y="790.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ currentChannel() : int {query}</text>
+<text x="50.0" y="808.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setCurrentChannel(channel : int)</text>
+<text x="50.0" y="826.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ useAlpha() : bool {query}</text>
+<text x="50.0" y="844.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setUseAlpha(use : bool)</text>
+<text x="50.0" y="862.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ hasTracking() : bool {query}</text>
+<text x="50.0" y="880.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setTracking(enable : bool)</text>
+<text x="50.0" y="898.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ isDialogEnabled() : bool {query}</text>
+<text x="50.0" y="916.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setDialogEnabled(enable : bool)</text>
+<line x1="40.0" y1="927.0" x2="591.4" y2="927.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="265.2" y="946.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">espace et notation</text>
+<text x="50.0" y="964.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ colorSpace() : ColorSpace {query}</text>
+<text x="50.0" y="982.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setColorSpace(space : ColorSpace)</text>
+<text x="50.0" y="1000.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ availableColorSpaces() : list[ColorSpace] {query}</text>
+<text x="50.0" y="1018.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setAvailableColorSpaces(spaces : Iterable[ColorSpace])</text>
+<text x="50.0" y="1036.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ valueNotation() : ValueNotation {query}</text>
+<text x="50.0" y="1054.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setValueNotation(notation : ValueNotation)</text>
+<line x1="40.0" y1="1065.0" x2="591.4" y2="1065.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="296.2" y="1084.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">bandes</text>
+<text x="50.0" y="1102.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ isExpanded() : bool {query}</text>
+<text x="50.0" y="1120.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setExpanded(expanded : bool)</text>
+<text x="50.0" y="1138.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ isAlphaVisible() : bool {query}</text>
+<text x="50.0" y="1156.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setAlphaVisible(visible : bool)</text>
+<line x1="40.0" y1="1167.0" x2="591.4" y2="1167.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="303.7" y="1186.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">plan</text>
+<text x="50.0" y="1204.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ isPlaneVisible() : bool {query}</text>
+<text x="50.0" y="1222.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setPlaneVisible(visible : bool)</text>
+<text x="50.0" y="1240.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ planes() : list[tuple[int, int]] {query}</text>
+<text x="50.0" y="1258.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ plane() : tuple[int, int] {query}</text>
+<text x="50.0" y="1276.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setPlane(first : int, second : int)</text>
+<text x="50.0" y="1294.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ planePopupSize() : int {query}</text>
+<text x="50.0" y="1312.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setPlanePopupSize(size : int)</text>
+<text x="50.0" y="1330.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ minimumPlanePopupSize() : int {query}</text>
+<text x="50.0" y="1348.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ maximumPlanePopupSize() : int {query}</text>
+<text x="50.0" y="1366.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ showPlanePopup()</text>
+<text x="50.0" y="1384.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ isPlanePopupVisible() : bool {query}</text>
+<line x1="40.0" y1="1395.0" x2="591.4" y2="1395.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="268.7" y="1414.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">saisie des valeurs</text>
+<text x="50.0" y="1432.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ isTextVisible() : bool {query}</text>
+<text x="50.0" y="1450.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setTextVisible(visible : bool)</text>
+<text x="50.0" y="1468.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ textWidth() : int {query}</text>
+<text x="50.0" y="1486.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setTextWidth(width : int)</text>
+<text x="50.0" y="1504.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ naturalTextWidth() : int {query}</text>
+<text x="50.0" y="1522.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ editAsText()</text>
+<line x1="40.0" y1="1533.0" x2="591.4" y2="1533.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="297.2" y="1552.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">pipette</text>
+<text x="50.0" y="1570.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ eyedropperButton() : EyedropperButton {query}</text>
+<text x="50.0" y="1588.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setEyedropperButton(button : EyedropperButton)</text>
+<text x="50.0" y="1606.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ screenColorPicker() : QScreenColorPicker</text>
+<text x="50.0" y="1624.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ pickScreenColor()</text>
+<line x1="40.0" y1="1635.0" x2="591.4" y2="1635.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="281.7" y="1654.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">présentation</text>
+<text x="50.0" y="1672.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ orientation() : Qt.Orientation {query}</text>
+<text x="50.0" y="1690.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setOrientation(orientation : Qt.Orientation)</text>
+<text x="50.0" y="1708.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ textDirection() : TextDirection {query}</text>
+<text x="50.0" y="1726.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setTextDirection(direction : TextDirection)</text>
+<text x="50.0" y="1744.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ invertedAppearance() : bool {query}</text>
+<text x="50.0" y="1762.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setInvertedAppearance(inverted : bool)</text>
+<text x="50.0" y="1780.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ swatchLength() : int {query}</text>
+<text x="50.0" y="1798.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setSwatchLength(length : int)</text>
+<text x="50.0" y="1816.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ hasFrame() : bool {query}</text>
+<text x="50.0" y="1834.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setFrame(frame : bool)</text>
+<line x1="40.0" y1="1845.0" x2="591.4" y2="1845.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="274.7" y="1864.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">parties offertes</text>
+<text x="50.0" y="1882.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ isExpandToggleVisible() : bool {query}</text>
+<text x="50.0" y="1900.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setExpandToggleVisible(visible : bool)</text>
+<text x="50.0" y="1918.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ isAlphaToggleVisible() : bool {query}</text>
+<text x="50.0" y="1936.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setAlphaToggleVisible(visible : bool)</text>
+<text x="50.0" y="1954.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ isColorSpaceLabelVisible() : bool {query}</text>
+<text x="50.0" y="1972.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setColorSpaceLabelVisible(visible : bool)</text>
+<text x="50.0" y="1990.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ isNotationToggleVisible() : bool {query}</text>
+<text x="50.0" y="2008.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setNotationToggleVisible(visible : bool)</text>
+<text x="50.0" y="2026.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ isPlaneToggleVisible() : bool {query}</text>
+<text x="50.0" y="2044.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setPlaneToggleVisible(visible : bool)</text>
+<text x="50.0" y="2062.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ isSwatchHandleVisible() : bool {query}</text>
+<text x="50.0" y="2080.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setSwatchHandleVisible(visible : bool)</text>
+<text x="50.0" y="2098.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ isTextHandleVisible() : bool {query}</text>
+<text x="50.0" y="2116.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setTextHandleVisible(visible : bool)</text>
+<rect x="643.6" y="191.0" width="107.4" height="142.0" rx="4" fill="#29313d" stroke="none" stroke-width="1"/>
+<path d="M643.6,251.0 V195.0 Q643.6,191.0 647.6,191.0 H747.0 Q751.0,191.0 751.0,195.0 V251.0 Z" fill="#354660"/>
+<rect x="643.6" y="191.0" width="107.4" height="142.0" rx="4" fill="none" stroke="#6AA6FF" stroke-width="1.6"/>
+<text x="655.3" y="215.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="658.8" y="237.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">ColorSpace</text>
+<line x1="643.6" y1="251.0" x2="751.0" y2="251.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="653.6" y="268.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Rgb = 0</text>
+<text x="653.6" y="286.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Hsv = 1</text>
+<text x="653.6" y="304.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Hsl = 2</text>
+<text x="653.6" y="322.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Cmyk = 3</text>
+<rect x="632.7" y="357.0" width="129.2" height="124.0" rx="4" fill="#29313d" stroke="none" stroke-width="1"/>
+<path d="M632.7,417.0 V361.0 Q632.7,357.0 636.7,357.0 H757.9 Q761.9,357.0 761.9,361.0 V417.0 Z" fill="#354660"/>
+<rect x="632.7" y="357.0" width="129.2" height="124.0" rx="4" fill="none" stroke="#6AA6FF" stroke-width="1.6"/>
+<text x="655.3" y="381.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="646.8" y="403.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">ValueNotation</text>
+<line x1="632.7" y1="417.0" x2="761.9" y2="417.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="642.7" y="434.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Integer = 0</text>
+<text x="642.7" y="452.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Real = 1</text>
+<text x="642.7" y="470.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Hexadecimal = 2</text>
+<rect x="625.4" y="505.0" width="143.8" height="124.0" rx="4" fill="#29313d" stroke="none" stroke-width="1"/>
+<path d="M625.4,565.0 V509.0 Q625.4,505.0 629.4,505.0 H765.2 Q769.2,505.0 769.2,509.0 V565.0 Z" fill="#354660"/>
+<rect x="625.4" y="505.0" width="143.8" height="124.0" rx="4" fill="none" stroke="#6AA6FF" stroke-width="1.6"/>
+<text x="655.3" y="529.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="650.3" y="551.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">TextDirection</text>
+<line x1="625.4" y1="565.0" x2="769.2" y2="565.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="635.4" y="582.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Perpendicular = 0</text>
+<text x="635.4" y="600.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Aligned = 1</text>
+<text x="635.4" y="618.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Horizontal = 2</text>
+<rect x="40.0" y="2204.0" width="253.0" height="206.0" rx="4" fill="#28333a" stroke="none" stroke-width="1"/>
+<path d="M40.0,2244.0 V2208.0 Q40.0,2204.0 44.0,2204.0 H289.0 Q293.0,2204.0 293.0,2208.0 V2244.0 Z" fill="#2f4f52"/>
+<rect x="40.0" y="2204.0" width="253.0" height="206.0" rx="4" fill="none" stroke="#4DD0C0" stroke-width="1.6"/>
+<text x="98.5" y="2230.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QScreenColorPicker</text>
+<line x1="40.0" y1="2244.0" x2="293.0" y2="2244.0" stroke="#4DD0C0" stroke-width="1"/>
+<text x="145.5" y="2263.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">signaux</text>
+<text x="50.0" y="2281.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ colorSelected : Signal(QColor)</text>
+<text x="50.0" y="2299.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ canceled : Signal()</text>
+<text x="50.0" y="2317.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 13px;">...</text>
+<line x1="40.0" y1="2328.0" x2="293.0" y2="2328.0" stroke="#4DD0C0" stroke-width="1"/>
+<text x="50.0" y="2345.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ start()</text>
+<text x="50.0" y="2363.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setZoom(zoom : int)</text>
+<text x="50.0" y="2381.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setSampleSize(size : int)</text>
+<text x="50.0" y="2399.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 13px;">...</text>
+<rect x="382.1" y="2204.0" width="154.2" height="124.0" rx="4" fill="#28333a" stroke="none" stroke-width="1"/>
+<path d="M382.1,2264.0 V2208.0 Q382.1,2204.0 386.1,2204.0 H532.3 Q536.3,2204.0 536.3,2208.0 V2264.0 Z" fill="#2f4f52"/>
+<rect x="382.1" y="2204.0" width="154.2" height="124.0" rx="4" fill="none" stroke="#4DD0C0" stroke-width="1.6"/>
+<text x="417.2" y="2228.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="394.7" y="2250.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">EyedropperButton</text>
+<line x1="382.1" y1="2264.0" x2="536.3" y2="2264.0" stroke="#4DD0C0" stroke-width="1"/>
+<text x="392.1" y="2281.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Hidden = 0</text>
+<text x="392.1" y="2299.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Corner = 1</text>
+<text x="392.1" y="2317.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Section = 2</text>
+<rect x="8.0" y="2473.0" width="14.0" height="14.0" rx="2" fill="#354660" stroke="#6AA6FF" stroke-width="1.6"/>
+<text x="28.0" y="2486.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">la classe de la fiche</text>
+<rect x="167.5" y="2473.0" width="14.0" height="14.0" rx="2" fill="#2f4f52" stroke="#4DD0C0" stroke-width="1.6"/>
+<text x="187.5" y="2486.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">une classe d'edustem qui l'accompagne</text>
+<rect x="450.8" y="2473.0" width="14.0" height="14.0" rx="2" fill="#1F232A" stroke="#8D939C" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="470.8" y="2486.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">une classe de Qt ou de Python</text>
+</svg>

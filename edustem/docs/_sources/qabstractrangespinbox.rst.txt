@@ -1,0 +1,4 @@
+Classe QAbstractRangeSpinBox
+============================
+
+.. qtclass:: edustem.pyside6.widgets.q_range_spin_box.QAbstractRangeSpinBox

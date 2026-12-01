@@ -1,0 +1,4 @@
+Classe QStateSet.State
+======================
+
+.. qtclass:: edustem.pyside6.widgets.q_state_indicator_bar.QStateSet.State

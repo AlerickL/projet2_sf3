@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="693" height="796" viewBox="0 0 693 796">
+<title>UML : q_image_label</title>
+<desc>QImageLabel hérite de QFrame et déclare l'énumération ScaleMode.</desc>
+<rect x="0" y="0" width="693" height="796" fill="#1F232A"/>
+<path d="M4.0,104.0 H113.6 V121.0 H688.7 V741.0 H4.0 Z" fill="none" stroke="#A4ABB6" stroke-width="1"/>
+<text x="12.0" y="116.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 11px; font-weight: bold;">edustem.pyside6</text>
+<path d="M16.0,133.0 H75.7 V150.0 H676.7 V729.0 H16.0 Z" fill="none" stroke="#A4ABB6" stroke-width="1"/>
+<text x="24.0" y="145.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 11px; font-weight: bold;">widgets</text>
+<path d="M28.0,162.0 H125.1 V179.0 H664.7 V717.0 H28.0 Z" fill="none" stroke="#A4ABB6" stroke-width="1"/>
+<text x="36.0" y="174.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 11px; font-weight: bold;">q_image_label</text>
+<polyline points="264.8,191.0 264.8,79.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<polygon points="264.8,68.0 271.4,79.0 258.2,79.0" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
+<polyline points="523.5,271.0 501.5,271.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<circle cx="495.5" cy="271.0" r="6" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="489.5" y1="271.0" x2="501.5" y2="271.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="495.5" y1="265.0" x2="495.5" y2="277.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<rect x="201.2" y="8.0" width="127.1" height="60.0" rx="4" fill="#1F232A" stroke="#8D939C" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="237.3" y="34.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QFrame</text>
+<text x="213.3" y="55.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">PySide6.QtWidgets</text>
+<rect x="40.0" y="191.0" width="449.5" height="514.0" rx="4" fill="#29313d" stroke="none" stroke-width="1"/>
+<path d="M40.0,231.0 V195.0 Q40.0,191.0 44.0,191.0 H485.5 Q489.5,191.0 489.5,195.0 V231.0 Z" fill="#354660"/>
+<rect x="40.0" y="191.0" width="449.5" height="514.0" rx="4" fill="none" stroke="#6AA6FF" stroke-width="1.6"/>
+<text x="218.8" y="217.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QImageLabel</text>
+<line x1="40.0" y1="231.0" x2="489.5" y2="231.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="243.8" y="250.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">signaux</text>
+<text x="50.0" y="268.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ pixmapChanged : Signal()</text>
+<text x="50.0" y="286.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ scaleModeChanged : Signal(ScaleMode)</text>
+<text x="50.0" y="304.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ transformationModeChanged : Signal(Qt.TransformationMode)</text>
+<text x="50.0" y="322.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ alignmentChanged : Signal(Qt.AlignmentFlag)</text>
+<line x1="40.0" y1="333.0" x2="489.5" y2="333.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="230.8" y="352.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">construction</text>
+<text x="50.0" y="370.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ __init__(parent : QWidget | None = None)</text>
+<text x="50.0" y="388.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ __init__(pixmap : QPixmap,</text>
+<text x="127.0" y="406.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">parent : QWidget | None = None)</text>
+<line x1="40.0" y1="417.0" x2="489.5" y2="417.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="247.8" y="436.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">image</text>
+<text x="50.0" y="454.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ pixmap() : QPixmap {query}</text>
+<text x="50.0" y="472.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setPixmap(pixmap : QPixmap)</text>
+<text x="50.0" y="490.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ clear()</text>
+<text x="50.0" y="508.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ hasPixmap() : bool {query}</text>
+<line x1="40.0" y1="519.0" x2="489.5" y2="519.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="223.3" y="538.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">mise à l'échelle</text>
+<text x="50.0" y="556.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ scaleMode() : ScaleMode {query}</text>
+<text x="50.0" y="574.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setScaleMode(mode : ScaleMode)</text>
+<text x="50.0" y="592.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ transformationMode() : Qt.TransformationMode {query}</text>
+<text x="50.0" y="610.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setTransformationMode(mode : Qt.TransformationMode)</text>
+<text x="50.0" y="628.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ alignment() : Qt.AlignmentFlag {query}</text>
+<text x="50.0" y="646.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setAlignment(alignment : Qt.AlignmentFlag)</text>
+<line x1="40.0" y1="657.0" x2="489.5" y2="657.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="239.3" y="676.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">affichage</text>
+<text x="50.0" y="694.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ imageRect() : QRectF {query}</text>
+<rect x="523.5" y="191.0" width="129.2" height="160.0" rx="4" fill="#29313d" stroke="none" stroke-width="1"/>
+<path d="M523.5,251.0 V195.0 Q523.5,191.0 527.5,191.0 H648.7 Q652.7,191.0 652.7,195.0 V251.0 Z" fill="#354660"/>
+<rect x="523.5" y="191.0" width="129.2" height="160.0" rx="4" fill="none" stroke="#6AA6FF" stroke-width="1.6"/>
+<text x="546.1" y="215.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="550.6" y="237.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">ScaleMode</text>
+<line x1="523.5" y1="251.0" x2="652.7" y2="251.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="533.5" y="268.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Natural = 0</text>
+<text x="533.5" y="286.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">ShrinkToFit = 1</text>
+<text x="533.5" y="304.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Fit = 2</text>
+<text x="533.5" y="322.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Fill = 3</text>
+<text x="533.5" y="340.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Stretch = 4</text>
+<rect x="8.0" y="768.0" width="14.0" height="14.0" rx="2" fill="#354660" stroke="#6AA6FF" stroke-width="1.6"/>
+<text x="28.0" y="781.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">la classe de la fiche</text>
+<rect x="167.5" y="768.0" width="14.0" height="14.0" rx="2" fill="#1F232A" stroke="#8D939C" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="187.5" y="781.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">une classe de Qt ou de Python</text>
+</svg>

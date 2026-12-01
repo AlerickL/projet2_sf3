@@ -1,0 +1,4 @@
+Classe Traffic
+==============
+
+.. qtclass:: edustem.pyside6.simulation.examples.traffic.traffic.Traffic

@@ -1,0 +1,19 @@
+Moteur de simulation
+====================
+
+.. qtmodule:: edustem.pyside6.simulation.core.q_simulation_engine
+
+Diagramme de classes
+--------------------
+
+Le moteur, ses énumérations imbriquées et la fonction de son module, en UML. Chaque classe y est
+dans le cadre de son module, lui-même dans ceux de ses paquets, comme dans le chemin d'un import ;
+une classe de Qt, de Python ou d'une autre partie d'edustem reste hors des cadres, en pointillé.
+
+.. image:: uml/synthesis-engine-light.svg
+   :class: only-light
+   :alt: Diagramme UML : synthesis-engine
+
+.. image:: uml/synthesis-engine-dark.svg
+   :class: only-dark
+   :alt: Diagramme UML : synthesis-engine

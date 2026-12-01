@@ -1,0 +1,4 @@
+Classe TrafficState
+===================
+
+.. qtclass:: edustem.pyside6.simulation.examples.traffic.traffic.TrafficState

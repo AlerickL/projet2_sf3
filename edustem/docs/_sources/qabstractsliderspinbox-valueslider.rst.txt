@@ -1,0 +1,4 @@
+Classe QAbstractSliderSpinBox.ValueSlider
+=========================================
+
+.. qtclass:: edustem.pyside6.widgets.q_slider_spin_box.QAbstractSliderSpinBox.ValueSlider

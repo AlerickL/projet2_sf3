@@ -1,0 +1,4 @@
+Curseurs réels
+==============
+
+.. qtmodule:: edustem.pyside6.widgets.q_real_slider

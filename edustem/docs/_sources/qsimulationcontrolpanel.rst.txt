@@ -1,0 +1,4 @@
+Classe QSimulationControlPanel
+==============================
+
+.. qtclass:: edustem.pyside6.simulation.widgets.q_simulation_control_panel.QSimulationControlPanel

@@ -1,0 +1,53 @@
+Moteur de simulation
+====================
+
+.. qtmodule:: edustem.pyside6.simulation
+
+Vue d'ensemble
+--------------
+
+Les classes et les fonctions publiques du paquet, en colonnes, chaque partie de sa
+couleur : le contrat d'une simulation et l'instantané, le moteur, le panneau de commande, la vue,
+puis Simulab, l'application à onglets. Le contrat et l'instantané partagent la première colonne :
+le même module les déclare. La carte se lit en trois blocs, de haut en bas. D'abord les classes
+fondamentales. Une classe juste sous une classe en pointillé en dérive. Une classe en pointillé
+vient de Qt, de Python ou d'une autre partie d'edustem. ``QSimulationPanel``, sous la fenêtre de
+Simulab, dérive de ``QAbstractWidget``, comme la vue. Puis les énumérations imbriquées, chacune
+dans la colonne de la classe qui la déclare. Enfin les fonctions utilitaires, une boîte par module.
+Les pages du contrat, du moteur et du panneau de commande en donnent le détail en UML, la vue
+comprise, chaque classe dans le cadre de son module. L'instantané, ``Snapshot``, porte
+``«dataclass»`` au-dessus de son nom et ``{frozen=True}`` sous lui. C'est une classe de données
+de Python, déclarée par ``@dataclass(frozen=True)``, dont les champs ne se réaffectent plus après
+la création.
+
+.. image:: uml/synthesis-library-overview-light.svg
+   :class: only-light
+   :alt: Carte UML du paquet edustem.pyside6.simulation
+
+.. image:: uml/synthesis-library-overview-dark.svg
+   :class: only-dark
+   :alt: Carte UML du paquet edustem.pyside6.simulation
+
+Modules du paquet
+-----------------
+
+.. toctree::
+   :maxdepth: 1
+
+   simulation_contract
+   q_simulation_engine
+   q_simulation_view
+   q_simulation_control_panel
+   q_simulation_panel
+   panel_test_case
+   q_simulab_window
+
+Exemples
+--------
+
+.. toctree::
+   :maxdepth: 1
+
+   clock_hand_example
+   bouncing_balls_example
+   traffic_example

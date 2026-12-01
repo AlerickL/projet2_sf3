@@ -1,0 +1,14 @@
+Exemple : le trafic sur une route circulaire
+============================================
+
+.. qtmodule:: edustem.pyside6.simulation.examples.traffic
+
+Modules de l'exemple
+--------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   traffic_simulation
+   q_traffic_view
+   q_traffic_window

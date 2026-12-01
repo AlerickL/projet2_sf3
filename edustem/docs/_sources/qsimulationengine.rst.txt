@@ -1,0 +1,5 @@
+Classe QSimulationEngine
+========================
+
+.. qtclass:: edustem.pyside6.simulation.core.q_simulation_engine.QSimulationEngine
+   :related: periodForRate

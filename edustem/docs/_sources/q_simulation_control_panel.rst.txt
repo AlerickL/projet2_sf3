@@ -1,0 +1,20 @@
+Panneau de commande de la simulation
+====================================
+
+.. qtmodule:: edustem.pyside6.simulation.widgets.q_simulation_control_panel
+
+Diagramme de classes
+--------------------
+
+Le panneau de commande, ses énumérations imbriquées et la vue de base qu'il compte, avec la classe
+dont elle dérive, en UML. Chaque classe y est dans le cadre de son module, lui-même dans ceux de ses
+paquets, comme dans le chemin d'un import ; une classe de Qt, de Python ou d'une autre partie
+d'edustem reste hors des cadres, en pointillé.
+
+.. image:: uml/synthesis-panel-light.svg
+   :class: only-light
+   :alt: Diagramme UML : synthesis-panel
+
+.. image:: uml/synthesis-panel-dark.svg
+   :class: only-dark
+   :alt: Diagramme UML : synthesis-panel

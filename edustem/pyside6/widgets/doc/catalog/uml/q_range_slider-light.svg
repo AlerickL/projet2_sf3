@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="856" height="2261" viewBox="0 0 856 2261">
+<title>UML : q_range_slider</title>
+<desc>QAbstractRangeSlider, générique en T, hérite de QAbstractWidget, un QWidget abstrait ; elle porte toute l'interface et déclare les énumérations Handle et CollisionMode. QRangeSlider fixe T à int, QRealRangeSlider à float ; chacune déclare les signaux de ses nombres, et la variante réelle ajoute les décimales.</desc>
+<rect x="0" y="0" width="856" height="2261" fill="#FFFFFF"/>
+<path d="M4.0,104.0 H113.6 V121.0 H852.2 V2206.0 H4.0 Z" fill="none" stroke="#5C636E" stroke-width="1"/>
+<text x="12.0" y="116.0" fill="#5C636E" style="font-family: Consolas; font-size: 11px; font-weight: bold;">edustem.pyside6</text>
+<path d="M16.0,133.0 H75.7 V150.0 H840.2 V2194.0 H16.0 Z" fill="none" stroke="#5C636E" stroke-width="1"/>
+<text x="24.0" y="145.0" fill="#5C636E" style="font-family: Consolas; font-size: 11px; font-weight: bold;">widgets</text>
+<path d="M28.0,162.0 H150.1 V179.0 H319.5 V243.0 H28.0 Z" fill="none" stroke="#5C636E" stroke-width="1"/>
+<text x="36.0" y="174.0" fill="#5C636E" style="font-family: Consolas; font-size: 11px; font-weight: bold;">q_abstract_widget</text>
+<path d="M28.0,267.0 H131.4 V284.0 H828.2 V2182.0 H28.0 Z" fill="none" stroke="#5C636E" stroke-width="1"/>
+<text x="36.0" y="279.0" fill="#5C636E" style="font-family: Consolas; font-size: 11px; font-weight: bold;">q_range_slider</text>
+<polyline points="173.8,191.0 173.8,79.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<polygon points="173.8,68.0 180.4,79.0 167.2,79.0" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="213.6,308.0 213.6,242.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<polygon points="213.6,231.0 220.2,242.0 207.0,242.0" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="693.3,379.0 595.7,379.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<circle cx="589.7" cy="379.0" r="6" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="583.7" y1="379.0" x2="595.7" y2="379.0" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="589.7" y1="373.0" x2="589.7" y2="385.0" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="693.3,527.0 595.7,527.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<circle cx="589.7" cy="527.0" r="6" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="583.7" y1="527.0" x2="595.7" y2="527.0" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="589.7" y1="521.0" x2="589.7" y2="533.0" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="213.6,1842.0 213.6,1793.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<polygon points="213.6,1782.0 220.2,1793.0 207.0,1793.0" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<text x="219.6" y="1816.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">T = int</text>
+<polyline points="460.6,1842.0 460.6,1793.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<polygon points="460.6,1782.0 467.2,1793.0 454.0,1793.0" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<text x="466.6" y="1816.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">T = float</text>
+<rect x="40.0" y="8.0" width="267.5" height="60.0" rx="4" fill="#FFFFFF" stroke="#7A7F87" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="142.8" y="34.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QWidget</text>
+<text x="122.3" y="55.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">PySide6.QtWidgets</text>
+<rect x="40.0" y="191.0" width="267.5" height="40.0" rx="4" fill="#f2f8f8" stroke="none" stroke-width="1"/>
+<path d="M40.0,231.0 V195.0 Q40.0,191.0 44.0,191.0 H303.5 Q307.5,191.0 307.5,195.0 V231.0 Z" fill="#c7e2de"/>
+<rect x="40.0" y="191.0" width="267.5" height="40.0" rx="4" fill="none" stroke="#00796B" stroke-width="1.6"/>
+<text x="111.8" y="217.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold; font-style: italic;">QAbstractWidget</text>
+<rect x="119.6" y="308.0" width="464.1" height="1474.0" rx="4" fill="#f4f7fd" stroke="none" stroke-width="1"/>
+<path d="M119.6,348.0 V312.0 Q119.6,308.0 123.6,308.0 H579.7 Q583.7,308.0 583.7,312.0 V348.0 Z" fill="#cddcf8"/>
+<rect x="119.6" y="308.0" width="464.1" height="1474.0" rx="4" fill="none" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="272.6" y="334.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold; font-style: italic;">QAbstractRangeSlider</text>
+<line x1="119.6" y1="348.0" x2="583.7" y2="348.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="330.6" y="367.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">signaux</text>
+<text x="129.6" y="385.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ sliderPressed : Signal(Handle)</text>
+<text x="129.6" y="403.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ sliderReleased : Signal(Handle)</text>
+<text x="129.6" y="421.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ lowerValueChanged : Signal(T)</text>
+<text x="129.6" y="439.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ upperValueChanged : Signal(T)</text>
+<text x="129.6" y="457.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ rangeChanged : Signal(T, T)</text>
+<text x="129.6" y="475.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ limitsChanged : Signal(T, T)</text>
+<text x="129.6" y="493.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ sliderMoved : Signal(T, T)</text>
+<line x1="119.6" y1="504.0" x2="583.7" y2="504.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="317.6" y="523.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">construction</text>
+<text x="129.6" y="541.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ __init__(parent : QWidget | None = None)</text>
+<text x="129.6" y="559.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ __init__(orientation : Qt.Orientation,</text>
+<text x="206.6" y="577.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">parent : QWidget | None = None)</text>
+<line x1="119.6" y1="588.0" x2="583.7" y2="588.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="334.1" y="607.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">limites</text>
+<text x="129.6" y="625.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ minimum() : T {query}</text>
+<text x="129.6" y="643.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setMinimum(minimum : T)</text>
+<text x="129.6" y="661.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ maximum() : T {query}</text>
+<text x="129.6" y="679.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setMaximum(maximum : T)</text>
+<text x="129.6" y="697.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ limits() : tuple[T, T] {query}</text>
+<text x="129.6" y="715.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setLimits(minimum : T, maximum : T)</text>
+<line x1="119.6" y1="726.0" x2="583.7" y2="726.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="309.1" y="745.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">intervalle choisi</text>
+<text x="129.6" y="763.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ lowerValue() : T {query}</text>
+<text x="129.6" y="781.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setLowerValue(lower : T)</text>
+<text x="129.6" y="799.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ upperValue() : T {query}</text>
+<text x="129.6" y="817.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setUpperValue(upper : T)</text>
+<text x="129.6" y="835.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ range() : tuple[T, T] {query}</text>
+<text x="129.6" y="853.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setRange(lower : T, upper : T)</text>
+<line x1="119.6" y1="864.0" x2="583.7" y2="864.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="310.6" y="883.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">tout l'intervalle</text>
+<text x="129.6" y="901.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ length() : T {query}</text>
+<text x="129.6" y="919.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setLength(length : T)</text>
+<text x="129.6" y="937.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ widenBy(steps : int)</text>
+<text x="129.6" y="955.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ center() : float {query}</text>
+<text x="129.6" y="973.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ moveCenter(center : float)</text>
+<text x="129.6" y="991.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ moveLowerValue(lower : T)</text>
+<text x="129.6" y="1009.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ moveUpperValue(upper : T)</text>
+<text x="129.6" y="1027.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ shiftBy(steps : int)</text>
+<line x1="119.6" y1="1038.0" x2="583.7" y2="1038.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="306.6" y="1057.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">poignées et suivi</text>
+<text x="129.6" y="1075.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ lowerSliderPosition() : T {query}</text>
+<text x="129.6" y="1093.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ upperSliderPosition() : T {query}</text>
+<text x="129.6" y="1111.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ isSliderDown() : bool {query}</text>
+<text x="129.6" y="1129.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ pressedHandle() : Handle {query}</text>
+<text x="129.6" y="1147.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ currentHandle() : Handle {query}</text>
+<text x="129.6" y="1165.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setCurrentHandle(handle : Handle)</text>
+<text x="129.6" y="1183.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ hasTracking() : bool {query}</text>
+<text x="129.6" y="1201.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setTracking(enable : bool)</text>
+<line x1="119.6" y1="1212.0" x2="583.7" y2="1212.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="288.1" y="1231.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">rencontre des poignées</text>
+<text x="129.6" y="1249.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ overlapAllowed() : bool {query}</text>
+<text x="129.6" y="1267.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setOverlapAllowed(allowed : bool)</text>
+<text x="129.6" y="1285.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ collisionMode() : CollisionMode {query}</text>
+<text x="129.6" y="1303.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setCollisionMode(mode : CollisionMode)</text>
+<line x1="119.6" y1="1314.0" x2="583.7" y2="1314.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="342.1" y="1333.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">pas</text>
+<text x="129.6" y="1351.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ resolution() : T {query}</text>
+<text x="129.6" y="1369.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ stepCount() : int {query}</text>
+<text x="129.6" y="1387.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ singleStep() : T {query}</text>
+<text x="129.6" y="1405.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setSingleStep(step : T)</text>
+<text x="129.6" y="1423.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ pageStep() : T {query}</text>
+<text x="129.6" y="1441.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setPageStep(step : T)</text>
+<line x1="119.6" y1="1452.0" x2="583.7" y2="1452.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="322.6" y="1471.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">apparence</text>
+<text x="129.6" y="1489.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ orientation() : Qt.Orientation {query}</text>
+<text x="129.6" y="1507.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setOrientation(orientation : Qt.Orientation)</text>
+<text x="129.6" y="1525.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ tickPosition() : QSlider.TickPosition {query}</text>
+<text x="129.6" y="1543.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setTickPosition(position : QSlider.TickPosition)</text>
+<text x="129.6" y="1561.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ tickInterval() : T {query}</text>
+<text x="129.6" y="1579.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setTickInterval(interval : T)</text>
+<text x="129.6" y="1597.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ invertedAppearance() : bool {query}</text>
+<text x="129.6" y="1615.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setInvertedAppearance(inverted : bool)</text>
+<text x="129.6" y="1633.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ invertedControls() : bool {query}</text>
+<text x="129.6" y="1651.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setInvertedControls(inverted : bool)</text>
+<line x1="119.6" y1="1662.0" x2="583.7" y2="1662.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="338.6" y="1681.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">texte</text>
+<text x="129.6" y="1699.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ text() : str {query}</text>
+<text x="129.6" y="1717.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ textFromRange(lower : T, upper : T) : str {query}</text>
+<text x="129.6" y="1735.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ textFromValue(value : T) : str {query}</text>
+<text x="129.6" y="1753.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ intervalFormat() : QIntervalFormat {query}</text>
+<text x="129.6" y="1771.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setIntervalFormat(intervalFormat : QIntervalFormat)</text>
+<rect x="451.2" y="296.0" width="126.5" height="20.0" rx="0" fill="#FFFFFF" stroke="#1A5FE0" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="456.2" y="310.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">T : (int, float)</text>
+<rect x="693.3" y="308.0" width="123.0" height="142.0" rx="4" fill="#f4f7fd" stroke="none" stroke-width="1"/>
+<path d="M693.3,368.0 V312.0 Q693.3,308.0 697.3,308.0 H812.2 Q816.2,308.0 816.2,312.0 V368.0 Z" fill="#cddcf8"/>
+<rect x="693.3" y="308.0" width="123.0" height="142.0" rx="4" fill="none" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="712.8" y="332.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="730.3" y="354.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">Handle</text>
+<line x1="693.3" y1="368.0" x2="816.2" y2="368.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="703.3" y="385.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">NoHandle = 0</text>
+<text x="703.3" y="403.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Lower = 1</text>
+<text x="703.3" y="421.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Upper = 2</text>
+<text x="703.3" y="439.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Both = 3</text>
+<rect x="693.3" y="474.0" width="123.0" height="106.0" rx="4" fill="#f4f7fd" stroke="none" stroke-width="1"/>
+<path d="M693.3,534.0 V478.0 Q693.3,474.0 697.3,474.0 H812.2 Q816.2,474.0 816.2,478.0 V534.0 Z" fill="#cddcf8"/>
+<rect x="693.3" y="474.0" width="123.0" height="106.0" rx="4" fill="none" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="712.8" y="498.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="705.3" y="520.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">CollisionMode</text>
+<line x1="693.3" y1="534.0" x2="816.2" y2="534.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="703.3" y="551.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Blocking = 0</text>
+<text x="703.3" y="569.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Pushing = 1</text>
+<rect x="40.0" y="1842.0" width="267.5" height="160.0" rx="4" fill="#f4f7fd" stroke="none" stroke-width="1"/>
+<path d="M40.0,1882.0 V1846.0 Q40.0,1842.0 44.0,1842.0 H303.5 Q307.5,1842.0 307.5,1846.0 V1882.0 Z" fill="#cddcf8"/>
+<rect x="40.0" y="1842.0" width="267.5" height="160.0" rx="4" fill="none" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="126.8" y="1868.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QRangeSlider</text>
+<line x1="40.0" y1="1882.0" x2="307.5" y2="1882.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="152.8" y="1901.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">signaux</text>
+<text x="50.0" y="1919.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ lowerValueChanged : Signal(int)</text>
+<text x="50.0" y="1937.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ upperValueChanged : Signal(int)</text>
+<text x="50.0" y="1955.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ rangeChanged : Signal(int, int)</text>
+<text x="50.0" y="1973.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ limitsChanged : Signal(int, int)</text>
+<text x="50.0" y="1991.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ sliderMoved : Signal(int, int)</text>
+<rect x="337.5" y="1842.0" width="325.8" height="328.0" rx="4" fill="#f4f7fd" stroke="none" stroke-width="1"/>
+<path d="M337.5,1882.0 V1846.0 Q337.5,1842.0 341.5,1842.0 H659.3 Q663.3,1842.0 663.3,1846.0 V1882.0 Z" fill="#cddcf8"/>
+<rect x="337.5" y="1842.0" width="325.8" height="328.0" rx="4" fill="none" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="438.4" y="1868.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QRealRangeSlider</text>
+<line x1="337.5" y1="1882.0" x2="663.3" y2="1882.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="479.4" y="1901.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">signaux</text>
+<text x="347.5" y="1919.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ lowerValueChanged : Signal(float)</text>
+<text x="347.5" y="1937.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ upperValueChanged : Signal(float)</text>
+<text x="347.5" y="1955.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ rangeChanged : Signal(float, float)</text>
+<text x="347.5" y="1973.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ limitsChanged : Signal(float, float)</text>
+<text x="347.5" y="1991.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ sliderMoved : Signal(float, float)</text>
+<text x="347.5" y="2009.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ decimalsChanged : Signal(int)</text>
+<line x1="337.5" y1="2020.0" x2="663.3" y2="2020.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="466.4" y="2039.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">construction</text>
+<text x="347.5" y="2057.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ __init__(parent : QWidget | None = None)</text>
+<text x="347.5" y="2075.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ __init__(orientation : Qt.Orientation,</text>
+<text x="424.5" y="2093.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">parent : QWidget | None = None)</text>
+<line x1="337.5" y1="2104.0" x2="663.3" y2="2104.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="473.4" y="2123.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">décimales</text>
+<text x="347.5" y="2141.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ decimals() : int {query}</text>
+<text x="347.5" y="2159.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setDecimals(digits : int)</text>
+<rect x="8.0" y="2233.0" width="14.0" height="14.0" rx="2" fill="#cddcf8" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="28.0" y="2246.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">la classe de la fiche</text>
+<rect x="167.5" y="2233.0" width="14.0" height="14.0" rx="2" fill="#c7e2de" stroke="#00796B" stroke-width="1.6"/>
+<text x="187.5" y="2246.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">une classe d'edustem qui l'accompagne</text>
+<rect x="450.8" y="2233.0" width="14.0" height="14.0" rx="2" fill="#FFFFFF" stroke="#7A7F87" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="470.8" y="2246.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">une classe de Qt ou de Python</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="298" height="104" viewBox="0 0 298 104">
+<title>UML : period-for-rate</title>
+<desc>[Diagramme UML : period-for-rate]
+«utility» q_simulation_engine
+  + periodForRate(hertz : float) : int (souligné : de classe ou de module)</desc>
+<rect x="0" y="0" width="298" height="104" fill="#1F232A"/>
+<rect x="8.0" y="8.0" width="282.1" height="88.0" rx="4" fill="#312e39" stroke="none" stroke-width="1"/>
+<path d="M8.0,68.0 V12.0 Q8.0,8.0 12.0,8.0 H286.1 Q290.1,8.0 290.1,12.0 V68.0 Z" fill="#56394e"/>
+<rect x="8.0" y="8.0" width="282.1" height="88.0" rx="4" fill="none" stroke="#FF6AAE" stroke-width="1.6"/>
+<text x="127.0" y="32.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«utility»</text>
+<text x="78.0" y="54.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">q_simulation_engine</text>
+<line x1="8.0" y1="68.0" x2="290.1" y2="68.0" stroke="#FF6AAE" stroke-width="1"/>
+<text x="18.0" y="85.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ periodForRate(hertz : float) : int</text>
+<line x1="18.0" y1="88.0" x2="270.0" y2="88.0" stroke="#E8EAED" stroke-width="1"/>
+</svg>

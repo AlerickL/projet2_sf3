@@ -1,0 +1,1085 @@
+<!doctype html>
+<html class="no-js" lang="fr" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Recherche" href="search.html"><link rel="next" title="Textes ajustés" href="q_text_label.html"><link rel="prev" title="Classe QLatexRenderResult" href="qlatexrenderresult.html">
+
+    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>Classe QMathJaxRenderer - edustem</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=ab9d4b69" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/qt_api.css?v=ac7dca4e" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #F6F8FA;
+  --color-code-foreground: #000000;
+  --color-brand-primary: #26324A;
+  --color-brand-content: #26324A;
+  --color-api-name: #26324A;
+  --color-api-pre-name: var(--color-foreground-secondary);
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #1E1E1E;
+  --color-code-foreground: #D4D4D4;
+  --color-brand-primary: #A3B3D1;
+  --color-brand-content: #A3B3D1;
+  --color-api-name: #A3B3D1;
+  --color-api-pre-name: var(--color-foreground-secondary);
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #1E1E1E;
+  --color-code-foreground: #D4D4D4;
+  --color-brand-primary: #A3B3D1;
+  --color-brand-content: #A3B3D1;
+  --color-api-name: #A3B3D1;
+  --color-api-pre-name: var(--color-foreground-secondary);
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">edustem</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  
+  <span class="sidebar-brand-text">edustem</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Recherche" name="q" aria-label="Recherche">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <ul>
+<li class="toctree-l1"><a class="reference internal" href="conventions.html">Conventions de lecture</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bibliothèque</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="q_latex_label.html">Formules LaTeX</a><input aria-label="Toggle navigation of Formules LaTeX" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current has-children"><a class="reference internal" href="qlatexlabel.html">Classe QLatexLabel</a><input aria-label="Toggle navigation of Classe QLatexLabel" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="qabstractlatexrenderer.html">Classe QAbstractLatexRenderer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="qlatexrenderclient.html">Classe QLatexRenderClient</a></li>
+<li class="toctree-l3"><a class="reference internal" href="qlatexrenderrequest.html">Classe QLatexRenderRequest</a></li>
+<li class="toctree-l3"><a class="reference internal" href="qlatexrenderresult.html">Classe QLatexRenderResult</a></li>
+<li class="toctree-l3 current current-page"><a class="current reference internal" href="#">Classe QMathJaxRenderer</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="q_text_label.html">Textes ajustés</a><input aria-label="Toggle navigation of Textes ajustés" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="qtextlabel.html">Classe QTextLabel</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="q_image_label.html">Images à l’échelle</a><input aria-label="Toggle navigation of Images à l’échelle" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="qimagelabel.html">Classe QImageLabel</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="q_interval_format.html">Notation des intervalles</a><input aria-label="Toggle navigation of Notation des intervalles" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="qintervalformat.html">Classe QIntervalFormat</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="q_number_format.html">Notation des nombres</a><input aria-label="Toggle navigation of Notation des nombres" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="qnumberformat.html">Classe QNumberFormat</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="q_abstract_widget.html">Widgets abstraits</a><input aria-label="Toggle navigation of Widgets abstraits" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="qabstractwidget.html">Classe QAbstractWidget</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="q_abstract_object.html">Objets abstraits</a><input aria-label="Toggle navigation of Objets abstraits" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="qabstractobject.html">Classe QAbstractObject</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="q_range_slider.html">Curseurs à intervalle</a><input aria-label="Toggle navigation of Curseurs à intervalle" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="qrangeslider.html">Classe QRangeSlider</a><input aria-label="Toggle navigation of Classe QRangeSlider" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="qabstractrangeslider.html">Classe QAbstractRangeSlider</a></li>
+<li class="toctree-l3"><a class="reference internal" href="qrealrangeslider.html">Classe QRealRangeSlider</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="q_range_spin_box.html">Boîtes numériques à intervalle</a><input aria-label="Toggle navigation of Boîtes numériques à intervalle" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="qrangespinbox.html">Classe QRangeSpinBox</a><input aria-label="Toggle navigation of Classe QRangeSpinBox" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="qabstractrangespinbox.html">Classe QAbstractRangeSpinBox</a></li>
+<li class="toctree-l3"><a class="reference internal" href="qrealrangespinbox.html">Classe QRealRangeSpinBox</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="q_real_slider.html">Curseurs réels</a><input aria-label="Toggle navigation of Curseurs réels" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="qrealslider.html">Classe QRealSlider</a><input aria-label="Toggle navigation of Classe QRealSlider" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="qrealdial.html">Classe QRealDial</a></li>
+<li class="toctree-l3"><a class="reference internal" href="qrealscrollbar.html">Classe QRealScrollBar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="qrealslidermixin.html">Classe QRealSliderMixin</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="q_slider_spin_box.html">Curseur et boîte numérique</a><input aria-label="Toggle navigation of Curseur et boîte numérique" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="qsliderspinbox.html">Classe QSliderSpinBox</a><input aria-label="Toggle navigation of Classe QSliderSpinBox" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="qabstractsliderspinbox.html">Classe QAbstractSliderSpinBox</a><input aria-label="Toggle navigation of Classe QAbstractSliderSpinBox" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="qabstractsliderspinbox-valuecontrol.html">Classe QAbstractSliderSpinBox.ValueControl</a></li>
+<li class="toctree-l4"><a class="reference internal" href="qabstractsliderspinbox-valueslider.html">Classe QAbstractSliderSpinBox.ValueSlider</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="qrealsliderspinbox.html">Classe QRealSliderSpinBox</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="q_domain_explorer_box.html">Exploration d’un domaine</a><input aria-label="Toggle navigation of Exploration d’un domaine" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="qdomainexplorerbox.html">Classe QDomainExplorerBox</a><input aria-label="Toggle navigation of Classe QDomainExplorerBox" class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" role="switch" type="checkbox"/><label for="toctree-checkbox-19"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="qbuttondomainbinding.html">Classe QButtonDomainBinding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="qbuttongroupdomainbinding.html">Classe QButtonGroupDomainBinding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="qcallbackdomainbinding.html">Classe QCallbackDomainBinding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="qcomboboxdomainbinding.html">Classe QComboBoxDomainBinding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="qcurrentindexdomainbinding.html">Classe QCurrentIndexDomainBinding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="qdomainbinding.html">Classe QDomainBinding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="qdoublespinboxdomainbinding.html">Classe QDoubleSpinBoxDomainBinding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="qlistviewdomainbinding.html">Classe QListViewDomainBinding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="qsliderdomainbinding.html">Classe QSliderDomainBinding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="qspinboxdomainbinding.html">Classe QSpinBoxDomainBinding</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="q_color_box.html">Boîte de couleur</a><input aria-label="Toggle navigation of Boîte de couleur" class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" role="switch" type="checkbox"/><label for="toctree-checkbox-20"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="qcolorbox.html">Classe QColorBox</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="q_color_edit.html">Éditeur de couleur</a><input aria-label="Toggle navigation of Éditeur de couleur" class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" role="switch" type="checkbox"/><label for="toctree-checkbox-21"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="qcoloredit.html">Classe QColorEdit</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="q_screen_color_picker.html">Pipette à l’écran</a><input aria-label="Toggle navigation of Pipette à l’écran" class="toctree-checkbox" id="toctree-checkbox-22" name="toctree-checkbox-22" role="switch" type="checkbox"/><label for="toctree-checkbox-22"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="qscreencolorpicker.html">Classe QScreenColorPicker</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="q_python_code_view.html">Code Python coloré</a><input aria-label="Toggle navigation of Code Python coloré" class="toctree-checkbox" id="toctree-checkbox-23" name="toctree-checkbox-23" role="switch" type="checkbox"/><label for="toctree-checkbox-23"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="qpythoncodeview.html">Classe QPythonCodeView</a><input aria-label="Toggle navigation of Classe QPythonCodeView" class="toctree-checkbox" id="toctree-checkbox-24" name="toctree-checkbox-24" role="switch" type="checkbox"/><label for="toctree-checkbox-24"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="qpythonsyntaxhighlighter.html">Classe QPythonSyntaxHighlighter</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="q_state_indicator_bar.html">Barre d’indicateurs d’état</a><input aria-label="Toggle navigation of Barre d’indicateurs d’état" class="toctree-checkbox" id="toctree-checkbox-25" name="toctree-checkbox-25" role="switch" type="checkbox"/><label for="toctree-checkbox-25"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="qstateindicatorbar.html">Classe QStateIndicatorBar</a><input aria-label="Toggle navigation of Classe QStateIndicatorBar" class="toctree-checkbox" id="toctree-checkbox-26" name="toctree-checkbox-26" role="switch" type="checkbox"/><label for="toctree-checkbox-26"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="qstateset.html">Classe QStateSet</a><input aria-label="Toggle navigation of Classe QStateSet" class="toctree-checkbox" id="toctree-checkbox-27" name="toctree-checkbox-27" role="switch" type="checkbox"/><label for="toctree-checkbox-27"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="qstateset-state.html">Classe QStateSet.State</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="q_segmented_bar.html">Barre segmentée</a><input aria-label="Toggle navigation of Barre segmentée" class="toctree-checkbox" id="toctree-checkbox-28" name="toctree-checkbox-28" role="switch" type="checkbox"/><label for="toctree-checkbox-28"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="qsegmentedbar.html">Classe QSegmentedBar</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="simulation_overview.html">Moteur de simulation</a><input aria-label="Toggle navigation of Moteur de simulation" class="toctree-checkbox" id="toctree-checkbox-29" name="toctree-checkbox-29" role="switch" type="checkbox"/><label for="toctree-checkbox-29"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="simulation_contract.html">Contrat d’une simulation</a><input aria-label="Toggle navigation of Contrat d’une simulation" class="toctree-checkbox" id="toctree-checkbox-30" name="toctree-checkbox-30" role="switch" type="checkbox"/><label for="toctree-checkbox-30"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="simulation.html">Classe Simulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="snapshot.html">Classe Snapshot</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="q_simulation_engine.html">Moteur de simulation</a><input aria-label="Toggle navigation of Moteur de simulation" class="toctree-checkbox" id="toctree-checkbox-31" name="toctree-checkbox-31" role="switch" type="checkbox"/><label for="toctree-checkbox-31"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="qsimulationengine.html">Classe QSimulationEngine</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="q_simulation_view.html">Vue de base d’une simulation</a><input aria-label="Toggle navigation of Vue de base d’une simulation" class="toctree-checkbox" id="toctree-checkbox-32" name="toctree-checkbox-32" role="switch" type="checkbox"/><label for="toctree-checkbox-32"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="qsimulationview.html">Classe QSimulationView</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="q_simulation_control_panel.html">Panneau de commande de la simulation</a><input aria-label="Toggle navigation of Panneau de commande de la simulation" class="toctree-checkbox" id="toctree-checkbox-33" name="toctree-checkbox-33" role="switch" type="checkbox"/><label for="toctree-checkbox-33"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="qsimulationcontrolpanel.html">Classe QSimulationControlPanel</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="q_simulation_panel.html">Panneau de simulation</a><input aria-label="Toggle navigation of Panneau de simulation" class="toctree-checkbox" id="toctree-checkbox-34" name="toctree-checkbox-34" role="switch" type="checkbox"/><label for="toctree-checkbox-34"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="qsimulationpanel.html">Classe QSimulationPanel</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="panel_test_case.html">Test d’un panneau</a><input aria-label="Toggle navigation of Test d’un panneau" class="toctree-checkbox" id="toctree-checkbox-35" name="toctree-checkbox-35" role="switch" type="checkbox"/><label for="toctree-checkbox-35"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="paneltestcase.html">Classe PanelTestCase</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="q_simulab_window.html">Simulab, une application à onglets</a><input aria-label="Toggle navigation of Simulab, une application à onglets" class="toctree-checkbox" id="toctree-checkbox-36" name="toctree-checkbox-36" role="switch" type="checkbox"/><label for="toctree-checkbox-36"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="qsimulabwindow.html">Classe QSimulabWindow</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="clock_hand_example.html">Exemple : une aiguille des secondes</a><input aria-label="Toggle navigation of Exemple : une aiguille des secondes" class="toctree-checkbox" id="toctree-checkbox-37" name="toctree-checkbox-37" role="switch" type="checkbox"/><label for="toctree-checkbox-37"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="clock_hand.html">Simulation de l’aiguille</a><input aria-label="Toggle navigation of Simulation de l’aiguille" class="toctree-checkbox" id="toctree-checkbox-38" name="toctree-checkbox-38" role="switch" type="checkbox"/><label for="toctree-checkbox-38"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="clockhand.html">Classe ClockHand</a></li>
+<li class="toctree-l4"><a class="reference internal" href="clockhandstate.html">Classe ClockHandState</a></li>
+<li class="toctree-l4"><a class="reference internal" href="multiclockhand.html">Classe MultiClockHand</a></li>
+<li class="toctree-l4"><a class="reference internal" href="multiclockhandstate.html">Classe MultiClockHandState</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="q_clock_hand_window.html">Fenêtre de l’aiguille</a><input aria-label="Toggle navigation of Fenêtre de l’aiguille" class="toctree-checkbox" id="toctree-checkbox-39" name="toctree-checkbox-39" role="switch" type="checkbox"/><label for="toctree-checkbox-39"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="qclockhandwindow.html">Classe QClockHandWindow</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="bouncing_balls_example.html">Exemple : des balles qui rebondissent</a><input aria-label="Toggle navigation of Exemple : des balles qui rebondissent" class="toctree-checkbox" id="toctree-checkbox-40" name="toctree-checkbox-40" role="switch" type="checkbox"/><label for="toctree-checkbox-40"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="bouncing_balls.html">Simulation des balles</a><input aria-label="Toggle navigation of Simulation des balles" class="toctree-checkbox" id="toctree-checkbox-41" name="toctree-checkbox-41" role="switch" type="checkbox"/><label for="toctree-checkbox-41"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="bouncingballs.html">Classe BouncingBalls</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bouncingballsstate.html">Classe BouncingBallsState</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="q_bouncing_balls_view.html">Vue des balles</a><input aria-label="Toggle navigation of Vue des balles" class="toctree-checkbox" id="toctree-checkbox-42" name="toctree-checkbox-42" role="switch" type="checkbox"/><label for="toctree-checkbox-42"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="qbouncingballsview.html">Classe QBouncingBallsView</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="q_bouncing_balls_window.html">Fenêtre des balles</a><input aria-label="Toggle navigation of Fenêtre des balles" class="toctree-checkbox" id="toctree-checkbox-43" name="toctree-checkbox-43" role="switch" type="checkbox"/><label for="toctree-checkbox-43"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="qbouncingballswindow.html">Classe QBouncingBallsWindow</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="traffic_example.html">Exemple : le trafic sur une route circulaire</a><input aria-label="Toggle navigation of Exemple : le trafic sur une route circulaire" class="toctree-checkbox" id="toctree-checkbox-44" name="toctree-checkbox-44" role="switch" type="checkbox"/><label for="toctree-checkbox-44"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="traffic_simulation.html">Simulation du trafic</a><input aria-label="Toggle navigation of Simulation du trafic" class="toctree-checkbox" id="toctree-checkbox-45" name="toctree-checkbox-45" role="switch" type="checkbox"/><label for="toctree-checkbox-45"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="traffic.html">Classe Traffic</a></li>
+<li class="toctree-l4"><a class="reference internal" href="trafficstate.html">Classe TrafficState</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="q_traffic_view.html">Vue du trafic</a><input aria-label="Toggle navigation of Vue du trafic" class="toctree-checkbox" id="toctree-checkbox-46" name="toctree-checkbox-46" role="switch" type="checkbox"/><label for="toctree-checkbox-46"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="qtrafficview.html">Classe QTrafficView</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="q_traffic_window.html">Fenêtre du trafic</a><input aria-label="Toggle navigation of Fenêtre du trafic" class="toctree-checkbox" id="toctree-checkbox-47" name="toctree-checkbox-47" role="switch" type="checkbox"/><label for="toctree-checkbox-47"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="qtrafficwindow.html">Classe QTrafficWindow</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Exemples</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="clock_hand_example.html">Exemple : une aiguille des secondes</a><input aria-label="Toggle navigation of Exemple : une aiguille des secondes" class="toctree-checkbox" id="toctree-checkbox-48" name="toctree-checkbox-48" role="switch" type="checkbox"/><label for="toctree-checkbox-48"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="clock_hand.html">Simulation de l’aiguille</a><input aria-label="Toggle navigation of Simulation de l’aiguille" class="toctree-checkbox" id="toctree-checkbox-49" name="toctree-checkbox-49" role="switch" type="checkbox"/><label for="toctree-checkbox-49"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="clockhand.html">Classe ClockHand</a></li>
+<li class="toctree-l3"><a class="reference internal" href="clockhandstate.html">Classe ClockHandState</a></li>
+<li class="toctree-l3"><a class="reference internal" href="multiclockhand.html">Classe MultiClockHand</a></li>
+<li class="toctree-l3"><a class="reference internal" href="multiclockhandstate.html">Classe MultiClockHandState</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="q_clock_hand_window.html">Fenêtre de l’aiguille</a><input aria-label="Toggle navigation of Fenêtre de l’aiguille" class="toctree-checkbox" id="toctree-checkbox-50" name="toctree-checkbox-50" role="switch" type="checkbox"/><label for="toctree-checkbox-50"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="qclockhandwindow.html">Classe QClockHandWindow</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="bouncing_balls_example.html">Exemple : des balles qui rebondissent</a><input aria-label="Toggle navigation of Exemple : des balles qui rebondissent" class="toctree-checkbox" id="toctree-checkbox-51" name="toctree-checkbox-51" role="switch" type="checkbox"/><label for="toctree-checkbox-51"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="bouncing_balls.html">Simulation des balles</a><input aria-label="Toggle navigation of Simulation des balles" class="toctree-checkbox" id="toctree-checkbox-52" name="toctree-checkbox-52" role="switch" type="checkbox"/><label for="toctree-checkbox-52"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="bouncingballs.html">Classe BouncingBalls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bouncingballsstate.html">Classe BouncingBallsState</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="q_bouncing_balls_view.html">Vue des balles</a><input aria-label="Toggle navigation of Vue des balles" class="toctree-checkbox" id="toctree-checkbox-53" name="toctree-checkbox-53" role="switch" type="checkbox"/><label for="toctree-checkbox-53"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="qbouncingballsview.html">Classe QBouncingBallsView</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="q_bouncing_balls_window.html">Fenêtre des balles</a><input aria-label="Toggle navigation of Fenêtre des balles" class="toctree-checkbox" id="toctree-checkbox-54" name="toctree-checkbox-54" role="switch" type="checkbox"/><label for="toctree-checkbox-54"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="qbouncingballswindow.html">Classe QBouncingBallsWindow</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="traffic_example.html">Exemple : le trafic sur une route circulaire</a><input aria-label="Toggle navigation of Exemple : le trafic sur une route circulaire" class="toctree-checkbox" id="toctree-checkbox-55" name="toctree-checkbox-55" role="switch" type="checkbox"/><label for="toctree-checkbox-55"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="traffic_simulation.html">Simulation du trafic</a><input aria-label="Toggle navigation of Simulation du trafic" class="toctree-checkbox" id="toctree-checkbox-56" name="toctree-checkbox-56" role="switch" type="checkbox"/><label for="toctree-checkbox-56"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="traffic.html">Classe Traffic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="trafficstate.html">Classe TrafficState</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="q_traffic_view.html">Vue du trafic</a><input aria-label="Toggle navigation of Vue du trafic" class="toctree-checkbox" id="toctree-checkbox-57" name="toctree-checkbox-57" role="switch" type="checkbox"/><label for="toctree-checkbox-57"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="qtrafficview.html">Classe QTrafficView</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="q_traffic_window.html">Fenêtre du trafic</a><input aria-label="Toggle navigation of Fenêtre du trafic" class="toctree-checkbox" id="toctree-checkbox-58" name="toctree-checkbox-58" role="switch" type="checkbox"/><label for="toctree-checkbox-58"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="qtrafficwindow.html">Classe QTrafficWindow</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="_sources/qmathjaxrenderer.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="classe-qmathjaxrenderer">
+<h1>Classe QMathJaxRenderer<a class="headerlink" href="#classe-qmathjaxrenderer" title="Lien vers cette rubrique"><svg class="qt-permalink-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"/></svg></a></h1>
+<p id="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer">Le moteur de rendu par défaut : MathJax, exécuté dans une page QtWebEngine invisible.
+<a class="reference internal" href="#qtclass-edustem-pyside6-widgets-q-latex-label-qmathjaxrenderer"><span class="std std-ref">Plus…</span></a></p>
+<div class="table-wrapper qt-header docutils container">
+<table class="qt-header docutils align-default">
+<tbody>
+<tr class="row-odd"><th class="stub"><p>Importation</p></th>
+<td><p><code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">edustem.pyside6.widgets.q_latex_label</span> <span class="pre">import</span> <span class="pre">QMathJaxRenderer</span></code></p></td>
+</tr>
+<tr class="row-even"><th class="stub"><p>Hérite de</p></th>
+<td><p><a class="reference internal" href="qabstractlatexrenderer.html#edustem.pyside6.widgets.q_latex_label.QAbstractLatexRenderer" title="edustem.pyside6.widgets.q_latex_label.QAbstractLatexRenderer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">QAbstractLatexRenderer</span></code></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="types-publics">
+<span id="qtclass-edustem-pyside6-widgets-q-latex-label-qmathjaxrenderer-types"></span><h2>Types publics<a class="headerlink" href="#types-publics" title="Lien vers cette rubrique"><svg class="qt-permalink-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"/></svg></a></h2>
+<div class="table-wrapper colwidths-given qt-summary docutils container">
+<table class="qt-summary docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">enum</span></code></p></td>
+<td><p><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.Source" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.Source"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Source</span></code></a> { <code class="docutils literal notranslate"><span class="pre">Local</span></code>, <code class="docutils literal notranslate"><span class="pre">Cdn</span></code> }</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="proprietes">
+<span id="qtclass-edustem-pyside6-widgets-q-latex-label-qmathjaxrenderer-properties"></span><h2>Propriétés<a class="headerlink" href="#proprietes" title="Lien vers cette rubrique"><svg class="qt-permalink-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"/></svg></a></h2>
+<ul class="qt-properties simple">
+<li><p><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.timeout" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.timeout"><code class="xref py py-obj docutils literal notranslate"><span class="pre">timeout</span></code></a> : <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(dans Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code></a></p></li>
+</ul>
+</section>
+<section id="fonctions-publiques">
+<span id="qtclass-edustem-pyside6-widgets-q-latex-label-qmathjaxrenderer-functions"></span><h2>Fonctions publiques<a class="headerlink" href="#fonctions-publiques" title="Lien vers cette rubrique"><svg class="qt-permalink-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"/></svg></a></h2>
+<div class="table-wrapper colwidths-given qt-summary docutils container">
+<table class="qt-summary docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td></td>
+<td><p><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.__init__" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.__init__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">QMathJaxRenderer</span></code></a>(parent: QObject | None = None, *, source: QMathJaxRenderer.Source = QMathJaxRenderer.Source.Local, localPath: str | Path | None = None, timeoutMs: int = 15000, cacheEntries: int = 128, cacheBytes: int = 8388608)</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(dans Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code></a></p></td>
+<td><p><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.cacheByteCount" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.cacheByteCount"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cacheByteCount</span></code></a>()</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(dans Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code></a></p></td>
+<td><p><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.cacheEntryCount" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.cacheEntryCount"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cacheEntryCount</span></code></a>()</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(dans Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code></a></p></td>
+<td><p><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.conversionCount" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.conversionCount"><code class="xref py py-obj docutils literal notranslate"><span class="pre">conversionCount</span></code></a>()</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(dans Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">str</span></code></a></p></td>
+<td><p><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.errorString" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.errorString"><code class="xref py py-obj docutils literal notranslate"><span class="pre">errorString</span></code></a>()</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(dans Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bool</span></code></a></p></td>
+<td><p><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.isClosed" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.isClosed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isClosed</span></code></a>()</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(dans Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code></a></p></td>
+<td><p><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.pendingCount" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.pendingCount"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pendingCount</span></code></a>()</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(dans Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Path</span></code></a></p></td>
+<td><p><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.scriptPath" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.scriptPath"><code class="xref py py-obj docutils literal notranslate"><span class="pre">scriptPath</span></code></a>()</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.Source" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.Source"><code class="xref py py-obj docutils literal notranslate"><span class="pre">QMathJaxRenderer.Source</span></code></a></p></td>
+<td><p><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.source" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.source"><code class="xref py py-obj docutils literal notranslate"><span class="pre">source</span></code></a>()</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(dans Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code></a></p></td>
+<td><p><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.timeout" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.timeout"><code class="xref py py-obj docutils literal notranslate"><span class="pre">timeout</span></code></a>()</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="fonctions-publiques-redefinies">
+<h2>Fonctions publiques redéfinies<a class="headerlink" href="#fonctions-publiques-redefinies" title="Lien vers cette rubrique"><svg class="qt-permalink-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"/></svg></a></h2>
+<div class="table-wrapper colwidths-given qt-summary docutils container">
+<table class="qt-summary docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.cancel" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.cancel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cancel</span></code></a>(client: QLatexRenderClient)</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(dans Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">bool</span></code></a></p></td>
+<td><p><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.isReady" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.isReady"><code class="xref py py-obj docutils literal notranslate"><span class="pre">isReady</span></code></a>()</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.submit" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.submit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">submit</span></code></a>(client: QLatexRenderClient, revision: int, request: QLatexRenderRequest)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="slots-publics">
+<span id="qtclass-edustem-pyside6-widgets-q-latex-label-qmathjaxrenderer-slots"></span><h2>Slots publics<a class="headerlink" href="#slots-publics" title="Lien vers cette rubrique"><svg class="qt-permalink-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"/></svg></a></h2>
+<div class="table-wrapper colwidths-given qt-summary docutils container">
+<table class="qt-summary docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.clearCache" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.clearCache"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clearCache</span></code></a>()</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.close" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.close"><code class="xref py py-obj docutils literal notranslate"><span class="pre">close</span></code></a>()</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.reload" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.reload"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reload</span></code></a>()</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.setTimeout" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.setTimeout"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setTimeout</span></code></a>(milliseconds: int)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="signaux">
+<span id="qtclass-edustem-pyside6-widgets-q-latex-label-qmathjaxrenderer-signals"></span><h2>Signaux<a class="headerlink" href="#signaux" title="Lien vers cette rubrique"><svg class="qt-permalink-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"/></svg></a></h2>
+<div class="table-wrapper colwidths-given qt-summary docutils container">
+<table class="qt-summary docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td></td>
+<td><p><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.engineFailed" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.engineFailed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">engineFailed</span></code></a>(message: str)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="qt-inherited simple">
+<li><p>1 signal hérité de <a class="reference internal" href="qabstractlatexrenderer.html#qtclass-edustem-pyside6-widgets-q-latex-label-qabstractlatexrenderer-signals"><span class="std std-ref">QAbstractLatexRenderer</span></a></p></li>
+</ul>
+</section>
+<section id="fonctions-protegees">
+<span id="qtclass-edustem-pyside6-widgets-q-latex-label-qmathjaxrenderer-protected"></span><h2>Fonctions protégées<a class="headerlink" href="#fonctions-protegees" title="Lien vers cette rubrique"><svg class="qt-permalink-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"/></svg></a></h2>
+<ul class="qt-inherited simple">
+<li><p>2 fonctions protégées héritées de <a class="reference internal" href="qabstractlatexrenderer.html#qtclass-edustem-pyside6-widgets-q-latex-label-qabstractlatexrenderer-protected"><span class="std std-ref">QAbstractLatexRenderer</span></a></p></li>
+</ul>
+</section>
+<section id="fonctions-associees">
+<h2>Fonctions associées<a class="headerlink" href="#fonctions-associees" title="Lien vers cette rubrique"><svg class="qt-permalink-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"/></svg></a></h2>
+<div class="table-wrapper colwidths-given qt-summary docutils container">
+<table class="qt-summary docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">QMathJaxRenderer</span></code></a></p></td>
+<td><p><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.defaultLatexRenderer" title="edustem.pyside6.widgets.q_latex_label.defaultLatexRenderer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">defaultLatexRenderer</span></code></a>()</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="description-detaillee">
+<span id="qtclass-edustem-pyside6-widgets-q-latex-label-qmathjaxrenderer"></span><h2>Description détaillée<a class="headerlink" href="#description-detaillee" title="Lien vers cette rubrique"><svg class="qt-permalink-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"/></svg></a></h2>
+<p>MathJax est la bibliothèque qui affiche les mathématiques sur le Web. Ce moteur l’exécute dans
+une page web cachée, sans serveur ni Node.js. Il lui fait convertir chaque source LaTeX en un
+SVG autonome, lisible par QtSvg, et en MathML. Un seul moteur suffit à tout le programme :
+<a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.defaultLatexRenderer" title="edustem.pyside6.widgets.q_latex_label.defaultLatexRenderer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">defaultLatexRenderer</span></code></a> le crée au premier besoin, et tous les labels le partagent.</p>
+<p class="rubric">Hors ligne par défaut</p>
+<p>Avec <a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.Source.Local" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.Source.Local"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Source.Local</span></code></a>, le défaut, le moteur charge la copie de MathJax livrée avec edustem
+(version 3.2.2) et bloque tout accès réseau : aucune donnée ne quitte le programme. Le
+paramètre <em>localPath</em> du constructeur désigne une autre copie du fichier <code class="docutils literal notranslate"><span class="pre">tex-svg-full.js</span></code>.
+Avec <a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.Source.Cdn" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.Source.Cdn"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Source.Cdn</span></code></a>, le moteur télécharge MathJax depuis le site jsDelivr, et seulement depuis
+lui.</p>
+<p class="rubric">File d’attente et cache</p>
+<p>Le moteur fait une conversion à la fois. Il garde au plus une demande en attente par
+demandeur : une nouvelle demande remplace la précédente, et le résultat d’une demande
+dépassée n’est jamais livré. Les résultats vont dans un cache, borné à la fois en nombre de
+formules et en volume de SVG (paramètres <em>cacheEntries</em> et <em>cacheBytes</em> du constructeur). Une
+formule déjà rendue, à la même taille et dans la même couleur, revient donc sans nouvelle
+conversion. <a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.cacheEntryCount" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.cacheEntryCount"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cacheEntryCount</span></code></a>, <a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.cacheByteCount" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.cacheByteCount"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cacheByteCount</span></code></a> et <a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.conversionCount" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.conversionCount"><code class="xref py py-obj docutils literal notranslate"><span class="pre">conversionCount</span></code></a> mesurent le cache et son
+effet, et <a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.clearCache" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.clearCache"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clearCache</span></code></a> le vide.</p>
+<p class="rubric">Pannes et fermeture</p>
+<p>Le chargement de MathJax et chaque conversion ont un délai maximal, <a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.timeout" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.timeout"><code class="xref py py-obj docutils literal notranslate"><span class="pre">timeout</span></code></a>. Un délai
+dépassé, un script introuvable ou une réponse invalide met le moteur en panne : il émet
+<a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.engineFailed" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.engineFailed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">engineFailed</span></code></a>, <a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.errorString" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.errorString"><code class="xref py py-obj docutils literal notranslate"><span class="pre">errorString</span></code></a> garde le message, et toutes les demandes échouent jusqu’à
+<a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.reload" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.reload"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reload</span></code></a>. Si le processus de QtWebEngine s’interrompt, le moteur se recharge une fois de
+lui-même.</p>
+<p>QtWebEngine doit être libéré avant l’application. Il faut donc appeler <a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.close" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.close"><code class="xref py py-obj docutils literal notranslate"><span class="pre">close</span></code></a> avant la fin
+du programme, par exemple en le reliant au signal <a class="reference external" href="https://doc.qt.io/qtforpython-6/PySide6/QtCore/QCoreApplication.html#PySide6.QtCore.QCoreApplication.aboutToQuit" title="(dans PySide v6.12.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">QCoreApplication.aboutToQuit</span></code></a>.
+<a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.defaultLatexRenderer" title="edustem.pyside6.widgets.q_latex_label.defaultLatexRenderer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">defaultLatexRenderer</span></code></a> le fait pour le moteur partagé. Une fois fermé, le moteur refuse toute
+demande.</p>
+<div class="admonition seealso">
+<p class="admonition-title">Voir aussi</p>
+<p><a class="reference internal" href="qlatexlabel.html#edustem.pyside6.widgets.q_latex_label.QLatexLabel" title="edustem.pyside6.widgets.q_latex_label.QLatexLabel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">QLatexLabel</span></code></a>, <a class="reference internal" href="qabstractlatexrenderer.html#edustem.pyside6.widgets.q_latex_label.QAbstractLatexRenderer" title="edustem.pyside6.widgets.q_latex_label.QAbstractLatexRenderer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">QAbstractLatexRenderer</span></code></a>.</p>
+</div>
+</section>
+<section id="documentation-des-types">
+<h2>Documentation des types<a class="headerlink" href="#documentation-des-types" title="Lien vers cette rubrique"><svg class="qt-permalink-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"/></svg></a></h2>
+<section id="enum-qmathjaxrenderer-source">
+<h3>enum QMathJaxRenderer.Source<a class="headerlink" href="#enum-qmathjaxrenderer-source" title="Lien vers cette rubrique"><svg class="qt-permalink-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"/></svg></a></h3>
+<p id="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.Source.Cdn"><span id="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.Source.Local"></span><span id="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.Source"></span>La provenance du script MathJax.</p>
+<div class="table-wrapper colwidths-given qt-enum docutils container">
+<table class="qt-enum docutils align-default">
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 10.0%" />
+<col style="width: 55.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Constante</p></th>
+<th class="head"><p>Valeur</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">QMathJaxRenderer.Source.Local</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'local'</span></code></p></td>
+<td><p>La copie livrée avec edustem, ou celle de <em>localPath</em>. Aucun accès réseau.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">QMathJaxRenderer.Source.Cdn</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'cdn'</span></code></p></td>
+<td><p>Le site jsDelivr, par Internet. Seul ce site est autorisé.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="documentation-des-proprietes">
+<h2>Documentation des propriétés<a class="headerlink" href="#documentation-des-proprietes" title="Lien vers cette rubrique"><svg class="qt-permalink-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"/></svg></a></h2>
+<section id="timeout-int">
+<h3>timeout : <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(dans Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code></a><a class="headerlink" href="#timeout-int" title="Lien vers cette rubrique"><svg class="qt-permalink-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"/></svg></a></h3>
+<p id="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.timeout">Le délai maximal du chargement de MathJax et de chaque conversion, en millisecondes.</p>
+<p>Par défaut : <code class="docutils literal notranslate"><span class="pre">15000</span></code>, sauf si le constructeur reçoit un autre délai.</p>
+<p><strong>Fonctions d’accès</strong></p>
+<div class="table-wrapper colwidths-given qt-summary docutils container">
+<table class="qt-summary docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(dans Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code></a></p></td>
+<td><p><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.timeout" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.timeout"><code class="xref py py-obj docutils literal notranslate"><span class="pre">timeout</span></code></a>()</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td><p><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.setTimeout" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.setTimeout"><code class="xref py py-obj docutils literal notranslate"><span class="pre">setTimeout</span></code></a>(milliseconds: int)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.setTimeout">
+<span class="property"><span class="pre">[slot]</span> </span><span class="sig-name descname"><span class="pre">setTimeout</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">milliseconds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(dans Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(dans Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.setTimeout" title="Lien vers cette définition"><svg class="qt-permalink-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"/></svg></a></dt>
+<dd><p>Change le délai maximal. Il s’applique au prochain chargement ou à la prochaine conversion.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>milliseconds</strong> – Le nouveau délai, en millisecondes.</p>
+</dd>
+<dt class="field-even">Lève<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(dans Python v3.15)"><strong>ValueError</strong></a> – Si <em>milliseconds</em> n’est pas strictement positif.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+<section id="documentation-des-fonctions-membres">
+<h2>Documentation des fonctions membres<a class="headerlink" href="#documentation-des-fonctions-membres" title="Lien vers cette rubrique"><svg class="qt-permalink-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"/></svg></a></h2>
+<dl class="py method">
+<dt class="sig sig-object py" id="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.__init__">
+<span class="sig-name descname"><span class="pre">QMathJaxRenderer</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://doc.qt.io/qtforpython-6/PySide6/QtCore/QObject.html#PySide6.QtCore.QObject" title="(dans PySide v6.12.0)"><span class="pre">QObject</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(dans Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Séparateur de paramètres par mot-clé uniquement (PEP 3102)"><span class="pre">*</span></abbr></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.Source" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.Source"><span class="pre">Source</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">Source.Local</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">localPath</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(dans Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(dans Python v3.15)"><span class="pre">Path</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(dans Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">timeoutMs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(dans Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">15000</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">cacheEntries</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(dans Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">128</span></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">cacheBytes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(dans Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">8</span> <span class="pre">*</span> <span class="pre">1024</span> <span class="pre">*</span> <span class="pre">1024</span></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span><a class="headerlink" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.__init__" title="Lien vers cette définition"><svg class="qt-permalink-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"/></svg></a></dt>
+<dd><p>Construit un moteur. Le chargement de MathJax commence dès le retour à la boucle d’événements.</p>
+<p>Le moteur n’est prêt qu’une fois MathJax chargé, ce que <a class="reference internal" href="qabstractlatexrenderer.html#edustem.pyside6.widgets.q_latex_label.QAbstractLatexRenderer.readyChanged" title="edustem.pyside6.widgets.q_latex_label.QAbstractLatexRenderer.readyChanged"><code class="xref py py-obj docutils literal notranslate"><span class="pre">readyChanged</span></code></a> annonce. Les
+demandes reçues entre-temps attendent leur tour.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>parent</strong> – L’objet parent.</p></li>
+<li><p><strong>source</strong> – La provenance du script MathJax.</p></li>
+<li><p><strong>localPath</strong> – Une autre copie de <code class="docutils literal notranslate"><span class="pre">tex-svg-full.js</span></code>, avec <a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.Source.Local" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.Source.Local"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Source.Local</span></code></a>. Par défaut,
+celle livrée avec edustem.</p></li>
+<li><p><strong>timeoutMs</strong> – Le délai maximal du chargement et de chaque conversion, en millisecondes.</p></li>
+<li><p><strong>cacheEntries</strong> – Le nombre maximal de formules en cache ; <code class="docutils literal notranslate"><span class="pre">0</span></code> désactive le cache.</p></li>
+<li><p><strong>cacheBytes</strong> – Le volume maximal de SVG en cache, en octets.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Lève<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(dans Python v3.15)"><strong>ValueError</strong></a> – Si <em>source</em> n’est pas une valeur de <a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.Source" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.Source"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Source</span></code></a>, ou si un délai ou une limite
+    de cache est invalide.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.cacheByteCount">
+<span class="sig-name descname"><span class="pre">cacheByteCount</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(dans Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.cacheByteCount" title="Lien vers cette définition"><svg class="qt-permalink-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"/></svg></a></dt>
+<dd><p>Le volume de SVG en cache, en octets.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.cacheEntryCount">
+<span class="sig-name descname"><span class="pre">cacheEntryCount</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(dans Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.cacheEntryCount" title="Lien vers cette définition"><svg class="qt-permalink-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"/></svg></a></dt>
+<dd><p>Le nombre de formules en cache.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.cancel">
+<span class="property"><span class="pre">[override]</span> </span><span class="sig-name descname"><span class="pre">cancel</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">client</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="qlatexrenderclient.html#edustem.pyside6.widgets.q_latex_label.QLatexRenderClient" title="edustem.pyside6.widgets.q_latex_label.QLatexRenderClient"><span class="pre">QLatexRenderClient</span></a></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(dans Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.cancel" title="Lien vers cette définition"><svg class="qt-permalink-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"/></svg></a></dt>
+<dd><p>Redéfinit <a class="reference internal" href="qabstractlatexrenderer.html#edustem.pyside6.widgets.q_latex_label.QAbstractLatexRenderer.cancel" title="edustem.pyside6.widgets.q_latex_label.QAbstractLatexRenderer.cancel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">QAbstractLatexRenderer.cancel</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.clearCache">
+<span class="property"><span class="pre">[slot]</span> </span><span class="sig-name descname"><span class="pre">clearCache</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(dans Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.clearCache" title="Lien vers cette définition"><svg class="qt-permalink-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"/></svg></a></dt>
+<dd><p>Vide le cache. Les formules suivantes seront de nouveau converties par MathJax.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.close">
+<span class="property"><span class="pre">[slot]</span> </span><span class="sig-name descname"><span class="pre">close</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(dans Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.close" title="Lien vers cette définition"><svg class="qt-permalink-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"/></svg></a></dt>
+<dd><p>Ferme le moteur et libère sa page QtWebEngine.</p>
+<p>À appeler avant la destruction de l’application. Les demandes en attente sont abandonnées,
+sans réponse. Une fois le moteur fermé, <a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.submit" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.submit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">submit</span></code></a> lève une exception.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.conversionCount">
+<span class="sig-name descname"><span class="pre">conversionCount</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(dans Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.conversionCount" title="Lien vers cette définition"><svg class="qt-permalink-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"/></svg></a></dt>
+<dd><p>Le nombre de conversions faites par MathJax depuis la création du moteur.</p>
+<p>Les réponses tirées du cache ne comptent pas : l’écart avec le nombre de demandes mesure
+l’effet du cache.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.engineFailed">
+<span class="property"><span class="pre">[signal]</span> </span><span class="sig-name descname"><span class="pre">engineFailed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(dans Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.engineFailed" title="Lien vers cette définition"><svg class="qt-permalink-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"/></svg></a></dt>
+<dd><p>Émis quand le moteur tombe en panne. Toutes les demandes en cours échouent avec ce message.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>message</strong> – La cause de la panne.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.errorString">
+<span class="sig-name descname"><span class="pre">errorString</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(dans Python v3.15)"><span class="pre">str</span></a></span></span><a class="headerlink" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.errorString" title="Lien vers cette définition"><svg class="qt-permalink-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"/></svg></a></dt>
+<dd><p>La cause de la panne du moteur, ou une chaîne vide s’il fonctionne.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.isClosed">
+<span class="sig-name descname"><span class="pre">isClosed</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(dans Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.isClosed" title="Lien vers cette définition"><svg class="qt-permalink-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"/></svg></a></dt>
+<dd><p>Vrai une fois le moteur fermé par <a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.close" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.close"><code class="xref py py-obj docutils literal notranslate"><span class="pre">close</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.isReady">
+<span class="property"><span class="pre">[override]</span> </span><span class="sig-name descname"><span class="pre">isReady</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(dans Python v3.15)"><span class="pre">bool</span></a></span></span><a class="headerlink" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.isReady" title="Lien vers cette définition"><svg class="qt-permalink-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"/></svg></a></dt>
+<dd><p>Vrai une fois MathJax chargé, tant que le moteur n’est ni en panne ni fermé.</p>
+<p>Redéfinit <a class="reference internal" href="qabstractlatexrenderer.html#edustem.pyside6.widgets.q_latex_label.QAbstractLatexRenderer.isReady" title="edustem.pyside6.widgets.q_latex_label.QAbstractLatexRenderer.isReady"><code class="xref py py-obj docutils literal notranslate"><span class="pre">QAbstractLatexRenderer.isReady</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.pendingCount">
+<span class="sig-name descname"><span class="pre">pendingCount</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(dans Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.pendingCount" title="Lien vers cette définition"><svg class="qt-permalink-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"/></svg></a></dt>
+<dd><p>Le nombre de demandes en attente, sans compter la conversion en cours.</p>
+<p>Chaque demandeur a au plus une demande en attente.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.reload">
+<span class="property"><span class="pre">[slot]</span> </span><span class="sig-name descname"><span class="pre">reload</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(dans Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.reload" title="Lien vers cette définition"><svg class="qt-permalink-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"/></svg></a></dt>
+<dd><p>Recharge MathJax dans une nouvelle page, par exemple après une panne.</p>
+<p>Les demandes non terminées sont conservées, et reprises une fois le moteur prêt. Sans effet
+après <a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.close" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.close"><code class="xref py py-obj docutils literal notranslate"><span class="pre">close</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.scriptPath">
+<span class="sig-name descname"><span class="pre">scriptPath</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(dans Python v3.15)"><span class="pre">Path</span></a></span></span><a class="headerlink" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.scriptPath" title="Lien vers cette définition"><svg class="qt-permalink-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"/></svg></a></dt>
+<dd><p>Le script MathJax local, utilisé avec <a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.Source.Local" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.Source.Local"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Source.Local</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.source">
+<span class="sig-name descname"><span class="pre">source</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.Source" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.Source"><span class="pre">Source</span></a></span></span><a class="headerlink" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.source" title="Lien vers cette définition"><svg class="qt-permalink-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"/></svg></a></dt>
+<dd><p>La provenance du script MathJax, fixée à la construction.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.submit">
+<span class="property"><span class="pre">[override]</span> </span><span class="sig-name descname"><span class="pre">submit</span></span><span class="sig-paren">(</span>
+
+<dl>
+<dd><em class="sig-param"><span class="n"><span class="pre">client</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="qlatexrenderclient.html#edustem.pyside6.widgets.q_latex_label.QLatexRenderClient" title="edustem.pyside6.widgets.q_latex_label.QLatexRenderClient"><span class="pre">QLatexRenderClient</span></a></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">revision</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(dans Python v3.15)"><span class="pre">int</span></a></span></em>,</dd>
+<dd><em class="sig-param"><span class="n"><span class="pre">request</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="qlatexrenderrequest.html#edustem.pyside6.widgets.q_latex_label.QLatexRenderRequest" title="edustem.pyside6.widgets.q_latex_label.QLatexRenderRequest"><span class="pre">QLatexRenderRequest</span></a></span></em>,</dd>
+</dl>
+
+<span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(dans Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.submit" title="Lien vers cette définition"><svg class="qt-permalink-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"/></svg></a></dt>
+<dd><p>Demande le rendu de <em>request</em> pour le demandeur <em>client</em>.</p>
+<p>La demande remplace celle du même demandeur qui attend encore son tour.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>client</strong> – Le jeton du demandeur, à qui répondre.</p></li>
+<li><p><strong>revision</strong> – Le numéro de la demande, rappelé dans la réponse.</p></li>
+<li><p><strong>request</strong> – La source et les paramètres du rendu.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Lève<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError" title="(dans Python v3.15)"><strong>RuntimeError</strong></a> – Si le moteur est fermé.</p>
+</dd>
+</dl>
+<p>Redéfinit <a class="reference internal" href="qabstractlatexrenderer.html#edustem.pyside6.widgets.q_latex_label.QAbstractLatexRenderer.submit" title="edustem.pyside6.widgets.q_latex_label.QAbstractLatexRenderer.submit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">QAbstractLatexRenderer.submit</span></code></a>.</p>
+</dd></dl>
+
+</section>
+<section id="documentation-des-fonctions-associees">
+<h2>Documentation des fonctions associées<a class="headerlink" href="#documentation-des-fonctions-associees" title="Lien vers cette rubrique"><svg class="qt-permalink-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"/></svg></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="edustem.pyside6.widgets.q_latex_label.defaultLatexRenderer">
+<span class="sig-name descname"><span class="pre">defaultLatexRenderer</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer" title="edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer"><span class="pre">QMathJaxRenderer</span></a></span></span><a class="headerlink" href="#edustem.pyside6.widgets.q_latex_label.defaultLatexRenderer" title="Lien vers cette définition"><svg class="qt-permalink-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"/></svg></a></dt>
+<dd><p>Le moteur partagé par tous les labels qui n’en reçoivent pas d’autre.</p>
+<p>Le moteur est créé au premier appel, comme enfant de l’application, et fermé automatiquement
+quand l’application se termine. S’il a été fermé ou détruit, l’appel suivant en crée un
+nouveau.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Renvoie<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Le moteur partagé.</p>
+</dd>
+<dt class="field-even">Lève<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError" title="(dans Python v3.15)"><strong>RuntimeError</strong></a> – Si aucune <a class="reference external" href="https://doc.qt.io/qtforpython-6/PySide6/QtWidgets/QApplication.html#PySide6.QtWidgets.QApplication" title="(dans PySide v6.12.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">QApplication</span></code></a> n’existe encore.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="q_text_label.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Textes ajustés</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="qlatexrenderresult.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Classe QLatexRenderResult</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Classe QMathJaxRenderer</a><ul>
+<li><a class="reference internal" href="#types-publics">Types publics</a></li>
+<li><a class="reference internal" href="#proprietes">Propriétés</a></li>
+<li><a class="reference internal" href="#fonctions-publiques">Fonctions publiques</a></li>
+<li><a class="reference internal" href="#fonctions-publiques-redefinies">Fonctions publiques redéfinies</a></li>
+<li><a class="reference internal" href="#slots-publics">Slots publics</a></li>
+<li><a class="reference internal" href="#signaux">Signaux</a></li>
+<li><a class="reference internal" href="#fonctions-protegees">Fonctions protégées</a></li>
+<li><a class="reference internal" href="#fonctions-associees">Fonctions associées</a></li>
+<li><a class="reference internal" href="#description-detaillee">Description détaillée</a></li>
+<li><a class="reference internal" href="#documentation-des-types">Documentation des types</a><ul>
+<li><a class="reference internal" href="#enum-qmathjaxrenderer-source">enum QMathJaxRenderer.Source</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#documentation-des-proprietes">Documentation des propriétés</a><ul>
+<li><a class="reference internal" href="#timeout-int">timeout : <code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code></a><ul>
+<li><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.setTimeout"><code class="docutils literal notranslate"><span class="pre">QMathJaxRenderer.setTimeout()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#documentation-des-fonctions-membres">Documentation des fonctions membres</a><ul>
+<li><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.__init__"><code class="docutils literal notranslate"><span class="pre">QMathJaxRenderer.__init__()</span></code></a></li>
+<li><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.cacheByteCount"><code class="docutils literal notranslate"><span class="pre">QMathJaxRenderer.cacheByteCount()</span></code></a></li>
+<li><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.cacheEntryCount"><code class="docutils literal notranslate"><span class="pre">QMathJaxRenderer.cacheEntryCount()</span></code></a></li>
+<li><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.cancel"><code class="docutils literal notranslate"><span class="pre">QMathJaxRenderer.cancel()</span></code></a></li>
+<li><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.clearCache"><code class="docutils literal notranslate"><span class="pre">QMathJaxRenderer.clearCache()</span></code></a></li>
+<li><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.close"><code class="docutils literal notranslate"><span class="pre">QMathJaxRenderer.close()</span></code></a></li>
+<li><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.conversionCount"><code class="docutils literal notranslate"><span class="pre">QMathJaxRenderer.conversionCount()</span></code></a></li>
+<li><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.engineFailed"><code class="docutils literal notranslate"><span class="pre">QMathJaxRenderer.engineFailed()</span></code></a></li>
+<li><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.errorString"><code class="docutils literal notranslate"><span class="pre">QMathJaxRenderer.errorString()</span></code></a></li>
+<li><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.isClosed"><code class="docutils literal notranslate"><span class="pre">QMathJaxRenderer.isClosed()</span></code></a></li>
+<li><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.isReady"><code class="docutils literal notranslate"><span class="pre">QMathJaxRenderer.isReady()</span></code></a></li>
+<li><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.pendingCount"><code class="docutils literal notranslate"><span class="pre">QMathJaxRenderer.pendingCount()</span></code></a></li>
+<li><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.reload"><code class="docutils literal notranslate"><span class="pre">QMathJaxRenderer.reload()</span></code></a></li>
+<li><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.scriptPath"><code class="docutils literal notranslate"><span class="pre">QMathJaxRenderer.scriptPath()</span></code></a></li>
+<li><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.source"><code class="docutils literal notranslate"><span class="pre">QMathJaxRenderer.source()</span></code></a></li>
+<li><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.QMathJaxRenderer.submit"><code class="docutils literal notranslate"><span class="pre">QMathJaxRenderer.submit()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#documentation-des-fonctions-associees">Documentation des fonctions associées</a><ul>
+<li><a class="reference internal" href="#edustem.pyside6.widgets.q_latex_label.defaultLatexRenderer"><code class="docutils literal notranslate"><span class="pre">defaultLatexRenderer()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=d1a510d7"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=8c432804"></script>
+    <script src="_static/translations.js?v=e6b791cb"></script>
+    <script src="_static/permalink.js?v=3c06f4bc"></script>
+    </body>
+</html>

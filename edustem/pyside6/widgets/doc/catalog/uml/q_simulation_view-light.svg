@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="492" height="865" viewBox="0 0 492 865">
+<title>UML : q_simulation_view</title>
+<desc>QSimulationView, classe abstraite et générique en S, le type de l'état qu'elle dessine, hérite de QAbstractWidget, une classe d'edustem nommée seulement, qui hérite de QWidget. Sa seule méthode abstraite, paintState, est celle qu'une classe dérivée fournit ; la méthode protégée _fitInView l'aide à dessiner en unités de la simulation ; renderImage rend le dessin dans une image de la taille choisie, quel que soit l'affichage.</desc>
+<rect x="0" y="0" width="492" height="865" fill="#FFFFFF"/>
+<path d="M4.0,104.0 H113.6 V121.0 H487.6 V784.0 H4.0 Z" fill="none" stroke="#5C636E" stroke-width="1"/>
+<text x="12.0" y="116.0" fill="#5C636E" style="font-family: Consolas; font-size: 11px; font-weight: bold;">edustem.pyside6</text>
+<path d="M28.0,133.0 H87.7 V150.0 H463.6 V255.0 H28.0 Z" fill="none" stroke="#5C636E" stroke-width="1"/>
+<text x="36.0" y="145.0" fill="#5C636E" style="font-family: Consolas; font-size: 11px; font-weight: bold;">widgets</text>
+<path d="M40.0,162.0 H162.1 V179.0 H451.6 V243.0 H40.0 Z" fill="none" stroke="#5C636E" stroke-width="1"/>
+<text x="48.0" y="174.0" fill="#5C636E" style="font-family: Consolas; font-size: 11px; font-weight: bold;">q_abstract_widget</text>
+<path d="M16.0,279.0 H94.4 V296.0 H475.6 V772.0 H16.0 Z" fill="none" stroke="#5C636E" stroke-width="1"/>
+<text x="24.0" y="291.0" fill="#5C636E" style="font-family: Consolas; font-size: 11px; font-weight: bold;">simulation</text>
+<path d="M28.0,308.0 H87.7 V325.0 H463.6 V760.0 H28.0 Z" fill="none" stroke="#5C636E" stroke-width="1"/>
+<text x="36.0" y="320.0" fill="#5C636E" style="font-family: Consolas; font-size: 11px; font-weight: bold;">widgets</text>
+<path d="M40.0,337.0 H162.1 V354.0 H451.6 V748.0 H40.0 Z" fill="none" stroke="#5C636E" stroke-width="1"/>
+<text x="48.0" y="349.0" fill="#5C636E" style="font-family: Consolas; font-size: 11px; font-weight: bold;">q_simulation_view</text>
+<polyline points="245.8,191.0 245.8,79.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<polygon points="245.8,68.0 252.4,79.0 239.2,79.0" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="245.8,378.0 245.8,242.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<polygon points="245.8,231.0 252.4,242.0 239.2,242.0" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<rect x="52.0" y="8.0" width="387.6" height="60.0" rx="4" fill="#FFFFFF" stroke="#7A7F87" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="214.8" y="34.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QWidget</text>
+<text x="194.3" y="55.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">PySide6.QtWidgets</text>
+<rect x="52.0" y="191.0" width="387.6" height="40.0" rx="4" fill="#f2f8f8" stroke="none" stroke-width="1"/>
+<path d="M52.0,231.0 V195.0 Q52.0,191.0 56.0,191.0 H435.6 Q439.6,191.0 439.6,195.0 V231.0 Z" fill="#c7e2de"/>
+<rect x="52.0" y="191.0" width="387.6" height="40.0" rx="4" fill="none" stroke="#00796B" stroke-width="1.6"/>
+<text x="183.8" y="217.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold; font-style: italic;">QAbstractWidget</text>
+<rect x="52.0" y="378.0" width="387.6" height="358.0" rx="4" fill="#f4f7fd" stroke="none" stroke-width="1"/>
+<path d="M52.0,418.0 V382.0 Q52.0,378.0 56.0,378.0 H435.6 Q439.6,378.0 439.6,382.0 V418.0 Z" fill="#cddcf8"/>
+<rect x="52.0" y="378.0" width="387.6" height="358.0" rx="4" fill="none" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="183.3" y="404.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold; font-style: italic;">QSimulationView</text>
+<line x1="52.0" y1="418.0" x2="439.6" y2="418.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="224.8" y="437.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">signaux</text>
+<text x="62.0" y="455.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ framePainted : Signal(float)</text>
+<line x1="52.0" y1="466.0" x2="439.6" y2="466.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="211.8" y="485.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">construction</text>
+<text x="62.0" y="503.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ __init__(stateType : type[S],</text>
+<text x="139.0" y="521.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">parent : QWidget | None = None)</text>
+<line x1="52.0" y1="532.0" x2="439.6" y2="532.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="214.8" y="551.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">instantanés</text>
+<text x="62.0" y="569.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ snapshot() : Snapshot[S] | None {query}</text>
+<text x="62.0" y="587.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ showSnapshot(snapshot : Snapshot[Any])</text>
+<line x1="52.0" y1="598.0" x2="439.6" y2="598.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="229.3" y="617.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">dessin</text>
+<text x="62.0" y="635.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ paintState(painter : QPainter, state : S)</text>
+<text x="62.0" y="653.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ renderImage(size : QSize | None = None) : QImage</text>
+<text x="62.0" y="671.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;"># _fitInView(painter : QPainter, rect : QRectF,</text>
+<text x="153.0" y="689.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">viewport : QRectF | None = None,</text>
+<text x="153.0" y="707.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">margin : float = 0.0,</text>
+<text x="153.0" y="725.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">yUp : bool = True) : float</text>
+<rect x="416.4" y="366.0" width="17.3" height="20.0" rx="0" fill="#FFFFFF" stroke="#1A5FE0" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="421.4" y="380.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">S</text>
+<rect x="8.0" y="811.0" width="14.0" height="14.0" rx="2" fill="#cddcf8" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="28.0" y="824.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">la classe de la fiche</text>
+<rect x="167.5" y="811.0" width="14.0" height="14.0" rx="2" fill="#c7e2de" stroke="#00796B" stroke-width="1.6"/>
+<text x="187.5" y="824.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">une classe d'edustem qui l'accompagne</text>
+<rect x="8.0" y="837.0" width="14.0" height="14.0" rx="2" fill="#FFFFFF" stroke="#7A7F87" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="28.0" y="850.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">une classe de Qt ou de Python</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="338" height="256" viewBox="0 0 338 256">
+<title>UML : simulab-panel-identity</title>
+<desc>[Diagramme UML : simulab-panel-identity]
+QSimulationPanel[Sim : Simulation[Any]] (abstraite)
+  -- abstraites --
+  + shortTitle() : str {query} (en italique : abstrait)
+  + longTitle() : str {query} (en italique : abstrait)
+  + summary() : str {query} (en italique : abstrait)
+  + description() : str {query} (en italique : abstrait)
+  ...
+  -- redéfinissables --
+  + icon() : QIcon | None {query}
+  ...</desc>
+<rect x="0" y="0" width="338" height="256" fill="#1F232A"/>
+<rect x="8.0" y="22.0" width="322.1" height="226.0" rx="4" fill="#2e3434" stroke="none" stroke-width="1"/>
+<path d="M8.0,62.0 V26.0 Q8.0,22.0 12.0,22.0 H326.1 Q330.1,22.0 330.1,26.0 V62.0 Z" fill="#495138"/>
+<rect x="8.0" y="22.0" width="322.1" height="226.0" rx="4" fill="none" stroke="#C5D64A" stroke-width="1.6"/>
+<text x="104.1" y="48.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold; font-style: italic;">QSimulationPanel</text>
+<line x1="8.0" y1="62.0" x2="330.1" y2="62.0" stroke="#C5D64A" stroke-width="1"/>
+<text x="142.6" y="81.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">abstraites</text>
+<text x="18.0" y="99.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ shortTitle() : str {query}</text>
+<text x="18.0" y="117.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ longTitle() : str {query}</text>
+<text x="18.0" y="135.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ summary() : str {query}</text>
+<text x="18.0" y="153.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ description() : str {query}</text>
+<text x="18.0" y="171.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 13px;">...</text>
+<line x1="8.0" y1="182.0" x2="330.1" y2="182.0" stroke="#C5D64A" stroke-width="1"/>
+<text x="129.6" y="201.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">redéfinissables</text>
+<text x="18.0" y="219.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ icon() : QIcon | None {query}</text>
+<text x="18.0" y="237.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 13px;">...</text>
+<rect x="161.2" y="10.0" width="162.9" height="20.0" rx="0" fill="#262B33" stroke="#C5D64A" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="166.2" y="24.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Sim : Simulation[Any]</text>
+</svg>

@@ -1,0 +1,703 @@
+"""Notion 3.5 : mesurer le retard et la charge de l'application du trafic, puis réduire le coût du calcul et du dessin.
+
+La page assemble l'application du trafic comme la fenêtre des balles et
+celle du trafic, lit les mesures de chaque instantané, puis les met à
+l'épreuve : un pas écrit en Python pur, le même pas vectorisé, une vitesse
+que le moteur ne suit plus, un dessin case par case, puis le dessin de la
+vue de l'exemple, par une `QImage`. Le code du sujet est le source réel de
+l'exemple `edustem.pyside6.simulation.examples.traffic`.
+
+Étapes couvertes : récapitulatif, l'application du trafic ; les mesures d'un
+instantané et de la livraison ; `Detail.Extended` ; le verrou global de
+Python, un pas en Python pur puis vectorisé ; le retard ; le dessin case par
+case ; le dessin par une `QImage` indexée. L'étape « À vous » fait choisir
+la route, le pas et la vitesse.
+
+Code propre à la notion, au niveau du module : `LoopTraffic`, le pas en
+Python pur, et `QSlowDiagramView`, une vue lente exprès.
+
+Plomberie, jamais montrée : `pauseEnginesWhileHidden` met le moteur en
+pause quand la page est cachée ; `_resetState` débranche le panneau, remet
+son contenu au défaut, arrête et détruit les moteurs, retire la vue lente et
+remplace la vue par une vue neuve, créée par la méthode montrée
+`createView()`.
+
+Chaque étape est une méthode de `QTopicMeasuresTab` : elle lit et modifie
+directement les attributs de la page, sans objet de contexte intermédiaire
+(voir le SKILL "interactive-walkthrough-app", §2).
+"""
+
+from __future__ import annotations
+
+from typing import Any, override
+
+import numpy as np
+from PySide6.QtCore import QRectF, Slot
+from PySide6.QtGui import QPainter
+from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
+
+from ...simulation.core.q_simulation_engine import QSimulationEngine, periodForRate
+from ...simulation.core.simulation_contract import Snapshot
+from ...simulation.examples.traffic.q_traffic_view import QTrafficView
+from ...simulation.examples.traffic.q_traffic_window import QTrafficWindow
+from ...simulation.examples.traffic.traffic import Traffic, TrafficState
+from ...simulation.widgets.q_simulation_control_panel import QSimulationControlPanel
+from ..common.doc_urls import edustem_doc_url, qt_doc_url
+from ..common.private_members import private_member
+from ..common.q_control_panel import QControlPanel
+from ..common.q_readout_label import QReadoutLabel
+from ..common.q_step_walkthrough import QStepWalkthrough, createSplitterLayout
+from .q_engine_guard import pauseEnginesWhileHidden, shutDownEngines
+from .uml_diagrams import uml_diagram
+
+
+class LoopTraffic(Traffic):
+    """Lente exprès : le pas traite les voitures une à une, par une boucle Python."""
+
+    @override
+    def next_speeds(self, speeds: np.ndarray, gaps: np.ndarray, dawdle: np.ndarray) -> np.ndarray:
+        """Rend les vitesses du pas suivant, par les règles 1 à 3, voiture par voiture.
+
+        Reçoit trois tableaux de forme (n,) : les vitesses et les cases libres,
+        entiers, puis un booléen par voiture. Rend un tableau neuf de forme
+        (n,), entiers. Le résultat est celui de `Traffic.next_speeds`.
+        """
+        result = np.empty_like(speeds)
+        for car in range(len(speeds)):
+            # 1. accélérer, jusqu'à la vitesse maximale
+            speed = min(int(speeds[car]) + 1, self.max_speed)
+            # 2. freiner : jamais plus de cases que les cases libres devant
+            speed = min(speed, int(gaps[car]))
+            # 3. ralentir au hasard, si la voiture roule
+            if dawdle[car] and speed > 0:
+                speed -= 1
+            result[car] = speed
+        return result
+
+
+class QSlowDiagramView(QTrafficView):
+    """Lente exprès : la vue de l'exemple, son diagramme espace-temps case par case."""
+
+    @override
+    def paintState(self, painter: QPainter, state: TrafficState) -> None:
+        """Dessine l'historique, un fillRect() par voiture et par rang."""
+        colors = self.SpeedColors
+        last = len(colors) - 1
+        cellWidth = self.width() / state.road_length
+        rowHeight = self.height() / len(state.history)
+        # la lenteur : deux boucles Python, un appel de dessin par voiture et par rang
+        for row, speeds in enumerate(state.ordered_history().tolist()):
+            for cell, speed in enumerate(speeds):
+                if speed >= 0:
+                    cellRect = QRectF(
+                        cell * cellWidth, row * rowHeight, cellWidth, rowHeight
+                    )
+                    painter.fillRect(
+                        cellRect, colors[min(speed * last // state.max_speed, last)]
+                    )
+
+
+class QTopicMeasuresTab(QWidget):
+    """Onglet de la notion 3.5 : le retard et la charge, mesurés puis réduits.
+
+    Attributs de classe:
+        TabTitle: Titre compact affiché dans l'arbre de navigation.
+        TabToolTip: Texte descriptif affiché au survol.
+        RecommendedPanelWidth: Largeur initiale, en pixels, du panneau
+            d'étapes (voir `createSplitterLayout`).
+        Objective, KeyConcepts, KeyApis: Contenu de l'étape "Vue d'ensemble",
+            construite automatiquement par `QStepWalkthrough`.
+
+    Attributs d'instance:
+        engine: Le moteur du trafic, créé par le récapitulatif et remplacé
+            par `useSimulation`, ou None avant lui.
+        view: La vue de l'exemple, créée par `createView` ; remplacée par
+            une vue neuve à chaque rejeu.
+        slowView: La vue lente, créée par l'étape « Le dessin lent » ; None
+            avant elle, et de nouveau après l'étape du remède, qui la détruit.
+        panel: Le panneau de commande, créé une seule fois par
+            `createPanel`, sans moteur.
+        applicationRow: Le layout qui range la vue et le panneau côte à côte.
+        readout: La lecture sous la vue (outil présenté en 1.1).
+        controls: Le panneau des contrôles de l'étape « À vous » (plomberie).
+        roadCombo, stepCombo, speedCombo: Les trois listes de l'étape
+            « À vous ».
+        walkthrough: Le panneau d'étapes.
+    """
+
+    TabTitle = "Mesurer : retard et charge"
+    TabToolTip = "Les mesures de l'instantané et du panneau, le verrou global de Python, le dessin par QImage"
+    RecommendedPanelWidth = 720
+    Objective = (
+        "Reconnaître un moteur qui ne suit pas et une interface trop chargée par les mesures, "
+        "comprendre le rôle du verrou global de Python, puis réduire le coût du calcul et du dessin."
+    )
+    KeyConcepts = [
+        "Chaque instantané porte les mesures du fil du moteur ; le moteur mesure lui-même la livraison, "
+        "dans le fil de l'interface.",
+        "La charge d'un fil est la part de son temps passée à travailler.",
+        "Un seul fil exécute du Python à la fois : un pas en Python pur qui sature son fil peut figer "
+        "l'interface, même s'il a son propre fil.",
+        "numpy traite tout un tableau d'un coup : le pas passe bien moins de temps en Python, et numpy "
+        "relâche le verrou pendant certains calculs.",
+        "Le retard : le moteur abandonne les pas entiers qu'un tic n'a pas le temps de calculer.",
+        "Les mesures dépendent de la machine : on mesure sur celle où l'application tournera.",
+        "Un dessin élément par élément coûte cher : la mesure le montre, contre le dessin par image "
+        "de la notion 3.1.",
+    ]
+    KeyApis = [
+        "Snapshot.steps_per_second", "Snapshot.lagging", "Snapshot.compute_load", "Snapshot.copy_load",
+        "QSimulationEngine.deliveryRate", "QSimulationEngine.deliveryLoad",
+        "QSimulationControlPanel.Detail", "QSimulationControlPanel.setDetail",
+        "QSimulationControlPanel.setHighLoadThreshold", "Traffic.next_speeds", "QTrafficView",
+    ]
+
+    def __init__(self, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.engine: QSimulationEngine[Traffic] | None = None
+        self.slowView: QSlowDiagramView | None = None
+
+        self.createView()
+        self.createPanel()
+        self.readout = QReadoutLabel()
+        # The controls of the « À vous » step: created once, hidden, connected by connectControls().
+        self.controls = QControlPanel()
+        self.roadCombo = self.controls.addComboBox("Route", [
+            ("400 cases, 80 voitures", (400, 80)), ("2 000 cases, 1 000 voitures", (2000, 1000)),
+            ("4 000 cases, 2 000 voitures", (4000, 2000)),
+        ])
+        self.stepCombo = self.controls.addComboBox("Pas", [
+            ("numpy : Traffic", "numpy"), ("Python pur : LoopTraffic", "python"),
+        ])
+        self.speedCombo = self.controls.addComboBox("Vitesse", [
+            ("×1", 1.0), ("×10", 10.0), ("×60", 60.0), ("×250", 250.0), ("×1000", 1000.0), ("×5000", 5000.0),
+            ("×20000", 20000.0),
+        ], currentIndex=2)
+
+        # Side by side, as in the window of the example: the view takes the free space.
+        self.applicationRow = QHBoxLayout()
+        self.applicationRow.addWidget(self.view, 1)
+        self.applicationRow.addWidget(self.panel)
+        contentColumn = QWidget()
+        contentLayout = QVBoxLayout(contentColumn)
+        contentLayout.addLayout(self.applicationRow, 1)
+        contentLayout.addWidget(self.readout)
+        contentLayout.addWidget(self.controls)
+
+        # Built after the layout: its first replay already replaces the view in it.
+        self.walkthrough = QStepWalkthrough(
+            self._buildSteps(), self._resetState,
+            objective=self.Objective, keyConcepts=self.KeyConcepts, keyApis=self.KeyApis, classHeaders=True,
+        )
+        createSplitterLayout(self, contentColumn, self.walkthrough, self.RecommendedPanelWidth)
+        pauseEnginesWhileHidden(self)
+
+    def _resetState(self) -> None:
+        """Débranche le panneau, arrête les moteurs, retire la vue lente, remplace la vue, vide la lecture."""
+        self.controls.resetControls()
+        self.panel.setEngine(None)
+        self.panel.setView(None)
+        self.panel.setDetail(QSimulationControlPanel.Detail.Partial)
+        shutDownEngines(self)
+        self.engine = None
+        if self.slowView is not None:
+            self.applicationRow.removeWidget(self.slowView)
+            self.slowView.setParent(None)
+            self.slowView.deleteLater()
+            self.slowView = None
+        oldView = self.view
+        self.createView()
+        self.applicationRow.replaceWidget(oldView, self.view)
+        oldView.setParent(None)
+        oldView.deleteLater()
+        self.readout.clear()
+
+    # -- Étapes ------------------------------------------------------------------------------------
+
+    def createView(self) -> None:
+        """Crée la vue du trafic, vide (notion 3.1)."""
+        self.view = QTrafficView()
+
+    def createPanel(self) -> None:
+        """Crée le panneau de commande, sans moteur : il reste inactif (notion 1.3)."""
+        self.panel = QSimulationControlPanel()
+
+    def setUpTraffic(self) -> None:
+        """Crée le moteur du trafic, puis branche la vue et le panneau.
+
+        Fait ensuite compter les images, puis règle le tic.
+        """
+        self.engine = QSimulationEngine(Traffic(), self)
+        self.engine.snapshotReady.connect(self.view.showSnapshot)
+        self.panel.setEngine(self.engine)
+        self.panel.setView(self.view)
+        self.engine.setTickPeriod(periodForRate(60.0))
+
+    def connectMeasures(self) -> None:
+        """Branche la lecture des mesures sur la livraison."""
+        self.engine.snapshotReady.connect(self.showMeasures)
+
+    @Slot(Snapshot)
+    def showMeasures(self, snapshot: Snapshot[Any]) -> None:
+        """Écrit les mesures du fil du moteur, puis celles de la livraison.
+
+        Les mesures du fil du moteur sont portées par l'instantané.
+        """
+        self.readout.setText(
+            f"Fil du moteur : steps_per_second -> {snapshot.steps_per_second:.0f}, "
+            f"lagging -> {snapshot.lagging}, "
+            f"compute_load -> {snapshot.compute_load:.2f}, "
+            f"copy_load -> {snapshot.copy_load:.2f}\n"
+            "Fil de l'interface : "
+            f"self.engine.deliveryRate() -> {self.engine.deliveryRate():.0f}, "
+            f"self.engine.deliveryLoad() -> {self.engine.deliveryLoad():.2f}")
+
+    def showEverything(self) -> None:
+        """Montre tous les blocs du panneau."""
+        self.panel.setDetail(QSimulationControlPanel.Detail.Extended)
+
+    def useSimulation(self, simulation: Traffic) -> None:
+        """Arrête et détruit le moteur, puis en crée un neuf sur *simulation*.
+
+        Le moteur neuf est branché et réglé comme avant.
+        """
+        self.engine.shutdown()
+        self.engine.deleteLater()
+        self.engine = QSimulationEngine(simulation, self)
+        self.engine.snapshotReady.connect(self.view.showSnapshot)
+        self.engine.snapshotReady.connect(self.showMeasures)
+        self.panel.setEngine(self.engine)
+        self.engine.setTickPeriod(periodForRate(60.0))
+
+    def runLoopTraffic(self) -> None:
+        """Fait tourner le pas en Python pur : grande route, mille voitures, à ×500."""
+        self.useSimulation(LoopTraffic(count=1000, road_length=2000))
+        self.engine.setSpeed(500.0)
+        self.engine.start()
+
+    def runVectorTraffic(self) -> None:
+        """Fait tourner le pas vectorisé de l'exemple : même route, même vitesse."""
+        self.useSimulation(Traffic(count=1000, road_length=2000))
+        self.engine.setSpeed(500.0)
+        self.engine.start()
+
+    def overloadEngine(self) -> None:
+        """Demande au pas vectorisé une vitesse qu'il ne suit plus."""
+        self.engine.setSpeed(5000.0)
+
+    def drawCellByCell(self) -> None:
+        """Remplace la vue de l'exemple par la vue lente : route par défaut, à ×60."""
+        self.useSimulation(Traffic())
+        self.slowView = QSlowDiagramView()
+        self.engine.snapshotReady.connect(self.slowView.showSnapshot)
+        self.panel.setView(self.slowView)
+        self.view.hide()
+        self.applicationRow.insertWidget(0, self.slowView, 1)
+        self.engine.setSpeed(60.0)
+        self.engine.start()
+
+    def drawWithImage(self) -> None:
+        """Remet la vue de l'exemple, confiée au panneau, puis détruit la vue lente.
+
+        Même moteur, même vitesse.
+        """
+        self.view.show()
+        self.panel.setView(self.view)
+        self.slowView.deleteLater()
+        self.slowView = None
+
+    def connectControls(self) -> None:
+        """Relie les trois listes au slot qui refait le moteur."""
+        self.roadCombo.currentIndexChanged.connect(self.applyLoad)
+        self.stepCombo.currentIndexChanged.connect(self.applyLoad)
+        self.speedCombo.currentIndexChanged.connect(self.applyLoad)
+
+    @Slot()
+    def applyLoad(self) -> None:
+        """Refait le moteur sur la route, le pas et la vitesse choisis.
+
+        Le démarre ensuite.
+        """
+        roadLength, count = self.roadCombo.currentData()
+        if self.stepCombo.currentData() == "python":
+            simulation = LoopTraffic(count=count, road_length=roadLength)
+        else:
+            simulation = Traffic(count=count, road_length=roadLength)
+        self.useSimulation(simulation)
+        self.engine.setSpeed(self.speedCombo.currentData())
+        self.engine.start()
+
+    def _exploreLoads(self) -> None:
+        """Connecte les listes, puis les révèle."""
+        self.connectControls()
+        self.controls.reveal()
+
+    def _buildSteps(self) -> list[QStepWalkthrough.Step]:
+        """Construit la séquence d'étapes de la notion, dans l'ordre."""
+        Panel = QSimulationControlPanel
+        return [
+            QStepWalkthrough.Step(
+                title="Récapitulatif : l'application du trafic",
+                explanation=(
+                    "Rien de nouveau : l'application du trafic, assemblée sur la page comme la "
+                    "fenêtre des balles (notion 2.3) et celle du trafic (notion 3.1)."
+                    "<ul>"
+                    "<li>La vue de l'exemple, créée avec la page par <code>createView()</code>, et le "
+                    "panneau de commande, par <code>createPanel()</code>, sans moteur ;</li>"
+                    "<li>le moteur, sur la route par défaut de <code>Traffic()</code> : 400 cases, "
+                    "80 voitures ;</li>"
+                    "<li>la vue branchée sur la livraison dans la méthode qui construit le moteur "
+                    "(règle du branchement, notion 1.2), le panneau branché sur le moteur, et le "
+                    "compte des images par <code>setView()</code> (notion 2.3) ;</li>"
+                    "<li>le tic à 60 Hz, un pas par seconde à ×1 ; la livraison garde son défaut, "
+                    "16 ms (notion 1.2).</li>"
+                    "</ul>"
+                    "Le moteur est arrêté."
+                ),
+                run=self.setUpTraffic,
+                codeSource=(self.createView, self.createPanel, self.setUpTraffic),
+                references=[("QTrafficWindow", edustem_doc_url(QTrafficWindow))],
+            ),
+            QStepWalkthrough.Step(
+                title="Les mesures d'un instantané",
+                explanation=(
+                    "Chaque instantané porte quatre mesures du fil du moteur :"
+                    "<ul>"
+                    "<li><code>steps_per_second</code> : les pas calculés par seconde ;</li>"
+                    "<li><code>lagging</code> : vrai si le dernier tic n'a pas pu calculer tous les "
+                    "pas dus, le <b>retard</b> ;</li>"
+                    "<li><code>compute_load</code> : la part du temps du fil du moteur passée à "
+                    "calculer, de 0 à 1 ;</li>"
+                    "<li><code>copy_load</code> : la part passée à copier l'état, dans "
+                    "<code>frozen_state()</code>.</li>"
+                    "</ul>"
+                    "Le champ <code>lagging</code> porte sur le dernier tic. Les trois autres portent "
+                    "sur la dernière fenêtre de mesure, une demi-seconde. Avant la première mesure, "
+                    "les quatre valent 0, ou <code>False</code> pour <code>lagging</code>."
+                    + QStepWalkthrough.DiagramMarker +
+                    "La <b>charge</b> d'un fil est la somme de ses parts : le temps passé à "
+                    "travailler, rapporté au temps écoulé. Le fil de l'interface a ses propres "
+                    "mesures, que l'instantané ne peut pas porter. Le moteur les prend lui-même, "
+                    "dans le fil de l'interface. La méthode <code>deliveryRate()</code> rend les "
+                    "instantanés livrés par seconde, et <code>deliveryLoad()</code> la part du temps "
+                    "passée dans les slots de <code>snapshotReady</code>, de 0 à 1. Le slot "
+                    "<code>showMeasures()</code> écrit les deux groupes dans la lecture, à chaque "
+                    "livraison."
+                    "<br><br>Chaque charge est une part de la barre <b>Load</b> du panneau "
+                    "(notion 1.3) :"
+                    "<ul>"
+                    "<li><code>compute_load</code> donne la part <b>Compute</b> ;</li>"
+                    "<li><code>copy_load</code>, la part <b>Copy</b> ;</li>"
+                    "<li><code>deliveryLoad()</code>, la part <b>Slots</b> ;</li>"
+                    "<li>la part <b>Drawing</b> ne vient pas du moteur : le panneau la tire de la "
+                    "durée des images que la vue lui annonce, depuis <code>setView()</code> "
+                    "(notion 2.3).</li>"
+                    "</ul>"
+                    "Le champ <code>lagging</code> reste faux dans deux cas : au tic le plus rapide, "
+                    "qui fait un pas par tic sans rien devoir, et en flux synchrone, qui fait aussi "
+                    "un pas par tic. Le retard se lit alors sur la vitesse effective du panneau "
+                    "(<b>Effective speed</b>)."
+                    "<br><br><i>Essai</i> : <b>Start</b>, puis ×10 dans le panneau (<b>Speed</b>). "
+                    "Le champ <code>steps_per_second</code> avoisine 10, comme "
+                    "<code>deliveryRate()</code> : "
+                    "en flux tiré, un instantané ne part que s'il y a un pas neuf, et au plus un par "
+                    "période de livraison. Les charges restent près de 0."
+                ),
+                run=self.connectMeasures,
+                codeSource=(self.connectMeasures, self.showMeasures),
+                diagram=uml_diagram("snapshot-measures"),
+                references=[
+                    ("Snapshot.compute_load", edustem_doc_url(Snapshot, "compute_load")),
+                    ("QSimulationEngine.deliveryLoad", edustem_doc_url(QSimulationEngine, "deliveryLoad")),
+                ],
+            ),
+            QStepWalkthrough.Step(
+                title="La barre Load et Detail.Extended",
+                explanation=(
+                    "La barre <b>Load</b> est déjà là au niveau par défaut, "
+                    "<code>Detail.Partial</code> (notion 1.3). Ses parts <b>Compute</b> et "
+                    "<b>Copy</b> sont la charge du fil du moteur ; <b>Slots</b> et <b>Drawing</b>, "
+                    "celle du fil de l'interface. Le pourcentage, à droite, est le total "
+                    "des deux fils ; l'infobulle de la barre donne le total de chacun."
+                    + QStepWalkthrough.DiagramMarker +
+                    "La pastille ronde, à côté de la barre, dit le niveau de la charge. Elle compare "
+                    "le total des deux fils à deux seuils :"
+                    "<ul>"
+                    "<li>verte, normal ;</li>"
+                    "<li>orange, élevé, dès 70 %, le seuil que marque un repère sur la barre ;</li>"
+                    "<li>rouge, saturé, dès 95 %, ou dès que le moteur prend du retard (étape "
+                    "« Un moteur qui ne suit pas »).</li>"
+                    "</ul>"
+                    "La méthode <code>setHighLoadThreshold()</code> change le seuil élevé. Elle "
+                    "reçoit une fraction, de 0 à 1 : <code>0.7</code> par défaut. Au tic le plus "
+                    "rapide, la pastille ne compare que la part de l'interface, <b>Slots</b> et "
+                    "<b>Drawing</b>, aux mêmes seuils. Le moteur y prend par choix tout le temps "
+                    "que l'interface lui laisse : un total élevé n'y signale aucun problème. "
+                    "Au-dessus du niveau normal, le contour de la barre prend la couleur de la "
+                    "pastille."
+                    "<br><br>La méthode <code>setDetail(Detail.Extended)</code> montre tous les "
+                    "blocs. S'y ajoutent :"
+                    "<ul>"
+                    "<li>les cadences (<b>Steps/s</b>, <b>Snapshots/s</b>, <b>Frames/s</b>) : les "
+                    "pas par seconde, avec ceux qu'on attend de la vitesse demandée "
+                    "(<b>expected</b>), les instantanés livrés et les images dessinées ;</li>"
+                    "<li>la configuration du moteur : le flux, le fil, le pas de temps, "
+                    "l'écran ;</li>"
+                    "<li>la trace d'une erreur, sous le bandeau (notion 3.6) ;</li>"
+                    "<li>les listes <b>Tick</b> et <b>Delivery</b>, sous la vitesse : les périodes du "
+                    "tic et de la livraison, modifiables (notion 3.4).</li>"
+                    "</ul>"
+                    "Sous la barre, les cadences et la configuration se lisent par pages de trois. "
+                    "Des pastilles mènent d'une page à l'autre. Quand la place le permet, les pages "
+                    "se suivent plutôt toutes : l'une sous l'autre si le panneau est en colonne et "
+                    "assez haut, en colonnes s'il est en bande et assez large. "
+                    "Revenir au défaut : <code>setDetail(QSimulationControlPanel.Detail.Partial)"
+                    "</code>."
+                ),
+                run=self.showEverything,
+                diagram=uml_diagram("panel-detail"),
+                references=[
+                    ("QSimulationControlPanel.setDetail", edustem_doc_url(Panel, "setDetail")),
+                    ("QSimulationControlPanel.setHighLoadThreshold",
+                     edustem_doc_url(Panel, "setHighLoadThreshold")),
+                ],
+            ),
+            QStepWalkthrough.Step(
+                title="Un pas en Python pur : le verrou global",
+                explanation=(
+                    "La classe <code>LoopTraffic</code> est lente exprès. Elle hérite de "
+                    "<code>Traffic</code> et redéfinit <code>next_speeds()</code>, le point "
+                    "d'extension de l'exemple (notion 3.1). Ses règles sont les mêmes, et son "
+                    "résultat aussi. Mais elle traite les voitures une à une, par une boucle Python, "
+                    "là où l'exemple traite tout le tableau d'un coup. Elle lit la vitesse maximale "
+                    "par la propriété <code>max_speed</code>, puisque l'attribut privé de "
+                    "<code>Traffic</code> lui est fermé."
+                    "<br><br>La méthode <code>useSimulation(simulation)</code> remplace le moteur, "
+                    "comme celle de la notion 3.4 : elle arrête l'ancien par <code>shutdown()</code>, "
+                    "le détruit par <code>deleteLater()</code>, puis en crée un neuf. Celle-ci "
+                    "refait les branchements et les rythmes du récapitulatif, et rebranche la "
+                    "lecture des mesures, <code>showMeasures()</code>. Le compte des images reste "
+                    "branché : il relie la vue au panneau, sans passer par le moteur."
+                    "<br><br>La méthode <code>runLoopTraffic()</code> fait tourner "
+                    "<code>LoopTraffic</code> sur une route de 2 000 cases et 1 000 voitures, à "
+                    "×500. La boucle coûte en proportion du nombre de voitures. Sur cette route, hors "
+                    "du moteur, un pas de <code>LoopTraffic</code> coûte de l'ordre de 1 ms, et celui "
+                    "de <code>Traffic</code> de l'ordre de 0,1 ms : environ dix fois moins. Ce sont "
+                    "les mesures de la machine de mise au point : les vôtres différeront, l'écart "
+                    "restera. À ×500, la boucle demande donc au moins une demi-seconde de calcul par "
+                    "seconde, et davantage dans le moteur, où la vue lui dispute le verrou : la "
+                    "charge compte aussi le temps passé à attendre ce verrou (étape « Le même pas, "
+                    "vectorisé »). La part <b>Compute</b> de la barre <b>Load</b> approche 100 %, et "
+                    "le bandeau passe à <b>Lagging</b>, au moins par moments : le retard, que l'étape "
+                    "« Un moteur qui ne suit pas » explique. Ce bandeau est un affichage du panneau, "
+                    "tiré du champ <code>Snapshot.lagging</code>. Ce n'est pas un état de marche du moteur : "
+                    "l'énumération <code>RunState</code> n'a que les états de marche Arrêté, En marche et Erreur "
+                    "(notion 1.2). Si le bandeau reste à "
+                    "<b>Running</b> sur votre machine, montez la vitesse dans le panneau, jusqu'à "
+                    "×1000."
+                    "<br><br>Le calcul a son propre fil, et pourtant l'interface peut se figer par "
+                    "moments quand la charge du fil du moteur approche 100 % : la vue saccade, et "
+                    "<b>Frames/s</b> chute. La cause est le <b>verrou global de Python</b> : un seul "
+                    "fil exécute du code Python à la fois. Python fait alterner les fils, toutes les "
+                    "5 ms environ. Pendant que la boucle tourne, le fil de l'interface perd donc une "
+                    "part de son temps, et dessine moins souvent."
+                ),
+                run=self.runLoopTraffic,
+                codeSource=(LoopTraffic, self.useSimulation, self.runLoopTraffic),
+                references=[
+                    ("Traffic.next_speeds", edustem_doc_url(Traffic, "next_speeds")),
+                    ("QSimulationEngine.shutdown", edustem_doc_url(QSimulationEngine, "shutdown")),
+                ],
+            ),
+            QStepWalkthrough.Step(
+                title="Le même pas, vectorisé",
+                explanation=(
+                    "La même route, la même vitesse, mais le pas de l'exemple : la méthode "
+                    "<code>Traffic.next_speeds()</code> traite tout le tableau d'un coup, par "
+                    "<code>np.minimum()</code> et un masque (notion 3.1). numpy fait sa boucle en "
+                    "C, hors de l'interpréteur Python."
+                    "<br><br>Le gain a deux causes, dans cet ordre :"
+                    "<ul>"
+                    "<li>le pas est environ dix fois plus court : le fil du moteur passe dix fois "
+                    "moins de temps en Python, et le fil de l'interface en récupère d'autant ;</li>"
+                    "<li>numpy relâche le verrou pendant certains calculs sur de grands tableaux : "
+                    "l'autre fil peut alors exécuter du Python en même temps, sur un autre "
+                    "cœur, le temps de ce calcul.</li>"
+                    "</ul>"
+                    "Le second gain reste modeste ici. Sur 1 000 voitures, les calculs que numpy "
+                    "fait sans le verrou sont courts, et le fil qui l'a relâché doit ensuite le "
+                    "reprendre : il attend son tour."
+                    "<br><br>Cette attente compte dans la charge. Une charge se mesure en "
+                    "<b>temps mur</b> : le temps écoulé à l'horloge, du début à la fin du travail, "
+                    "attente du verrou comprise. Ce n'est donc pas seulement le temps où le "
+                    "processeur travaille pour ce fil. Le maximum de la barre, 100 %, vaut un cœur "
+                    "du processeur : tant que les deux fils exécutent du Python, le verrou n'en "
+                    "laisse qu'un travailler à la fois, et ils se partagent ce cœur. Deux sortes de "
+                    "travail en sortent, le temps qu'elles durent : les calculs que numpy fait sans "
+                    "le verrou, et le travail que Qt fait en C++, hors du code Python. Le total "
+                    "affiché peut dépasser 100 %. L'excès mêle alors l'attente du verrou, signe que "
+                    "les deux fils se disputent le cœur, et ce travail fait hors du verrou : la "
+                    "barre ne les distingue pas. Elle met ses parts à l'échelle, en gardant leurs "
+                    "proportions, et marque le maximum d'un trait. Ce trait du maximum est distinct "
+                    "du repère du seuil élevé, à 70 %."
+                    "<br><br>Mesuré sur la machine de mise au point, sur cette route et à cette "
+                    "vitesse, en deux essais de 4 s, la charge affichée comparée au temps de "
+                    "processeur des deux fils :"
+                    "<ul>"
+                    "<li>avec le pas vectorisé, un total affiché de 74 à 104 %, pour 76 à 89 % d'un "
+                    "cœur de temps de processeur : sous un cœur, puisque les calculs relâchés sont "
+                    "courts ;</li>"
+                    "<li>avec le pas en Python pur de l'étape précédente, 129 à 132 % affichés, pour "
+                    "104 à 114 % de temps de processeur. Le fil du moteur exécute alors du Python "
+                    "presque sans arrêt. Le temps de processeur dépasse pourtant un cœur, par le "
+                    "travail fait hors du verrou. Le reste de l'excès affiché, une vingtaine de "
+                    "points, est de l'attente du verrou.</li>"
+                    "</ul>"
+                    "<br><br>Dans le panneau, la part <b>Compute</b> retombe, la pastille revient "
+                    "au vert ou à l'orange, le bandeau revient à <b>Running</b>, la vue redevient "
+                    "fluide, et <b>Frames/s</b> remonte vers la fréquence de l'écran. La charge du "
+                    "calcul ne tombe pas à zéro : la vue qui dessine garde elle aussi le verrou une "
+                    "partie du temps, et la charge mesurée compte cette attente. Les valeurs "
+                    "exactes dépendent de la machine : on mesure sur celle où l'application "
+                    "tournera."
+                    "<br><br>Python 3.13 et 3.14 existent aussi en version sans verrou global "
+                    "(« free-threaded », 3.13t et 3.14t), où deux fils exécutent du Python en même "
+                    "temps. C'est une version à part, que chaque bibliothèque doit prendre en "
+                    "charge ; ce guide emploie la version ordinaire."
+                ),
+                run=self.runVectorTraffic,
+                references=[("Traffic.next_speeds", edustem_doc_url(Traffic, "next_speeds"))],
+            ),
+            QStepWalkthrough.Step(
+                title="Un moteur qui ne suit pas : le retard",
+                explanation=(
+                    "À ×5000, chaque tic de 17 ms doit 85 pas. Hors du moteur, le pas vectorisé "
+                    "en ferait autant ; dans le moteur, la vue lui dispute le verrou, et il plafonne "
+                    "entre un millier et deux milliers et demi de pas par seconde sur la machine de "
+                    "mise au point : quinze à quarante pas par tic. Le calcul d'un tic ne dépasse "
+                    "pas la période du tic : il fait au moins un pas, puis s'arrête à l'échéance. "
+                    "Les pas "
+                    "qui n'y tiennent pas sont <b>abandonnés</b> : ils ne seront jamais calculés, et "
+                    "le temps simulé prend du retard sur le temps demandé."
+                    "<br><br>Sans retard, le moteur garde pour le tic suivant la fraction de pas "
+                    "qui reste : rien ne se perd (notion 1.2). En retard, il ne garde que cette "
+                    "fraction, et abandonne les pas entiers qu'il n'a pas eu le temps de faire. Sur "
+                    "une machine plus rapide, si le bandeau ne passe pas à <b>Lagging</b>, la "
+                    "liste « Vitesse » de l'étape « À vous » va plus loin."
+                    "<br><br>Trois signes du retard :"
+                    "<ul>"
+                    "<li>le bandeau du panneau passe à <b>Lagging</b> ;</li>"
+                    "<li><code>lagging -> True</code> dans la lecture ;</li>"
+                    "<li>la vitesse effective (<b>Effective speed</b>) reste bien sous ×5000, et "
+                    "<b>Steps/s</b> sous les pas attendus.</li>"
+                    "</ul>"
+                    "Les remèdes : baisser la vitesse ; alléger le pas ; ou allonger <code>dt</code>, "
+                    "si le modèle le permet, pour faire moins de pas par seconde simulée. Un seul pas "
+                    "plus long que la période du tic fait toujours prendre du retard."
+                ),
+                run=self.overloadEngine,
+                references=[("Snapshot.lagging", edustem_doc_url(Snapshot, "lagging"))],
+            ),
+            QStepWalkthrough.Step(
+                title="Le dessin lent : une case à la fois",
+                explanation=(
+                    "La classe <code>QSlowDiagramView</code> est lente exprès. Elle dérive de la vue "
+                    "de l'exemple, <code>QTrafficView</code>, et ne redéfinit que "
+                    "<code>paintState()</code>, comme <code>LoopTraffic</code> ne redéfinit que "
+                    "<code>next_speeds()</code>. Elle hérite donc tout le reste : de la base "
+                    "<code>QSimulationView</code>, l'instantané gardé, la mesure de chaque image et "
+                    "<code>framePainted</code> (notion 2.2) ; de <code>QTrafficView</code>, le fond, "
+                    "la politique de taille et les couleurs <code>SpeedColors</code> (notion 3.1). "
+                    "Seul le dessin change."
+                    + QStepWalkthrough.DiagramMarker +
+                    "Sa méthode <code>paintState()</code> peint l'historique case par case, sur "
+                    "toute la vue, sans l'anneau. Une case a pour largeur celle de la vue divisée "
+                    "par le nombre de cases de la route, et pour hauteur celle de la vue divisée "
+                    "par les rangs de l'historique. Deux boucles Python parcourent les rangs, puis "
+                    "les cases de chaque rang, après <code>tolist()</code> ; le test "
+                    "<code>speed &gt;= 0</code> saute les cases vides, -1, et chaque voiture reçoit "
+                    "son propre <code>fillRect()</code>, de la couleur de sa vitesse rapportée à la "
+                    "vitesse maximale."
+                    "<br><br>Le calcul <code>min(speed * last // state.max_speed, last)</code> "
+                    "est la règle des couleurs de la vue de l'exemple (notion 3.1, étape « Le "
+                    "diagramme : une QImage sur l'historique »), appliquée à une seule vitesse, en Python."
+                    "<br><br>La méthode <code>drawCellByCell()</code> refait le moteur, puis branche "
+                    "la vue lente sur la livraison et la confie au panneau par "
+                    "<code>setView()</code>, qui cesse de compter les images de la vue de "
+                    "l'exemple (notion 2.3). Le branchement arrive à temps : aucun retour à la "
+                    "boucle d'événements depuis la construction du moteur, dans "
+                    "<code>useSimulation()</code>."
+                    "<br><br>Sur la route par défaut, l'historique plein compte 120 000 cases, et "
+                    "environ 24 000 voitures à dessiner, une fois les 300 rangs remplis : 5 s à ×60. La part <b>Drawing</b> de la barre "
+                    "<b>Load</b> monte près du maximum, la pastille passe à l'orange ou au rouge, et "
+                    "<b>Frames/s</b> tombe bien sous la fréquence de l'écran. Le dessin tient le "
+                    "verrou global : le calcul en souffre aussi."
+                    "<br><br><i>Pour l'exemple</i> : la route par défaut, à ×60. La vue lente est "
+                    "insérée dans <code>self.applicationRow</code>, le <code>QHBoxLayout</code> de "
+                    "la page qui range la vue et le panneau côte à côte. L'appel "
+                    "<code>insertWidget(0, widget, 1)</code> la place en premier, à gauche du "
+                    "panneau, étirée ; la vue de l'exemple, cachée, ne dessine plus."
+                ),
+                run=self.drawCellByCell,
+                codeSource=(QSlowDiagramView, self.drawCellByCell),
+                diagram=uml_diagram("view-slow"),
+                references=[("QPainter.fillRect", qt_doc_url("QtGui", "QPainter", "fillRect"))],
+            ),
+            QStepWalkthrough.Step(
+                title="Le remède : une QImage construite depuis numpy",
+                explanation=(
+                    "La méthode <code>drawWithImage()</code> remet la vue de l'exemple, sur le même "
+                    "moteur : cachée depuis l'étape précédente, elle est restée branchée sur "
+                    "<code>snapshotReady</code> par <code>useSimulation()</code>. Elle la montre, et la confie au panneau par <code>setView(self.view)</code> : le "
+                    "panneau compte de nouveau ses images. Elle détruit ensuite la vue lente par "
+                    "<code>deleteLater()</code>, comme un moteur remplacé, et remet "
+                    "<code>self.slowView</code> à <code>None</code>. Le layout retire de lui-même un "
+                    "widget détruit, et Qt défait ses connexions : la vue lente ne reçoit plus "
+                    "<code>snapshotReady</code>. Seul le dessin change."
+                    "<br><br>La vue de l'exemple dessine ainsi depuis la notion 3.1 (étape « Le "
+                    "diagramme : une QImage sur l'historique ») : le code de "
+                    "<code>__paintDiagram()</code> est rappelé ici. Tout l'historique tient dans "
+                    "une seule image, un octet par case. L'image ne recopie pas le tableau, aucune "
+                    "couleur ne se calcule case par case, et un seul <code>drawImage()</code> "
+                    "dessine le tout. Qt traduit les octets en couleurs pendant le dessin, en C++. "
+                    "La vue lente ne dessinait que le diagramme, avec un <code>fillRect()</code> par "
+                    "voiture et par rang ; celle de l'exemple dessine aussi l'anneau, et coûte "
+                    "pourtant bien moins.<br><br>"
+                    "Dans le panneau, la part <b>Drawing</b> de la barre <b>Load</b> retombe "
+                    "nettement, et <b>Frames/s</b> revient près de la fréquence de l'écran. Le coût "
+                    "ne dépend presque pas du nombre de voitures, mais de la taille du widget."
+                ),
+                run=self.drawWithImage,
+                codeSource=(private_member(QTrafficView, "paintDiagram"), self.drawWithImage),
+                references=[
+                    ("QImage.setColorTable", qt_doc_url("QtGui", "QImage", "setColorTable")),
+                    ("QPainter.drawImage", qt_doc_url("QtGui", "QPainter", "drawImage")),
+                ],
+            ),
+            QStepWalkthrough.Step(
+                title="À vous : charge et vitesse",
+                explanation=(
+                    "Trois listes déroulantes (<code>QComboBox</code>) choisissent la charge. "
+                    "Chaque choix porte une valeur, que <code>currentData()</code> rend :"
+                    "<ul>"
+                    "<li>« Route » (<code>self.roadCombo</code>) : un couple (longueur, nombre de "
+                    "voitures), <code>(400, 80)</code>, <code>(2000, 1000)</code> ou "
+                    "<code>(4000, 2000)</code> ; le premier au départ ;</li>"
+                    "<li>« Pas » (<code>self.stepCombo</code>) : <code>\"numpy\"</code> au "
+                    "départ, ou <code>\"python\"</code> ;</li>"
+                    "<li>« Vitesse » (<code>self.speedCombo</code>) : la vitesse, de ×1 à ×20000 ; "
+                    "×60 au départ.</li>"
+                    "</ul>"
+                    "Les valeurs de départ sont celles du moteur de la page. À chaque choix, le slot "
+                    "<code>applyLoad()</code> refait le moteur par <code>useSimulation()</code>, "
+                    "règle la vitesse et le démarre."
+                    "<br><br>Cherchez où le moteur décroche : le bandeau <b>Lagging</b>, la vitesse "
+                    "effective sous la vitesse demandée. Comparez les deux pas sur chaque route, et "
+                    "notez quand l'interface se fige. Sur une grande route, le pas en Python pur "
+                    "décroche bien avant le pas vectorisé."
+                ),
+                run=self._exploreLoads,
+                codeSource=(self.connectControls, self.applyLoad),
+                references=[("QSimulationEngine.setSpeed", edustem_doc_url(QSimulationEngine, "setSpeed"))],
+            ),
+        ]

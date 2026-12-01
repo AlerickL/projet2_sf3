@@ -1,0 +1,4 @@
+Classe Snapshot
+===============
+
+.. qtclass:: edustem.pyside6.simulation.core.simulation_contract.Snapshot

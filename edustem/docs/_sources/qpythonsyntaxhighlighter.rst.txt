@@ -1,0 +1,4 @@
+Classe QPythonSyntaxHighlighter
+===============================
+
+.. qtclass:: edustem.pyside6.widgets.q_python_code_view.QPythonSyntaxHighlighter

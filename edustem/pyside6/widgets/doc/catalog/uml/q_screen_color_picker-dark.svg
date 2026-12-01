@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="623" height="1068" viewBox="0 0 623 1068">
+<title>UML : q_screen_color_picker</title>
+<desc>QScreenColorPicker hérite de QObject et déclare les énumérations PickMode et SampleShape. Son module déclare aussi l'énumération EyedropperButton, la commande de la pipette dans QColorBox et QColorEdit.</desc>
+<rect x="0" y="0" width="623" height="1068" fill="#1F232A"/>
+<path d="M4.0,104.0 H113.6 V121.0 H619.0 V987.0 H4.0 Z" fill="none" stroke="#A4ABB6" stroke-width="1"/>
+<text x="12.0" y="116.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 11px; font-weight: bold;">edustem.pyside6</text>
+<path d="M16.0,133.0 H75.7 V150.0 H607.0 V975.0 H16.0 Z" fill="none" stroke="#A4ABB6" stroke-width="1"/>
+<text x="24.0" y="145.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 11px; font-weight: bold;">widgets</text>
+<path d="M28.0,162.0 H175.0 V179.0 H595.0 V963.0 H28.0 Z" fill="none" stroke="#A4ABB6" stroke-width="1"/>
+<text x="36.0" y="174.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 11px; font-weight: bold;">q_screen_color_picker</text>
+<polyline points="217.4,191.0 217.4,79.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<polygon points="217.4,68.0 224.0,79.0 210.8,79.0" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
+<polyline points="448.6,253.0 406.9,253.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<circle cx="400.9" cy="253.0" r="6" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="394.9" y1="253.0" x2="406.9" y2="253.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="400.9" y1="247.0" x2="400.9" y2="259.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<polyline points="447.6,392.0 406.9,392.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<circle cx="400.9" cy="392.0" r="6" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="394.9" y1="392.0" x2="406.9" y2="392.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="400.9" y1="386.0" x2="400.9" y2="398.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<rect x="163.2" y="8.0" width="108.4" height="60.0" rx="4" fill="#1F232A" stroke="#8D939C" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="189.4" y="34.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QObject</text>
+<text x="174.9" y="55.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">PySide6.QtCore</text>
+<rect x="40.0" y="191.0" width="354.9" height="760.0" rx="4" fill="#29313d" stroke="none" stroke-width="1"/>
+<path d="M40.0,231.0 V195.0 Q40.0,191.0 44.0,191.0 H390.9 Q394.9,191.0 394.9,195.0 V231.0 Z" fill="#354660"/>
+<rect x="40.0" y="191.0" width="354.9" height="760.0" rx="4" fill="none" stroke="#6AA6FF" stroke-width="1.6"/>
+<text x="149.4" y="217.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QScreenColorPicker</text>
+<line x1="40.0" y1="231.0" x2="394.9" y2="231.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="196.4" y="250.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">signaux</text>
+<text x="50.0" y="268.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ currentColorChanged : Signal(QColor)</text>
+<text x="50.0" y="286.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ colorSelected : Signal(QColor)</text>
+<text x="50.0" y="304.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ canceled : Signal()</text>
+<text x="50.0" y="322.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ activeChanged : Signal(bool)</text>
+<line x1="40.0" y1="333.0" x2="394.9" y2="333.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="183.4" y="352.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">construction</text>
+<text x="50.0" y="370.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ __init__(parent : QObject | None = None)</text>
+<line x1="40.0" y1="381.0" x2="394.9" y2="381.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="204.4" y="400.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">prise</text>
+<text x="50.0" y="418.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ start()</text>
+<text x="50.0" y="436.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ select()</text>
+<text x="50.0" y="454.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ cancel()</text>
+<text x="50.0" y="472.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ copy()</text>
+<text x="50.0" y="490.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ moveTo(position : QPoint)</text>
+<text x="50.0" y="508.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ isActive() : bool {query}</text>
+<text x="50.0" y="526.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ currentColor() : QColor {query}</text>
+<text x="50.0" y="544.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ pickMode() : PickMode {query}</text>
+<line x1="40.0" y1="555.0" x2="394.9" y2="555.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="163.9" y="574.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">référence et aperçu</text>
+<text x="50.0" y="592.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ referenceColor() : QColor {query}</text>
+<text x="50.0" y="610.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setReferenceColor(color : QColor)</text>
+<text x="50.0" y="628.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ previewWidget() : QWidget | None {query}</text>
+<text x="50.0" y="646.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setPreviewWidget(widget : QWidget | None)</text>
+<line x1="40.0" y1="657.0" x2="394.9" y2="657.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="150.4" y="676.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">loupe et zone moyennée</text>
+<text x="50.0" y="694.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ zoom() : int {query}</text>
+<text x="50.0" y="712.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setZoom(zoom : int)</text>
+<text x="50.0" y="730.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ loupeSize() : int {query}</text>
+<text x="50.0" y="748.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setLoupeSize(size : int)</text>
+<text x="50.0" y="766.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ minimumLoupeSize() : int {query}</text>
+<text x="50.0" y="784.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ maximumLoupeSize() : int {query}</text>
+<text x="50.0" y="802.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ sampleSize() : int {query}</text>
+<text x="50.0" y="820.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setSampleSize(size : int)</text>
+<text x="50.0" y="838.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ sampleShape() : SampleShape {query}</text>
+<line x1="40.0" y1="849.0" x2="394.9" y2="849.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="166.9" y="868.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">historique et icône</text>
+<text x="50.0" y="886.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ history() : list[QColor]</text>
+<line x1="50.0" y1="889.0" x2="232.0" y2="889.0" stroke="#E8EAED" stroke-width="1"/>
+<text x="50.0" y="904.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ clearHistory()</text>
+<line x1="50.0" y1="907.0" x2="162.0" y2="907.0" stroke="#E8EAED" stroke-width="1"/>
+<text x="50.0" y="922.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ paintIcon(painter : QPainter, rect : QRectF,</text>
+<line x1="50.0" y1="925.0" x2="372.0" y2="925.0" stroke="#E8EAED" stroke-width="1"/>
+<text x="134.0" y="940.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">color : QColor)</text>
+<line x1="134.0" y1="943.0" x2="239.0" y2="943.0" stroke="#E8EAED" stroke-width="1"/>
+<rect x="448.6" y="191.0" width="114.6" height="124.0" rx="4" fill="#29313d" stroke="none" stroke-width="1"/>
+<path d="M448.6,251.0 V195.0 Q448.6,191.0 452.6,191.0 H559.3 Q563.3,191.0 563.3,195.0 V251.0 Z" fill="#354660"/>
+<rect x="448.6" y="191.0" width="114.6" height="124.0" rx="4" fill="none" stroke="#6AA6FF" stroke-width="1.6"/>
+<text x="464.0" y="215.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="472.0" y="237.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">PickMode</text>
+<line x1="448.6" y1="251.0" x2="563.3" y2="251.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="458.6" y="268.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Color = 0</text>
+<text x="458.6" y="286.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Hue = 1</text>
+<text x="458.6" y="304.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Lightness = 2</text>
+<rect x="447.6" y="339.0" width="116.7" height="106.0" rx="4" fill="#29313d" stroke="none" stroke-width="1"/>
+<path d="M447.6,399.0 V343.0 Q447.6,339.0 451.6,339.0 H560.3 Q564.3,339.0 564.3,343.0 V399.0 Z" fill="#354660"/>
+<rect x="447.6" y="339.0" width="116.7" height="106.0" rx="4" fill="none" stroke="#6AA6FF" stroke-width="1.6"/>
+<text x="464.0" y="363.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="459.5" y="385.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">SampleShape</text>
+<line x1="447.6" y1="399.0" x2="564.3" y2="399.0" stroke="#6AA6FF" stroke-width="1"/>
+<text x="457.6" y="416.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Square = 0</text>
+<text x="457.6" y="434.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Disc = 1</text>
+<rect x="428.9" y="469.0" width="154.2" height="124.0" rx="4" fill="#28333a" stroke="none" stroke-width="1"/>
+<path d="M428.9,529.0 V473.0 Q428.9,469.0 432.9,469.0 H579.0 Q583.0,469.0 583.0,473.0 V529.0 Z" fill="#2f4f52"/>
+<rect x="428.9" y="469.0" width="154.2" height="124.0" rx="4" fill="none" stroke="#4DD0C0" stroke-width="1.6"/>
+<text x="464.0" y="493.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="441.5" y="515.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">EyedropperButton</text>
+<line x1="428.9" y1="529.0" x2="583.0" y2="529.0" stroke="#4DD0C0" stroke-width="1"/>
+<text x="438.9" y="546.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Hidden = 0</text>
+<text x="438.9" y="564.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Corner = 1</text>
+<text x="438.9" y="582.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Section = 2</text>
+<rect x="8.0" y="1014.0" width="14.0" height="14.0" rx="2" fill="#354660" stroke="#6AA6FF" stroke-width="1.6"/>
+<text x="28.0" y="1027.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">la classe de la fiche</text>
+<rect x="167.5" y="1014.0" width="14.0" height="14.0" rx="2" fill="#2f4f52" stroke="#4DD0C0" stroke-width="1.6"/>
+<text x="187.5" y="1027.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">une classe d'edustem qui l'accompagne</text>
+<rect x="8.0" y="1040.0" width="14.0" height="14.0" rx="2" fill="#1F232A" stroke="#8D939C" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="28.0" y="1053.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">une classe de Qt ou de Python</text>
+</svg>

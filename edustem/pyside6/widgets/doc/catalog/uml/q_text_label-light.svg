@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="846" height="1792" viewBox="0 0 846 1792">
+<title>UML : q_text_label</title>
+<desc>QTextLabel hérite de QFrame et déclare l'énumération FontScaling ; il possède sa copie d'un QNumberFormat, de edustem.pyside6.core, pour écrire ses nombres.</desc>
+<rect x="0" y="0" width="846" height="1792" fill="#FFFFFF"/>
+<path d="M4.0,104.0 H113.6 V121.0 H841.6 V1737.0 H4.0 Z" fill="none" stroke="#5C636E" stroke-width="1"/>
+<text x="12.0" y="116.0" fill="#5C636E" style="font-family: Consolas; font-size: 11px; font-weight: bold;">edustem.pyside6</text>
+<path d="M16.0,133.0 H75.7 V150.0 H829.6 V1203.0 H16.0 Z" fill="none" stroke="#5C636E" stroke-width="1"/>
+<text x="24.0" y="145.0" fill="#5C636E" style="font-family: Consolas; font-size: 11px; font-weight: bold;">widgets</text>
+<path d="M28.0,162.0 H118.9 V179.0 H817.6 V1191.0 H28.0 Z" fill="none" stroke="#5C636E" stroke-width="1"/>
+<text x="36.0" y="174.0" fill="#5C636E" style="font-family: Consolas; font-size: 11px; font-weight: bold;">q_text_label</text>
+<path d="M128.8,1239.0 H169.8 V1256.0 H826.0 V1725.0 H128.8 Z" fill="none" stroke="#5C636E" stroke-width="1"/>
+<text x="136.8" y="1251.0" fill="#5C636E" style="font-family: Consolas; font-size: 11px; font-weight: bold;">core</text>
+<path d="M140.8,1268.0 H250.4 V1285.0 H814.0 V1713.0 H140.8 Z" fill="none" stroke="#5C636E" stroke-width="1"/>
+<text x="148.8" y="1280.0" fill="#5C636E" style="font-family: Consolas; font-size: 11px; font-weight: bold;">q_number_format</text>
+<polyline points="341.2,191.0 341.2,79.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<polygon points="341.2,68.0 347.8,79.0 334.6,79.0" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="676.4,253.0 654.4,253.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<circle cx="648.4" cy="253.0" r="6" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="642.4" y1="253.0" x2="654.4" y2="253.0" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="648.4" y1="247.0" x2="648.4" y2="259.0" stroke="#5C636E" stroke-width="1.3"/>
+<polyline points="341.2,1195.0 341.2,1297.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<polygon points="341.2,1179.0 336.2,1187.0 341.2,1195.0 346.2,1187.0" fill="#5C636E" stroke="#5C636E" stroke-width="1.3"/>
+<text x="329.2" y="1216.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">1</text>
+<text x="329.2" y="1282.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">1</text>
+<polyline points="680.0,1359.0 541.6,1359.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<circle cx="535.6" cy="1359.0" r="6" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="529.6" y1="1359.0" x2="541.6" y2="1359.0" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="535.6" y1="1353.0" x2="535.6" y2="1365.0" stroke="#5C636E" stroke-width="1.3"/>
+<rect x="277.6" y="8.0" width="127.1" height="60.0" rx="4" fill="#FFFFFF" stroke="#7A7F87" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="313.7" y="34.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QFrame</text>
+<text x="289.7" y="55.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">PySide6.QtWidgets</text>
+<rect x="40.0" y="191.0" width="602.4" height="988.0" rx="4" fill="#f4f7fd" stroke="none" stroke-width="1"/>
+<path d="M40.0,231.0 V195.0 Q40.0,191.0 44.0,191.0 H638.4 Q642.4,191.0 642.4,195.0 V231.0 Z" fill="#cddcf8"/>
+<rect x="40.0" y="191.0" width="602.4" height="988.0" rx="4" fill="none" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="302.7" y="217.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QTextLabel</text>
+<line x1="40.0" y1="231.0" x2="642.4" y2="231.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="312.2" y="250.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">constantes</text>
+<text x="50.0" y="268.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ DefaultMinimumFontPointSize : float = 6.0 {readOnly}</text>
+<line x1="50.0" y1="271.0" x2="428.0" y2="271.0" stroke="#1E2228" stroke-width="1"/>
+<line x1="40.0" y1="279.0" x2="642.4" y2="279.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="320.2" y="298.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">signaux</text>
+<text x="50.0" y="316.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ textChanged : Signal(str)</text>
+<text x="50.0" y="334.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ numberFormatChanged : Signal(QNumberFormat)</text>
+<text x="50.0" y="352.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ elideModeChanged : Signal(Qt.TextElideMode)</text>
+<text x="50.0" y="370.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ wrapModeChanged : Signal(QTextOption.WrapMode)</text>
+<text x="50.0" y="388.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ maximumLineCountChanged : Signal(int)</text>
+<text x="50.0" y="406.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ fontScalingChanged : Signal(FontScaling)</text>
+<text x="50.0" y="424.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ minimumFontPointSizeChanged : Signal(float)</text>
+<text x="50.0" y="442.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ maximumFontPointSizeChanged : Signal(float)</text>
+<text x="50.0" y="460.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ alignmentChanged : Signal(Qt.AlignmentFlag)</text>
+<text x="50.0" y="478.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ elisionChanged : Signal(bool)</text>
+<line x1="40.0" y1="489.0" x2="642.4" y2="489.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="307.2" y="508.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">construction</text>
+<text x="50.0" y="526.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ __init__(parent : QWidget | None = None)</text>
+<text x="50.0" y="544.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ __init__(text : str, parent : QWidget | None = None)</text>
+<line x1="40.0" y1="555.0" x2="642.4" y2="555.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="319.2" y="574.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">contenu</text>
+<text x="50.0" y="592.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ text() : str {query}</text>
+<text x="50.0" y="610.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setText(text : str)</text>
+<text x="50.0" y="628.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ number() : SupportsFloat | None {query}</text>
+<text x="50.0" y="646.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setNum(number : SupportsFloat)</text>
+<text x="50.0" y="664.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ clear()</text>
+<text x="50.0" y="682.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ numberFormat() : QNumberFormat {query}</text>
+<text x="50.0" y="700.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setNumberFormat(numberFormat : QNumberFormat)</text>
+<line x1="40.0" y1="711.0" x2="642.4" y2="711.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="304.7" y="730.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">mise en page</text>
+<text x="50.0" y="748.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ elideMode() : Qt.TextElideMode {query}</text>
+<text x="50.0" y="766.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setElideMode(mode : Qt.TextElideMode)</text>
+<text x="50.0" y="784.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ elideFunction() : Callable[[str, QFontMetricsF, float], str] | None {query}</text>
+<text x="50.0" y="802.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setElideFunction(function : Callable[[str, QFontMetricsF, float], str] | None)</text>
+<text x="50.0" y="820.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ elided(text : str, metrics : QFontMetricsF,</text>
+<line x1="50.0" y1="823.0" x2="365.0" y2="823.0" stroke="#1E2228" stroke-width="1"/>
+<text x="113.0" y="838.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">mode : Qt.TextElideMode, width : float) : str</text>
+<line x1="113.0" y1="841.0" x2="428.0" y2="841.0" stroke="#1E2228" stroke-width="1"/>
+<text x="50.0" y="856.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ wrapMode() : QTextOption.WrapMode {query}</text>
+<text x="50.0" y="874.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setWrapMode(mode : QTextOption.WrapMode)</text>
+<text x="50.0" y="892.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ maximumLineCount() : int {query}</text>
+<text x="50.0" y="910.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setMaximumLineCount(count : int)</text>
+<text x="50.0" y="928.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ alignment() : Qt.AlignmentFlag {query}</text>
+<text x="50.0" y="946.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setAlignment(alignment : Qt.AlignmentFlag)</text>
+<line x1="40.0" y1="957.0" x2="642.4" y2="957.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="325.2" y="976.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">police</text>
+<text x="50.0" y="994.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ fontScaling() : FontScaling {query}</text>
+<text x="50.0" y="1012.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setFontScaling(scaling : FontScaling)</text>
+<text x="50.0" y="1030.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ minimumFontPointSize() : float {query}</text>
+<text x="50.0" y="1048.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setMinimumFontPointSize(pointSize : float)</text>
+<text x="50.0" y="1066.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ maximumFontPointSize() : float {query}</text>
+<text x="50.0" y="1084.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setMaximumFontPointSize(pointSize : float)</text>
+<line x1="40.0" y1="1095.0" x2="642.4" y2="1095.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="315.7" y="1114.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">affichage</text>
+<text x="50.0" y="1132.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ displayedText() : str {query}</text>
+<text x="50.0" y="1150.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ isElided() : bool {query}</text>
+<text x="50.0" y="1168.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ effectiveFont() : QFont {query}</text>
+<rect x="676.4" y="191.0" width="129.2" height="124.0" rx="4" fill="#f4f7fd" stroke="none" stroke-width="1"/>
+<path d="M676.4,251.0 V195.0 Q676.4,191.0 680.4,191.0 H801.6 Q805.6,191.0 805.6,195.0 V251.0 Z" fill="#cddcf8"/>
+<rect x="676.4" y="191.0" width="129.2" height="124.0" rx="4" fill="none" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="699.0" y="215.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="700.5" y="237.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">FontScaling</text>
+<line x1="676.4" y1="251.0" x2="805.6" y2="251.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="686.4" y="268.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Natural = 0</text>
+<text x="686.4" y="286.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">ShrinkToFit = 1</text>
+<text x="686.4" y="304.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Fit = 2</text>
+<rect x="152.8" y="1297.0" width="376.7" height="404.0" rx="4" fill="#f2f8f8" stroke="none" stroke-width="1"/>
+<path d="M152.8,1337.0 V1301.0 Q152.8,1297.0 156.8,1297.0 H525.6 Q529.6,1297.0 529.6,1301.0 V1337.0 Z" fill="#c7e2de"/>
+<rect x="152.8" y="1297.0" width="376.7" height="404.0" rx="4" fill="none" stroke="#00796B" stroke-width="1.6"/>
+<text x="281.2" y="1323.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QNumberFormat</text>
+<line x1="152.8" y1="1337.0" x2="529.6" y2="1337.0" stroke="#00796B" stroke-width="1"/>
+<text x="312.2" y="1356.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">constantes</text>
+<text x="162.8" y="1374.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ ShortestPrecision : int {readOnly}</text>
+<line x1="162.8" y1="1377.0" x2="414.8" y2="1377.0" stroke="#1E2228" stroke-width="1"/>
+<text x="162.8" y="1392.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ DefaultPrecision : int = 6 {readOnly}</text>
+<line x1="162.8" y1="1395.0" x2="435.8" y2="1395.0" stroke="#1E2228" stroke-width="1"/>
+<line x1="152.8" y1="1403.0" x2="529.6" y2="1403.0" stroke="#00796B" stroke-width="1"/>
+<text x="162.8" y="1420.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ __init__(notation : Notation = Notation.Auto,</text>
+<text x="239.8" y="1438.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">precision : int = DefaultPrecision, *,</text>
+<text x="239.8" y="1456.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">prefix : str = "", suffix : str = "",</text>
+<text x="239.8" y="1474.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">groupSeparatorShown : bool = False)</text>
+<text x="162.8" y="1492.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ notation() : Notation {query}</text>
+<text x="162.8" y="1510.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setNotation(notation : Notation)</text>
+<text x="162.8" y="1528.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ precision() : int {query}</text>
+<text x="162.8" y="1546.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setPrecision(precision : int)</text>
+<text x="162.8" y="1564.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ prefix() : str {query}</text>
+<text x="162.8" y="1582.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setPrefix(prefix : str)</text>
+<text x="162.8" y="1600.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ suffix() : str {query}</text>
+<text x="162.8" y="1618.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setSuffix(suffix : str)</text>
+<text x="162.8" y="1636.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ isGroupSeparatorShown() : bool {query}</text>
+<text x="162.8" y="1654.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setGroupSeparatorShown(shown : bool)</text>
+<text x="162.8" y="1672.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ toString(value : SupportsFloat,</text>
+<text x="239.8" y="1690.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">locale : QLocale) : str {query}</text>
+<rect x="680.0" y="1297.0" width="121.9" height="124.0" rx="4" fill="#f2f8f8" stroke="none" stroke-width="1"/>
+<path d="M680.0,1357.0 V1301.0 Q680.0,1297.0 684.0,1297.0 H798.0 Q802.0,1297.0 802.0,1301.0 V1357.0 Z" fill="#c7e2de"/>
+<rect x="680.0" y="1297.0" width="121.9" height="124.0" rx="4" fill="none" stroke="#00796B" stroke-width="1.6"/>
+<text x="699.0" y="1321.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="709.5" y="1343.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">Notation</text>
+<line x1="680.0" y1="1357.0" x2="802.0" y2="1357.0" stroke="#00796B" stroke-width="1"/>
+<text x="690.0" y="1374.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Fixed = 0</text>
+<text x="690.0" y="1392.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Scientific = 1</text>
+<text x="690.0" y="1410.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Auto = 2</text>
+<rect x="8.0" y="1764.0" width="14.0" height="14.0" rx="2" fill="#cddcf8" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="28.0" y="1777.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">la classe de la fiche</text>
+<rect x="167.5" y="1764.0" width="14.0" height="14.0" rx="2" fill="#c7e2de" stroke="#00796B" stroke-width="1.6"/>
+<text x="187.5" y="1777.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">une classe d'edustem qui l'accompagne</text>
+<rect x="450.8" y="1764.0" width="14.0" height="14.0" rx="2" fill="#FFFFFF" stroke="#7A7F87" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="470.8" y="1777.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">une classe de Qt ou de Python</text>
+</svg>

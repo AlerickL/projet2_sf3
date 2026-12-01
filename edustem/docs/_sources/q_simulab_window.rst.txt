@@ -1,0 +1,4 @@
+Simulab, une application à onglets
+==================================
+
+.. qtmodule:: edustem.pyside6.simulation.widgets.q_simulab_window

@@ -1,0 +1,4 @@
+Textes ajustés
+==============
+
+.. qtmodule:: edustem.pyside6.widgets.q_text_label
