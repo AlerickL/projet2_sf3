@@ -19,17 +19,17 @@ from __future__ import annotations
 from edustem.pyside6.uml.gui import UmlClass, UmlDiagram, UmlEdge, UmlPackage, external_class, frames_gap
 
 SIMULATION_VIEW = UmlClass("QSimulationView", "widget", template="S", abstract=True, compartments=(
-    ("signaux", (
+    ("signals", (
         "+ framePainted : Signal(float)",
     )),
     ("construction", (
         "+ __init__(stateType : type[S], parent : QWidget | None = None)",
     )),
-    ("instantanés", (
+    ("snapshots", (
         "+ snapshot() : Snapshot[S] | None {query}",
         "+ showSnapshot(snapshot : Snapshot[Any])",
     )),
-    ("dessin", (
+    ("painting", (
         "{abstract} + paintState(painter : QPainter, state : S)",
         "+ renderImage(size : QSize | None = None) : QImage",
         "# _fitInView(painter : QPainter, rect : QRectF, viewport : QRectF | None = None, margin : float = 0.0, "
@@ -62,7 +62,7 @@ DIAGRAM = UmlDiagram(
         UmlPackage("widgets", packages=(
             UmlPackage("q_abstract_widget", ("QAbstractWidget",)),
         )),
-        UmlPackage("simulation", packages=(
+        UmlPackage("simulab", packages=(
             UmlPackage("widgets", packages=(
                 UmlPackage("q_simulation_view", ("QSimulationView",)),
             )),

@@ -18,7 +18,7 @@ Le curseur, la barre de défilement et le bouton rotatif de Qt, dont la valeur e
 | :--- | :--- |
 | Importation | `from edustem.pyside6.widgets.q_real_slider import QRealSlider, QRealScrollBar, QRealDial` |
 | Construction | Celle de Qt, transmise telle quelle : `QRealSlider(parent)` ou `QRealSlider(orientation, parent)`, de même pour `QRealScrollBar`, et `QRealDial(parent)`. Sans orientation, vertical, comme `QSlider`. |
-| Valeur | `setValue(float)`, un slot, `value()`. Elle reste dans l'intervalle, de `0.0` à `1.0` par défaut : `setRange(lo, hi)`, `setMinimum`, `setMaximum`. |
+| Valeur | `setValue(float)`, un slot, `value()`. Elle reste dans l'intervalle, de `0.0` à `1.0` par défaut : `setRange(minimum, maximum)`, `setMinimum`, `setMaximum`. |
 | Décimales | `setDecimals(n)`, de 0 à 15, `2` par défaut : la résolution, `resolution()`, vaut alors `0.01`. Toute valeur reçue est arrondie aux décimales, comme dans un `QDoubleSpinBox`. |
 | Pas | `setSingleStep(float)`, `setPageStep(float)` : une et dix fois la résolution par défaut. Dans `QRealScrollBar`, le pas de page fixe aussi la longueur de la poignée. |
 | Échelle | `setScale(QRealSlider.Scale.Logarithmic)`, après un minimum strictement positif : chaque décade a la même longueur. `Linear` par défaut. |

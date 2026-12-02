@@ -2,7 +2,8 @@
 
 Le curseur règle le temps de calcul, en pourcentage de la limite d'une
 seconde : la barre est verte, orange dès 60 %, rouge dès 85 %, et pleine
-au-delà de 100 %.
+au-delà de 100 %. Le temps écoulé en est les trois quarts, et le temps de
+dessin la moitié du temps écoulé.
 
 Lancement (depuis new/sf3, avec le venv du projet) :
     python -m edustem.pyside6.learning_app.demo.demo_q_run_time_bar
@@ -28,10 +29,10 @@ class QDemoWindow(QWidget):
         self.runTimeBar = QRunTimeBar(1.0)
 
         def showRunTime(percent: int) -> None:
-            self.runTimeBar.setRunTime(percent / 100)
+            self.runTimeBar.setRunTimes(percent / 100, percent * 0.75 / 100, percent * 0.375 / 100)
 
         self.slider.valueChanged.connect(showRunTime)
-        self.runTimeBar.setRunTime(self.slider.value() / 100)
+        showRunTime(self.slider.value())
 
         options = QHBoxLayout()
         options.addWidget(QLabel("Run time (% of the limit)"))

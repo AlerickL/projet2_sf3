@@ -4,15 +4,15 @@ import sys
 
 from PySide6.QtWidgets import QApplication, QWidget
 
-from edustem.pyside6.simulation.core import QSimulationEngine
-from edustem.pyside6.simulation.examples.bouncing_balls.bouncing_balls import BouncingBalls
-from edustem.pyside6.simulation.examples.bouncing_balls.q_bouncing_balls_view import QBouncingBallsView
+from edustem.pyside6.simulab.core import QSimulationEngine
+from edustem.pyside6.simulab.examples.bouncing_balls.bouncing_balls import BouncingBalls, BouncingBallsParameters
+from edustem.pyside6.simulab.examples.bouncing_balls.q_bouncing_balls_view import QBouncingBallsView
 
 
 def build() -> QWidget:
     view = QBouncingBallsView()
     # The view owns the engine. A stopped engine still delivers the initial state, at the first turn of the event loop.
-    engine = QSimulationEngine(BouncingBalls(count=100), view)
+    engine = QSimulationEngine(BouncingBalls(BouncingBallsParameters(count=100)), view)
     engine.snapshotReady.connect(view.showSnapshot)
     return view
 

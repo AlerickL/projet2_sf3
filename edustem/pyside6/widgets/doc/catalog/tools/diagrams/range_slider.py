@@ -19,7 +19,7 @@ from . import edustem_frames
 ABSTRACT_WIDGET = name_only(UmlClass("QAbstractWidget", "support", abstract=True))
 
 BASE = UmlClass("QAbstractRangeSlider", "widget", abstract=True, template="T : (int, float)", compartments=(
-    ("signaux", (
+    ("signals", (
         "+ sliderPressed : Signal(Handle)",
         "+ sliderReleased : Signal(Handle)",
         "{abstract} + lowerValueChanged : Signal(T)",
@@ -29,10 +29,10 @@ BASE = UmlClass("QAbstractRangeSlider", "widget", abstract=True, template="T : (
         "{abstract} + sliderMoved : Signal(T, T)",
     )),
     ("construction", (
-        "+ __init__(parent : QWidget | None = None)",
-        "+ __init__(orientation : Qt.Orientation, parent : QWidget | None = None)",
+        "+ __init__(parent : QWidget | None = None, /)",
+        "+ __init__(orientation : Qt.Orientation = Qt.Orientation.Horizontal, parent : QWidget | None = None)",
     )),
-    ("limites", (
+    ("limits", (
         "+ minimum() : T {query}",
         "+ setMinimum(minimum : T)",
         "+ maximum() : T {query}",
@@ -40,7 +40,7 @@ BASE = UmlClass("QAbstractRangeSlider", "widget", abstract=True, template="T : (
         "+ limits() : tuple[T, T] {query}",
         "+ setLimits(minimum : T, maximum : T)",
     )),
-    ("intervalle choisi", (
+    ("selected range", (
         "+ lowerValue() : T {query}",
         "+ setLowerValue(lower : T)",
         "+ upperValue() : T {query}",
@@ -48,7 +48,7 @@ BASE = UmlClass("QAbstractRangeSlider", "widget", abstract=True, template="T : (
         "+ range() : tuple[T, T] {query}",
         "+ setRange(lower : T, upper : T)",
     )),
-    ("tout l'intervalle", (
+    ("whole range", (
         "+ length() : T {query}",
         "+ setLength(length : T)",
         "+ widenBy(steps : int)",
@@ -58,7 +58,7 @@ BASE = UmlClass("QAbstractRangeSlider", "widget", abstract=True, template="T : (
         "+ moveUpperValue(upper : T)",
         "+ shiftBy(steps : int)",
     )),
-    ("poignées et suivi", (
+    ("handles and tracking", (
         "+ lowerSliderPosition() : T {query}",
         "+ upperSliderPosition() : T {query}",
         "+ isSliderDown() : bool {query}",
@@ -68,13 +68,13 @@ BASE = UmlClass("QAbstractRangeSlider", "widget", abstract=True, template="T : (
         "+ hasTracking() : bool {query}",
         "+ setTracking(enable : bool)",
     )),
-    ("rencontre des poignées", (
+    ("handle collisions", (
         "+ overlapAllowed() : bool {query}",
         "+ setOverlapAllowed(allowed : bool)",
         "+ collisionMode() : CollisionMode {query}",
         "+ setCollisionMode(mode : CollisionMode)",
     )),
-    ("pas", (
+    ("steps", (
         "+ resolution() : T {query}",
         "+ stepCount() : int {query}",
         "+ singleStep() : T {query}",
@@ -82,7 +82,7 @@ BASE = UmlClass("QAbstractRangeSlider", "widget", abstract=True, template="T : (
         "+ pageStep() : T {query}",
         "+ setPageStep(step : T)",
     )),
-    ("apparence", (
+    ("appearance", (
         "+ orientation() : Qt.Orientation {query}",
         "+ setOrientation(orientation : Qt.Orientation)",
         "+ tickPosition() : QSlider.TickPosition {query}",
@@ -94,7 +94,7 @@ BASE = UmlClass("QAbstractRangeSlider", "widget", abstract=True, template="T : (
         "+ invertedControls() : bool {query}",
         "+ setInvertedControls(inverted : bool)",
     )),
-    ("texte", (
+    ("text", (
         "+ text() : str {query}",
         "+ textFromRange(lower : T, upper : T) : str {query}",
         "{abstract} + textFromValue(value : T) : str {query}",
@@ -107,7 +107,7 @@ HANDLE = enumeration_class("Handle", ("NoHandle = 0", "Lower = 1", "Upper = 2", 
 COLLISION_MODE = enumeration_class("CollisionMode", ("Blocking = 0", "Pushing = 1"), "widget")
 
 RANGE_SLIDER = UmlClass("QRangeSlider", "widget", compartments=(
-    ("signaux", (
+    ("signals", (
         "+ lowerValueChanged : Signal(int)",
         "+ upperValueChanged : Signal(int)",
         "+ rangeChanged : Signal(int, int)",
@@ -117,7 +117,7 @@ RANGE_SLIDER = UmlClass("QRangeSlider", "widget", compartments=(
 ))
 
 REAL_RANGE_SLIDER = UmlClass("QRealRangeSlider", "widget", compartments=(
-    ("signaux", (
+    ("signals", (
         "+ lowerValueChanged : Signal(float)",
         "+ upperValueChanged : Signal(float)",
         "+ rangeChanged : Signal(float, float)",
@@ -126,12 +126,14 @@ REAL_RANGE_SLIDER = UmlClass("QRealRangeSlider", "widget", compartments=(
         "+ decimalsChanged : Signal(int)",
     )),
     ("construction", (
-        "+ __init__(parent : QWidget | None = None)",
-        "+ __init__(orientation : Qt.Orientation, parent : QWidget | None = None)",
+        "+ __init__(parent : QWidget | None = None, /)",
+        # The default, Qt.Orientation.Horizontal as in the base, elided: with it, two such boxes
+        # side by side would exceed the width of a sheet.
+        "+ __init__(orientation : Qt.Orientation = …, parent : QWidget | None = None)",
     )),
-    ("décimales", (
+    ("decimals", (
         "+ decimals() : int {query}",
-        "+ setDecimals(digits : int)",
+        "+ setDecimals(decimals : int)",
     )),
 ))
 
@@ -141,7 +143,7 @@ DIAGRAM = UmlDiagram(
         (external_class("QWidget", "PySide6.QtWidgets"), None, None),
         (ABSTRACT_WIDGET, None, None),
         (BASE, SPAN, (HANDLE, COLLISION_MODE)),
-        (RANGE_SLIDER, REAL_RANGE_SLIDER, None),
+        (RANGE_SLIDER, REAL_RANGE_SLIDER, SPAN),
     ),
     edges=(
         UmlEdge("inherit", "QAbstractWidget", "QWidget"),

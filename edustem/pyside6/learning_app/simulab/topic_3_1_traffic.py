@@ -1,17 +1,18 @@
 """Notion 3.1 : la simulation du trafic, le second exemple publié avec le moteur.
 
 Le code montré est le source réel de `traffic.py` et de
-`q_traffic_view.py`, dans l'exemple `edustem.pyside6.simulation.examples.traffic` :
+`q_traffic_view.py`, dans l'exemple `edustem.pyside6.simulab.examples.traffic` :
 l'état figé `TrafficState` et la simulation `Traffic`, puis la vue
 `QTrafficView`, son plan et ses méthodes de dessin. La notion
 ne montre que ce qui change par rapport à l'exemple des balles (notion
 2.1) : un modèle à hasard rejoué, un historique circulaire dans l'état, un
-pas confié à une méthode de règles, des réglages en marche ou par
+pas confié à une méthode de règles, des paramètres en direct ou par
 réinitialisation.
 
 Étapes couvertes : récapitulatif du contrat ; le modèle, ses unités et le
 constructeur ; l'état et son historique ; `reset()` ; `step()` et
-`next_speeds()` ; les réglages ; la vue de l'exemple, dérivée de
+`nextSpeeds()` ; les paramètres (`TrafficParameters`), en direct ou par
+réinitialisation, et la configuration proposée ; la vue de l'exemple, dérivée de
 `QSimulationView`, et ses deux zones ; le diagramme, une `QImage` sur
 l'historique, et sa table de couleurs ; l'anneau, son image et le centre
 des voitures, puis les disques écrits par diffusion ; l'application
@@ -38,11 +39,11 @@ from __future__ import annotations
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
 
-from ...simulation.core.q_simulation_engine import QSimulationEngine, periodForRate
-from ...simulation.core.simulation_contract import Simulation
-from ...simulation.examples.traffic.q_traffic_view import QTrafficView
-from ...simulation.examples.traffic.traffic import Traffic, TrafficState
-from ...simulation.widgets.q_simulation_control_panel import QSimulationControlPanel
+from ...simulab.core.q_simulation_engine import QSimulationEngine
+from ...simulab.core.simulation_contract import Simulation
+from ...simulab.examples.traffic.q_traffic_view import QTrafficView
+from ...simulab.examples.traffic.traffic import Traffic, TrafficParameters, TrafficState
+from ...simulab.widgets.q_simulation_control_panel import QSimulationControlPanel
 from ..common.doc_urls import edustem_doc_url, edustem_page_url, numpy_doc_url, qt_doc_url
 from ..common.private_members import private_member
 from ..common.q_readout_label import QReadoutLabel
@@ -54,16 +55,17 @@ from .uml_diagrams import uml_diagram
 _RulesTable = (
     "<table border='1' cellspacing='0' cellpadding='3'>"
     "<tr><th>Membre</th><th>Règle du contrat</th></tr>"
-    "<tr><td><code>dt</code></td><td>Le pas de temps, en secondes, strictement positif, fini et "
-    "constant : il ne change jamais.</td></tr>"
+    "<tr><td><code>dt</code></td><td>Le pas de temps, en secondes, strictement positif et fini. Il ne "
+    "change jamais pendant un pas : le moteur le relit entre deux séries de pas (notion 1.2)."
+    "</td></tr>"
     "<tr><td><code>reset()</code></td><td>Restaure tout l'état initial, même après une "
-    "modification. Les réglages de la simulation, eux, restent.</td></tr>"
+    "modification. Les paramètres de la simulation, eux, restent.</td></tr>"
     "<tr><td><code>step()</code></td><td>Avance l'état de <code>dt</code>. Aucune entrée ni sortie "
     "(ni fichier, ni affichage). Se termine toujours : le moteur ne peut pas interrompre un pas en "
     "cours.</td></tr>"
-    "<tr><td><code>frozen_state()</code></td><td>Copie l'état et ne calcule pas. Rend l'état figé, "
+    "<tr><td><code>frozenState()</code></td><td>Copie l'état et ne calcule pas. Rend l'état figé, "
     "une classe de données <code>@dataclass(frozen=True)</code>, dont les tableaux passent par "
-    "<code>frozen_copy()</code>.</td></tr>"
+    "<code>frozenCopy()</code>.</td></tr>"
     "</table>"
 )
 
@@ -94,19 +96,19 @@ class TrafficTrials:
     la lecture, au format `appel -> valeur`.
     """
 
-    def read_initial_state(self) -> list[str]:
+    def readInitialState(self) -> list[str]:
         """Crée le trafic, puis lit son état initial.
 
         Lit aussi le premier rang de son historique.
         """
-        state = Traffic().frozen_state()
+        state = Traffic().frozenState()
         return [f"state.positions[:5] -> {state.positions[:5]}",
                 f"state.speeds[:5] -> {state.speeds[:5]}",
                 f"state.head -> {state.head}",
                 f"state.filled -> {state.filled}",
-                f"state.ordered_history()[0, :12] -> {state.ordered_history()[0, :12]}"]
+                f"state.orderedHistory()[0, :12] -> {state.orderedHistory()[0, :12]}"]
 
-    def step_ten_times(self) -> list[str]:
+    def stepTenTimes(self) -> list[str]:
         """Fait dix pas, puis lit les cinq premières voitures.
 
         Lit aussi les compteurs de l'historique.
@@ -114,34 +116,25 @@ class TrafficTrials:
         traffic = Traffic()
         for _ in range(10):
             traffic.step()
-        state = traffic.frozen_state()
+        state = traffic.frozenState()
         return [f"state.positions[:5] -> {state.positions[:5]}",
                 f"state.speeds[:5] -> {state.speeds[:5]}",
                 f"state.head -> {state.head}",
                 f"state.filled -> {state.filled}"]
 
-    def change_settings(self) -> list[str]:
-        """Change la vitesse maximale en marche, puis le nombre de voitures.
-
-        Tente ensuite une probabilité invalide.
-        """
-        traffic = Traffic()
+    def tryOtherParameters(self) -> list[str]:
+        """Construit deux trafics à d'autres paramètres, puis tente une probabilité."""
+        slower = Traffic(TrafficParameters(maxSpeed=2))
         for _ in range(10):
-            traffic.step()
-        traffic.set_max_speed(2)
-        traffic.step()
-        state = traffic.frozen_state()
-        lines = [f"state.speeds.max() -> {state.speeds.max()}",
-                 f"state.filled -> {state.filled}"]
-        traffic.set_count(40)
-        state = traffic.frozen_state()
-        lines += [f"state.count -> {state.count}",
-                  f"state.filled -> {state.filled}",
-                  f"traffic.max_speed -> {traffic.max_speed}"]
+            slower.step()
+        lines = [f"slower.frozenState().speeds.max() -> "
+                 f"{slower.frozenState().speeds.max()}"]
+        fewer = Traffic(TrafficParameters(count=40))
+        lines.append(f"fewer.frozenState().count -> {fewer.frozenState().count}")
         try:
-            traffic.set_slowdown(1.5)
+            TrafficParameters(slowdown=1.5)
         except ValueError as error:
-            lines.append(f"traffic.set_slowdown(1.5) -> ValueError: {error}")
+            lines.append(f"TrafficParameters(slowdown=1.5) -> ValueError: {error}")
         return lines
 
 
@@ -168,12 +161,12 @@ class QTopicTrafficTab(QWidget):
     """
 
     TabTitle = "La simulation du trafic"
-    TabToolTip = "Traffic : un modèle de trafic à hasard rejoué, un historique circulaire, des réglages en marche"
+    TabToolTip = "Traffic : un modèle de trafic à hasard rejoué, un historique circulaire, des paramètres en direct"
     RecommendedPanelWidth = 720
     Objective = (
         "Lire ce que le second exemple change au patron du chapitre 2 : un modèle à hasard rejoué, un "
         "historique circulaire dans l'état, un pas vectorisé par une méthode de règles, des "
-        "réglages qui agissent en marche ou par la réinitialisation, et une vue qui dessine par "
+        "paramètres qui agissent en direct ou par la réinitialisation, et une vue qui dessine par "
         "images."
     )
     KeyConcepts = [
@@ -184,15 +177,15 @@ class QTopicTrafficTab(QWidget):
         "La réinitialisation recrée le générateur du hasard : la même trajectoire se rejoue.",
         "Une méthode publique de règles, qui reçoit et rend des tableaux, se redéfinit et se teste "
         "seule.",
-        "Certains réglages agissent au pas suivant ; un autre recrée l'état.",
+        "Certains paramètres agissent au pas suivant ; d'autres recréent l'état.",
         "La vue dessine par images : numpy écrit des octets, une QImage les lit sans copie, et une "
         "table de couleurs les colore.",
     ]
     KeyApis = [
-        "TrafficState", "TrafficState.ordered_history", "TrafficState.mean_speed",
-        "TrafficState.stopped_count", "Traffic", "Traffic.dt", "Traffic.reset", "Traffic.step",
-        "Traffic.next_speeds", "Traffic.frozen_state", "Traffic.set_slowdown", "Traffic.set_max_speed",
-        "Traffic.set_count", "QTrafficView", "QTrafficView.paintState", "QImage.setColorTable",
+        "TrafficState", "TrafficState.orderedHistory", "TrafficState.meanSpeed",
+        "TrafficState.stoppedCount", "Traffic", "Traffic.dt", "Traffic.reset", "Traffic.step",
+        "Traffic.nextSpeeds", "Traffic.frozenState", "TrafficParameters", "Traffic.engineConfig",
+        "QTrafficView", "QTrafficView.paintState", "QImage.setColorTable",
         "QPainter.drawImage",
     ]
 
@@ -257,8 +250,8 @@ class QTopicTrafficTab(QWidget):
     def _stepOnly(self) -> None:
         """Deux méthodes de la simulation : rien ne s'exécute."""
 
-    def _settingsOnly(self) -> None:
-        """Un plan : rien ne s'exécute."""
+    def _parametersOnly(self) -> None:
+        """Un plan et une méthode : rien ne s'exécute."""
 
     def _viewOnly(self) -> None:
         """Le plan de la vue : rien ne s'exécute."""
@@ -277,13 +270,12 @@ class QTopicTrafficTab(QWidget):
     def setUpTraffic(self) -> None:
         """Crée le moteur du trafic, puis branche la vue et le panneau.
 
-        Fait ensuite compter les images, puis règle le tic.
+        Fait ensuite compter les images. Le tic est celui que propose le trafic.
         """
         self.engine = QSimulationEngine(Traffic(), self)
         self.engine.snapshotReady.connect(self.view.showSnapshot)
         self.panel.setEngine(self.engine)
         self.panel.setView(self.view)
-        self.engine.setTickPeriod(periodForRate(60.0))
 
     def _watchTraffic(self) -> None:
         """Assemble l'application du trafic, puis montre la vue et le panneau."""
@@ -291,19 +283,19 @@ class QTopicTrafficTab(QWidget):
         self.view.show()
         self.panel.show()
 
-    def readInitialState(self) -> None:
+    def tryInitialState(self) -> None:
         """Fait l'essai de l'état initial, puis écrit ses lignes dans la lecture."""
-        lines = TrafficTrials().read_initial_state()
+        lines = TrafficTrials().readInitialState()
         self.readout.setText("\n".join(lines))
 
-    def stepTenTimes(self) -> None:
+    def tryTenSteps(self) -> None:
         """Fait l'essai des dix pas, puis écrit ses lignes dans la lecture."""
-        lines = TrafficTrials().step_ten_times()
+        lines = TrafficTrials().stepTenTimes()
         self.readout.setText("\n".join(lines))
 
-    def changeSettings(self) -> None:
-        """Fait l'essai des réglages, puis écrit ses lignes dans la lecture."""
-        lines = TrafficTrials().change_settings()
+    def tryParameters(self) -> None:
+        """Fait l'essai des paramètres, puis écrit ses lignes dans la lecture."""
+        lines = TrafficTrials().tryOtherParameters()
         self.readout.setText("\n".join(lines))
 
     def _buildSteps(self) -> list[QStepWalkthrough.Step]:
@@ -314,12 +306,19 @@ class QTopicTrafficTab(QWidget):
                 title="Récapitulatif : le patron du chapitre 2",
                 explanation=(
                     "Rien de nouveau : le contrat de la notion 1.1, que la simulation des balles "
-                    "implémente (notion 2.1). Une simulation fournit au moteur quatre membres, et "
-                    "respecte une règle pour chacun :<br>" + _RulesTable + QStepWalkthrough.DiagramMarker +
-                    "<br>Le contrat ne l'exige pas, mais c'est une bonne pratique : traiter tous "
+                    "implémente (notion 2.1). Une simulation fournit au moteur quatre membres "
+                    "obligatoires, et respecte une règle pour chacun :<br>" + _RulesTable
+                    + QStepWalkthrough.DiagramMarker +
+                    "<br>Le membre facultatif, la propriété <code>finished</code> (notion 1.1), garde "
+                    "son défaut : le trafic n'a pas de fin. Comme les balles, le trafic déclare ses "
+                    "paramètres et propose sa configuration au moteur (notion 2.1). Ses paramètres "
+                    "sont déclarés dans <code>TrafficParameters</code>, sur le patron de "
+                    "<code>BouncingBallsParameters</code>, et détaillés à l'étape « Les paramètres » ; "
+                    "le code les lit dès l'étape suivante, par <code>self.parameters()</code>."
+                    "<br><br>Le contrat ne l'exige pas, mais c'est une bonne pratique : traiter tous "
                     "les éléments d'un coup avec numpy (notion 3.5). Le trafic la suit."
                     "<br><br>Ce chapitre lit un second exemple publié avec la bibliothèque, le paquet "
-                    "<code>edustem.pyside6.simulation.examples.traffic</code> : des voitures sur une "
+                    "<code>edustem.pyside6.simulab.examples.traffic</code> : des voitures sur une "
                     "route circulaire. Il suit le patron de l'exemple des balles : une simulation "
                     "sans Qt, une vue, une fenêtre et <code>main()</code>, avec les mêmes "
                     "conventions. Ses docstrings sont en français ; ses commentaires et ses textes "
@@ -327,7 +326,7 @@ class QTopicTrafficTab(QWidget):
                     "<br><br>Cette notion lit les modules <code>traffic.py</code> et "
                     "<code>q_traffic_view.py</code>, et ne montre que ce qui change : un modèle où le "
                     "hasard se rejoue, un historique dans l'état, un pas confié à une méthode de "
-                    "règles, des réglages qui agissent en marche, une vue qui dessine par images. Ce "
+                    "règles, des paramètres qui agissent en direct, une vue qui dessine par images. Ce "
                     "récapitulatif ne crée rien : la notion ouvre un nouvel exemple, et repart de "
                     "zéro."
                 ),
@@ -360,31 +359,25 @@ class QTopicTrafficTab(QWidget):
                     "présente comme un automate cellulaire : l'espace et le temps découpés en cases "
                     "et en pas, et les mêmes règles appliquées partout."
                     "<br><br><b>Les unités.</b> La classe <code>Traffic</code> hérite de "
-                    "<code>Simulation[TrafficState]</code> (étape suivante). Ses constantes de classe : une case "
-                    "mesure <code>CELL_LENGTH</code>, 7,5 m ; l'historique garde "
-                    "<code>HISTORY_LENGTH</code> pas, 300 (étape suivante) ; la vitesse maximale ne "
-                    "dépasse jamais <code>SPEED_LIMIT</code>, 9 cases par pas. La propriété "
+                    "<code>Simulation[TrafficState, TrafficParameters]</code> : son état figé "
+                    "(étape suivante) et ses paramètres (étape « Les paramètres »). Ses constantes "
+                    "de classe : une case mesure <code>CellLength</code>, 7,5 m ; l'historique garde "
+                    "<code>HistoryLength</code> pas, 300 (étape suivante). La propriété "
                     "<code>dt</code> vaut 1,0 : un pas dure une seconde, et la vitesse ×1 du moteur suit la "
                     "montre. Une vitesse se compte en cases par pas : 1 case par pas vaut 7,5 m/s, "
                     "soit 27 km/h ; la vitesse maximale par défaut, 5, vaut 135 km/h."
                     "<br><br><b>Le constructeur</b> suit le patron de <code>BouncingBalls</code> "
-                    "(notion 2.1). Il vérifie ses arguments dans le fil de l'appelant et lève "
-                    "<code>ValueError</code>. Le constructeur range ensuite les réglages de la simulation :"
-                    "<ul>"
-                    "<li><code>count</code>, le nombre de voitures, 80 par défaut ;</li>"
-                    "<li><code>road_length</code>, le nombre de cases de l'anneau, 400 par défaut, "
-                    "soit 3 km ;</li>"
-                    "<li><code>max_speed</code>, la vitesse maximale, 5 cases par pas ;</li>"
-                    "<li><code>slowdown</code>, la probabilité de ralentir de la règle 3, "
-                    "0,25 ;</li>"
-                    "<li><code>seed</code>, la graine du hasard.</li>"
-                    "</ul>"
+                    "(notion 2.1). Il reçoit ses paramètres, un <code>TrafficParameters</code>, et "
+                    "les passe d'abord au contrat, par <code>super().__init__(parameters)</code>. "
+                    "Les paramètres par défaut : 80 voitures sur un anneau de 400 cases, soit 3 km, "
+                    "une vitesse maximale de 5 cases par pas, une probabilité de ralentir de 0,25 "
+                    "et la graine 0. "
                     "Il déclare enfin l'état, que <code>reset()</code> remplit : un générateur du "
                     "hasard (son type, <code>np.random.Generator</code>), deux tableaux vides "
                     "d'entiers sur 64 bits, l'historique et ses deux compteurs."
                 ),
                 run=self._modelOnly,
-                codeSource=(Outline(Traffic, members=["CELL_LENGTH", "HISTORY_LENGTH", "SPEED_LIMIT", "__init__", "dt"],
+                codeSource=(Outline(Traffic, members=["CellLength", "HistoryLength", "__init__", "dt"],
                                     complete=["__init__", "dt"]),),
                 references=[
                     ("Traffic", edustem_doc_url(Traffic)),
@@ -408,54 +401,56 @@ class QTopicTrafficTab(QWidget):
                     "vide ;</li>"
                     "<li><code>head</code> et <code>filled</code> : le rang où s'écrira le prochain "
                     "pas, et le nombre de rangs déjà écrits ;</li>"
-                    "<li><code>road_length</code>, <code>max_speed</code> et "
-                    "<code>cell_length</code> : copiés de la simulation, pour que l'état figé se "
-                    "suffise à lui-même.</li>"
+                    "<li><code>roadLength</code>, <code>maxSpeed</code> et "
+                    "<code>cellLength</code> : copiés des paramètres et de la simulation, pour que "
+                    "l'état figé se suffise à lui-même.</li>"
                     "</ul>"
                     "<b>Un historique circulaire.</b> Le tableau s'écrit en rond. Chaque pas écrit "
                     "le rang <code>head</code>, puis <code>head</code> avance d'un rang. Après le "
                     "dernier rang, il revient au rang 0, et le pas suivant écrase le plus ancien. "
                     "Un pas n'écrit donc qu'un rang, sans rien copier ni décaler. "
-                    "La méthode <code>ordered_history()</code> remet les rangs écrits dans l'ordre du "
+                    "La méthode <code>orderedHistory()</code> remet les rangs écrits dans l'ordre du "
                     "temps, du plus ancien au plus récent. La fonction <code>np.arange(a, b)</code> rend les entiers "
                     "de a à b − 1, et le modulo ramène un rang négatif à la fin du tableau. "
                     "Indexer par un tableau d'entiers rend une copie."
                     "<br><br>Pourquoi un tableau numpy, et non une liste de rangs ? Une liste reste "
                     "modifiable, même dans une classe de données figée, et "
-                    "<code>check_simulation()</code> ne le signale pas : elle ne vérifie que les "
+                    "<code>checkSimulation()</code> ne le signale pas : elle ne vérifie que les "
                     "tableaux numpy. Et décaler tout l'historique à chaque pas, par "
                     "<code>np.roll</code>, une fonction qui décale un tableau en rond (étape "
                     "« step() : les règles, vectorisées »), en copierait tout le contenu : 120 000 cases par pas, "
                     "au lieu des 400 d'un seul rang."
                     "<br><br>Trois autres membres se calculent sur l'état figé, dans le fil de "
                     "l'interface : <code>count</code>, le nombre de voitures ; "
-                    "<code>mean_speed()</code>, leur vitesse moyenne en mètres par seconde ; "
-                    "<code>stopped_count()</code>, le nombre de voitures arrêtées. "
+                    "<code>meanSpeed()</code>, leur vitesse moyenne en mètres par seconde ; "
+                    "<code>stoppedCount()</code>, le nombre de voitures arrêtées. "
                     "L'expression <code>(self.speeds == 0).sum()</code> compte les éléments vrais d'un masque. "
-                    "La fenêtre de l'exemple en tire sa barre d'état."
-                    "<br><br>La méthode <code>frozen_state()</code> copie les trois tableaux par "
-                    "<code>frozen_copy()</code>, historique compris, et ne calcule rien. Copier "
+                    "La fenêtre de l'exemple en tire sa barre d'état, cinq fois par seconde, comme "
+                    "celle des balles (notion 2.3)."
+                    "<br><br>La méthode <code>frozenState()</code> copie les trois tableaux par "
+                    "<code>frozenCopy()</code>, historique compris, et ne calcule rien. Copier "
                     "l'historique de 120 ko coûte quelques dizaines de microsecondes ; la notion "
                     "3.5 mesure cette charge."
                 ),
                 run=self._stateOnly,
-                codeSource=(TrafficState, Traffic.frozen_state),
+                codeSource=(TrafficState, Traffic.frozenState),
                 references=[
                     ("TrafficState", edustem_doc_url(TrafficState)),
-                    ("TrafficState.ordered_history", edustem_doc_url(TrafficState, "ordered_history")),
+                    ("TrafficState.orderedHistory", edustem_doc_url(TrafficState, "orderedHistory")),
                 ],
             ),
             QStepWalkthrough.Step(
                 title="reset() : le générateur recréé",
                 explanation=(
-                    "La méthode <code>reset()</code> remplit l'état en trois temps, que ses commentaires "
-                    "annoncent :"
+                    "La méthode <code>reset()</code> lit les paramètres en vigueur, "
+                    "<code>p = self.parameters()</code> (notion 2.1), puis remplit l'état en trois "
+                    "temps, que ses commentaires annoncent :"
                     "<ul>"
                     "<li>un générateur neuf, de même graine : la suite des nombres tirés repart "
                     "du début ;</li>"
                     "<li>les voitures, également espacées et à l'arrêt. "
-                    "L'expression <code>np.arange(count) * road_length // max(count, 1)</code> place la voiture "
-                    "i à la case i × 400 ÷ 80 = 5i ; <code>max(count, 1)</code> évite une "
+                    "L'expression <code>np.arange(p.count) * p.roadLength // max(p.count, 1)</code> place la voiture "
+                    "i à la case i × 400 ÷ 80 = 5i ; <code>max(p.count, 1)</code> évite une "
                     "division par zéro sans voiture ;</li>"
                     "<li>un historique vide, −1 partout (<code>np.full</code>), puis son premier "
                     "rang, l'état initial.</li>"
@@ -467,11 +462,11 @@ class QTopicTrafficTab(QWidget):
                     "vide le rang. L'affectation <code>row[self.__positions] = self.__speeds</code> écrit, dans la case de "
                     "chaque voiture, sa vitesse : indexer par un tableau d'entiers écrit un élément "
                     "par voiture. numpy convertit les vitesses au type du rang, <code>int8</code>. Puis <code>head</code> avance, modulo "
-                    "<code>HISTORY_LENGTH</code>, et <code>filled</code> s'arrête à "
-                    "<code>HISTORY_LENGTH</code>."
+                    "<code>HistoryLength</code>, et <code>filled</code> s'arrête à "
+                    "<code>HistoryLength</code>."
                     "<br><br><b>Le hasard ne sert que dans <code>step()</code></b> : l'état initial "
                     "n'en dépend pas. Un générateur créé dans le constructeur, et jamais "
-                    "recréé dans <code>reset()</code>, passerait donc encore <code>check_simulation()</code>, qui ne compare que "
+                    "recréé dans <code>reset()</code>, passerait donc encore <code>checkSimulation()</code>, qui ne compare que "
                     "l'état juste après <code>reset()</code>. Seule la trajectoire changerait "
                     "d'une réinitialisation à l'autre. La notion 3.2 écrit le test qui le voit."
                 ),
@@ -486,7 +481,9 @@ class QTopicTrafficTab(QWidget):
                 title="step() : les règles, vectorisées",
                 explanation=(
                     "La méthode <code>step()</code> avance toutes les voitures d'un pas, sans boucle Python. "
-                    "Ses commentaires suivent les règles du modèle :"
+                    "Elle relit les paramètres à chaque pas, <code>p = self.parameters()</code> : une "
+                    "nouvelle vitesse maximale ou une nouvelle probabilité de ralentir s'applique au "
+                    "pas suivant. Ses commentaires suivent les règles du modèle :"
                     "<ul>"
                     "<li><b>0.</b> Les cases libres devant chaque voiture. "
                     "La fonction <code>np.roll(positions, -1)</code> décale le tableau d'un rang vers la "
@@ -496,17 +493,22 @@ class QTopicTrafficTab(QWidget):
                     "case 395, voit la première en case 0 : (0 − 395 − 1) % 400 = 4 cases "
                     "libres ;</li>"
                     "<li><b>1 à 3.</b> Un tirage par voiture. "
-                    "L'appel <code>self.__rng.random(count)</code> rend <code>count</code> nombres entre 0 "
-                    "et 1, et la comparaison avec <code>slowdown</code> marque, en moyenne, une "
-                    "voiture sur quatre. La méthode <code>next_speeds()</code> applique les trois règles ;</li>"
+                    "L'appel <code>self.__rng.random(len(self.__positions))</code> rend un nombre "
+                    "entre 0 et 1 par voiture, et la comparaison avec <code>p.slowdown</code> marque, "
+                    "en moyenne, une voiture sur quatre. Le commentaire le dit : le compte vient du "
+                    "tableau des positions, et non de <code>p.count</code> : le nombre de tirages "
+                    "suit ainsi l'état lui-même, sans dépendre de ce que valent les paramètres à ce "
+                    "moment. La méthode <code>nextSpeeds()</code> applique "
+                    "les trois règles ;</li>"
                     "<li><b>4.</b> Chaque voiture avance de sa vitesse, modulo la longueur de "
                     "l'anneau ; puis <code>__record()</code> écrit le rang du pas.</li>"
                     "</ul>"
-                    "La méthode <code>next_speeds(speeds, gaps, dawdle)</code> reçoit trois tableaux de forme "
+                    "La méthode <code>nextSpeeds(speeds, gaps, dawdle)</code> reçoit trois tableaux de forme "
                     "(n,) : les vitesses, les cases libres, et un masque, vrai pour chaque voiture "
                     "qui ralentit au hasard. Elle rend les vitesses du pas suivant, dans un "
                     "tableau neuf. La règle 1 prend le plus petit de <code>speeds + 1</code> et de "
-                    "la vitesse maximale, élément par élément (<code>np.minimum</code> ; un nombre en "
+                    "la vitesse maximale des paramètres en vigueur, élément par élément "
+                    "(<code>np.minimum</code> ; un nombre en "
                     "second argument vaut pour chaque élément) ; "
                     "<code>speeds + 1</code> crée un tableau neuf, et l'argument reste intact. La "
                     "règle 2 prend le plus petit de cette vitesse et des cases libres. La règle 3 "
@@ -518,42 +520,50 @@ class QTopicTrafficTab(QWidget):
                     "changer les règles, et un test l'appelle seule, sans hasard (notion 3.2)."
                 ),
                 run=self._stepOnly,
-                codeSource=(Traffic.step, Traffic.next_speeds),
+                codeSource=(Traffic.step, Traffic.nextSpeeds),
                 references=[
-                    ("Traffic.next_speeds", edustem_doc_url(Traffic, "next_speeds")),
+                    ("Traffic.nextSpeeds", edustem_doc_url(Traffic, "nextSpeeds")),
                     ("numpy.roll", numpy_doc_url("roll")),
                 ],
             ),
             QStepWalkthrough.Step(
-                title="Les réglages : en marche ou par reset()",
+                title="Les paramètres : en direct ou par reset()",
                 explanation=(
-                    "Quatre propriétés rendent les réglages de la simulation : "
-                    "<code>count</code>, <code>road_length</code>, <code>max_speed</code> et "
-                    "<code>slowdown</code>. Trois méthodes en changent un. Dans une application, "
-                    "on ne les appelle que par <code>modify()</code>, dans le fil du moteur "
-                    "(notion 3.3). Deux sortes de réglages :"
+                    "La classe <code>TrafficParameters</code> déclare les paramètres du trafic, sur "
+                    "le patron de ceux des balles (notion 2.1) : une classe de données figée, un "
+                    "défaut par champ, <code>__post_init__()</code> qui refuse une valeur hors de son "
+                    "domaine par <code>ValueError</code>. Seul le moteur les change (notion 3.3). Le "
+                    "code montre la classe en plan, sa validation en entier, puis la configuration "
+                    "que propose le trafic. Deux sortes de champs :"
                     "<ul>"
-                    "<li><code>set_slowdown()</code> et <code>set_max_speed()</code> agissent au "
-                    "pas suivant, sans réinitialiser : le temps continue ;</li>"
-                    "<li><code>set_count()</code> recrée l'état : d'autres voitures demandent "
-                    "d'autres tableaux. Il appelle lui-même <code>self.reset()</code>, comme "
-                    "<code>set_count()</code> des balles (notion 2.1).</li>"
+                    "<li><b>en direct</b> : <code>maxSpeed</code> et <code>slowdown</code>, sans la "
+                    "métadonnée <code>reset</code>. La simulation les relit à chaque pas : un "
+                    "changement agit au pas suivant, et le temps continue ;</li>"
+                    "<li><b>par réinitialisation</b> : <code>count</code>, <code>roadLength</code> et "
+                    "<code>seed</code>, marqués <code>metadata={\"reset\": True}</code>. D'autres "
+                    "voitures, un autre anneau ou une autre graine demandent un autre état : le "
+                    "moteur réinitialise la simulation.</li>"
                     "</ul>"
-                    "Un réglage survit à la réinitialisation, comme le veut le contrat : après "
-                    "<code>set_count()</code>, la vitesse maximale et la probabilité de ralentir "
-                    "restent celles d'avant."
-                    "<br><br>Chaque réglage refuse une valeur invalide par <code>ValueError</code>. "
-                    "C'est un garde-fou, pas la validation. Dans le moteur, cette exception serait "
-                    "levée dans son fil, et le mènerait à l'état Erreur (notion 3.6). L'interface "
-                    "valide donc la valeur avant de l'envoyer (notion 3.3)."
+                    "Un paramètre survit à la réinitialisation, comme le veut le contrat : après un "
+                    "changement du nombre de voitures, la vitesse maximale et la probabilité de "
+                    "ralentir restent celles d'avant."
+                    "<br><br>La constante <code>SpeedLimit</code>, 9 cases par pas, borne la vitesse "
+                    "maximale. C'est une <code>ClassVar</code> des paramètres (notion 2.1), et non "
+                    "une constante de la simulation : <code>__post_init__()</code> la lit, et la "
+                    "classe des paramètres doit se suffire à elle-même. Le commentaire en donne la "
+                    "raison : l'historique range les vitesses sur un octet signé, et 9 en reste "
+                    "loin. Le lien entre deux champs se vérifie aussi : le nombre de voitures ne "
+                    "dépasse pas le nombre de cases."
+                    "<br><br>La méthode <code>engineConfig()</code> propose un tic de 60 Hz, par "
+                    "<code>periodForRate(60.0)</code> (notion 2.1) : 17 ms. Un pas dure une seconde ; "
+                    "à la vitesse ×1, un tic sur soixante environ fait un pas, et la route suit la "
+                    "montre."
                 ),
-                run=self._settingsOnly,
-                codeSource=(Outline(Traffic, members=["count", "road_length", "max_speed", "slowdown", "set_max_speed",
-                                                      "set_slowdown", "set_count"],
-                                    complete=["set_max_speed", "set_slowdown", "set_count"]),),
+                run=self._parametersOnly,
+                codeSource=(Outline(TrafficParameters, complete=["__post_init__"]), Traffic.engineConfig),
                 references=[
-                    ("Traffic.set_max_speed", edustem_doc_url(Traffic, "set_max_speed")),
-                    ("Traffic.set_count", edustem_doc_url(Traffic, "set_count")),
+                    ("TrafficParameters", edustem_doc_url(TrafficParameters)),
+                    ("Traffic.engineConfig", edustem_doc_url(Traffic, "engineConfig")),
                 ],
             ),
             QStepWalkthrough.Step(
@@ -622,7 +632,7 @@ class QTopicTrafficTab(QWidget):
                     "numpy : l'historique est déjà une image, un octet par case, la vitesse de la "
                     "voiture ou -1. Ses commentaires numérotent quatre temps :"
                     "<ul>"
-                    "<li><b>1.</b> La méthode <code>ordered_history()</code> (étape « L'état et "
+                    "<li><b>1.</b> La méthode <code>orderedHistory()</code> (étape « L'état et "
                     "son historique ») rend les rangs du plus ancien au plus récent, en "
                     "<code>int8</code>. La méthode <code>view(np.uint8)</code> d'un tableau numpy "
                     "relit les mêmes octets comme des entiers positifs, sans les copier : une "
@@ -649,8 +659,9 @@ class QTopicTrafficTab(QWidget):
                     "<b>La table de couleurs.</b> La méthode privée <code>__colorTable(maxSpeed)</code> "
                     "rend une liste de 256 entiers, une couleur par valeur d'un octet. Elle part de "
                     "<code>[transparent] * 256</code>, la même valeur répétée 256 fois. Un octet de 0 "
-                    "à <code>SPEED_LIMIT</code>, 9, est une vitesse ; la vue lit cette constante de "
-                    "la classe <code>Traffic</code>, jamais une simulation. Tout autre octet, 255 "
+                    "à <code>SpeedLimit</code>, 9, est une vitesse ; la vue lit cette constante de "
+                    "la classe des paramètres, <code>TrafficParameters</code>, jamais une "
+                    "simulation. Tout autre octet, 255 "
                     "compris, reste transparent, <code>Qt.GlobalColor.transparent</code>, et laisse "
                     "voir le fond. Les méthodes <code>rgb()</code> et <code>rgba()</code> de "
                     "<code>QColor</code> rendent une couleur sous la forme d'un entier : "
@@ -659,7 +670,8 @@ class QTopicTrafficTab(QWidget):
                     "<br><br>La vitesse v reçoit la couleur d'indice v × 4 // <code>maxSpeed</code>, "
                     "où 4 est le dernier indice de <code>SpeedColors</code>. À la vitesse maximale "
                     "par défaut, 5, les vitesses 0 et 1 sont rouges ; 2, 3 et 4 passent à l'orange, "
-                    "au jaune et au vert clair ; 5 est verte. La table suit le réglage courant, pour "
+                    "au jaune et au vert clair ; 5 est verte. La table suit la vitesse maximale en "
+                    "vigueur, que porte l'état figé, pour "
                     "tout l'historique : après une baisse de la vitesse maximale, les rangs anciens se "
                     "recolorent, et une vitesse restée plus haute que <code>maxSpeed</code> est "
                     "verte, car <code>np.minimum</code> borne son indice à 4. Les indices se "
@@ -757,10 +769,9 @@ class QTopicTrafficTab(QWidget):
                     "La méthode <code>setUpTraffic()</code> assemble l'application comme en notion "
                     "2.3 : le moteur, la vue branchée "
                     "dans la même méthode (la règle du branchement), le panneau, "
-                    "<code>setView()</code> pour compter les images, puis le tic ; la livraison "
-                    "garde son défaut, 16 ms. Le tic vise 60 tics par seconde, comme la fenêtre "
-                    "de l'exemple, <code>QTrafficWindow</code> (notion 3.3) : "
-                    "<code>periodForRate(60.0)</code> rend 17 ms, soit environ 59 tics par seconde. "
+                    "<code>setView()</code> pour compter les images. Le tic n'a rien à régler : le "
+                    "moteur prend celui que propose le trafic (étape « Les paramètres »), 17 ms, soit "
+                    "environ 59 tics par seconde ; la livraison garde son défaut, 16 ms. "
                     "Avec <code>dt</code> = 1 s, à ×1, un tic sur soixante environ fait un pas. Un "
                     "tic fréquent sert quand la vitesse monte : à ×10, un pas tous les six tics, "
                     "réparti sur la seconde plutôt que dix pas d'un coup (notion 3.4). Ces lignes "
@@ -780,7 +791,7 @@ class QTopicTrafficTab(QWidget):
                 run=self._watchTraffic,
                 codeSource=(self.createView, self.createPanel, self.setUpTraffic),
                 references=[
-                    ("QSimulationEngine.setTickPeriod", edustem_doc_url(QSimulationEngine, "setTickPeriod")),
+                    ("QSimulationEngine.config", edustem_doc_url(QSimulationEngine, "config")),
                 ],
             ),
             QStepWalkthrough.Step(
@@ -795,17 +806,18 @@ class QTopicTrafficTab(QWidget):
                     "<code>appel -&gt; valeur</code>. La page les réunit par "
                     "<code>\"\\n\".join(lines)</code> (notion 1.1), puis les écrit dans la "
                     "lecture. Le code montre le plan de la classe, et le premier essai en entier."
-                    "<br><br>L'essai <code>read_initial_state()</code> crée le trafic et lit son "
+                    "<br><br>L'essai <code>readInitialState()</code> crée le trafic et lit son "
                     "état figé. La lecture confirme <code>reset()</code> : les voitures en cases "
                     "0, 5, 10…, à l'arrêt ; un seul rang écrit, <code>head</code> et "
                     "<code>filled</code> à 1 ; dans ce rang, 0, la vitesse d'une voiture arrêtée, "
                     "toutes les cinq cases, et −1 ailleurs."
                 ),
-                run=self.readInitialState,
+                run=self.tryInitialState,
                 appendix="Vérification explicite, hors du moteur",
-                codeSource=(Outline(TrafficTrials, members=["read_initial_state", "step_ten_times", "change_settings"],
-                                    complete=["read_initial_state"]),
-                            self.readInitialState),
+                codeSource=(Outline(TrafficTrials, members=["readInitialState", "stepTenTimes",
+                                                            "tryOtherParameters"],
+                                    complete=["readInitialState"]),
+                            self.tryInitialState),
                 references=[("Traffic.reset", edustem_doc_url(Traffic, "reset"))],
             ),
             QStepWalkthrough.Step(
@@ -814,31 +826,32 @@ class QTopicTrafficTab(QWidget):
                     "Comme chaque essai de ces annexes, c'est une méthode de "
                     "<code>TrafficTrials</code>, écrite pour ce guide : elle rend ses lignes de "
                     "lecture, que la page réunit par <code>join()</code>. L'essai "
-                    "<code>step_ten_times()</code> fait dix pas, puis lit les cinq premières "
+                    "<code>stepTenTimes()</code> fait dix pas, puis lit les cinq premières "
                     "voitures. Les vitesses diffèrent déjà : le hasard a joué. "
                     "Les champs <code>head</code> et <code>filled</code> valent 11 : le rang de l'état "
                     "initial, plus un par pas."
                 ),
-                run=self.stepTenTimes,
+                run=self.tryTenSteps,
                 appendix="Vérification explicite, hors du moteur",
-                codeSource=(TrafficTrials.step_ten_times, self.stepTenTimes),
+                codeSource=(TrafficTrials.stepTenTimes, self.tryTenSteps),
                 references=[("Traffic.step", edustem_doc_url(Traffic, "step"))],
             ),
             QStepWalkthrough.Step(
-                title="Vérifier : un réglage en marche, un autre par reset()",
+                title="Vérifier : d'autres paramètres, une valeur refusée",
                 explanation=(
                     "Comme chaque essai de ces annexes, c'est une méthode de "
-                    "<code>TrafficTrials</code>, écrite pour ce guide. L'essai "
-                    "<code>change_settings()</code> fait dix pas, abaisse la vitesse maximale à 2, "
-                    "puis fait un pas : la plus grande vitesse tombe à 2, et l'historique continue, "
-                    "12 rangs. Il passe ensuite à 40 voitures : un seul rang, l'état est neuf. La "
-                    "vitesse maximale reste 2 : le réglage a survécu à la réinitialisation. La "
-                    "probabilité 1,5 lève enfin <code>ValueError</code>, que l'essai attrape pour "
-                    "écrire son message."
+                    "<code>TrafficTrials</code>, écrite pour ce guide. Hors du moteur, on ne change "
+                    "pas les paramètres d'une simulation : on en construit une neuve (notion 2.1). "
+                    "L'essai <code>tryOtherParameters()</code> construit un trafic de vitesse "
+                    "maximale 2 et lui fait faire dix pas : aucune voiture ne dépasse 2. Il "
+                    "construit ensuite un trafic de 40 voitures : son état figé en compte 40. La "
+                    "probabilité 1,5 lève enfin <code>ValueError</code> dès la construction des "
+                    "paramètres ; l'essai l'attrape pour écrire son message. Le changement en "
+                    "marche, par le moteur, vient à la notion 3.3."
                 ),
-                run=self.changeSettings,
+                run=self.tryParameters,
                 appendix="Vérification explicite, hors du moteur",
-                codeSource=(TrafficTrials.change_settings, self.changeSettings),
-                references=[("Traffic.set_count", edustem_doc_url(Traffic, "set_count"))],
+                codeSource=(TrafficTrials.tryOtherParameters, self.tryParameters),
+                references=[("TrafficParameters", edustem_doc_url(TrafficParameters))],
             ),
         ]

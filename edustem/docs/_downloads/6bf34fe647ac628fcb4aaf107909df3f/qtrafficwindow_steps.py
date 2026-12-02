@@ -4,7 +4,7 @@ import sys
 
 from PySide6.QtWidgets import QApplication, QWidget
 
-from edustem.pyside6.simulation.examples.traffic.q_traffic_window import QTrafficWindow
+from edustem.pyside6.simulab.examples.traffic.q_traffic_window import QTrafficWindow
 
 
 def build() -> QWidget:

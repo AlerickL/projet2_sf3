@@ -1,0 +1,4 @@
+Classe QMeasureLabel
+====================
+
+.. qtclass:: edustem.pyside6.widgets.q_measure_label.QMeasureLabel

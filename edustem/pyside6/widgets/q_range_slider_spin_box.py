@@ -937,10 +937,11 @@ class QRangeSliderSpinBox(QAbstractRangeSliderSpinBox[int]):
     """
 
     @overload
-    def __init__(self, parent: QWidget | None = None) -> None: ...
+    def __init__(self, parent: QWidget | None = None, /) -> None: ...
 
     @overload
-    def __init__(self, orientation: Qt.Orientation, parent: QWidget | None = None) -> None: ...
+    def __init__(self, orientation: Qt.Orientation = Qt.Orientation.Horizontal,
+                 parent: QWidget | None = None) -> None: ...
 
     def __init__(self, orientation: Qt.Orientation | QWidget | None = Qt.Orientation.Horizontal,
                  parent: QWidget | None = None) -> None:
@@ -1044,10 +1045,11 @@ class QRealRangeSliderSpinBox(QAbstractRangeSliderSpinBox[float]):
     """
 
     @overload
-    def __init__(self, parent: QWidget | None = None) -> None: ...
+    def __init__(self, parent: QWidget | None = None, /) -> None: ...
 
     @overload
-    def __init__(self, orientation: Qt.Orientation, parent: QWidget | None = None) -> None: ...
+    def __init__(self, orientation: Qt.Orientation = Qt.Orientation.Horizontal,
+                 parent: QWidget | None = None) -> None: ...
 
     def __init__(self, orientation: Qt.Orientation | QWidget | None = Qt.Orientation.Horizontal,
                  parent: QWidget | None = None) -> None:
@@ -1088,25 +1090,25 @@ class QRealRangeSliderSpinBox(QAbstractRangeSliderSpinBox[float]):
         return self.__realSlider.decimals()
 
     @Slot(int)
-    def setDecimals(self, digits: int) -> None:
+    def setDecimals(self, decimals: int) -> None:
         """Fixe le nombre de décimales des deux widgets.
 
         Les limites, les bornes et les pas sont exprimés dans la nouvelle résolution, et
         arrondis au besoin. Voir la description détaillée, « Décimales et arrondi ».
 
         Args:
-            digits: Le nouveau nombre de décimales.
+            decimals: Le nouveau nombre de décimales.
 
         Raises:
-            TypeError: Si *digits* n'est pas un ``int``.
-            ValueError: Si *digits* n'est pas entre 0 et 15, ou si les limites compteraient
+            TypeError: Si *decimals* n'est pas un ``int``.
+            ValueError: Si *decimals* n'est pas entre 0 et 15, ou si les limites compteraient
                 trop de pas. Le widget reste alors inchangé.
         """
         old = self.decimals()
 
         def change() -> None:
-            self.__realSlider.setDecimals(digits)    # validates first: raises before any change
-            self.__realSpinBox.setDecimals(digits)
+            self.__realSlider.setDecimals(decimals)    # validates first: raises before any change
+            self.__realSpinBox.setDecimals(decimals)
 
         def announce() -> None:
             if self.decimals() != old:

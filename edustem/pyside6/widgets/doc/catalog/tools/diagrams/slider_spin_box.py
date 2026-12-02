@@ -17,7 +17,7 @@ from . import edustem_frames
 ABSTRACT_WIDGET = name_only(UmlClass("QAbstractWidget", "support", abstract=True))
 
 BASE = UmlClass("QAbstractSliderSpinBox", "widget", abstract=True, template="T : (int, float)", compartments=(
-    ("signaux", (
+    ("signals", (
         "+ editingFinished : Signal()",
         "{abstract} + valueChanged : Signal(T)",
         "{abstract} + rangeChanged : Signal(T, T)",
@@ -26,24 +26,24 @@ BASE = UmlClass("QAbstractSliderSpinBox", "widget", abstract=True, template="T :
         "+ __init__(slider : ValueSlider[T], spinBox : ValueControl[T], "
         "orientation : Qt.Orientation = Qt.Orientation.Horizontal, parent : QWidget | None = None)",
     )),
-    ("valeur et intervalle", (
+    ("value and range", (
         "+ value() : T {query}",
-        "+ setValue(v : T)",
+        "+ setValue(value : T)",
         "+ minimum() : T {query}",
-        "+ setMinimum(lo : T)",
+        "+ setMinimum(minimum : T)",
         "+ maximum() : T {query}",
-        "+ setMaximum(hi : T)",
-        "+ setRange(lo : T, hi : T)",
+        "+ setMaximum(maximum : T)",
+        "+ setRange(minimum : T, maximum : T)",
     )),
-    ("pas et suivi", (
+    ("steps and tracking", (
         "+ singleStep() : T {query}",
-        "+ setSingleStep(s : T)",
+        "+ setSingleStep(step : T)",
         "+ pageStep() : T {query}",
-        "+ setPageStep(p : T)",
+        "+ setPageStep(step : T)",
         "+ hasTracking() : bool {query}",
         "+ setTracking(enable : bool)",
     )),
-    ("boîte numérique", (
+    ("spin box", (
         "+ prefix() : str {query}",
         "+ setPrefix(text : str)",
         "+ suffix() : str {query}",
@@ -53,42 +53,46 @@ BASE = UmlClass("QAbstractSliderSpinBox", "widget", abstract=True, template="T :
         "+ wrapping() : bool {query}",
         "+ setWrapping(enable : bool)",
     )),
-    ("curseur et disposition", (
+    ("slider and layout", (
         "+ orientation() : Qt.Orientation {query}",
         "+ setOrientation(orientation : Qt.Orientation)",
         "+ tickPosition() : QSlider.TickPosition {query}",
         "+ setTickPosition(position : QSlider.TickPosition)",
         "+ tickInterval() : T {query}",
-        "+ setTickInterval(t : T)",
+        "+ setTickInterval(interval : T)",
     )),
 ))
 
 SLIDER_SPIN_BOX = UmlClass("QSliderSpinBox", "widget", compartments=(
-    ("signaux", (
+    ("signals", (
         "+ valueChanged : Signal(int)",
         "+ rangeChanged : Signal(int, int)",
     )),
     ("construction", (
-        "+ __init__(parent : QWidget | None = None)",
-        "+ __init__(orientation : Qt.Orientation, parent : QWidget | None = None)",
+        "+ __init__(parent : QWidget | None = None, /)",
+        # The default, Qt.Orientation.Horizontal as in the base, elided: with it, two such boxes
+        # side by side would exceed the width of a sheet.
+        "+ __init__(orientation : Qt.Orientation = …, parent : QWidget | None = None)",
     )),
 ))
 
 REAL_SLIDER_SPIN_BOX = UmlClass("QRealSliderSpinBox", "widget", compartments=(
-    ("alias", ("{static} + Scale : type[Scale] {readOnly}",)),
-    ("signaux", (
+    ("aliases", ("{static} + Scale : type[Scale] {readOnly}",)),
+    ("signals", (
         "+ valueChanged : Signal(float)",
         "+ rangeChanged : Signal(float, float)",
         "+ decimalsChanged : Signal(int)",
         "+ scaleChanged : Signal(Scale)",
     )),
     ("construction", (
-        "+ __init__(parent : QWidget | None = None)",
-        "+ __init__(orientation : Qt.Orientation, parent : QWidget | None = None)",
+        "+ __init__(parent : QWidget | None = None, /)",
+        # The default, Qt.Orientation.Horizontal as in the base, elided: with it, two such boxes
+        # side by side would exceed the width of a sheet.
+        "+ __init__(orientation : Qt.Orientation = …, parent : QWidget | None = None)",
     )),
-    ("décimales et échelle", (
+    ("decimals and scale", (
         "+ decimals() : int {query}",
-        "+ setDecimals(digits : int)",
+        "+ setDecimals(decimals : int)",
         "+ resolution() : float {query}",
         "+ scale() : Scale {query}",
         "+ setScale(scale : Scale)",

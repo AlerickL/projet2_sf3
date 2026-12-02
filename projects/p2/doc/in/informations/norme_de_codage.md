@@ -19,6 +19,7 @@ Guide de rédaction du code
         - [Matplotlib](#31-bibliothèque-matplotlib)
         - [NumPy](#32-bibliothèque-numpy)
         - [Qt - PySide6](#33-bibliothèque-qt---pyside6)
+        - [Simulab](#34-bibliothèque-simulab)
 - [Annexes](#annexes)
     - [Annexe 1 - Qu'est-ce qu'une norme de codage?](#annexe-1---quest-ce-quune-norme-de-codage)
     - [Annexe 2 - Résumé de PEP 8](#annexe-2---résumé-de-pep-8)
@@ -54,6 +55,7 @@ Le code doit respecter les conventions de style suivantes :
    - [Matplotlib](#31-bibliothèque-matplotlib)
    - [NumPy](#32-bibliothèque-numpy)
    - [Qt - PySide6](#33-bibliothèque-qt---pyside6)
+   - [Simulab](#34-bibliothèque-simulab)
 
 ## Norme de codage
 
@@ -97,7 +99,7 @@ Les propriétés permettent de définir des méthodes d'accès (accesseurs ou *g
 
 Cette approche permet le meilleur de deux mondes : on épouse la philosophie si chère à Python (Zen of Python, [PEP 20](https://www.python.org/dev/peps/pep-0020/)) où on a l'illusion d'accéder à des membres publics tout en ayant la capacité de contrôler l'accès et la modification des attributs de manière fine et sécurisée à travers des fonctions.
 
-Cette pratique est en lien direct avec la gestion de la visibilité des membres présentées au point précédent.
+Cette pratique est en lien direct avec la gestion de la visibilité des membres présentée au point précédent.
 
 L'[annexe 3](#annexe-3---complément-sur-la-visibilité-des-membres-de-classe-et-des-propriétés) donne plus de détails sur ce concept, les pratiques associées ainsi que la notation `UML` adoptée.
 
@@ -105,14 +107,14 @@ L'[annexe 3](#annexe-3---complément-sur-la-visibilité-des-membres-de-classe-et
 
 > &#x1F5DD;&#xFE0F; **Utiliser les marqueurs d'intention pour rendre explicite le rôle et les contraintes du code**
 
-Un marqueur d'intention est un élément **explicite** du code qui communique une intention, un rôle ou le contrat d'un élément du programme. Il formalise cette intention, plutôt que de le laisser deviner ou de le confier au seul commentaire.
+Un marqueur d'intention est un élément **explicite** du code qui communique une intention, un rôle ou le contrat d'un élément du programme. Il formalise cette intention, plutôt que de la laisser deviner ou de la confier au seul commentaire.
 
 Certains marqueurs sont réellement appliqués par l'interpréteur et deviennent obligatoires au sens strict et les ignorer change le comportement du programme. D'autres n'ont aucun effet à l'exécution mais sont vérifiés par les outils d'analyse statique. Les derniers ne reposent que sur la discipline du développeur et les conventions de la communauté. Cette hiérarchie de garantie détermine à quel moment, et par qui, une violation sera détectée.
 
 La norme retient quatre familles de marqueurs :
 - conventions de nommage : casse des identifiants, soulignement pour la visibilité
     - ces éléments sont déjà couverts dans les points antérieurs;
-- annotations de type : pour les variables (membres, paramètres et locales) ainsi que les types de retour en utilisant la notation moderne de Python;
+- annotations de type : en notation moderne de Python, toujours pour les membres, les paramètres et les types de retour; pour une variable locale, quand son type ne se lit pas dans son affectation (`count = 0` se lit, `values: list[float] = []` ne se lit pas);
 - classes structurantes : utilisées par héritage comme avec `ABC`, `Enum`, ...;
 - décorateurs spécifiques : `@property`, `@staticmethod`, `@classmethod`, `@dataclass`, `@overload`, `@override`, `@final`, etc.
 
@@ -169,7 +171,7 @@ On présente ici quelques pratiques reconnues obligatoires :
 - `NumPy` utilise la convention `PEP 8` et sa pratique est obligatoire dans le cadre du programme.
 - On utilise l'alias `np` pour l'importation de `numpy`  et il est obligatoire de toujours utiliser cet alias pour accéder aux fonctionnalités de `numpy`. 
 - Il est également obligatoire d'utiliser les annotations de type `numpy` pour une meilleure lisibilité et maintenabilité du code. 
-- Pour des raisons de performance et de lisibilité du code, l'utilisation de la vectorisation disponible par `NumPy`, est d'usage variable selon le contexte : 
+- Pour des raisons de performance et de lisibilité du code, l'utilisation de la vectorisation disponible par `NumPy` est d'usage variable selon le contexte : 
     - obligatoire pour les cas évidents;
     - fortement recommandé pour les cas intermédiaires;
     - optionnel pour les cas plus complexes;
@@ -182,20 +184,20 @@ import numpy as np
 import numpy.typing as npt
 
 # Pour un type spécifique
-data_1: npt.NDArray[np.int64] = np.array([1, 2, 3], dtype = np.int64)
+data_1: npt.NDArray[np.int64] = np.array([1, 2, 3], dtype=np.int64)
 
 # Pour une famille de type
 data_2: npt.NDArray[np.integer] = np.array([1, 2, 3])
 
 # Vectorisation triviale
 data_1 **= 2 # Met au carré chaque élément de la matrice
-data_1 = np.sqrt(data_1) # Calcule la racine carrée de chaque élément de la matrice
+roots: npt.NDArray[np.float64] = np.sqrt(data_1) # Calcule la racine carrée de chaque élément de la matrice
 
 # Vectorisation simple
-rng: np.random.Generator = np.random.default_rng(seed = 42)
-radius: float = 0.0
-data_2: npt.NDArray[np.float64] = rng.random((2, 1000))
-selected_data: npt.NDArray[np.float64] = data_2[:, (data_2[0, :] ** 2 + data_2[1, :] ** 2) < radius ** 2]
+rng: np.random.Generator = np.random.default_rng(seed=42)
+radius: float = 1.0
+points: npt.NDArray[np.float64] = rng.random((2, 1000))
+selected_points: npt.NDArray[np.float64] = points[:, (points[0, :] ** 2 + points[1, :] ** 2) < radius ** 2]
 ```
 
 #### 3.3. Bibliothèque `Qt - PySide6`
@@ -205,7 +207,7 @@ La bibliothèque `Qt` est réalisée en langage `C++` et possède des convention
 Le portage (*binding*) de `C++` vers `Python` réalisé par la bibliothèque `PySide6` conserve ces conventions en offrant toutefois une adaptation particulière à ce problème d'intégration (voir la sous-section 3.3.6).
 
 Malgré tout, nous utiliserons une double convention : 
-- la norme `Qt` pour les classes héritant de `Qt`
+- la norme `Qt` pour les classes héritant de `Qt`, et pour le code qui dépend du moteur `Simulab` (voir la [section 3.4](#34-bibliothèque-simulab))
 - la norme `PEP 8` pour le reste du code.
 
 ##### 3.3.1. Précision sur la portée de l'exception
@@ -220,14 +222,14 @@ Malgré tout, nous utiliserons une double convention :
     > Si le besoin se présente, utiliser l'une des classes données à cet effet `QAbstractObject` ou `QAbstractWidget`. Ces classes ne font pas partie de `Qt` mais sont plutôt fournies par l'enseignant comme les autres classes utilitaires données.
 
 - Le code Python standard respecte en tout point la norme présentée ailleurs dans ce document. En fait, on se fait un point d'honneur à respecter rigoureusement ces deux conventions afin de mieux discerner quelle partie du code utilise `Qt` et quelle partie utilise `PEP 8`.
-- Il existe des situations ambigües où il peut être difficile de déterminer quelle norme appliquer. Par exemple, une fonction standard *non-Qt* utilisant des fonctionnalités de `Qt`. Évidemment, les appels à `Qt` doivent obligatoirement respecter l'API `Qt` mais, tous les autres éléments, doivent respecter la norme `PEP 8`.
+- Il existe des situations ambigües où il peut être difficile de déterminer quelle norme appliquer. Par exemple, une fonction standard *non-Qt* utilisant des fonctionnalités de `Qt`. Évidemment, les appels à `Qt` doivent obligatoirement respecter l'API `Qt` mais tous les autres éléments doivent respecter la norme `PEP 8`.
 
 ##### 3.3.2. Sommaire de la convention de nommage
     
 | Élément | Convention `PEP 8` | Exemple `PEP 8` | Convention `Qt` | Exemple `Qt` |
 |:---|:---:|:---|:---:|:---|
 | Fichier / module | `snake_case` | `my_class.py` | `snake_case` | `q_my_class.py` |
-| Classe | `CapWords` | `MyClass` | `CapWords` <br> préfixé par la lettre `Q` | `QMyClass` |
+| Classe | `CapWords` | `MyClass` | `CapWords` <br> préfixé par la lettre `Q` <br> <small>(voir les notes)</small> | `QMyClass` |
 | Constante | `UPPER_SNAKE_CASE` | `DURATION_MS: Final[float]` | `CapWords` | `DurationMs: Final[float]` |
 | Membre d'énumération | `UPPER_SNAKE_CASE` | `Color.DARK_RED` | `CapWords` | `Color.DarkRed` |
 | Méthode | `snake_case` | `compute_value()` | `camelCase` | `computeValue()` |
@@ -242,6 +244,12 @@ Malgré tout, nous utiliserons une double convention :
 
 Notes complémentaires :
 
+- Le préfixe `Q` dépend de l'emplacement de la classe, jamais de son héritage, comme dans `Qt` en `C++` :
+    - un module dont la classe principale dérive de `Qt` se nomme `q_<nom>.py`;
+    - dans un module `q_<nom>.py`, toute classe et tout alias de type de niveau module portent `Q` (`_Q` s'ils sont privés), qu'ils dérivent de `Qt` ou non. Une classe de données auxiliaire d'un panneau, dans `q_<nom>_panel.py`, porte donc `Q`;
+    - hors d'un module `q_<nom>.py`, une classe de niveau module porte `Q` seulement si elle dérive de `Qt`;
+    - une classe imbriquée ne porte jamais `Q` : la classe englobante sert de contexte, comme `QTextEdit::ExtraSelection`;
+    - une énumération ne porte jamais `Q`, où qu'elle soit, et une fonction n'a aucun préfixe.
 - Le mot `raise_` dans Qt est une exception puisqu'il remplace `raise`, un mot réservé de Python.
 - Lors des importations, chaque classe doit être explicitement importée.
 
@@ -272,7 +280,7 @@ Dans une classe héritant de Qt, une donnée exposée se lit et s'écrit par mé
 
 Son usage est autorisé mais réservé à un besoin avancé et justifié. Il ne remplace jamais l'accesseur et le mutateur, qui demeurent l'interface principale.
 
-##### 3.3.6. Utilisation de l'extension  `snake_case` et `true_property`
+##### 3.3.6. Utilisation des extensions `snake_case` et `true_property`
 
 `PySide6` offre la possibilité d'utiliser les extensions `snake_case` et `true_property` via la directive `from __feature__ import ...`. Cette approche puissante change la manière dont les noms des méthodes et des propriétés sont interprétés par Python, permettant de suivre plus fidèlement les conventions de nommage Python tout en restant compatible avec Qt. Cette fonctionnalité simplifie l'uniformisation du code mais présente plusieurs exceptions mal documentées et, principalement pour cette raison mais pas uniquement, cette pratique est interdite.
 
@@ -311,9 +319,9 @@ class QGauge(QWidget):
 
     @Slot(int)                                         # déclaration explicite d'un connecteur
     def setValue(self, value: int) -> None:            # mutateur
-        if value == self.__value:                      # pas d'émission inutile
-            return
         clamped = max(0, min(value, self._maximum))    # contrôle de la valeur entrante
+        if clamped == self.__value:                    # pas d'émission inutile
+            return
         self.__value = clamped                         # assignation
         self.valueChanged.emit(clamped)                # émission du signal correspondant
         self.update()                                  # mise à jour de l'affichage
@@ -321,6 +329,116 @@ class QGauge(QWidget):
     @override                                          # substitution polymorphique explicite
     def sizeHint(self) -> QSize:
         return QSize(200, 24)
+```
+
+#### 3.4. Bibliothèque `Simulab`
+
+`[SF3]` `Simulab` est le moteur de simulation fourni par l'enseignant (paquet `edustem.pyside6.simulab`), comme les autres classes utilitaires données.
+
+Le moteur expose un **contrat** : des classes de base à dériver, dont il appelle les méthodes. Tous ses noms suivent la norme `Qt`, y compris dans sa partie sans `Qt` : `frozenState()`, `engineConfig()`, `EngineConfig(tickPeriod=...)`. Le code qui en dépend suit donc la norme `Qt`, lui aussi. Sinon, une même classe mêlerait deux conventions : les méthodes imposées par le contrat en `camelCase`, ses propres noms en `snake_case`.
+
+| Classe de base | Rôle | Dérive de `Qt` |
+| :--- | :--- | :---: |
+| `Simulation` | le modèle : l'état, les paramètres et le calcul d'un pas | non |
+| `QSimulationPanel` | le panneau : la vue, les réglages et les graphiques | oui |
+| `PanelTestCase` | le test d'un panneau | non <br> <small>dérive de `unittest.TestCase`</small> |
+
+##### 3.4.1. Portée de la norme `Qt`
+
+| Élément | Ce qui suit la norme `Qt` | Exemple |
+| :--- | :--- | :--- |
+| Toute classe dérivée de `Simulation`, `QSimulationPanel` ou `PanelTestCase` | tous ses membres, privés compris, et les variables locales de ses méthodes | `Pendulum.TimeStep` <br> `self.__restoreLengths()` <br> `abovePosition` |
+| Les autres classes du module d'une telle classe, en particulier celles échangées par le contrat : l'état et les paramètres d'une simulation | leurs champs en `camelCase`, leurs constantes en `CapWords` | `PendulumState.netForce` <br> `PendulumParameters.nodeCount` <br> `PendulumParameters.MaxMass` |
+| Les énumérations de ces modules | leurs membres en `CapWords` | `Color.DarkRed` |
+| Les fonctions, constantes et classes auxiliaires dédiées à ces outils, où qu'elles soient : les aides d'une simulation, d'un panneau ou de son test | les fonctions et les variables en `camelCase`, les classes et les constantes en `CapWords` | `_HistoryRows` <br> `shownPanel()` |
+
+Le reste du code demeure en `PEP 8` :
+
+- une fonction libre sans lien avec ces outils;
+- le point d'entrée de l'application, `main()` et ses constantes (`START_LANGUAGE`).
+
+Ce qui ne change pas :
+
+- Le préfixe `Q` suit la règle de la [sous-section 3.3.2](#332-sommaire-de-la-convention-de-nommage). Hors d'un module `q_<nom>.py`, il reste réservé aux classes dérivées de `Qt`, et seul un module dont la classe principale dérive de `Qt` se nomme `q_<nom>.py`. La simulation `Pendulum` vit dans `pendulum.py`, son panneau `QPendulumPanel` dans `q_pendulum_panel.py`.
+- L'interdiction de `@property` (sous-section 3.3.3) vise seulement les classes dérivées de `Qt`. Une classe sans `Qt` garde les propriétés de la [section 2.2](#22-propriétés) : le contrat de `Simulation` déclare lui-même le pas de temps `dt` par `@property`.
+- Tous les marqueurs d'intention s'appliquent intégralement (visibilité, annotations, `@override` et autres).
+
+##### 3.4.2. Exemple
+
+Extrait abrégé de la simulation du pendule : les paramètres, l'état et une méthode privée. Les docstrings, les métadonnées des champs et la validation sont retirées.
+
+Non conforme : les noms propres à la classe sont en `PEP 8`, ceux du contrat en `Qt`.
+
+```python
+@dataclass(frozen=True)
+class PendulumParameters:
+    MAX_MASS: ClassVar[float] = 5.0                    # constante en UPPER_SNAKE_CASE
+    node_count: int = 2                                # champs en snake_case
+    initial_angles: tuple[float, float] = (math.radians(120.0),) * 2
+    masses: tuple[float, float] = (1.0, 1.0)
+    gravity: float = 9.81
+
+
+@dataclass(frozen=True)
+class PendulumState:
+    position: np.ndarray
+    velocity: np.ndarray
+    net_force: np.ndarray
+
+
+class Pendulum(Simulation[PendulumState, PendulumParameters]):
+
+    LENGTH: Final[float] = 2.0
+
+    @override
+    def engineConfig(self) -> EngineConfig:           # nom imposé par le contrat : camelCase
+        return EngineConfig(tickPeriod=periodForRate(60.0))
+
+    def __restore_lengths(self) -> None:               # nom propre : snake_case, mélange des deux normes
+        above_position, above_velocity = np.zeros(2), np.zeros(2)
+        for i in range(len(self.__position)):
+            u = self.__position[i] - above_position
+            u /= np.linalg.norm(u)
+            self.__position[i] = above_position + self.LENGTH * u
+            self.__velocity[i] -= ((self.__velocity[i] - above_velocity) @ u) * u
+            above_position, above_velocity = self.__position[i], self.__velocity[i]
+```
+
+Conforme : la norme `Qt` partout.
+
+```python
+@dataclass(frozen=True)
+class PendulumParameters:
+    MaxMass: ClassVar[float] = 5.0                     # constante en CapWords
+    nodeCount: int = 2                                 # champs en camelCase
+    initialAngles: tuple[float, float] = (math.radians(120.0),) * 2
+    masses: tuple[float, float] = (1.0, 1.0)
+    gravity: float = 9.81
+
+
+@dataclass(frozen=True)
+class PendulumState:
+    position: np.ndarray
+    velocity: np.ndarray
+    netForce: np.ndarray
+
+
+class Pendulum(Simulation[PendulumState, PendulumParameters]):
+
+    Length: Final[float] = 2.0
+
+    @override
+    def engineConfig(self) -> EngineConfig:           # nom imposé par le contrat : camelCase
+        return EngineConfig(tickPeriod=periodForRate(60.0))
+
+    def __restoreLengths(self) -> None:                # membre privé et variables locales en camelCase
+        abovePosition, aboveVelocity = np.zeros(2), np.zeros(2)
+        for i in range(len(self.__position)):
+            u = self.__position[i] - abovePosition
+            u /= np.linalg.norm(u)
+            self.__position[i] = abovePosition + self.Length * u
+            self.__velocity[i] -= ((self.__velocity[i] - aboveVelocity) @ u) * u
+            abovePosition, aboveVelocity = self.__position[i], self.__velocity[i]
 ```
 
 ## Annexes
@@ -479,6 +597,10 @@ Les éléments suivants présentent un résumé de quelques éléments clés de 
     - par contre, le code Python renommera cet attribut : `self.__valeur`.
     - les soulignements sont une contrainte d'implémentation du langage et non pas liés au concept de visibilité
 - les membres dérivés sont généralement préfixés par une barre oblique `/`;
+- un membre de classe (une constante, un attribut de classe, une méthode `@staticmethod` ou `@classmethod`) est souligné; le décorateur n'apparaît pas;
+- un décorateur ne devient jamais un stéréotype, avec deux exceptions :
+    - la propriété, décrite plus bas (`<<property>>`);
+    - la classe de données figée : une classe déclarée par `@dataclass(frozen=True)`, comme l'état figé d'une simulation, porte `<<dataclass>>` au-dessus de son nom et `{frozen=True}` sous lui;
 - la notion de propriété n'existe formellement pas en `UML`, on utilise cette représentation :
     - dans la section des attributs, on insère les propriétés comme des attributs publics `+`
     - ils sont identifiés par le stéréotype `<<property>>`

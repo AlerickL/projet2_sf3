@@ -7,6 +7,6 @@ Le terme *modélisation* fait référence ici à la phase de conception des **mo
 - analyse des résultats
 - justification des choix de modèles
 
-Il est essentiel de suivre les directives du projet pour connaître les documents obligatoires à produire et leur format.
+Il est essentiel de suivre les directives du projet pour connaître les documents obligatoires à produire et leur format. Le document de modélisation exigé se nomme `phys_<nom>.md`, où `<nom>` est le nom de votre simulation.
 
 Si ces documents utilisent des contenus externes comme des images, ces éléments doivent être déposés dans le dossier `doc/out/assets/`.

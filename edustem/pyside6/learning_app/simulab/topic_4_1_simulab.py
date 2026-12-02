@@ -10,9 +10,12 @@ s'instancient pas, et le message nomme les méthodes manquantes.
 Étapes couvertes : récapitulatif, la fenêtre d'une seule simulation
 (`QMinimalBallsWindow`, notion 2.3), en plan ; la fenêtre de Simulab ; la
 base en UML et ses trois sortes de méthodes ; l'identité et l'en-tête ; le
-moteur et les méthodes fournies ; la vue et la règle du grisage ; les
-exportations et l'importation ; les signaux ; le polymorphisme ; la base
-refusée ; un panneau incomplet refusé.
+moteur et les méthodes fournies, les commandes envoyées par un panneau et
+la fin d'une simulation (`simulationFinished`, `isFinished`) ; la vue et
+la règle du grisage ; les exportations ; les paramètres, les options
+d'affichage et le fichier de l'expérience, fournis ou redéfinissables ;
+les signaux ; le polymorphisme ; la base refusée ; un panneau incomplet
+refusé.
 
 Code propre à la notion, au niveau du module : `QIncompleteBallsPanel`, un
 panneau incomplet exprès.
@@ -32,9 +35,10 @@ from typing import override
 
 from PySide6.QtWidgets import QVBoxLayout, QWidget
 
-from ...simulation.examples.bouncing_balls.bouncing_balls import BouncingBalls
-from ...simulation.widgets.q_simulab_window import QSimulabWindow
-from ...simulation.widgets.q_simulation_panel import QSimulationPanel
+from ...simulab.core.q_simulation_engine import QSimulationEngine
+from ...simulab.examples.bouncing_balls.bouncing_balls import BouncingBalls
+from ...simulab.widgets.q_simulab_window import QSimulabWindow
+from ...simulab.widgets.q_simulation_panel import QSimulationPanel
 from ...widgets.q_abstract_widget import QAbstractWidget
 from ..common.doc_urls import edustem_doc_url
 from ..common.q_readout_label import QReadoutLabel
@@ -84,13 +88,15 @@ _GreyingTable = (
     "<table border='1' cellspacing='0' cellpadding='3'>"
     "<tr><th>État de marche</th><th>Réglages qui réinitialisent</th><th>Réglages en direct</th>"
     "<th>Raison</th></tr>"
-    "<tr><td>Arrêté, <code>RunState.Stopped</code>, en pause comprise</td><td>actifs</td><td>actifs</td>"
-    "<td>l'utilisateur a lui-même interrompu la course : tout changement est sûr</td></tr>"
+    "<tr><td>Arrêté, <code>RunState.Stopped</code> : avant le premier démarrage, en pause, et à la fin "
+    "d'une simulation</td>"
+    "<td>actifs</td><td>actifs</td><td>le moteur ne tourne pas : tout changement est sûr</td></tr>"
     "<tr><td>En marche, <code>RunState.Running</code></td><td>grisés</td><td>actifs</td><td>une "
-    "réinitialisation arrête le moteur et revient à l'état initial : un clic effacerait la course sous "
+    "réinitialisation arrête le moteur et revient à l'état initial : un clic effacerait ce qui a été simulé sous "
     "les yeux de l'utilisateur</td></tr>"
-    "<tr><td>Erreur, <code>RunState.Error</code></td><td>grisés</td><td>grisés</td><td>le moteur ignore "
-    "toute modification ; seul <code>reset()</code> en sort (notion 3.6)</td></tr>"
+    "<tr><td>Erreur, <code>RunState.Error</code></td><td>grisés</td><td>grisés</td><td>la simulation ne "
+    "calcule plus : un réglage n'y aurait aucun effet visible ; seule une réinitialisation en sort, le "
+    "bouton <b>Reset</b> du panneau de commande (notion 3.6)</td></tr>"
     "</table>"
 )
 
@@ -106,13 +112,40 @@ _ExportsTable = (
     "<tr><td><code>exportImages()</code></td><td>des <code>QImage</code>, chacune sous une clé</td><td><i>File "
     "› Export images</i> ; <i>Edit › Copy image</i> prend la première</td><td>un PNG par image, la clé pour "
     "suffixe</td></tr>"
-    "<tr><td><code>exportParameters()</code></td><td>les paramètres, un dictionnaire qui s'écrit en "
-    "JSON</td><td><i>File › Export parameters…</i></td><td>un JSON, par une boîte de dialogue</td></tr>"
-    "<tr><td><code>importParameters(values)</code></td><td>rien : elle applique <code>values</code>, lus "
-    "d'un JSON</td><td><i>File › Import parameters…</i> ; <i>Edit › Restore default parameters</i></td>"
-    "<td>lu par une boîte de dialogue</td></tr>"
     "<tr><td><code>exportedFilePrefix()</code></td><td>le début du nom des fichiers</td><td>chaque "
     "exportation</td><td><code>&lt;préfixe&gt;_&lt;date&gt;_&lt;heure&gt;_&lt;suffixe&gt;</code></td></tr>"
+    "</table>"
+)
+
+# The methods of the parameters.
+_ParametersTable = (
+    "<table border='1' cellspacing='0' cellpadding='3'>"
+    "<tr><th>Méthode</th><th>Sorte</th><th>Ce qu'elle fait</th><th>La commande de Simulab</th></tr>"
+    "<tr><td><code>showParameters(parameters)</code></td><td>redéfinissable, un slot</td><td>montre les "
+    "paramètres reçus dans les widgets du panneau ; par défaut, rien</td><td>aucune : la base la branche "
+    "sur <code>parametersChanged</code> du moteur</td></tr>"
+    "<tr><td><code>exportParameters()</code></td><td>fournie</td><td>rend les paramètres du moteur en "
+    "dictionnaire, ou <code>None</code> sans paramètres</td><td>aucune seule : le fichier de "
+    "l'expérience les contient</td></tr>"
+    "<tr><td><code>importParameters(values)</code></td><td>fournie</td><td>applique "
+    "<code>values</code> au moteur, tout ou rien</td><td>aucune seule : un fichier les applique</td></tr>"
+    "</table>"
+)
+
+# The methods of the display options and of the experiment file.
+_ViewTable = (
+    "<table border='1' cellspacing='0' cellpadding='3'>"
+    "<tr><th>Méthode</th><th>Sorte</th><th>Ce qu'elle fait</th><th>La commande de Simulab</th></tr>"
+    "<tr><td><code>exportView()</code></td><td>redéfinissable</td><td>rend les options d'affichage en "
+    "dictionnaire ; par défaut, <code>None</code></td><td>à l'ajout, la fenêtre retient ces "
+    "options</td></tr>"
+    "<tr><td><code>importView(values)</code></td><td>redéfinissable</td><td>applique des options "
+    "d'affichage ; par défaut, rien</td><td><i>Edit › Restore defaults</i> rétablit les options "
+    "retenues</td></tr>"
+    "<tr><td><code>exportExperiment()</code></td><td>fournie</td><td>rend le fichier de l'expérience : "
+    "les paramètres, les options, une version</td><td><i>File › Export experiment…</i>, un JSON</td></tr>"
+    "<tr><td><code>importExperiment(document)</code></td><td>fournie</td><td>vérifie un fichier, puis "
+    "l'applique, tout ou rien</td><td><i>File › Import experiment…</i></td></tr>"
     "</table>"
 )
 
@@ -120,18 +153,20 @@ _ExportsTable = (
 _CallsTable = (
     "<table border='1' cellspacing='0' cellpadding='3'>"
     "<tr><th>Quand</th><th>La fenêtre appelle</th><th>Pour</th></tr>"
-    "<tr><td>à l'ajout, <code>addSimulationPanel(panel)</code></td><td><code>exportParameters()</code>, "
+    "<tr><td>à l'ajout, <code>addSimulationPanel(panel)</code></td><td><code>exportView()</code>, "
     "<code>engine()</code>, <code>updateSettings(runState)</code>, <code>icon()</code>, "
     "<code>shortTitle()</code>, <code>longTitle()</code>, <code>summary()</code></td><td>retenir les "
-    "valeurs par défaut, griser les réglages, créer l'onglet, son en-tête et son entrée de menu ; "
-    "brancher <code>parameterChanged</code> et <code>messageRequested</code> à la barre d'état</td></tr>"
+    "options d'affichage de départ, griser les réglages, créer l'onglet, son en-tête et son entrée de "
+    "menu ; brancher <code>parameterChanged</code> et <code>messageRequested</code> à la barre "
+    "d'état</td></tr>"
     "<tr><td>quand l'onglet devient courant</td><td><code>engine()</code> du panneau quitté, puis "
-    "<code>engine()</code>, <code>view()</code>, <code>shortTitle()</code>, <code>exportParameters()</code> "
-    "du nouveau</td><td>mettre en pause le moteur quitté ; brancher le panneau de commande sur le moteur "
-    "et la vue ; titrer la fenêtre ; activer ou griser les commandes des paramètres</td></tr>"
-    "<tr><td><i>Edit › Restore default parameters</i></td><td><code>engine()</code>, puis "
-    "<code>importParameters()</code> si le panneau a des paramètres</td><td>rétablir les rythmes du "
-    "moteur, puis les paramètres retenus à l'ajout</td></tr>"
+    "<code>engine()</code>, <code>view()</code>, <code>shortTitle()</code>, "
+    "<code>exportParameters()</code>, <code>exportView()</code> du nouveau</td><td>mettre en pause le "
+    "moteur quitté ; brancher le panneau de commande sur le moteur et la vue ; titrer la fenêtre ; "
+    "activer ou griser les commandes du fichier de l'expérience</td></tr>"
+    "<tr><td><i>Edit › Restore defaults</i></td><td><code>restoreDefaults()</code> du panneau de "
+    "commande, puis <code>importView()</code> du panneau</td><td>rétablir la configuration et les "
+    "paramètres par défaut du moteur, réinitialiser, puis rétablir les options retenues à l'ajout</td></tr>"
     "<tr><td>à chaque commande d'un menu</td><td>la méthode de la commande : "
     "<code>exportStateTable()</code>, <code>exportImages()</code>, <code>checkSimulation()</code>, "
     "<code>description()</code>…</td><td>produire le contenu, que la fenêtre écrit ou affiche</td></tr>"
@@ -194,16 +229,23 @@ class QTopicSimulabTab(QWidget):
         "redéfinir.",
         "<b>En-tête</b> : le sommaire du panneau et son bouton de détails, ajoutés par la fenêtre.",
         "<b>Table et champ</b> : la forme d'une exportation, une colonne de fichier CSV par champ.",
+        "<b>Fichier de l'expérience</b> : les paramètres et les options d'affichage, écrits et lus par la "
+        "base.",
         "<b>Polymorphisme</b> : un appel écrit pour la base exécute la redéfinition du panneau réel.",
+        "<b>Commandes d'un panneau</b> : un panneau peut démarrer, suspendre et réinitialiser son moteur ; "
+        "une simulation qui a une fin s'arrête d'elle-même, et le moteur l'annonce.",
     ]
     KeyApis = [
         "QSimulabWindow", "QSimulabWindow.controlPanel", "QSimulationPanel", "QSimulationPanel.engine",
         "QSimulationPanel.checkSimulation", "QSimulationPanel.shutdown", "QSimulationPanel.view",
         "QSimulationPanel.updateSettings", "QSimulationPanel.exportStateTable",
         "QSimulationPanel.exportPlotTables", "QSimulationPanel.exportImages",
-        "QSimulationPanel.exportParameters", "QSimulationPanel.importParameters",
+        "QSimulationPanel.showParameters", "QSimulationPanel.exportParameters",
+        "QSimulationPanel.importParameters", "QSimulationPanel.exportView", "QSimulationPanel.importView",
+        "QSimulationPanel.exportExperiment", "QSimulationPanel.importExperiment",
         "QSimulationPanel.exportedFilePrefix", "QSimulationPanel.parameterChanged",
-        "QSimulationPanel.messageRequested",
+        "QSimulationPanel.messageRequested", "QSimulationEngine.simulationFinished",
+        "QSimulationEngine.isFinished",
     ]
 
     def __init__(self, parent: QWidget | None = None) -> None:
@@ -258,6 +300,12 @@ class QTopicSimulabTab(QWidget):
     def _exportsOnly(self) -> None:
         """Un diagramme : rien ne s'exécute."""
 
+    def _parametersOnly(self) -> None:
+        """Un tableau : rien ne s'exécute."""
+
+    def _viewOnly(self) -> None:
+        """Un tableau : rien ne s'exécute."""
+
     def _signalsOnly(self) -> None:
         """Un diagramme : rien ne s'exécute."""
 
@@ -267,19 +315,19 @@ class QTopicSimulabTab(QWidget):
     def tryBasePanel(self) -> None:
         """Essaie de créer un panneau de la base, puis écrit l'erreur."""
         try:
-            QSimulationPanel(BouncingBalls(200))
+            QSimulationPanel(BouncingBalls())
         except TypeError as error:
             self.readout.setText(
-                f"QSimulationPanel(BouncingBalls(200)) -> TypeError : {error}"
+                f"QSimulationPanel(BouncingBalls()) -> TypeError : {error}"
             )
 
     def tryIncompletePanel(self) -> None:
         """Essaie de créer le panneau incomplet, puis écrit l'erreur dans la lecture."""
         try:
-            QIncompleteBallsPanel(BouncingBalls(200))
+            QIncompleteBallsPanel(BouncingBalls())
         except TypeError as error:
             self.readout.setText(
-                f"QIncompleteBallsPanel(BouncingBalls(200)) -> TypeError : {error}"
+                f"QIncompleteBallsPanel(BouncingBalls()) -> TypeError : {error}"
             )
 
     def _buildSteps(self) -> list[QStepWalkthrough.Step]:
@@ -292,8 +340,7 @@ class QTopicSimulabTab(QWidget):
                 explanation=(
                     "Rien de nouveau : la fenêtre minimale de la notion 2.3, en plan. La classe "
                     "<code>QMinimalBallsWindow</code> crée un moteur, une vue et un panneau de "
-                    "commande, les branche, règle le tic, puis arrête le moteur dans "
-                    "<code>closeEvent()</code>. Elle montre une seule simulation, et tout son code "
+                    "commande, les branche, puis arrête le moteur dans <code>closeEvent()</code>. Elle montre une seule simulation, et tout son code "
                     "lui est propre : une autre simulation demande une autre fenêtre."
                     "<br><br>Ce chapitre présente <b>Simulab</b>, l'application à onglets du "
                     "moteur : une fenêtre, une simulation par onglet. La fenêtre fournit une fois ce "
@@ -309,7 +356,7 @@ class QTopicSimulabTab(QWidget):
                 title="La fenêtre de Simulab : QSimulabWindow",
                 explanation=(
                     "La classe <code>QSimulabWindow</code>, du module "
-                    "<code>edustem.pyside6.simulation.widgets.q_simulab_window</code>, est la fenêtre "
+                    "<code>edustem.pyside6.simulab.widgets.q_simulab_window</code>, est la fenêtre "
                     "de Simulab : une <code>QMainWindow</code>. Son constructeur ne reçoit que son "
                     "parent. Elle s'ouvre sans onglet : un texte d'accueil, en anglais comme tous ses "
                     "textes, dit d'ajouter chaque panneau par <code>addSimulationPanel()</code> "
@@ -323,7 +370,9 @@ class QTopicSimulabTab(QWidget):
                     "<li>un seul panneau de commande, le <code>QSimulationControlPanel</code> de la "
                     "notion 1.3, en bande sous les onglets. Ses menus l'appellent <i>Control "
                     "panel</i>, et la méthode <code>controlPanel()</code> le rend. Il pilote le "
-                    "moteur de l'onglet courant ; sans onglet, il reste inactif ;</li>"
+                    "moteur de l'onglet courant ; sans onglet, il reste inactif. La petite flèche de "
+                    "son bouton <b>Reset</b> ouvre un menu (notion 1.3), dont la notion 4.3 montre "
+                    "l'effet sur un panneau ;</li>"
                     "<li>une barre d'état, qui annoncera chaque action.</li>"
                     "</ul>"
                     "Les autres méthodes du diagramme gèrent les panneaux, un par onglet : "
@@ -355,20 +404,24 @@ class QTopicSimulabTab(QWidget):
                     "simulation : sa vue, ses réglages, ses mesures. Ce chapitre l'appelle le "
                     "<b>panneau de Simulab</b>, pour le distinguer du panneau de commande. Chaque "
                     "panneau dérive de la classe abstraite <code>QSimulationPanel</code>, du module "
-                    "<code>edustem.pyside6.simulation.widgets.q_simulation_panel</code>. La fenêtre "
+                    "<code>edustem.pyside6.simulab.widgets.q_simulation_panel</code>. La fenêtre "
                     "ne connaît que cette base : elle n'a jamais importé un panneau particulier."
                     "<br><br>La base dérive de <code>QAbstractWidget</code> (notion 2.2), un "
                     "<code>QWidget</code> où <code>@abstractmethod</code> agit. Sur un "
                     "<code>QWidget</code> ordinaire, le décorateur reste sans effet : PySide6 créerait "
                     "l'objet sans vérifier ses méthodes abstraites. Elle est générique, "
                     "comme le moteur (notion 1.2) : son paramètre de type, <code>Sim</code>, est la "
-                    "classe de la simulation, bornée par <code>Simulation[Any]</code>. Un panneau "
+                    "classe de la simulation, bornée par <code>Simulation[Any, Any]</code>, une "
+                    "simulation quels que soient son état et ses paramètres (notion 2.1). Un panneau "
                     "des balles dérivera de <code>QSimulationPanel[BouncingBalls]</code>. La base est "
                     "mince : elle crée le moteur et le garde, sans ajouter aucun widget ni imposer "
                     "aucune disposition."
                     "<br><br><b>Trois sortes de méthodes.</b> En Python, une classe dérivée peut "
                     "redéfinir toute méthode. Ce qui compte est l'intention de la base, que dit un "
                     "décorateur :<br>" + _KindsTable +
+                    "<br><br>Le contrat <code>Simulation</code> (notion 1.1) a déjà les deux "
+                    "premières sortes : quatre membres abstraits, et une propriété redéfinissable, "
+                    "<code>finished</code>, qui rend <code>False</code> par défaut." +
                     "<br><br>Le décorateur <code>@final</code>, du module <code>typing</code>, "
                     "n'empêche rien à l'exécution. Il documente l'intention, et un vérificateur de "
                     "types, comme celui d'un éditeur de code, signale la redéfinition. Le décorateur "
@@ -379,7 +432,8 @@ class QTopicSimulabTab(QWidget):
                     "mal écrite est ignorée sans bruit, et le défaut s'applique."
                     + QStepWalkthrough.DiagramMarker +
                     "Le diagramme range les méthodes par sorte, un compartiment chacune : "
-                    "« abstraites », en italique, « redéfinissables » et « fournies ». Les diagrammes "
+                    "<i>abstract</i> (abstraites), en italique, <i>overridable</i> (redéfinissables) "
+                    "et <i>provided</i> (fournies). Les diagrammes "
                     "ne montrent aucun décorateur : le titre du compartiment dit la sorte. Simulab a "
                     "sa couleur, olive. L'étape suivante montre ce que fait Python d'une classe à "
                     "qui il reste une méthode abstraite ; les autres présentent les méthodes par "
@@ -400,11 +454,11 @@ class QTopicSimulabTab(QWidget):
                 explanation=(
                     "Une classe à qui il reste une méthode abstraite ne s'instancie pas. La méthode "
                     "<code>tryBasePanel()</code> essaie de créer un panneau de la base elle-même, avec "
-                    "une simulation de deux cents balles (notion 2.1). L'appel lève "
+                    "une simulation des balles à ses paramètres par défaut (notion 2.1). L'appel lève "
                     "<code>TypeError</code> : le bloc <code>except</code> le reçoit et en écrit le "
                     "message dans la lecture (notion 1.1)."
                     "<br><br>Le message nomme la classe, puis ses méthodes abstraites, en ordre "
-                    "alphabétique : les onze de la base. La vérification précède toute construction : "
+                    "alphabétique : les neuf de la base. La vérification précède toute construction : "
                     "aucun moteur n'est créé. Les méthodes redéfinissables et fournies n'y paraissent "
                     "pas : elles ont un corps. Les étapes suivantes présentent ces méthodes par "
                     "groupe ; la dernière revient au refus, sur un panneau à moitié écrit."
@@ -447,11 +501,14 @@ class QTopicSimulabTab(QWidget):
                     "l'objet et de tout ce qu'il contient, tableaux compris : elle ne sert qu'à "
                     "<code>checkSimulation()</code>, plus bas. Puis il crée le moteur, qui reçoit la "
                     "simulation elle-même, et dont le panneau est le parent Qt. Le moteur part à "
-                    "l'arrêt, avec ses rythmes par défaut ; le panneau les change au besoin dans son "
-                    "constructeur, comme la fenêtre minimale (notion 2.3). Le code que vous écrivez "
-                    "dans le panneau ne doit garder aucune référence à la simulation : elle vit dans "
-                    "le fil du moteur, et l'interface n'y touche que par <code>modify()</code> "
-                    "(notion 1.2)."
+                    "l'arrêt, à la configuration que propose la simulation par "
+                    "<code>engineConfig()</code> (notion 2.1) : le panneau ne règle pas le moteur. "
+                    "La base retient aussi le nom de la classe de la simulation, pour le fichier de "
+                    "l'expérience (étape « Les options d'affichage et le fichier »). Le code que "
+                    "vous écrivez dans le panneau ne doit garder aucune référence à la simulation : "
+                    "elle vit dans le fil du moteur, et l'interface n'y touche que par le moteur, "
+                    "<code>changeParameters()</code> pour un paramètre (notion 2.3), "
+                    "<code>modify()</code> pour une action ponctuelle (notion 1.2)."
                     + QStepWalkthrough.DiagramMarker +
                     "Le losange plein marque une composition (synthèse du chapitre 2) : le panneau "
                     "crée le moteur et le garde seul, et le moteur disparaît avec lui. Le rôle "
@@ -464,15 +521,24 @@ class QTopicSimulabTab(QWidget):
                     "panneau s'en sert pour modifier la simulation et suivre ses instantanés ; la "
                     "fenêtre, pour le panneau de commande, les menus et la barre d'état ;</li>"
                     "<li><code>checkSimulation()</code> vérifie la simulation de départ par "
-                    "<code>check_simulation()</code> (notion 1.1), et rend la liste des règles "
+                    "<code>checkSimulation()</code> (notion 1.1), et rend la liste des règles "
                     "enfreintes. Elle passe une copie neuve de la copie de départ : "
-                    "<code>check_simulation()</code> fait avancer et réinitialise ce qu'elle reçoit, "
+                    "<code>checkSimulation()</code> fait avancer et réinitialise ce qu'elle reçoit, "
                     "et la copie de départ doit rester intacte pour la vérification suivante. La "
                     "simulation du moteur n'est ni touchée ni suspendue. La commande <i>Simulation › "
                     "Check simulation…</i> l'appelle ;</li>"
                     "<li><code>shutdown()</code> arrête le moteur et son fil, pour de bon (notion "
                     "1.2). La fenêtre l'appelle pour chaque panneau à sa fermeture.</li>"
                     "</ul>"
+                    "<b>Démarrer, suspendre, finir.</b> Le panneau de Simulab peut aussi démarrer, "
+                    "suspendre ou réinitialiser son moteur, par <code>engine().start()</code>, "
+                    "<code>pause()</code> ou <code>reset()</code> (notion 1.2) ; le panneau de "
+                    "commande, les menus et la barre d'état suivent d'eux-mêmes, par "
+                    "<code>runStateChanged</code>. Une simulation qui a une fin, par sa propriété "
+                    "<code>finished</code>, s'arrête d'elle-même : le moteur émet alors son signal "
+                    "<code>simulationFinished</code>, sa méthode <code>isFinished()</code> rend "
+                    "<code>True</code> jusqu'à la livraison qui suit une réinitialisation (la notion 4.4 "
+                    "dit pourquoi), et Simulab grise <i>Start</i>, <i>Step</i> et <i>Tick</i>."
                 ),
                 run=self._engineOnly,
                 codeSource=(),
@@ -481,6 +547,8 @@ class QTopicSimulabTab(QWidget):
                     ("QSimulationPanel.engine", edustem_doc_url(Panel, "engine")),
                     ("QSimulationPanel.checkSimulation", edustem_doc_url(Panel, "checkSimulation")),
                     ("QSimulationPanel.shutdown", edustem_doc_url(Panel, "shutdown")),
+                    ("QSimulationEngine.simulationFinished",
+                     edustem_doc_url(QSimulationEngine, "simulationFinished")),
                 ],
             ),
             QStepWalkthrough.Step(
@@ -495,12 +563,15 @@ class QTopicSimulabTab(QWidget):
                     "grise les réglages du panneau selon l'état de marche du moteur (notion 1.2). "
                     "C'est un slot : la base le branche sur <code>runStateChanged</code>, et la "
                     "fenêtre l'appelle une première fois à l'ajout du panneau. Seul le panneau sait "
-                    "quels réglages réinitialisent sa simulation, par <code>modify(…, reset=True)</code> "
-                    "(notion 2.3), et lesquels s'appliquent en direct. Un réglage qui réinitialise "
+                    "quels widgets sont des réglages, et quel paramètre chacun change. Un réglage "
+                    "<b>réinitialise</b> s'il change un champ marqué <code>reset</code> (notion 2.1) ; "
+                    "sinon, il s'applique <b>en direct</b>, au pas suivant. Un réglage qui réinitialise "
                     "arrête le moteur, qui passe à l'état de marche Arrêté "
                     "(<code>RunState.Stopped</code>), et ramène la simulation à son état initial "
                     "(notion 1.2) : il ne la relance pas. La règle découle du moteur :<br>"
-                    + _GreyingTable
+                    + _GreyingTable +
+                    "<br><br>Un réglage qui réinitialise fait sortir une simulation finie de sa fin "
+                    "(notion 4.4, étape « Lancer : changer le tir, réinitialiser, puis start() »)."
                 ),
                 run=self._settingsOnly,
                 codeSource=(),
@@ -511,7 +582,7 @@ class QTopicSimulabTab(QWidget):
                 ],
             ),
             QStepWalkthrough.Step(
-                title="Les exportations et l'importation",
+                title="Les exportations : tables et images",
                 explanation=(
                     "Le panneau rend le contenu ; la fenêtre fait le fichier : son nom, son dossier, "
                     "son écriture et ses erreurs. Le nom d'une méthode d'exportation commence par "
@@ -522,28 +593,16 @@ class QTopicSimulabTab(QWidget):
                     "écrit une table dans un fichier CSV, un champ par colonne, une ligne par élément "
                     "ou par instant :<br>" + _ExportsTable +
                     "<br><br>Une méthode abstraite qui rend une valeur peut rendre <code>None</code> "
-                    "quand le panneau n'offre pas ce service : rien à exporter, aucun paramètre. Seuls "
-                    "les quatre textes d'identité rendent toujours un texte. La fenêtre en tient compte. "
-                    "Pour l'état, les graphiques et les images, la commande reste active et un message "
-                    "de la barre d'état dit que le panneau n'exporte rien. Pour les paramètres, "
-                    "<i>Import parameters…</i> et <i>Export parameters…</i> sont grisées ; "
-                    "<i>Restore default parameters</i> reste active, seulement à l'arrêt comme pour "
-                    "tout panneau, et ne rétablit que les rythmes du moteur : la vitesse, la période "
-                    "du tic, la période et le flux de livraison, ceux que règle le panneau de "
-                    "commande (notion 1.3). Le panneau de la notion 4.2 rend <code>None</code> partout ; celui de "
-                    "la notion 4.3 rend chaque valeur."
-                    "<br><br><b>Le contrat de l'importation.</b> La méthode "
-                    "<code>importParameters(values)</code> reçoit un dictionnaire de la forme que rend "
-                    "<code>exportParameters()</code>. Un dictionnaire partiel ne change que ses clés. "
-                    "Une clé inconnue ou une valeur invalide lève <code>ValueError</code>. Elle vérifie "
-                    "tout avant d'appliquer quoi que ce soit : un fichier à moitié valide ne laisse "
-                    "pas le panneau à moitié changé. Chaque valeur passe par "
-                    "<code>engine().modify(…)</code> et émet <code>parameterChanged</code>, comme un "
-                    "changement fait à la main. La fenêtre ne l'appelle qu'à l'arrêt : un paramètre "
-                    "peut réinitialiser la simulation. Une exception levée par une exportation ou par "
-                    "l'importation n'arrête pas Simulab : la barre d'état l'affiche en rouge."
+                    "quand le panneau n'offre pas ce service : rien à exporter. Seuls les quatre textes "
+                    "d'identité rendent toujours un texte. La fenêtre en tient compte : la commande "
+                    "reste active, et un message de la barre d'état dit que le panneau n'exporte rien. "
+                    "Le panneau de la notion 4.2 rend <code>None</code> partout ; celui de la notion 4.3 "
+                    "rend chaque valeur. Une exception levée par une exportation n'arrête pas Simulab : "
+                    "la barre d'état l'affiche en rouge."
                     + QStepWalkthrough.DiagramMarker +
-                    "La méthode redéfinissable <code>exportedFilePrefix()</code> rend, par défaut, "
+                    "Le diagramme montre aussi, après les exportations, les méthodes des paramètres, "
+                    "des options d'affichage et du fichier : les deux étapes suivantes les présentent."
+                    "<br><br>La méthode redéfinissable <code>exportedFilePrefix()</code> rend, par défaut, "
                     "le titre court en minuscules, sans accents, chaque suite d'autres caractères "
                     "qu'une lettre ou un chiffre devenue un trait d'union, sans trait d'union au début "
                     "ni à la fin : « Balles (complet) » donne <code>balles-complet</code>."
@@ -557,24 +616,76 @@ class QTopicSimulabTab(QWidget):
                 ],
             ),
             QStepWalkthrough.Step(
+                title="Les paramètres : fournis par la base",
+                explanation=(
+                    "Les paramètres de la simulation vivent dans le moteur, et la simulation les "
+                    "déclare (notion 2.1). La base sait donc les écrire et les lire elle-même : un "
+                    "panneau n'écrit rien pour eux, sauf leur affichage dans ses widgets. Trois "
+                    "méthodes s'en occupent, aucune abstraite :<br>" + _ParametersTable +
+                    "<br><br>Le moteur émet <code>parametersChanged</code> à chaque changement de ses "
+                    "paramètres, quelle qu'en soit la cause : un réglage, un fichier, le retour aux "
+                    "valeurs par défaut. La base y branche <code>showParameters()</code> : les widgets "
+                    "suivent. La notion 4.2 la redéfinit ; la notion 4.3 se sert des deux méthodes "
+                    "fournies. Une valeur refusée par <code>importParameters()</code> lève "
+                    "<code>ValueError</code>, et rien n'est changé."
+                ),
+                run=self._parametersOnly,
+                codeSource=(),
+                diagram=uml_diagram("simulab-panel-parameters"),
+                references=[
+                    ("QSimulationPanel.showParameters", edustem_doc_url(Panel, "showParameters")),
+                    ("QSimulationPanel.exportParameters", edustem_doc_url(Panel, "exportParameters")),
+                ],
+            ),
+            QStepWalkthrough.Step(
+                title="Les options d'affichage et le fichier",
+                explanation=(
+                    "Les options d'affichage d'un panneau lui sont propres : une trace, des flèches, un "
+                    "fond. Elles ne changent jamais la simulation, et seul le panneau les connaît : la "
+                    "base ne peut pas les écrire à sa place. Quatre méthodes, aucune abstraite, s'en "
+                    "occupent, avec le fichier de l'expérience :<br>" + _ViewTable +
+                    "<br><br><b>Le fichier de l'expérience.</b> Il décrit une expérience, en JSON : un "
+                    "format et une version, le nom de la classe de la simulation, ses paramètres, et "
+                    "les options d'affichage du panneau. La configuration du moteur n'y va pas : elle "
+                    "change l'allure de la simulation, pas son résultat. La notion 4.3 en montre le "
+                    "contenu. Les deux commandes sont actives pour un panneau qui a des paramètres ou "
+                    "des options d'affichage ; l'importation, seulement à l'arrêt, car un paramètre "
+                    "peut réinitialiser la simulation."
+                    "<br><br><b>Les valeurs par défaut.</b> La commande <i>Edit › Restore "
+                    "defaults</i> ramène la simulation telle qu'au départ : la configuration et les "
+                    "paramètres par défaut du moteur, l'état initial, puis les options d'affichage que "
+                    "le panneau avait à l'ajout. Le menu du bouton <b>Reset</b> du panneau de commande "
+                    "offre la même commande (notion 4.3)."
+                    "<br><br>Une exception levée par l'importation n'arrête pas Simulab : la barre "
+                    "d'état l'affiche en rouge, et rien n'est changé. La notion 4.3 se sert de chaque "
+                    "méthode du tableau."
+                ),
+                run=self._viewOnly,
+                codeSource=(),
+                references=[
+                    ("QSimulationPanel.exportView", edustem_doc_url(Panel, "exportView")),
+                    ("QSimulationPanel.exportExperiment", edustem_doc_url(Panel, "exportExperiment")),
+                ],
+            ),
+            QStepWalkthrough.Step(
                 title="Les signaux : parameterChanged et messageRequested",
                 explanation=(
                     "La base déclare deux signaux, que le panneau émet et que la fenêtre relie à sa "
                     "barre d'état, à l'ajout du panneau :"
                     "<ul>"
-                    "<li><code>parameterChanged(label, value)</code>, obligatoire : le panneau "
-                    "l'émet juste après chaque <code>engine().modify(…)</code>, avec le nom du "
-                    "paramètre et sa nouvelle valeur, mise en forme. La barre d'état affiche un "
-                    "message temporaire, <code>label: value</code> ;</li>"
+                    "<li><code>parameterChanged(label, value)</code>, obligatoire : le slot d'un "
+                    "réglage l'émet juste après avoir changé un paramètre par le moteur, "
+                    "<code>engine().changeParameters(…)</code> (notion 2.3), avec le nom du paramètre "
+                    "et sa nouvelle valeur, mise en forme. La barre d'état affiche un message "
+                    "temporaire, <code>label: value</code> ;</li>"
                     "<li><code>messageRequested(text)</code>, facultatif : le panneau l'émet pour "
-                    "annoncer une action qui lui est propre, comme « Trace effacée ». La barre d'état "
-                    "affiche le texte. Une telle action ne change aucun paramètre de la simulation : "
-                    "elle n'appelle pas <code>modify()</code>, et n'émet jamais "
-                    "<code>parameterChanged</code>.</li>"
+                    "annoncer une action qui lui est propre, comme « Trace effacée », ou une valeur "
+                    "refusée. La barre d'état affiche le texte. Une telle annonce ne dit aucun "
+                    "changement de paramètre : elle n'émet jamais <code>parameterChanged</code>.</li>"
                     "</ul>"
                     + QStepWalkthrough.DiagramMarker +
                     "La base ne peut pas forcer l'émission d'un signal. La fonction "
-                    "<code>check_panel()</code> la vérifie (notion 4.2). Les deux signaux portent des "
+                    "<code>checkPanel()</code> la vérifie (notion 4.2). Les deux signaux portent des "
                     "textes : la fenêtre les affiche tels quels."
                 ),
                 run=self._signalsOnly,
@@ -636,10 +747,10 @@ class QTopicSimulabTab(QWidget):
                     "il hérite de celui de la base : il reçoit donc la simulation, contrairement aux "
                     "panneaux des notions 4.2 et 4.3, dont le constructeur ne prend que le parent. La "
                     "méthode <code>tryIncompletePanel()</code> essaie d'en créer une instance."
-                    "<br><br>Le message nomme cette fois les sept méthodes qui restent abstraites : "
+                    "<br><br>Le message nomme cette fois les cinq méthodes qui restent abstraites : "
                     "<code>shortTitle</code>, <code>longTitle</code>, <code>summary</code> et "
                     "<code>description</code> en ont disparu. Il dit ce qui manque encore au panneau. "
-                    "Le panneau de la notion 4.2 redéfinit les onze."
+                    "Le panneau de la notion 4.2 redéfinit les neuf."
                 ),
                 run=self.tryIncompletePanel,
                 codeSource=(QIncompleteBallsPanel, self.tryIncompletePanel),

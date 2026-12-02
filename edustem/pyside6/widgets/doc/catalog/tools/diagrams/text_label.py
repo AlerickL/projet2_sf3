@@ -7,8 +7,8 @@ from edustem.pyside6.uml.gui import UmlClass, UmlDiagram, UmlEdge, enumeration_c
 from . import edustem_frames
 
 TEXT_LABEL = UmlClass("QTextLabel", "widget", compartments=(
-    ("constantes", ("{static} + DefaultMinimumFontPointSize : float = 6.0 {readOnly}",)),
-    ("signaux", (
+    ("constants", ("{static} + DefaultMinimumFontPointSize : float = 6.0 {readOnly}",)),
+    ("signals", (
         "+ textChanged : Signal(str)",
         "+ numberFormatChanged : Signal(QNumberFormat)",
         "+ elideModeChanged : Signal(Qt.TextElideMode)",
@@ -21,10 +21,10 @@ TEXT_LABEL = UmlClass("QTextLabel", "widget", compartments=(
         "+ elisionChanged : Signal(bool)",
     )),
     ("construction", (
-        "+ __init__(parent : QWidget | None = None)",
-        "+ __init__(text : str, parent : QWidget | None = None)",
+        "+ __init__(parent : QWidget | None = None, /)",
+        "+ __init__(text : str = \"\", parent : QWidget | None = None)",
     )),
-    ("contenu", (
+    ("content", (
         "+ text() : str {query}",
         "+ setText(text : str)",
         "+ number() : SupportsFloat | None {query}",
@@ -33,7 +33,7 @@ TEXT_LABEL = UmlClass("QTextLabel", "widget", compartments=(
         "+ numberFormat() : QNumberFormat {query}",
         "+ setNumberFormat(numberFormat : QNumberFormat)",
     )),
-    ("mise en page", (
+    ("text layout", (
         "+ elideMode() : Qt.TextElideMode {query}",
         "+ setElideMode(mode : Qt.TextElideMode)",
         "+ elideFunction() : Callable[[str, QFontMetricsF, float], str] | None {query}",
@@ -46,7 +46,7 @@ TEXT_LABEL = UmlClass("QTextLabel", "widget", compartments=(
         "+ alignment() : Qt.AlignmentFlag {query}",
         "+ setAlignment(alignment : Qt.AlignmentFlag)",
     )),
-    ("police", (
+    ("font", (
         "+ fontScaling() : FontScaling {query}",
         "+ setFontScaling(scaling : FontScaling)",
         "+ minimumFontPointSize() : float {query}",
@@ -54,7 +54,7 @@ TEXT_LABEL = UmlClass("QTextLabel", "widget", compartments=(
         "+ maximumFontPointSize() : float {query}",
         "+ setMaximumFontPointSize(pointSize : float)",
     )),
-    ("affichage", (
+    ("display", (
         "+ displayedText() : str {query}",
         "+ isElided() : bool {query}",
         "+ effectiveFont() : QFont {query}",
@@ -64,7 +64,7 @@ TEXT_LABEL = UmlClass("QTextLabel", "widget", compartments=(
 FONT_SCALING = enumeration_class("FontScaling", ("Natural = 0", "ShrinkToFit = 1", "Fit = 2"), "widget")
 
 NUMBER_FORMAT = UmlClass("QNumberFormat", "support", compartments=(
-    ("constantes", (
+    ("constants", (
         "{static} + ShortestPrecision : int {readOnly}",
         "{static} + DefaultPrecision : int = 6 {readOnly}",
     )),

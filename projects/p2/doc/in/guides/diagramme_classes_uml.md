@@ -43,6 +43,8 @@ La notation retenue est définie dans la [norme de codage](../informations/norme
 | Visibilité | `+` public, `#` protégé, `-` privé. Les soulignements de Python n'apparaissent jamais dans le diagramme. | [section 2.1](../informations/norme_de_codage.md#21-visibilité-des-membres-à-trois-niveaux) |
 | Propriété | Un attribut public marqué `<<property>>`, suivi de `{readOnly}` s'il est en lecture seule. Sa variable interne n'est pas dessinée. | [section 2.2](../informations/norme_de_codage.md#22-propriétés) |
 | Membre dérivé | Préfixé par `/` : sa valeur est calculée et non stockée. | [annexe 3](../informations/norme_de_codage.md#annexe-3---complément-sur-la-visibilité-des-membres-de-classe-et-des-propriétés) |
+| Membre de classe | Souligné : une constante (`Length`), un attribut de classe (`MaxMass`), une méthode `@staticmethod` ou `@classmethod`. Le décorateur n'apparaît pas. | [annexe 3](../informations/norme_de_codage.md#annexe-3---complément-sur-la-visibilité-des-membres-de-classe-et-des-propriétés) |
+| Classe de données figée | Une classe déclarée par `@dataclass(frozen=True)`, comme l'état figé ou les paramètres d'une simulation, porte `<<dataclass>>` au-dessus de son nom et `{frozen=True}` sous lui. Avec `<<property>>`, c'est le seul stéréotype tiré d'un décorateur. | [annexe 3](../informations/norme_de_codage.md#annexe-3---complément-sur-la-visibilité-des-membres-de-classe-et-des-propriétés) |
 
 L'[annexe 3](../informations/norme_de_codage.md#annexe-3---complément-sur-la-visibilité-des-membres-de-classe-et-des-propriétés) présente un exemple complet, du diagramme jusqu'au code.
 
@@ -50,10 +52,12 @@ Les relations entre classes se résument à quatre cas :
 
 | Relation | Sens | Exemple |
 | :--- | :--- | :--- |
-| Héritage | *est un* | `ChainPendulum`, le pendule fourni en exemple, est une `Simulation`. |
+| Héritage | *est un* | `Pendulum`, le pendule fourni en exemple, est une `Simulation`. |
 | Composition | *possède* : la partie n'existe pas sans le tout | Une chaîne possède ses masses. |
 | Association | *connaît* : un lien durable entre deux objets indépendants | Une simulation connaît l'intégrateur qu'elle utilise. |
 | Dépendance | *utilise* : un usage ponctuel, sans lien durable | Une simulation reçoit un état en paramètre ou en retourne un. |
+
+La classe de votre simulation hérite du contrat de Simulab avec ses deux paramètres de type : `Simulation[<Nom>State, <Nom>Parameters]`. Le diagramme montre cet héritage vers une simple boîte `Simulation`. Il montre aussi l'état figé et les paramètres, deux classes de données figées. La simulation retourne son état figé par `frozenState()` et lit ses paramètres par `parameters()`.
 
 ### Un outil d'exploration du logiciel
 
@@ -112,7 +116,7 @@ Pour garantir le succès dans un contexte d'apprentissage :
 | Piège à éviter | Stratégie corrective |
 | :--- | :--- |
 | Diagramme&nbsp;après&nbsp;coup <br> *on dessine le code une fois programmé* | Respecter l'ordre <br> Le diagramme se fait avant le code. Produit après, il ne sert plus à décider et devient une simple copie du code. |
-| Notation&nbsp;selon&nbsp;le&nbsp;langage&nbsp;cible <br> *le diagramme reprend la syntaxe de Python* | Appliquer la notation <br> Respecter la norme UML sans considération pour le langage cible. Par exemple, remplacer les soulignements par les symboles de visibilité et les décorateurs par les stéréotypes imposés par la norme. |
+| Notation&nbsp;selon&nbsp;le&nbsp;langage&nbsp;cible <br> *le diagramme reprend la syntaxe de Python* | Appliquer la notation <br> Respecter la norme UML sans considération pour le langage cible. Par exemple, remplacer les soulignements par les symboles de visibilité. Un décorateur ne devient jamais un stéréotype, sauf `@property` (`<<property>>`) et `@dataclass(frozen=True)` (`<<dataclass>>` et `{frozen=True}`). Un `@staticmethod` ou un `@classmethod` se dessine par un membre souligné. |
 | Classe&nbsp;fourre-tout <br> *une seule classe contient presque tout le logiciel* | Répartir les responsabilités <br> Regrouper les membres qui travaillent ensemble et en faire des classes distinctes, chacune avec un rôle clair. |
 | Interface&nbsp;dans&nbsp;le&nbsp;diagramme <br> *une fenêtre, un panneau ou un widget apparaît parmi les classes* | Retirer ces classes <br> Le diagramme représente uniquement le modèle. Le modèle offre des données et des opérations, et ne connaît aucun widget. |
 | Relations&nbsp;négligées <br> *des boîtes sans liens, ou des liens tous identiques* | Qualifier chaque lien <br> Choisir entre *est un*, *possède*, *connaît* et *utilise*. Un lien qu'on ne sait pas nommer cache une décision à prendre. |

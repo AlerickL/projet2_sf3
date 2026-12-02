@@ -17,6 +17,7 @@ thème de sujet : l'appelant donne sa palette, un dictionnaire de
 `UmlTheme` par clé. Deux thèmes existent toujours, `NEUTRAL` (gris) et
 `EXTERNAL` (contour pointillé, pour une classe d'une autre bibliothèque).
 Une palette peut les redéfinir, par exemple pour changer leur libellé.
+Comme tout texte d'un diagramme, un libellé est en anglais (T-346).
 
 Dépendances locales : aucune.
 """
@@ -80,8 +81,8 @@ type UmlPalette = Mapping[str, UmlTheme]
 
 # The themes every palette has, unless it redefines them.
 DEFAULT_THEMES: dict[str, UmlTheme] = {
-    NEUTRAL: UmlTheme("#5F6B7A", "#A7B1BF", "une classe"),
-    EXTERNAL: UmlTheme("#7A7F87", "#8D939C", "une classe d'une autre bibliothèque", dashed=True),
+    NEUTRAL: UmlTheme("#5F6B7A", "#A7B1BF", "a class"),
+    EXTERNAL: UmlTheme("#7A7F87", "#8D939C", "a class from another library", dashed=True),
 }
 
 

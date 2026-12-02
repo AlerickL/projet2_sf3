@@ -57,20 +57,41 @@ def _number_list_items(match: re.Match[str]) -> str:
     return "\n\n" + "".join(f"\n{rank}. {item}" for rank, item in enumerate(items, start=1)) + "\n\n"
 
 
+def _add_header_separator(match: re.Match[str]) -> str:
+    """Ajoute, sous une ligne d'en-tête (des `<th>`), la ligne de séparation d'un tableau Markdown."""
+    row = match.group(0)
+    count = len(re.findall(r"<th[\s>]", row))
+    return row + "|" + " --- |" * count + "\n" if count else row
+
+
 def html_to_text(fragment: str) -> str:
     """Convertit le HTML simple d'une explication en Markdown lisible.
 
     `<code>` devient des accents graves, `<pre>` un bloc de code, un lien
     devient `[texte](url)`, une image `![figure](adresse)`, une liste devient
-    des puces ; les autres balises disparaissent.
+    des puces, un tableau un tableau Markdown, sa ligne d'en-tête (des
+    `<th>`) suivie de la ligne de séparation `| --- | --- |` ; les autres
+    balises disparaissent. Un encadré (`boxHtml`)
+    devient une citation : son contenu entier, tableau ou liste compris,
+    avec `>` en tête de chaque ligne.
     """
     text = re.sub(r"<pre(\s[^>]*)?>(.*?)</pre>", r"\n\n```\n\2\n```\n\n", fragment, flags=re.DOTALL)
-    # A box (boxHtml) becomes a quoted paragraph, not a table row.
-    text = re.sub(re.escape(BoxStartMarker) + r".*?<td>(.*?)</td>.*?" + re.escape(BoxEndMarker),
-                  lambda match: f"\n\n> {match.group(1)}\n\n", text, flags=re.DOTALL)
+    # A box (boxHtml) becomes a quotation, not a table row. Its content, which may hold a table of its own,
+    # ends at the closing tags that boxHtml writes right before its end marker; it is converted apart,
+    # then put back at the end, so that the conversions below never run on it twice.
+    boxes: list[str] = []
+
+    def keep_box(match: re.Match[str]) -> str:
+        boxes.append(match.group(1))
+        return f"\n\n\x00{len(boxes) - 1}\x00\n\n"
+
+    text = re.sub(re.escape(BoxStartMarker) + r".*?<td>(.*?)</td></tr></table>" + re.escape(BoxEndMarker),
+                  keep_box, text, flags=re.DOTALL)
     text = re.sub(r"<ol>(.*?)</ol>", _number_list_items, text, flags=re.DOTALL)
+    text = re.sub(r"<tr(\s[^>]*)?>.*?</tr>", _add_header_separator, text, flags=re.DOTALL)
     text = re.sub(r"<br\s*/?>", "\n", text)
     text = re.sub(r"</?(p|ul|ol|table)(\s[^>]*)?>", "\n\n", text)
+    text = re.sub(r"<tr(\s[^>]*)?>", "| ", text)
     text = re.sub(r"</t[dh]>", " | ", text)
     text = re.sub(r"</tr>", "\n", text)
     text = re.sub(r'<a\s+href="([^"]+)"\s*>(.*?)</a>', r"[\2](\1)", text, flags=re.DOTALL)
@@ -81,7 +102,12 @@ def html_to_text(fragment: str) -> str:
     # An image keeps its address, so that a reader can open the figure it shows.
     text = re.sub(r"""<img\s[^>]*?src=["']?([^"'\s>]+)["']?[^>]*>""", r"![figure](\1)", text)
     text = re.sub(r"<[^>]+>", "", text)
-    return html.unescape(text).strip()
+    text = html.unescape(text)
+    for index, box in enumerate(boxes):
+        box_text = re.sub(r"\n{3,}", "\n\n", html_to_text(box))
+        quoted = "\n".join(f"> {line}".rstrip() for line in box_text.splitlines())
+        text = text.replace(f"\x00{index}\x00", quoted)
+    return text.strip()
 
 
 def step_content(step: QStepWalkthrough.Step, position: str, class_headers: bool = False) -> str:

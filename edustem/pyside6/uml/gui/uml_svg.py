@@ -71,6 +71,8 @@ def draw_svg(diagram: UmlDiagram, variant: str = "light", palette: UmlPalette | 
         total_width = max(total_width + shift_x, max(frame.x1 for frame in every) + _FRAME_CLEAR)
         total_height = max(total_height + shift_y, max(frame.y1 for frame in every) + _FRAME_CLEAR)
     every_frame = _every_frame(frames)
+    # The tabs of the frames, as rectangles: a vertical edge passes beside them, never across their names.
+    tabs = [(frame.x0, frame.y0 - TAB_HEIGHT, frame.x0 + frame.tab, frame.y0) for frame in every_frame]
 
     def lane(upper: _Box, lower: _Box) -> float:
         """La hauteur du palier d'un trait coudé, entre deux rangées."""
@@ -132,7 +134,11 @@ def draw_svg(diagram: UmlDiagram, variant: str = "light", palette: UmlPalette | 
         source, target = boxes[edge.source], boxes[edge.target]
         start, end, vertical = _anchors(source, target, edge.source_at, edge.target_at)
         upper, lower = (source, target) if source.y < target.y else (target, source)
-        points = _route(start, end, vertical, lane(upper, lower))
+        level = lane(upper, lower)
+        if vertical and tabs:
+            start, end = _clear_tabs((source, start, edge.source_at is None), (target, end, edge.target_at is None),
+                                     level, tabs)
+        points = _route(start, end, vertical, level)
         (bx, by), (lx, ly) = points[-2], points[-1]
         length = max(((lx - bx) ** 2 + (ly - by) ** 2) ** 0.5, 1e-9)
         dx, dy = (lx - bx) / length, (ly - by) / length
@@ -671,6 +677,51 @@ def _anchors(source: _Box, target: _Box, source_at: float | None = None,
     if source.right() < target.left():
         return (source.right(), ya), (target.left(), yb), False
     return (source.left(), ya), (target.right(), yb), False
+
+
+# A vertical edge that meets a tab moves to this distance right of it, the air of the name in the tab.
+_TAB_CLEAR = 8.0
+
+
+def _clear_tabs(first: tuple[_Box, tuple[float, float], bool], second: tuple[_Box, tuple[float, float], bool],
+                lane: float, tabs: list[tuple[float, float, float, float]]
+                ) -> tuple[tuple[float, float], tuple[float, float]]:
+    """Les extrémités d'un trait vertical, déplacées pour qu'il ne traverse aucun onglet de cadre.
+
+    *first* et *second* donnent la boîte, l'extrémité et si elle peut
+    bouger : une extrémité placée par ``source_at`` ou ``target_at`` reste
+    où le client l'a mise. *lane* est la hauteur du palier d'un trait
+    coudé ; *tabs*, les onglets des cadres, en rectangles.
+
+    Un onglet est en haut à gauche de son cadre, et le cadre déborde de
+    ses classes à gauche : le trait passe donc à droite de l'onglet, à
+    `_TAB_CLEAR` de lui, tant qu'il reste dans sa boîte, à `_PAD` de ses
+    bords. Un trait droit glisse tout entier s'il reste dans les deux
+    boîtes ; sinon, chaque extrémité glisse seule jusqu'au palier, et le
+    trait se coude. Une extrémité qui ne peut pas s'écarter reste en place.
+    """
+
+    def cleared(x: float, y_from: float, y_to: float) -> float:
+        low, high = min(y_from, y_to), max(y_from, y_to)
+        while rights := [x1 for x0, y0, x1, y1 in tabs if x0 - 1.0 < x < x1 + 1.0 and y0 < high and low < y1]:
+            x = max(rights) + _TAB_CLEAR
+        return x
+
+    def inside(x: float, box: _Box) -> bool:
+        return x <= box.right() - _PAD
+
+    (box_a, (xa, ya), free_a), (box_b, (xb, yb), free_b) = first, second
+    if free_a and free_b and abs(xa - xb) < 0.5:
+        x = cleared(xa, ya, yb)
+        if inside(x, box_a) and inside(x, box_b):
+            return (x, ya), (x, yb)
+        if x == xa:
+            return (xa, ya), (xb, yb)
+    if free_a and inside(x := cleared(xa, ya, lane), box_a):
+        xa = x
+    if free_b and inside(x := cleared(xb, yb, lane), box_b):
+        xb = x
+    return (xa, ya), (xb, yb)
 
 
 def _route(start: tuple[float, float], end: tuple[float, float], vertical: bool,

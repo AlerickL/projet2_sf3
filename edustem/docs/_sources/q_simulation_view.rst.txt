@@ -1,4 +1,4 @@
 Vue de base d'une simulation
 ============================
 
-.. qtmodule:: edustem.pyside6.simulation.widgets.q_simulation_view
+.. qtmodule:: edustem.pyside6.simulab.widgets.q_simulation_view

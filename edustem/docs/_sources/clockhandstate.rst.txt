@@ -1,4 +1,4 @@
 Classe ClockHandState
 =====================
 
-.. qtclass:: edustem.pyside6.simulation.examples.clock_hand.clock_hand.ClockHandState
+.. qtclass:: edustem.pyside6.simulab.examples.clock_hand.clock_hand.ClockHandState

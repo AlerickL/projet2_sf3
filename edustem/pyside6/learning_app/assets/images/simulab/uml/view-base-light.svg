@@ -4,14 +4,14 @@
 QWidget (de PySide6.QtWidgets)
 QAbstractWidget (de edustem.pyside6.widgets)
 QSimulationView[S] (abstraite)
-  -- signaux --
+  -- signals --
   + framePainted : Signal(float)
   + __init__(stateType : type[S], parent : QWidget | None = None)
   + snapshot() : Snapshot[S] | None {query}
   + showSnapshot(snapshot : Snapshot[Any])
   + paintState(painter : QPainter, state : S) (en italique : abstrait)
   ...
-  -- événements --
+  -- events --
   + paintEvent(event : QPaintEvent)
 QAbstractWidget hérite de QWidget
 QSimulationView hérite de QAbstractWidget</desc>
@@ -31,7 +31,7 @@ QSimulationView hérite de QAbstractWidget</desc>
 <rect x="8.0" y="248.0" width="336.7" height="254.0" rx="4" fill="none" stroke="#6A3FC8" stroke-width="1.6"/>
 <text x="113.8" y="274.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold; font-style: italic;">QSimulationView</text>
 <line x1="8.0" y1="288.0" x2="344.7" y2="288.0" stroke="#6A3FC8" stroke-width="1"/>
-<text x="155.3" y="307.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">signaux</text>
+<text x="157.8" y="307.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">signals</text>
 <text x="18.0" y="325.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ framePainted : Signal(float)</text>
 <line x1="8.0" y1="336.0" x2="344.7" y2="336.0" stroke="#6A3FC8" stroke-width="1"/>
 <text x="18.0" y="353.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ __init__(stateType : type[S],</text>
@@ -41,7 +41,7 @@ QSimulationView hérite de QAbstractWidget</desc>
 <text x="18.0" y="425.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ paintState(painter : QPainter, state : S)</text>
 <text x="18.0" y="443.0" fill="#5C636E" style="font-family: Consolas; font-size: 13px;">...</text>
 <line x1="8.0" y1="454.0" x2="344.7" y2="454.0" stroke="#6A3FC8" stroke-width="1"/>
-<text x="144.3" y="473.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">événements</text>
+<text x="159.3" y="473.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">events</text>
 <text x="18.0" y="491.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ paintEvent(event : QPaintEvent)</text>
 <rect x="321.4" y="236.0" width="17.3" height="20.0" rx="0" fill="#FFFFFF" stroke="#6A3FC8" stroke-width="1" stroke-dasharray="5 3"/>
 <text x="326.4" y="250.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">S</text>

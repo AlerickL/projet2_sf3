@@ -9,7 +9,7 @@ n'importent que ``QtCore``. Ceux de la couche ``widgets`` sont paresseux
 (PEP 562). Le module source d'un nom n'est importé qu'à la première
 demande de ce nom. Sans cela, tout import sous ``edustem.pyside6``
 chargerait ``QtGui`` et ``QtWidgets``, même celui d'une couche ``core``,
-comme ``edustem.pyside6.simulation.core``. Une couche ``core`` ne
+comme ``edustem.pyside6.simulab.core``. Une couche ``core`` ne
 tiendrait alors sa promesse (``QtCore`` seul) que module par module.
 
 Un nom réexporté désigne le même objet que dans son module source. Un

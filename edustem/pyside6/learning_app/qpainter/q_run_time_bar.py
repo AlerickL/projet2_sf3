@@ -13,11 +13,22 @@ from PySide6.QtWidgets import QHBoxLayout, QLabel, QProgressBar, QWidget
 
 
 class QRunTimeBar(QWidget):
-    """Le temps de calcul de la dernière exécution, sur une limite : en texte, puis en barre colorée.
+    """Le temps de calcul de la dernière exécution, sur une limite, puis sa part de dessin.
 
     Texte:
-        « Temps de calcul : 0,42 s sur 2 s » : le temps à deux décimales, avec
-        la virgule décimale, et la limite.
+        « Temps de calcul : 0,12 s sur 2 s · dessin : 0,06 s sur 0,07 s
+        écoulées » : le temps de calcul et la limite, puis le temps passé dans
+        les appels de dessin et le temps écoulé de l'exécution. Deux
+        décimales, avec la virgule décimale.
+
+    Deux horloges, deux comparaisons:
+        Le temps de calcul (`runTime()`) est le temps de processus, celui de
+        la limite : il n'avance sous Windows que par pas de 15,6 ms, et il
+        compte les fils de calcul de Qt. Il ne se compare qu'à la limite. Le
+        temps de dessin (`drawTime()`) et le temps écoulé (`elapsedTime()`)
+        sont lus sur une même horloge, `time.perf_counter()` : le premier est
+        une part du second (J10 de la vingt-sixième orchestration). Le texte
+        ne compare jamais deux temps de deux horloges différentes.
 
     Barre:
         Sa longueur est la part de la limite prise par le temps de calcul,
@@ -31,7 +42,7 @@ class QRunTimeBar(QWidget):
         cadre et son fond suivent le thème (`palette(mid)`, `palette(base)`).
 
     Slots:
-        setRunTime(float), setLimit(float).
+        setRunTime(float), setRunTimes(float, float, float), setLimit(float).
     """
 
     WarningShare = 0.6
@@ -41,7 +52,7 @@ class QRunTimeBar(QWidget):
     CriticalColor = QColor("#c62828")
 
     def __init__(self, limit: float, parent: QWidget | None = None) -> None:
-        """Initialise la barre à un temps de calcul nul.
+        """Initialise la barre à des temps nuls.
 
         Args:
             limit: La limite de temps, en secondes, strictement positive.
@@ -53,6 +64,8 @@ class QRunTimeBar(QWidget):
         super().__init__(parent)
         self.__limit: float = _checkedLimit(limit)
         self.__runTime: float = 0.0
+        self.__elapsedTime: float = 0.0
+        self.__drawTime: float = 0.0
         self.__label: QLabel = QLabel()
         self.__bar: QProgressBar = QProgressBar()
         self.__bar.setRange(0, self._BarSteps)
@@ -64,16 +77,35 @@ class QRunTimeBar(QWidget):
         layout.addWidget(self.__bar, 1)
         self.__refresh()
 
-    # ====== API: run time ======
+    # ====== API: run times ======
 
     def runTime(self) -> float:
-        """Le temps de calcul affiché, en secondes."""
+        """Le temps de calcul reçu, en secondes."""
         return self.__runTime
 
     @Slot(float)
     def setRunTime(self, seconds: float) -> None:
         """Affiche un nouveau temps de calcul, en secondes ; un temps négatif compte pour 0."""
         self.__runTime = max(0.0, seconds)
+        self.__refresh()
+
+    def elapsedTime(self) -> float:
+        """Le temps écoulé reçu, en secondes."""
+        return self.__elapsedTime
+
+    def drawTime(self) -> float:
+        """Le temps de dessin reçu, en secondes : une part du temps écoulé."""
+        return self.__drawTime
+
+    @Slot(float, float, float)
+    def setRunTimes(self, runSeconds: float, elapsedSeconds: float, drawSeconds: float) -> None:
+        """Affiche le temps de calcul, le temps écoulé et le temps de dessin, en secondes.
+
+        Un temps négatif compte pour 0.
+        """
+        self.__runTime = max(0.0, runSeconds)
+        self.__elapsedTime = max(0.0, elapsedSeconds)
+        self.__drawTime = max(0.0, drawSeconds)
         self.__refresh()
 
     def limit(self) -> float:
@@ -118,7 +150,8 @@ class QRunTimeBar(QWidget):
 
     def __refresh(self) -> None:
         self.__label.setText(
-            f"Temps de calcul : {self.__runTime:.2f} s sur {self.__limit:g} s".replace(".", ","))
+            f"Temps de calcul : {self.__runTime:.2f} s sur {self.__limit:g} s · "
+            f"dessin : {self.__drawTime:.2f} s sur {self.__elapsedTime:.2f} s écoulées".replace(".", ","))
         self.__bar.setValue(round(min(self.share(), 1.0) * self._BarSteps))
         self.__bar.setStyleSheet(self._StyleSheet.format(color=self.color().name()))
 

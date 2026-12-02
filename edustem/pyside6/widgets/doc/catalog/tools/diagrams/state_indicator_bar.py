@@ -15,20 +15,20 @@ from . import edustem_frames
 _COLOR = "QColor | Qt.GlobalColor | str"
 
 STATE_INDICATOR_BAR = UmlClass("QStateIndicatorBar", "widget", compartments=(
-    ("constantes", (
+    ("constants", (
         "{static} + NoState : int = -1 {readOnly}",
         "{static} + MinimumBlinkPeriod : int = 334 {readOnly}",
     )),
-    ("signaux", (
+    ("signals", (
         "+ stateChanged : Signal(int, int)",
         "+ statesChanged : Signal()",
         "+ indicatorClicked : Signal(int)",
     )),
     ("construction", (
-        "+ __init__(parent : QWidget | None = None)",
-        "+ __init__(orientation : Qt.Orientation, parent : QWidget | None = None)",
+        "+ __init__(parent : QWidget | None = None, /)",
+        "+ __init__(orientation : Qt.Orientation = Qt.Orientation.Horizontal, parent : QWidget | None = None)",
     )),
-    ("indicateurs", (
+    ("indicators", (
         "+ count() : int {query}",
         "+ addIndicator(name : str, stateSet : QStateSet, state : int = NoState, "
         "shape : Shape = Shape.Circular) : int",
@@ -40,7 +40,7 @@ STATE_INDICATOR_BAR = UmlClass("QStateIndicatorBar", "widget", compartments=(
         "+ clear()",
         "+ indexOf(name : str) : int {query}",
     )),
-    ("noms et jeux d'états", (
+    ("names and state sets", (
         "+ indicatorName(index : int) : str {query}",
         "+ setIndicatorName(index : int, name : str)",
         "+ indicatorNames() : list[str] {query}",
@@ -53,7 +53,7 @@ STATE_INDICATOR_BAR = UmlClass("QStateIndicatorBar", "widget", compartments=(
         "+ indicatorStateNames(index : int) : list[str] {query}",
         "+ stateIndexOf(index : int, stateName : str) : int {query}",
     )),
-    ("formes et activation", (
+    ("shapes and enabling", (
         "+ indicatorShape(index : int) : Shape {query}",
         "+ setIndicatorShape(index : int, shape : Shape)",
         "+ indicatorShapes() : list[Shape] {query}",
@@ -65,7 +65,7 @@ STATE_INDICATOR_BAR = UmlClass("QStateIndicatorBar", "widget", compartments=(
         "+ setIndicatorsEnabled(enabled : Sequence[bool])",
         "+ setAllIndicatorsEnabled(enabled : bool)",
     )),
-    ("état courant", (
+    ("current state", (
         "+ state(index : int) : int {query}",
         "+ setState(index : int, state : int)",
         "+ states() : list[int] {query}",
@@ -74,7 +74,7 @@ STATE_INDICATOR_BAR = UmlClass("QStateIndicatorBar", "widget", compartments=(
         "+ stateName(index : int) : str {query}",
         "+ summaryText() : str {query}",
     )),
-    ("disposition et texte", (
+    ("layout and text", (
         "+ orientation() : Qt.Orientation {query}",
         "+ setOrientation(orientation : Qt.Orientation)",
         "+ alignment() : Qt.AlignmentFlag {query}",
@@ -89,7 +89,7 @@ STATE_INDICATOR_BAR = UmlClass("QStateIndicatorBar", "widget", compartments=(
         "+ setTextMode(mode : TextMode)",
         "+ isTextShown() : bool {query}",
     )),
-    ("apparence et clignotement", (
+    ("appearance and blinking", (
         "+ bevel() : Bevel {query}",
         "+ setBevel(bevel : Bevel)",
         "+ finish() : Finish {query}",
@@ -103,7 +103,7 @@ STATE_INDICATOR_BAR = UmlClass("QStateIndicatorBar", "widget", compartments=(
         "+ blinkDarkening() : int {query}",
         "+ setBlinkDarkening(factor : int)",
     )),
-    ("géométrie et infobulle", (
+    ("geometry and tooltip", (
         "+ indicatorRect(index : int) : QRect {query}",
         "+ markerRect(index : int) : QRect {query}",
         "+ textRect(index : int) : QRect {query}",
@@ -123,7 +123,7 @@ BLINK_TRANSITION = enumeration_class("BlinkTransition", ("Step = 0", "Fade = 1")
 
 STATE_SET = UmlClass("QStateSet", "support", compartments=(
     ("construction", ("+ __init__(states : Iterable[State] = ())",)),
-    ("contenu", (
+    ("content", (
         "+ count() : int {query}",
         "+ isEmpty() : bool {query}",
         "+ state(index : int) : State {query}",
@@ -138,7 +138,7 @@ STATE_SET = UmlClass("QStateSet", "support", compartments=(
         "+ clear()",
         "+ copy() : QStateSet {query}",
     )),
-    ("jeux courants et calculés", (
+    ("common and computed sets", (
         f"{{static}} + fromColors(colors : Sequence[{_COLOR}], names : Sequence[str]) : QStateSet",
         "{static} + onOff() : QStateSet",
         "{static} + connection() : QStateSet",

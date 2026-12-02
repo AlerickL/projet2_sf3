@@ -42,7 +42,7 @@
 <rect x="40.0" y="191.0" width="449.5" height="1204.0" rx="4" fill="none" stroke="#1A5FE0" stroke-width="1.6"/>
 <text x="221.8" y="217.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QLatexLabel</text>
 <line x1="40.0" y1="231.0" x2="489.5" y2="231.0" stroke="#1A5FE0" stroke-width="1"/>
-<text x="243.8" y="250.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">signaux</text>
+<text x="246.3" y="250.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">signals</text>
 <text x="50.0" y="268.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ latexChanged : Signal(str)</text>
 <text x="50.0" y="286.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ rendererChanged : Signal(QObject)</text>
 <text x="50.0" y="304.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ displayModeChanged : Signal(bool)</text>
@@ -59,15 +59,15 @@
 <text x="50.0" y="502.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ renderFailed : Signal(str)</text>
 <line x1="40.0" y1="513.0" x2="489.5" y2="513.0" stroke="#1A5FE0" stroke-width="1"/>
 <text x="230.8" y="532.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">construction</text>
-<text x="50.0" y="550.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ __init__(parent : QWidget | None = None, *,</text>
+<text x="50.0" y="550.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ __init__(parent : QWidget | None = None, /, *,</text>
 <text x="127.0" y="568.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">renderer : QAbstractLatexRenderer | None = None,</text>
 <text x="127.0" y="586.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">errorMode : ErrorMode = ErrorMode.Message)</text>
-<text x="50.0" y="604.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ __init__(latex : str,</text>
+<text x="50.0" y="604.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ __init__(latex : str = "",</text>
 <text x="127.0" y="622.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">parent : QWidget | None = None, *,</text>
 <text x="127.0" y="640.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">renderer : QAbstractLatexRenderer | None = None,</text>
 <text x="127.0" y="658.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">errorMode : ErrorMode = ErrorMode.Message)</text>
 <line x1="40.0" y1="669.0" x2="489.5" y2="669.0" stroke="#1A5FE0" stroke-width="1"/>
-<text x="217.8" y="688.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">source et moteur</text>
+<text x="208.8" y="688.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">source and renderer</text>
 <text x="50.0" y="706.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ latex() : str {query}</text>
 <text x="50.0" y="724.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setLatex(latex : str)</text>
 <text x="50.0" y="742.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ clear()</text>
@@ -75,7 +75,7 @@
 <text x="50.0" y="778.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setRenderer(renderer : QAbstractLatexRenderer)</text>
 <text x="50.0" y="796.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ refresh()</text>
 <line x1="40.0" y1="807.0" x2="489.5" y2="807.0" stroke="#1A5FE0" stroke-width="1"/>
-<text x="230.8" y="826.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">présentation</text>
+<text x="230.8" y="826.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">presentation</text>
 <text x="50.0" y="844.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ displayMode() : bool {query}</text>
 <text x="50.0" y="862.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setDisplayMode(display : bool)</text>
 <text x="50.0" y="880.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ alignment() : Qt.AlignmentFlag {query}</text>
@@ -89,13 +89,13 @@
 <text x="50.0" y="1024.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ updateInterval() : int {query}</text>
 <text x="50.0" y="1042.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setUpdateInterval(milliseconds : int)</text>
 <line x1="40.0" y1="1053.0" x2="489.5" y2="1053.0" stroke="#1A5FE0" stroke-width="1"/>
-<text x="218.3" y="1072.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">rendu impossible</text>
+<text x="218.8" y="1072.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">rendering failure</text>
 <text x="50.0" y="1090.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ errorMode() : ErrorMode {query}</text>
 <text x="50.0" y="1108.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setErrorMode(mode : ErrorMode)</text>
 <text x="50.0" y="1126.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ errorString() : str {query}</text>
 <text x="50.0" y="1144.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ fallbackText() : str {query}</text>
 <line x1="40.0" y1="1155.0" x2="489.5" y2="1155.0" stroke="#1A5FE0" stroke-width="1"/>
-<text x="227.8" y="1174.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">état et export</text>
+<text x="219.8" y="1174.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">state and export</text>
 <text x="50.0" y="1192.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ renderState() : RenderState {query}</text>
 <text x="50.0" y="1210.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ svgData() : bytes {query}</text>
 <text x="50.0" y="1228.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ mathML() : str {query}</text>
@@ -104,7 +104,7 @@
 <text x="50.0" y="1282.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ copySvg()</text>
 <text x="50.0" y="1300.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ copyMathML()</text>
 <line x1="40.0" y1="1311.0" x2="489.5" y2="1311.0" stroke="#1A5FE0" stroke-width="1"/>
-<text x="237.3" y="1330.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">géométrie</text>
+<text x="238.8" y="1330.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">geometry</text>
 <text x="50.0" y="1348.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ ascent() : float {query}</text>
 <text x="50.0" y="1366.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ descent() : float {query}</text>
 <text x="50.0" y="1384.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ baselineOffset() : int {query}</text>
@@ -142,7 +142,7 @@
 <rect x="61.8" y="1455.0" width="405.8" height="170.0" rx="4" fill="none" stroke="#00796B" stroke-width="1.6"/>
 <text x="177.3" y="1481.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold; font-style: italic;">QAbstractLatexRenderer</text>
 <line x1="61.8" y1="1495.0" x2="467.7" y2="1495.0" stroke="#00796B" stroke-width="1"/>
-<text x="243.8" y="1514.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">signaux</text>
+<text x="246.3" y="1514.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">signals</text>
 <text x="71.8" y="1532.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ readyChanged : Signal(bool)</text>
 <line x1="61.8" y1="1543.0" x2="467.7" y2="1543.0" stroke="#00796B" stroke-width="1"/>
 <text x="71.8" y="1560.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ submit(client : QLatexRenderClient, revision : int,</text>
@@ -154,7 +154,7 @@
 <rect x="80.0" y="1685.0" width="369.4" height="520.0" rx="4" fill="none" stroke="#00796B" stroke-width="1.6"/>
 <text x="197.3" y="1711.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QMathJaxRenderer</text>
 <line x1="80.0" y1="1725.0" x2="449.5" y2="1725.0" stroke="#00796B" stroke-width="1"/>
-<text x="243.8" y="1744.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">signaux</text>
+<text x="246.3" y="1744.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">signals</text>
 <text x="90.0" y="1762.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ engineFailed : Signal(str)</text>
 <line x1="80.0" y1="1773.0" x2="449.5" y2="1773.0" stroke="#00796B" stroke-width="1"/>
 <text x="230.8" y="1792.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">construction</text>
@@ -165,7 +165,7 @@
 <text x="167.0" y="1882.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">cacheEntries : int = 128,</text>
 <text x="167.0" y="1900.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">cacheBytes : int = 8 * 1024 * 1024)</text>
 <line x1="80.0" y1="1911.0" x2="449.5" y2="1911.0" stroke="#00796B" stroke-width="1"/>
-<text x="244.8" y="1930.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">moteur</text>
+<text x="246.8" y="1930.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">engine</text>
 <text x="90.0" y="1948.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ source() : Source {query}</text>
 <text x="90.0" y="1966.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ scriptPath() : Path {query}</text>
 <text x="90.0" y="1984.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ timeout() : int {query}</text>
@@ -175,7 +175,7 @@
 <text x="90.0" y="2056.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ reload()</text>
 <text x="90.0" y="2074.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ close()</text>
 <line x1="80.0" y1="2085.0" x2="449.5" y2="2085.0" stroke="#00796B" stroke-width="1"/>
-<text x="231.8" y="2104.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">file et cache</text>
+<text x="217.8" y="2104.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">queue and cache</text>
 <text x="90.0" y="2122.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ pendingCount() : int {query}</text>
 <text x="90.0" y="2140.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ conversionCount() : int {query}</text>
 <text x="90.0" y="2158.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ cacheEntryCount() : int {query}</text>
@@ -198,9 +198,9 @@
 <text x="108.2" y="2342.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ defaultLatexRenderer() : QMathJaxRenderer</text>
 <line x1="108.2" y1="2345.0" x2="409.2" y2="2345.0" stroke="#1E2228" stroke-width="1"/>
 <rect x="8.0" y="2416.0" width="14.0" height="14.0" rx="2" fill="#cddcf8" stroke="#1A5FE0" stroke-width="1.6"/>
-<text x="28.0" y="2429.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">la classe de la fiche</text>
-<rect x="167.5" y="2416.0" width="14.0" height="14.0" rx="2" fill="#c7e2de" stroke="#00796B" stroke-width="1.6"/>
-<text x="187.5" y="2429.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">une classe d'edustem qui l'accompagne</text>
-<rect x="450.8" y="2416.0" width="14.0" height="14.0" rx="2" fill="#FFFFFF" stroke="#7A7F87" stroke-width="1" stroke-dasharray="5 3"/>
-<text x="470.8" y="2429.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">une classe de Qt ou de Python</text>
+<text x="28.0" y="2429.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">the class of the sheet</text>
+<rect x="177.9" y="2416.0" width="14.0" height="14.0" rx="2" fill="#c7e2de" stroke="#00796B" stroke-width="1.6"/>
+<text x="197.9" y="2429.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">an edustem class that comes with it</text>
+<rect x="434.2" y="2416.0" width="14.0" height="14.0" rx="2" fill="#FFFFFF" stroke="#7A7F87" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="454.2" y="2429.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">a class from Qt or Python</text>
 </svg>

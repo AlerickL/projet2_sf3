@@ -55,6 +55,12 @@ Ajouter une entrée au besoin, sans détail : ce n'est pas un cours.
 - **module `unittest`** : `TestCase`, `assertEqual`, `assertTrue`,
   `assertRaises`.
 - **module `time`** : `time.perf_counter()`, une horloge en secondes.
+- **module `statistics`** : `statistics.median(valeurs)` rend la valeur du
+  milieu d'une liste de nombres, une fois triée.
+- **fonctions comme valeurs** : une fonction ou une méthode est une
+  valeur ; écrite sans parenthèses, elle se passe en argument
+  (`appliquer(len)`), et la fonction qui la reçoit l'appelle par le nom de
+  son paramètre (`f(liste)`).
 - **`typing.Any`** : dans une annotation, n'importe quel type.
 - **`typing.Final`** : `LIMITE: Final[int] = 9` déclare une constante ; un
   vérificateur de types signale toute réaffectation, Python ne l'empêche pas

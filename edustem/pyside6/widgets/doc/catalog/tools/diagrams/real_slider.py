@@ -14,7 +14,7 @@ from edustem.pyside6.uml.gui import SPAN, UmlClass, UmlDiagram, UmlEdge, enumera
 from . import edustem_frames
 
 MIXIN = UmlClass("QRealSliderMixin", "widget", compartments=(
-    ("signaux, redéclarés par chaque classe", (
+    ("signals, redeclared by each class", (
         "{abstract} + valueChanged : Signal(float)",
         "{abstract} + sliderMoved : Signal(float)",
         "{abstract} + rangeChanged : Signal(float, float)",
@@ -22,34 +22,34 @@ MIXIN = UmlClass("QRealSliderMixin", "widget", compartments=(
         "{abstract} + scaleChanged : Signal(Scale)",
     )),
     ("construction", ("+ __init__(*args : object, **kwargs : object)",)),
-    ("valeur et intervalle", (
+    ("value and range", (
         "+ value() : float {query}",
-        "+ setValue(v : float)",
+        "+ setValue(value : float)",
         "+ minimum() : float {query}",
-        "+ setMinimum(lo : float)",
+        "+ setMinimum(minimum : float)",
         "+ maximum() : float {query}",
-        "+ setMaximum(hi : float)",
-        "+ setRange(lo : float, hi : float)",
+        "+ setMaximum(maximum : float)",
+        "+ setRange(minimum : float, maximum : float)",
         "+ sliderPosition() : float {query}",
-        "+ setSliderPosition(v : float)",
+        "+ setSliderPosition(position : float)",
     )),
-    ("pas", (
+    ("steps", (
         "+ singleStep() : float {query}",
-        "+ setSingleStep(s : float)",
+        "+ setSingleStep(step : float)",
         "+ pageStep() : float {query}",
-        "+ setPageStep(p : float)",
+        "+ setPageStep(step : float)",
     )),
-    ("décimales et échelle", (
+    ("decimals and scale", (
         "+ decimals() : int {query}",
-        "+ setDecimals(digits : int)",
+        "+ setDecimals(decimals : int)",
         "+ resolution() : float {query}",
         "+ stepCount() : int {query}",
         "+ scale() : Scale {query}",
         "+ setScale(scale : Scale)",
     )),
-    ("position entière de Qt", (
-        "+ baseFromValue(v : float) : int {query}",
-        "+ valueFromBase(i : int) : float {query}",
+    ("Qt integer position", (
+        "+ baseFromValue(value : float) : int {query}",
+        "+ valueFromBase(position : int) : float {query}",
     )),
 ))
 
@@ -58,7 +58,7 @@ SCALE = enumeration_class("Scale", ("Linear = 0", "Logarithmic = 1"), "widget")
 REAL_SLIDER = UmlClass("QRealSlider", "widget", compartments=(
     ("", (
         "+ tickInterval() : float {query}",
-        "+ setTickInterval(t : float)",
+        "+ setTickInterval(interval : float)",
     )),
 ))
 REAL_SCROLL_BAR = UmlClass("QRealScrollBar", "widget")

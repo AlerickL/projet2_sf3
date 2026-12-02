@@ -3,7 +3,7 @@ Le dossier `doc/out/final/` contient tous les documents finaux que vous devez pr
 Ils correspondent généralement à :
 - rapports finaux, d'équipe et/ou individuels
 - présentations finales
-- autoévaluations d'équipe et/ou individuelles
+- grilles d'évaluation à remplir (identification de l'équipe, apport des membres)
 
 Il est essentiel de suivre les directives du projet pour connaître les documents obligatoires à produire et leur format.
 

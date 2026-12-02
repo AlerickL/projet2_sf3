@@ -1,39 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="440" height="340" viewBox="0 0 440 340">
+<svg xmlns="http://www.w3.org/2000/svg" width="458" height="340" viewBox="0 0 458 340">
 <title>UML : engine-shutdown</title>
 <desc>[Diagramme UML : engine-shutdown]
-QSimulationEngine[Sim : Simulation[Any]]
-  -- signaux --
-  + settingsChanged : Signal()
+QSimulationEngine[Sim : Simulation[Any, Any]]
+  -- signals --
+  + shutDownChanged : Signal()
   ...
-  -- construction et état de marche --
+  -- construction and running state --
   + __init__(simulation : Sim, parent : QObject | None = None, *, threaded : bool = True)
   + isThreaded() : bool {query}
   + isShutDown() : bool {query}
   ...
-  -- commandes --
+  -- commands --
   + shutdown()
   ...</desc>
-<rect x="0" y="0" width="440" height="340" fill="#FFFFFF"/>
-<rect x="8.0" y="22.0" width="424.0" height="310.0" rx="4" fill="#fcf3f7" stroke="none" stroke-width="1"/>
-<path d="M8.0,62.0 V26.0 Q8.0,22.0 12.0,22.0 H428.0 Q432.0,22.0 432.0,26.0 V62.0 Z" fill="#f2ccdb"/>
-<rect x="8.0" y="22.0" width="424.0" height="310.0" rx="4" fill="none" stroke="#C2185B" stroke-width="1.6"/>
-<text x="153.5" y="48.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QSimulationEngine</text>
-<line x1="8.0" y1="62.0" x2="432.0" y2="62.0" stroke="#C2185B" stroke-width="1"/>
-<text x="199.0" y="81.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">signaux</text>
-<text x="18.0" y="99.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ settingsChanged : Signal()</text>
+<rect x="0" y="0" width="458" height="340" fill="#FFFFFF"/>
+<rect x="8.0" y="22.0" width="442.2" height="310.0" rx="4" fill="#fcf3f7" stroke="none" stroke-width="1"/>
+<path d="M8.0,62.0 V26.0 Q8.0,22.0 12.0,22.0 H446.2 Q450.2,22.0 450.2,26.0 V62.0 Z" fill="#f2ccdb"/>
+<rect x="8.0" y="22.0" width="442.2" height="310.0" rx="4" fill="none" stroke="#C2185B" stroke-width="1.6"/>
+<text x="162.6" y="48.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QSimulationEngine</text>
+<line x1="8.0" y1="62.0" x2="450.2" y2="62.0" stroke="#C2185B" stroke-width="1"/>
+<text x="210.6" y="81.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">signals</text>
+<text x="18.0" y="99.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ shutDownChanged : Signal()</text>
 <text x="18.0" y="117.0" fill="#5C636E" style="font-family: Consolas; font-size: 13px;">...</text>
-<line x1="8.0" y1="128.0" x2="432.0" y2="128.0" stroke="#C2185B" stroke-width="1"/>
-<text x="135.0" y="147.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">construction et état de marche</text>
+<line x1="8.0" y1="128.0" x2="450.2" y2="128.0" stroke="#C2185B" stroke-width="1"/>
+<text x="144.1" y="147.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">construction and running state</text>
 <text x="18.0" y="165.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ __init__(simulation : Sim,</text>
 <text x="95.0" y="183.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">parent : QObject | None = None, *,</text>
 <text x="95.0" y="201.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">threaded : bool = True)</text>
 <text x="18.0" y="219.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ isThreaded() : bool {query}</text>
 <text x="18.0" y="237.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ isShutDown() : bool {query}</text>
 <text x="18.0" y="255.0" fill="#5C636E" style="font-family: Consolas; font-size: 13px;">...</text>
-<line x1="8.0" y1="266.0" x2="432.0" y2="266.0" stroke="#C2185B" stroke-width="1"/>
-<text x="186.5" y="285.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">commandes</text>
+<line x1="8.0" y1="266.0" x2="450.2" y2="266.0" stroke="#C2185B" stroke-width="1"/>
+<text x="198.6" y="285.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">commands</text>
 <text x="18.0" y="303.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ shutdown()</text>
 <text x="18.0" y="321.0" fill="#5C636E" style="font-family: Consolas; font-size: 13px;">...</text>
-<rect x="263.2" y="10.0" width="162.9" height="20.0" rx="0" fill="#FFFFFF" stroke="#C2185B" stroke-width="1" stroke-dasharray="5 3"/>
-<text x="268.2" y="24.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Sim : Simulation[Any]</text>
+<rect x="245.0" y="10.0" width="199.3" height="20.0" rx="0" fill="#FFFFFF" stroke="#C2185B" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="250.0" y="24.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Sim : Simulation[Any, Any]</text>
 </svg>

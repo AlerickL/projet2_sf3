@@ -39,6 +39,14 @@
     "file": "chapter5-synthesis.png",
     "sha256": "1bca69ca4527d194695d3fa292aeecabfd5db68f162c464174dec6a0c092d7a3"
   },
+  "Constellation": {
+    "file": "chapter6.png",
+    "sha256": "22c49a171240a3103d44c413e5c34e1484262cf3fb48b737a04c20fa2273dbc0"
+  },
+  "Kaléidoscope": {
+    "file": "chapter6-synthesis.png",
+    "sha256": "225c7064a5eb692ae6d560c34fc3b7a709eb8775199ded7eb67ee8c67606dfce"
+  },
   "Rubans de lumière": {
     "file": "introduction.png",
     "sha256": "3927e0b3fc77c64eb97d8a6ac682bee7e2c247ba946dbda877b6bae52250563c"

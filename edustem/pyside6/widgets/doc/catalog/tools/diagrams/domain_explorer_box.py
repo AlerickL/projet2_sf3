@@ -25,13 +25,13 @@ from edustem.pyside6.uml.gui import (
 from . import edustem_frames
 
 EXPLORER = UmlClass("QDomainExplorerBox", "widget", compartments=(
-    ("constantes", (
+    ("constants", (
         "{static} + DefaultMarkerCount : int = 3 {readOnly}",
         "{static} + DefaultButtonWidth : int = 18 {readOnly}",
         "{static} + MinimumButtonWidth : int = 16 {readOnly}",
         "{static} + RecommendedButtonWidthRange : tuple[int, int] = (16, 24) {readOnly}",
     )),
-    ("signaux", (
+    ("signals", (
         "+ markerActivated : Signal(int)",
         "+ positionRequested : Signal(float)",
         "+ triggered : Signal(Action)",
@@ -41,7 +41,7 @@ EXPLORER = UmlClass("QDomainExplorerBox", "widget", compartments=(
         "+ collapsedChanged : Signal(bool)",
     )),
     ("construction", ("+ __init__(parent : QWidget | None = None)",)),
-    ("repères", (
+    ("markers", (
         "+ markerCount() : int {query}",
         "+ setMarkerCount(count : int)",
         "+ markerPosition(index : int) : float {query}",
@@ -78,7 +78,7 @@ EXPLORER = UmlClass("QDomainExplorerBox", "widget", compartments=(
         "+ speedFactorRange() : tuple[float, float] {query}",
         "+ setSpeedFactorRange(minimum : float, maximum : float)",
     )),
-    ("pilote et suiveurs", (
+    ("leader and followers", (
         "+ leader() : QDomainExplorerBox | None {query}",
         "+ isLeader() : bool {query}",
         "+ isFollower() : bool {query}",
@@ -86,11 +86,11 @@ EXPLORER = UmlClass("QDomainExplorerBox", "widget", compartments=(
         "+ addFollower(follower : QDomainExplorerBox)",
         "+ removeFollower(follower : QDomainExplorerBox)",
     )),
-    ("liaison", (
+    ("binding", (
         "+ binding() : QDomainBinding[object, Any] | None {query}",
         "+ setBinding(binding : QDomainBinding[object, Any] | None)",
     )),
-    ("repliement et dimensions", (
+    ("collapsing and size", (
         "+ isCollapsible() : bool {query}",
         "+ setCollapsible(collapsible : bool)",
         "+ isCollapsed() : bool {query}",

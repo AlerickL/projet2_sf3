@@ -1,0 +1,4 @@
+Mesures à taille fixe
+=====================
+
+.. qtmodule:: edustem.pyside6.widgets.q_measure_label

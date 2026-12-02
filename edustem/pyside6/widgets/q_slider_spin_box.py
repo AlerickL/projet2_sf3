@@ -152,7 +152,7 @@ class QAbstractSliderSpinBox[T: (int, float)](QAbstractWidget):
             """
             ...
 
-        def setValue(self, v: V, /) -> None: ...
+        def setValue(self, value: V, /) -> None: ...
 
         def minimum(self) -> V:
             """La borne inférieure de l'intervalle."""
@@ -162,12 +162,12 @@ class QAbstractSliderSpinBox[T: (int, float)](QAbstractWidget):
             """La borne supérieure de l'intervalle."""
             ...
 
-        def setRange(self, lo: V, hi: V, /) -> None:
+        def setRange(self, minimum: V, maximum: V, /) -> None:
             """Fixe les deux bornes de l'intervalle.
 
             Args:
-                lo: La borne inférieure.
-                hi: La borne supérieure.
+                minimum: La borne inférieure.
+                maximum: La borne supérieure.
             """
 
         def singleStep(self) -> V:
@@ -177,7 +177,7 @@ class QAbstractSliderSpinBox[T: (int, float)](QAbstractWidget):
             """
             ...
 
-        def setSingleStep(self, s: V, /) -> None: ...
+        def setSingleStep(self, step: V, /) -> None: ...
 
     class ValueSlider[V](ValueControl[V], Protocol):
         """Protocole des membres qui portent une valeur de type ``V``, propres au curseur interne.
@@ -202,7 +202,7 @@ class QAbstractSliderSpinBox[T: (int, float)](QAbstractWidget):
             """
             ...
 
-        def setPageStep(self, p: V, /) -> None: ...
+        def setPageStep(self, step: V, /) -> None: ...
 
         def tickInterval(self) -> V:
             """L'écart entre deux graduations, ``0`` pour un écart que le curseur choisit.
@@ -211,7 +211,7 @@ class QAbstractSliderSpinBox[T: (int, float)](QAbstractWidget):
             """
             ...
 
-        def setTickInterval(self, t: V, /) -> None: ...
+        def setTickInterval(self, interval: V, /) -> None: ...
 
     # ================================================================= signals
 
@@ -313,19 +313,19 @@ class QAbstractSliderSpinBox[T: (int, float)](QAbstractWidget):
 
     # Slots typed `object`: the slot is shared by the int and the float subclasses.
     @Slot(object)
-    def setValue(self, v: T) -> None:
+    def setValue(self, value: T) -> None:
         """Fixe la valeur, bornée à l'intervalle. En réels, elle est aussi arrondie aux décimales.
 
         Args:
-            v: La nouvelle valeur.
+            value: La nouvelle valeur.
 
         Raises:
-            TypeError: Si *v* n'est pas un nombre.
-            OverflowError: En entiers, si *v* ne tient pas dans un ``int`` C++ de 32 bits, NaN
-                compris.
-            ValueError: En réels, si *v* est NaN ou infini.
+            TypeError: Si *value* n'est pas un nombre.
+            OverflowError: En entiers, si *value* ne tient pas dans un ``int`` C++ de 32 bits,
+                NaN compris.
+            ValueError: En réels, si *value* est NaN ou infini.
         """
-        self._applyAndReport(lambda: self.__slider.setValue(v))
+        self._applyAndReport(lambda: self.__slider.setValue(value))
 
     def minimum(self) -> T:
         """La borne inférieure de l'intervalle.
@@ -336,19 +336,19 @@ class QAbstractSliderSpinBox[T: (int, float)](QAbstractWidget):
         return self.__slider.minimum()
 
     @Slot(object)
-    def setMinimum(self, lo: T) -> None:
+    def setMinimum(self, minimum: T) -> None:
         """Fixe la borne inférieure. Si elle dépasse le maximum, le maximum la rejoint.
 
         Args:
-            lo: La nouvelle borne inférieure.
+            minimum: La nouvelle borne inférieure.
 
         Raises:
-            TypeError: Si *lo* n'est pas un nombre.
-            OverflowError: En entiers, si *lo* ne tient pas dans un ``int`` C++ de 32 bits.
-            ValueError: En réels, si *lo* n'est pas fini, ou si l'intervalle compterait trop de
-                pas.
+            TypeError: Si *minimum* n'est pas un nombre.
+            OverflowError: En entiers, si *minimum* ne tient pas dans un ``int`` C++ de 32 bits.
+            ValueError: En réels, si *minimum* n'est pas fini, ou si l'intervalle compterait trop
+                de pas.
         """
-        self.setRange(lo, max(self.maximum(), lo))
+        self.setRange(minimum, max(self.maximum(), minimum))
 
     def maximum(self) -> T:
         """La borne supérieure de l'intervalle.
@@ -359,22 +359,22 @@ class QAbstractSliderSpinBox[T: (int, float)](QAbstractWidget):
         return self.__slider.maximum()
 
     @Slot(object)
-    def setMaximum(self, hi: T) -> None:
+    def setMaximum(self, maximum: T) -> None:
         """Fixe la borne supérieure. Si elle est sous le minimum, le minimum la rejoint.
 
         Args:
-            hi: La nouvelle borne supérieure.
+            maximum: La nouvelle borne supérieure.
 
         Raises:
-            TypeError: Si *hi* n'est pas un nombre.
-            OverflowError: En entiers, si *hi* ne tient pas dans un ``int`` C++ de 32 bits.
-            ValueError: En réels, si *hi* n'est pas fini, ou si l'intervalle compterait trop de
-                pas.
+            TypeError: Si *maximum* n'est pas un nombre.
+            OverflowError: En entiers, si *maximum* ne tient pas dans un ``int`` C++ de 32 bits.
+            ValueError: En réels, si *maximum* n'est pas fini, ou si l'intervalle compterait trop
+                de pas.
         """
-        self.setRange(min(self.minimum(), hi), hi)
+        self.setRange(min(self.minimum(), maximum), maximum)
 
     @Slot(object, object)
-    def setRange(self, lo: T, hi: T) -> None:
+    def setRange(self, minimum: T, maximum: T) -> None:
         """Fixe les deux bornes de l'intervalle.
 
         Un maximum inférieur au minimum devient le minimum, comme dans `QAbstractSlider.setRange`.
@@ -382,8 +382,8 @@ class QAbstractSliderSpinBox[T: (int, float)](QAbstractWidget):
         émis, chacun seulement si ce qu'il rapporte a changé.
 
         Args:
-            lo: La borne inférieure.
-            hi: La borne supérieure.
+            minimum: La borne inférieure.
+            maximum: La borne supérieure.
 
         Raises:
             TypeError: Si une borne n'est pas un nombre.
@@ -391,7 +391,7 @@ class QAbstractSliderSpinBox[T: (int, float)](QAbstractWidget):
             ValueError: En réels, si une borne n'est pas finie, ou si l'intervalle compterait trop
                 de pas.
         """
-        self._applyAndReport(lambda: self.__slider.setRange(lo, max(lo, hi)))
+        self._applyAndReport(lambda: self.__slider.setRange(minimum, max(minimum, maximum)))
 
     # =================================================================== steps
 
@@ -408,7 +408,7 @@ class QAbstractSliderSpinBox[T: (int, float)](QAbstractWidget):
         return self.__slider.singleStep()
 
     @Slot(object)
-    def setSingleStep(self, s: T) -> None:
+    def setSingleStep(self, step: T) -> None:
         """Fixe le pas simple des deux widgets.
 
         Un pas négatif est pris en valeur absolue, comme dans `QSlider`, et un pas nul vaut une
@@ -416,16 +416,16 @@ class QAbstractSliderSpinBox[T: (int, float)](QAbstractWidget):
         gardé : il revient si les décimales augmentent.
 
         Args:
-            s: Le nouveau pas.
+            step: Le nouveau pas.
 
         Raises:
-            TypeError: Si *s* n'est pas un nombre.
-            OverflowError: En entiers, si *s* ne tient pas dans un ``int`` C++ de 32 bits, NaN
+            TypeError: Si *step* n'est pas un nombre.
+            OverflowError: En entiers, si *step* ne tient pas dans un ``int`` C++ de 32 bits, NaN
                 compris.
-            ValueError: En réels, si *s* n'est pas fini.
+            ValueError: En réels, si *step* n'est pas fini.
         """
-        step = self.__checkedStep(s)
-        self._applyAndReport(lambda: self.__slider.setSingleStep(step))
+        checked = self.__checkedStep(step)
+        self._applyAndReport(lambda: self.__slider.setSingleStep(checked))
 
     def pageStep(self) -> T:
         """Le pas de page du curseur, pour les touches de page et un clic dans la piste.
@@ -439,7 +439,7 @@ class QAbstractSliderSpinBox[T: (int, float)](QAbstractWidget):
         return self.__slider.pageStep()
 
     @Slot(object)
-    def setPageStep(self, p: T) -> None:
+    def setPageStep(self, step: T) -> None:
         """Fixe le pas de page du curseur.
 
         Un pas négatif est pris en valeur absolue, et un pas nul vaut une résolution. En réels, le
@@ -447,15 +447,15 @@ class QAbstractSliderSpinBox[T: (int, float)](QAbstractWidget):
         de décimales.
 
         Args:
-            p: Le nouveau pas de page.
+            step: Le nouveau pas de page.
 
         Raises:
-            TypeError: Si *p* n'est pas un nombre.
-            OverflowError: En entiers, si *p* ne tient pas dans un ``int`` C++ de 32 bits, NaN
+            TypeError: Si *step* n'est pas un nombre.
+            OverflowError: En entiers, si *step* ne tient pas dans un ``int`` C++ de 32 bits, NaN
                 compris.
-            ValueError: En réels, si *p* n'est pas fini.
+            ValueError: En réels, si *step* n'est pas fini.
         """
-        self.__slider.setPageStep(self.__checkedStep(p))
+        self.__slider.setPageStep(self.__checkedStep(step))
 
     # ================================================================ tracking
 
@@ -576,20 +576,20 @@ class QAbstractSliderSpinBox[T: (int, float)](QAbstractWidget):
         return self.__slider.tickInterval()
 
     @Slot(object)
-    def setTickInterval(self, t: T) -> None:
+    def setTickInterval(self, interval: T) -> None:
         """Fixe l'écart entre deux graduations du curseur.
 
         Un écart négatif vaut ``0``. En réels, un écart positif vaut au moins un pas de la
         résolution, et l'écart demandé est gardé pour un changement de décimales.
 
         Args:
-            t: Le nouvel écart.
+            interval: Le nouvel écart.
 
         Raises:
-            TypeError: Si *t* n'est pas un nombre.
-            ValueError: En réels, si *t* n'est pas fini.
+            TypeError: Si *interval* n'est pas un nombre.
+            ValueError: En réels, si *interval* n'est pas fini.
         """
-        self.__slider.setTickInterval(t)
+        self.__slider.setTickInterval(interval)
 
     # ================================================================ protected
 
@@ -715,10 +715,11 @@ class QSliderSpinBox(QAbstractSliderSpinBox[int]):
     """
 
     @overload
-    def __init__(self, parent: QWidget | None = None) -> None: ...
+    def __init__(self, parent: QWidget | None = None, /) -> None: ...
 
     @overload
-    def __init__(self, orientation: Qt.Orientation, parent: QWidget | None = None) -> None: ...
+    def __init__(self, orientation: Qt.Orientation = Qt.Orientation.Horizontal,
+                 parent: QWidget | None = None) -> None: ...
 
     def __init__(self, orientation: Qt.Orientation | QWidget | None = Qt.Orientation.Horizontal,
                  parent: QWidget | None = None) -> None:
@@ -829,10 +830,11 @@ class QRealSliderSpinBox(QAbstractSliderSpinBox[float]):
     """
 
     @overload
-    def __init__(self, parent: QWidget | None = None) -> None: ...
+    def __init__(self, parent: QWidget | None = None, /) -> None: ...
 
     @overload
-    def __init__(self, orientation: Qt.Orientation, parent: QWidget | None = None) -> None: ...
+    def __init__(self, orientation: Qt.Orientation = Qt.Orientation.Horizontal,
+                 parent: QWidget | None = None) -> None: ...
 
     def __init__(self, orientation: Qt.Orientation | QWidget | None = Qt.Orientation.Horizontal,
                  parent: QWidget | None = None) -> None:
@@ -873,25 +875,25 @@ class QRealSliderSpinBox(QAbstractSliderSpinBox[float]):
         return self.__realSlider.decimals()
 
     @Slot(int)
-    def setDecimals(self, digits: int) -> None:
+    def setDecimals(self, decimals: int) -> None:
         """Fixe le nombre de décimales des deux widgets.
 
         Les bornes, la valeur et les pas sont exprimés dans la nouvelle résolution, et arrondis
         au besoin. Voir la description détaillée, « Décimales et arrondi ».
 
         Args:
-            digits: Le nouveau nombre de décimales.
+            decimals: Le nouveau nombre de décimales.
 
         Raises:
-            TypeError: Si *digits* n'est pas un entier.
-            ValueError: Si *digits* n'est pas entre 0 et 15, ou si l'intervalle compterait trop
+            TypeError: Si *decimals* n'est pas un entier.
+            ValueError: Si *decimals* n'est pas entre 0 et 15, ou si l'intervalle compterait trop
                 de pas.
         """
         old = self.decimals()
 
         def change() -> None:
-            self.__realSlider.setDecimals(digits)    # validates first: raises before any change
-            self.__doubleSpinBox.setDecimals(digits)
+            self.__realSlider.setDecimals(decimals)    # validates first: raises before any change
+            self.__doubleSpinBox.setDecimals(decimals)
 
         def announce() -> None:
             if self.decimals() != old:

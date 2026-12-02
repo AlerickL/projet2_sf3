@@ -116,11 +116,11 @@ class QColorBox(QAbstractButton):
     """
 
     @overload
-    def __init__(self, parent: QWidget | None = None, *, useAlpha: bool = True,
+    def __init__(self, parent: QWidget | None = None, /, *, useAlpha: bool = True,
                  eyedropperButton: EyedropperButton = EyedropperButton.Corner) -> None: ...
 
     @overload
-    def __init__(self, initColor: QColor, useAlpha: bool = True, parent: QWidget | None = None, *,
+    def __init__(self, initColor: QColor | None = None, useAlpha: bool = True, parent: QWidget | None = None, *,
                  eyedropperButton: EyedropperButton = EyedropperButton.Corner) -> None: ...
 
     def __init__(self, initColor: QColor | QWidget | None = None, useAlpha: bool = True,

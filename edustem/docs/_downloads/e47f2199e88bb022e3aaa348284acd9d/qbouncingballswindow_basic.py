@@ -4,7 +4,7 @@ import sys
 
 from PySide6.QtWidgets import QApplication, QWidget
 
-from edustem.pyside6.simulation.examples.bouncing_balls.q_bouncing_balls_window import QBouncingBallsWindow
+from edustem.pyside6.simulab.examples.bouncing_balls.q_bouncing_balls_window import QBouncingBallsWindow
 
 
 def build() -> QWidget:

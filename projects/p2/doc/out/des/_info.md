@@ -8,7 +8,7 @@ Le terme *design* fait référence à la phase de conception du **logiciel**. Ce
 - spécifications des composants
 - scénarios d'utilisation
 
-Deux documents vous sont fournis ici et sont à compléter : `maquettes.md` assemble les maquettes, et `uml_modele.md` assemble les diagrammes de classes UML.
+Trois documents vous sont fournis ici et sont à compléter : `fiche_validation.md` présente le sujet proposé à la validation, `maquettes.md` assemble les maquettes, et `uml_modele.md` assemble les diagrammes de classes UML. La fiche de validation se remplit avant la rencontre de validation ; ses croquis suivent la même règle que les maquettes.
 
 Les diagrammes et les maquettes sont des fichiers image déposés dans le dossier `doc/out/assets/`, puis insérés dans ces deux documents. Le format PNG est recommandé, et les autres formats d'image sont acceptés. Si un code source ou un fichier de travail a servi à les produire, il va dans le dossier `doc/out/work/`.
 

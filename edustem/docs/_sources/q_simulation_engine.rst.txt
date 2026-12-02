@@ -1,14 +1,17 @@
 Moteur de simulation
 ====================
 
-.. qtmodule:: edustem.pyside6.simulation.core.q_simulation_engine
+.. qtmodule:: edustem.pyside6.simulab.core.q_simulation_engine
 
 Diagramme de classes
 --------------------
 
-Le moteur, ses énumérations imbriquées et la fonction de son module, en UML. Chaque classe y est
-dans le cadre de son module, lui-même dans ceux de ses paquets, comme dans le chemin d'un import ;
-une classe de Qt, de Python ou d'une autre partie d'edustem reste hors des cadres, en pointillé.
+Le moteur et son énumération imbriquée, ``RunState``, en UML. Chaque classe y est dans le cadre
+de son module, lui-même dans ceux de ses paquets, comme dans le chemin d'un import ; une classe de
+Qt, de Python ou d'une autre partie d'edustem reste hors des cadres, en pointillé. Le moteur
+échange sa configuration, ``EngineConfig``, et les flux de livraison, ``DeliveryPolicy``, que
+déclare le contrat : la page du contrat les dessine, avec ``periodForRate``.
+``QSimulationEngine.DeliveryPolicy`` est un autre nom de l'énumération du contrat.
 
 .. image:: uml/synthesis-engine-light.svg
    :class: only-light

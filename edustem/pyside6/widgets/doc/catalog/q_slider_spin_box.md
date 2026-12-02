@@ -16,12 +16,12 @@ Un curseur et une boîte numérique liés, toujours synchronisés, qui portent u
 | :--- | :--- |
 | Importation | `from edustem.pyside6.widgets.q_slider_spin_box import QSliderSpinBox, QRealSliderSpinBox` |
 | Construction | `QSliderSpinBox(parent)` ou `QSliderSpinBox(orientation, parent)`, comme `QSlider`. Sans orientation, horizontal. Le curseur est à gauche, ou au-dessus à la verticale. |
-| Valeur | `setValue(v)`, un slot, `value()`. Elle reste dans l'intervalle : `setRange(lo, hi)`, `setMinimum`, `setMaximum`. Par défaut, `[0, 99]` en entiers, `[0.0, 1.0]` en réels. |
-| Pas et suivi | `setSingleStep(v)`, commun aux deux widgets ; `setPageStep(v)`, pour le curseur seul. `setTracking(False)` : la valeur ne change qu'au relâchement de la poignée ou à la touche Entrée. |
+| Valeur | `setValue(value)`, un slot, `value()`. Elle reste dans l'intervalle : `setRange(minimum, maximum)`, `setMinimum`, `setMaximum`. Par défaut, `[0, 99]` en entiers, `[0.0, 1.0]` en réels. |
+| Pas et suivi | `setSingleStep(step)`, commun aux deux widgets ; `setPageStep(step)`, pour le curseur seul. `setTracking(False)` : la valeur ne change qu'au relâchement de la poignée ou à la touche Entrée. |
 | Boîte numérique | `setPrefix(str)`, `setSuffix(str)`, `setSpecialValueText(str)` (un texte à la place du minimum), `setWrapping(bool)` |
-| Curseur | `setOrientation(Qt.Orientation)`, `setTickPosition(QSlider.TickPosition)`, `setTickInterval(v)` |
+| Curseur | `setOrientation(Qt.Orientation)`, `setTickPosition(QSlider.TickPosition)`, `setTickInterval(interval)` |
 | Réel seulement | `setDecimals(n)`, `2` par défaut, et `resolution()`. `setScale(QRealSliderSpinBox.Scale.Logarithmic)` : l'échelle logarithmique de `QRealSlider`, pour le curseur. |
-| Signaux | `valueChanged(v)`, une seule fois par changement ; `rangeChanged(lo, hi)` ; `editingFinished()`, à la fin d'une interaction. En réels : `decimalsChanged(int)`, `scaleChanged(Scale)`. |
+| Signaux | `valueChanged(value)`, une seule fois par changement ; `rangeChanged(minimum, maximum)` ; `editingFinished()`, à la fin d'une interaction. En réels : `decimalsChanged(int)`, `scaleChanged(Scale)`. |
 | Autre combinaison | `QAbstractSliderSpinBox`, la base abstraite, reçoit un curseur et une boîte numérique. Ses protocoles `ValueSlider` et `ValueControl` les décrivent. |
 
 ```python

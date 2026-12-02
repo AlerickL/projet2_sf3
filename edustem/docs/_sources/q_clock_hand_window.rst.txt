@@ -1,4 +1,4 @@
-Fenêtre de l'aiguille
+Fenêtre des aiguilles
 =====================
 
-.. qtmodule:: edustem.pyside6.simulation.examples.clock_hand.q_clock_hand_window
+.. qtmodule:: edustem.pyside6.simulab.examples.clock_hand.q_clock_hand_window

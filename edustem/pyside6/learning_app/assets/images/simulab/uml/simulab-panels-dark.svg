@@ -2,17 +2,17 @@
 <title>UML : simulab-panels</title>
 <desc>[Diagramme UML : simulab-panels]
 QSimulabWindow
-  -- panneaux --
+  -- panels --
   + addSimulationPanel(panel : QSimulationPanel[Any])
   + panels() : list[QSimulationPanel[Any]] {query}
   + currentPanel() : QSimulationPanel[Any] | None {query}
   ...
 QSimulationPanel (abstraite)
-QSimulabWindow possède (composition) QSimulationPanel (un onglet par panneau ; multiplicité 1 du côté de QSimulabWindow ; multiplicité 0..* du côté de QSimulationPanel)</desc>
+QSimulabWindow possède (composition) QSimulationPanel (one tab per panel ; multiplicité 1 du côté de QSimulabWindow ; multiplicité 0..* du côté de QSimulationPanel)</desc>
 <rect x="0" y="0" width="436" height="288" fill="#1F232A"/>
 <polyline points="218.2,166.0 218.2,240.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
 <polygon points="218.2,150.0 213.2,158.0 218.2,166.0 223.2,158.0" fill="#A4ABB6" stroke="#A4ABB6" stroke-width="1.3"/>
-<text x="224.2" y="199.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">un onglet par panneau</text>
+<text x="224.2" y="199.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">one tab per panel</text>
 <text x="206.2" y="175.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">1</text>
 <text x="195.2" y="225.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">0..*</text>
 <rect x="8.0" y="8.0" width="420.4" height="142.0" rx="4" fill="#2e3434" stroke="none" stroke-width="1"/>
@@ -20,7 +20,7 @@ QSimulabWindow possède (composition) QSimulationPanel (un onglet par panneau ; 
 <rect x="8.0" y="8.0" width="420.4" height="142.0" rx="4" fill="none" stroke="#C5D64A" stroke-width="1.6"/>
 <text x="155.7" y="34.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QSimulabWindow</text>
 <line x1="8.0" y1="48.0" x2="428.4" y2="48.0" stroke="#C5D64A" stroke-width="1"/>
-<text x="191.2" y="67.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">panneaux</text>
+<text x="200.7" y="67.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">panels</text>
 <text x="18.0" y="85.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ addSimulationPanel(panel : QSimulationPanel[Any])</text>
 <text x="18.0" y="103.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ panels() : list[QSimulationPanel[Any]] {query}</text>
 <text x="18.0" y="121.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ currentPanel() : QSimulationPanel[Any] | None {query}</text>

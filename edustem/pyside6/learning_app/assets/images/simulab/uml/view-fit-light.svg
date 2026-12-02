@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="382" height="400" viewBox="0 0 382 400">
+<title>UML : view-fit</title>
+<desc>[Diagramme UML : view-fit]
+QSimulationView[S] (abstraite)
+  + paintState(painter : QPainter, state : S) (en italique : abstrait)
+  # _fitInView(painter : QPainter, rect : QRectF, viewport : QRectF | None = None, margin : float = 0.0, yUp : bool = True) : float
+  ...
+QBouncingBallsView
+  -- constants --
+  # _Margin : int {readOnly} (souligné : de classe ou de module)
+  + paintState(painter : QPainter, state : BouncingBallsState)
+  ...
+QBouncingBallsView hérite de QSimulationView (S = BouncingBallsState)</desc>
+<rect x="0" y="0" width="382" height="400" fill="#FFFFFF"/>
+<polyline points="190.9,240.0 190.9,191.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<polygon points="190.9,180.0 197.5,191.0 184.3,191.0" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<text x="196.9" y="214.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">S = BouncingBallsState</text>
+<rect x="8.0" y="22.0" width="365.8" height="158.0" rx="4" fill="#f8f5fc" stroke="none" stroke-width="1"/>
+<path d="M8.0,62.0 V26.0 Q8.0,22.0 12.0,22.0 H369.8 Q373.8,22.0 373.8,26.0 V62.0 Z" fill="#ded5f3"/>
+<rect x="8.0" y="22.0" width="365.8" height="158.0" rx="4" fill="none" stroke="#6A3FC8" stroke-width="1.6"/>
+<text x="128.4" y="48.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold; font-style: italic;">QSimulationView</text>
+<line x1="8.0" y1="62.0" x2="373.8" y2="62.0" stroke="#6A3FC8" stroke-width="1"/>
+<text x="18.0" y="79.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ paintState(painter : QPainter, state : S)</text>
+<text x="18.0" y="97.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;"># _fitInView(painter : QPainter, rect : QRectF,</text>
+<text x="109.0" y="115.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">viewport : QRectF | None = None,</text>
+<text x="109.0" y="133.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">margin : float = 0.0,</text>
+<text x="109.0" y="151.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">yUp : bool = True) : float</text>
+<text x="18.0" y="169.0" fill="#5C636E" style="font-family: Consolas; font-size: 13px;">...</text>
+<rect x="350.5" y="10.0" width="17.3" height="20.0" rx="0" fill="#FFFFFF" stroke="#6A3FC8" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="355.5" y="24.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">S</text>
+<rect x="35.3" y="240.0" width="311.2" height="152.0" rx="4" fill="#f7f8f8" stroke="none" stroke-width="1"/>
+<path d="M35.3,280.0 V244.0 Q35.3,240.0 39.3,240.0 H342.5 Q346.5,240.0 346.5,244.0 V280.0 Z" fill="#dcdee2"/>
+<rect x="35.3" y="240.0" width="311.2" height="152.0" rx="4" fill="none" stroke="#5F6B7A" stroke-width="1.6"/>
+<text x="118.9" y="266.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QBouncingBallsView</text>
+<line x1="35.3" y1="280.0" x2="346.5" y2="280.0" stroke="#5F6B7A" stroke-width="1"/>
+<text x="164.9" y="299.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">constants</text>
+<text x="45.3" y="317.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;"># _Margin : int {readOnly}</text>
+<line x1="45.3" y1="320.0" x2="227.3" y2="320.0" stroke="#1E2228" stroke-width="1"/>
+<line x1="35.3" y1="328.0" x2="346.5" y2="328.0" stroke="#5F6B7A" stroke-width="1"/>
+<text x="45.3" y="345.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ paintState(painter : QPainter,</text>
+<text x="136.3" y="363.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">state : BouncingBallsState)</text>
+<text x="45.3" y="381.0" fill="#5C636E" style="font-family: Consolas; font-size: 13px;">...</text>
+</svg>

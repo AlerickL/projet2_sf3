@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="428" height="640" viewBox="0 0 428 640">
+<title>UML : q_measure_label</title>
+<desc>QMeasureLabel hérite de QLabel ; sa taille fixe vient de son gabarit, et il redéfinit text, setText, setNum et clear pour élider un texte plus long que le gabarit.</desc>
+<rect x="0" y="0" width="428" height="640" fill="#FFFFFF"/>
+<path d="M4.0,104.0 H113.6 V121.0 H423.6 V585.0 H4.0 Z" fill="none" stroke="#5C636E" stroke-width="1"/>
+<text x="12.0" y="116.0" fill="#5C636E" style="font-family: Consolas; font-size: 11px; font-weight: bold;">edustem.pyside6</text>
+<path d="M16.0,133.0 H75.7 V150.0 H411.6 V573.0 H16.0 Z" fill="none" stroke="#5C636E" stroke-width="1"/>
+<text x="24.0" y="145.0" fill="#5C636E" style="font-family: Consolas; font-size: 11px; font-weight: bold;">widgets</text>
+<path d="M28.0,162.0 H137.6 V179.0 H399.6 V561.0 H28.0 Z" fill="none" stroke="#5C636E" stroke-width="1"/>
+<text x="36.0" y="174.0" fill="#5C636E" style="font-family: Consolas; font-size: 11px; font-weight: bold;">q_measure_label</text>
+<polyline points="213.8,191.0 213.8,79.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<polygon points="213.8,68.0 220.4,79.0 207.2,79.0" fill="#FFFFFF" stroke="#5C636E" stroke-width="1.3"/>
+<rect x="150.2" y="8.0" width="127.1" height="60.0" rx="4" fill="#FFFFFF" stroke="#7A7F87" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="189.8" y="34.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QLabel</text>
+<text x="162.3" y="55.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">PySide6.QtWidgets</text>
+<rect x="40.0" y="191.0" width="347.6" height="358.0" rx="4" fill="#f4f7fd" stroke="none" stroke-width="1"/>
+<path d="M40.0,231.0 V195.0 Q40.0,191.0 44.0,191.0 H383.6 Q387.6,191.0 387.6,195.0 V231.0 Z" fill="#cddcf8"/>
+<rect x="40.0" y="191.0" width="347.6" height="358.0" rx="4" fill="none" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="159.8" y="217.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QMeasureLabel</text>
+<line x1="40.0" y1="231.0" x2="387.6" y2="231.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="179.8" y="250.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">construction</text>
+<text x="50.0" y="268.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ __init__(parent : QWidget | None = None, /)</text>
+<text x="50.0" y="286.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ __init__(template : str = "",</text>
+<text x="127.0" y="304.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">parent : QWidget | None = None)</text>
+<line x1="40.0" y1="315.0" x2="387.6" y2="315.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="189.8" y="334.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">template</text>
+<text x="50.0" y="352.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ template() : str {query}</text>
+<text x="50.0" y="370.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setTemplate(template : str)</text>
+<line x1="40.0" y1="381.0" x2="387.6" y2="381.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="193.3" y="400.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">content</text>
+<text x="50.0" y="418.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ text() : str {query}</text>
+<text x="50.0" y="436.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setText(text : str)</text>
+<text x="50.0" y="454.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ setNum(number : float)</text>
+<text x="50.0" y="472.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ clear()</text>
+<line x1="40.0" y1="483.0" x2="387.6" y2="483.0" stroke="#1A5FE0" stroke-width="1"/>
+<text x="194.8" y="502.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">display</text>
+<text x="50.0" y="520.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ displayedText() : str {query}</text>
+<text x="50.0" y="538.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ isElided() : bool {query}</text>
+<rect x="8.0" y="612.0" width="14.0" height="14.0" rx="2" fill="#cddcf8" stroke="#1A5FE0" stroke-width="1.6"/>
+<text x="28.0" y="625.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">the class of the sheet</text>
+<rect x="177.9" y="612.0" width="14.0" height="14.0" rx="2" fill="#FFFFFF" stroke="#7A7F87" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="197.9" y="625.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">a class from Qt or Python</text>
+</svg>

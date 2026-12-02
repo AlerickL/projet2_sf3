@@ -1,7 +1,7 @@
 Moteur de simulation
 ====================
 
-.. qtmodule:: edustem.pyside6.simulation
+.. qtmodule:: edustem.pyside6.simulab
 
 Vue d'ensemble
 --------------
@@ -12,21 +12,24 @@ puis Simulab, l'application à onglets. Le contrat et l'instantané partagent la
 le même module les déclare. La carte se lit en trois blocs, de haut en bas. D'abord les classes
 fondamentales. Une classe juste sous une classe en pointillé en dérive. Une classe en pointillé
 vient de Qt, de Python ou d'une autre partie d'edustem. ``QSimulationPanel``, sous la fenêtre de
-Simulab, dérive de ``QAbstractWidget``, comme la vue. Puis les énumérations imbriquées, chacune
-dans la colonne de la classe qui la déclare. Enfin les fonctions utilitaires, une boîte par module.
-Les pages du contrat, du moteur et du panneau de commande en donnent le détail en UML, la vue
-comprise, chaque classe dans le cadre de son module. L'instantané, ``Snapshot``, porte
-``«dataclass»`` au-dessus de son nom et ``{frozen=True}`` sous lui. C'est une classe de données
-de Python, déclarée par ``@dataclass(frozen=True)``, dont les champs ne se réaffectent plus après
-la création.
+Simulab, dérive de ``QAbstractWidget``, comme la vue. La configuration du moteur, ``EngineConfig``,
+et l'énumération de ses flux de livraison, ``DeliveryPolicy``, sont dans la colonne du moteur, sous
+``QThreadLoadMeter``, à sa couleur : le module du contrat les déclare, et le moteur s'en sert.
+Puis les énumérations imbriquées, chacune dans la colonne de la classe qui la déclare. Enfin les
+fonctions utilitaires, une boîte par module. Les pages du contrat, du moteur et du panneau de
+commande en donnent le détail en UML, la vue comprise, chaque classe dans le cadre de son module.
+L'instantané, ``Snapshot``, et la configuration du moteur, ``EngineConfig``, portent
+``«dataclass»`` au-dessus de leur nom et ``{frozen=True}`` sous lui. Chacun est une classe de
+données de Python, déclarée par ``@dataclass(frozen=True)``, dont les champs ne se réaffectent
+plus après la création.
 
 .. image:: uml/synthesis-library-overview-light.svg
    :class: only-light
-   :alt: Carte UML du paquet edustem.pyside6.simulation
+   :alt: Carte UML du paquet edustem.pyside6.simulab
 
 .. image:: uml/synthesis-library-overview-dark.svg
    :class: only-dark
-   :alt: Carte UML du paquet edustem.pyside6.simulation
+   :alt: Carte UML du paquet edustem.pyside6.simulab
 
 Modules du paquet
 -----------------
@@ -36,11 +39,20 @@ Modules du paquet
 
    simulation_contract
    q_simulation_engine
+   q_thread_load_meter
    q_simulation_view
    q_simulation_control_panel
    q_simulation_panel
    panel_test_case
    q_simulab_window
+
+Fichiers
+--------
+
+.. toctree::
+   :maxdepth: 1
+
+   simulab_experiment
 
 Exemples
 --------

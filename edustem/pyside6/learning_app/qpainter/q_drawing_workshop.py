@@ -36,7 +36,7 @@ class QDrawingWorkshop(QWidget):
 
     Disposition, de haut en bas:
         Le canevas (480 × 360) ; le temps de calcul de la dernière exécution
-        (`QRunTimeBar`) ; la lecture, qui donne le bilan ; la case « Grille »,
+        et son temps de dessin (`QRunTimeBar`) ; la lecture, qui donne le bilan ; la case « Grille »,
         qui affiche la grille du canevas, et à côté le carré de couleur
         (`QColorBox`) qui choisit sa couleur ; la barre de l'éditeur (« Insérer
         un fragment », « Charger une œuvre », « Vider », « Copier »), de la
@@ -55,7 +55,8 @@ class QDrawingWorkshop(QWidget):
         un verdict : l'erreur et sa ligne, surlignée dans l'éditeur ; une
         invite si l'éditeur est vide ; un avertissement si le programme n'a
         fait aucun appel de dessin ; sinon le nombre d'appels de dessin. La
-        barre du temps de calcul suit chaque exécution par `RunNotifier`.
+        barre du temps de calcul, avec la part passée dans les appels de
+        dessin, suit chaque exécution par `RunNotifier`.
 
     Slots:
         setProgram(str), runProgram(), copyProgram().
@@ -83,7 +84,7 @@ class QDrawingWorkshop(QWidget):
         self.__canvas: QDrawingCanvas = QDrawingCanvas()
         self.__runTimeBar: QRunTimeBar = QRunTimeBar(TimeLimit)
         self.__runTimeBar.setMaximumWidth(self.__canvas.width())
-        RunNotifier.programFinished.connect(self.__runTimeBar.setRunTime)
+        RunNotifier.programFinished.connect(self.__runTimeBar.setRunTimes)
         self.__readout: QReadoutLabel = QReadoutLabel()
         self.__gridCheck: QCheckBox = QCheckBox("Grille")
         self.__gridCheck.toggled.connect(self.__canvas.setGridVisible)

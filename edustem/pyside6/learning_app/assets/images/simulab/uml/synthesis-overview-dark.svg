@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="682" height="963" viewBox="0 0 682 963">
 <title>UML : synthesis-overview</title>
-<desc>[Diagramme UML : synthesis-overview] Disposition : 4 colonnes, de gauche à droite, une par partie : colonne 1, le contrat, en vert sarcelle ; colonne 2, l'instantané, en ocre ; colonne 3, le moteur, en rose ; colonne 4, le panneau de commande, en bleu. Chaque classe est suivie de sa colonne, de sa couleur et de ce qui est juste au-dessus d'elle dans sa colonne.
-[Bloc : Classes fondamentales]
+<desc>[Diagramme UML : synthesis-overview] Disposition : 4 colonnes, de gauche à droite, une par partie : colonne 1, « the contract », en vert sarcelle ; colonne 2, « the snapshot », en ocre ; colonne 3, « the engine », en rose ; colonne 4, « the control panel », en bleu. Chaque classe est suivie de sa colonne, de sa couleur et de ce qui est juste au-dessus d'elle dans sa colonne.
+[Bloc : Fundamental classes]
 ABC (de abc) : colonne 1, contour pointillé, en haut
 QObject (de PySide6.QtCore) : colonne 3, contour pointillé, en haut
 QWidget (de PySide6.QtWidgets) : colonne 4, contour pointillé, en haut
@@ -9,31 +9,31 @@ Simulation (abstraite) : colonne 1, en vert sarcelle, sous ABC
 «dataclass» Snapshot {frozen=True} : colonne 2, en ocre, rien au-dessus
 QSimulationEngine : colonne 3, en rose, sous QObject
 QSimulationControlPanel : colonne 4, en bleu, sous QWidget
-[Bloc : Énumérations imbriquées]
+[Bloc : Nested enumerations]
 «enumeration» RunState : colonne 3, en rose, sous QSimulationEngine
 «enumeration» Block : colonne 4, en bleu, 1re boîte d'une pile de 5, sous QSimulationControlPanel
 «enumeration» Detail : colonne 4, en bleu, 2e boîte d'une pile de 5, sous Block
 «enumeration» Setting : colonne 4, en bleu, 3e boîte d'une pile de 5, sous Detail
 «enumeration» CompactGroup : colonne 4, en bleu, 4e boîte d'une pile de 5, sous Setting
 «enumeration» ZoneStyle : colonne 4, en bleu, 5e boîte d'une pile de 5, sous CompactGroup
-[Bloc : Fonctions utilitaires]
+[Bloc : Utility functions]
 «utility» simulation_contract : colonne 1, en vert sarcelle, 1re boîte d'une pile de 2, case vide juste au-dessus
 «utility» simulation_check : colonne 1, en vert sarcelle, 2e boîte d'une pile de 2, sous simulation_contract
-[Bloc : Classes de l'exemple]
+[Bloc : Example classes]
 ClockHand : colonne 1, en gris, sous simulation_check
 «dataclass» ClockHandState {frozen=True} : colonne 2, en gris, case vide juste au-dessus
 MultiClockHand : colonne 3, en gris, case vide juste au-dessus
 «dataclass» MultiClockHandState {frozen=True} : colonne 4, en gris, case vide juste au-dessus
-Légende : vert sarcelle, le contrat ; ocre, l'instantané ; rose, le moteur ; bleu, le panneau de commande ; gris, le code de l'exemple ; contour pointillé, une classe de Qt, de Python ou d'un autre paquet d'edustem</desc>
+Légende : vert sarcelle, « the contract » ; ocre, « the snapshot » ; rose, « the engine » ; bleu, « the control panel » ; gris, « the example's code » ; contour pointillé, « a class from Qt, Python or another edustem package »</desc>
 <rect x="0" y="0" width="682" height="963" fill="#1F232A"/>
-<text x="8.0" y="20.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 12px; font-weight: bold;">Classes fondamentales</text>
-<line x1="140.0" y1="16.0" x2="673.8" y2="16.0" stroke="#3A414B" stroke-width="1"/>
-<text x="8.0" y="220.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 12px; font-weight: bold;">Énumérations imbriquées</text>
-<line x1="157.0" y1="216.0" x2="673.8" y2="216.0" stroke="#3A414B" stroke-width="1"/>
-<text x="8.0" y="611.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 12px; font-weight: bold;">Fonctions utilitaires</text>
-<line x1="124.0" y1="607.0" x2="673.8" y2="607.0" stroke="#3A414B" stroke-width="1"/>
-<text x="8.0" y="789.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 12px; font-weight: bold;">Classes de l'exemple</text>
-<line x1="130.0" y1="785.0" x2="673.8" y2="785.0" stroke="#3A414B" stroke-width="1"/>
+<text x="8.0" y="20.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 12px; font-weight: bold;">Fundamental classes</text>
+<line x1="128.0" y1="16.0" x2="673.8" y2="16.0" stroke="#3A414B" stroke-width="1"/>
+<text x="8.0" y="220.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 12px; font-weight: bold;">Nested enumerations</text>
+<line x1="136.0" y1="216.0" x2="673.8" y2="216.0" stroke="#3A414B" stroke-width="1"/>
+<text x="8.0" y="611.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 12px; font-weight: bold;">Utility functions</text>
+<line x1="105.0" y1="607.0" x2="673.8" y2="607.0" stroke="#3A414B" stroke-width="1"/>
+<text x="8.0" y="789.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 12px; font-weight: bold;">Example classes</text>
+<line x1="103.0" y1="785.0" x2="673.8" y2="785.0" stroke="#3A414B" stroke-width="1"/>
 <rect x="8.0" y="32.0" width="145.8" height="57.0" rx="4" fill="#1F232A" stroke="#8D939C" stroke-width="1" stroke-dasharray="5 3"/>
 <text x="68.4" y="56.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px; font-weight: bold;">ABC</text>
 <text x="70.9" y="76.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">abc</text>
@@ -122,15 +122,15 @@ Légende : vert sarcelle, le contrat ; ocre, l'instantané ; rose, le moteur ; b
 <text x="517.1" y="845.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px; font-weight: bold;">MultiClockHandState</text>
 <text x="543.6" y="865.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">{frozen=True}</text>
 <rect x="8.0" y="909.0" width="14.0" height="14.0" rx="2" fill="#2f4f52" stroke="#4DD0C0" stroke-width="1.6"/>
-<text x="28.0" y="922.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">le contrat</text>
-<rect x="107.2" y="909.0" width="14.0" height="14.0" rx="2" fill="#534831" stroke="#F4B02A" stroke-width="1.6"/>
-<text x="127.2" y="922.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">l'instantané</text>
-<rect x="216.8" y="909.0" width="14.0" height="14.0" rx="2" fill="#56394e" stroke="#FF6AAE" stroke-width="1.6"/>
-<text x="236.8" y="922.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">le moteur</text>
-<rect x="317.0" y="909.0" width="14.0" height="14.0" rx="2" fill="#354660" stroke="#6AA6FF" stroke-width="1.6"/>
-<text x="337.0" y="922.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">le panneau de commande</text>
-<rect x="517.1" y="909.0" width="14.0" height="14.0" rx="2" fill="#424852" stroke="#A7B1BF" stroke-width="1.6"/>
-<text x="537.1" y="922.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">le code de l'exemple</text>
+<text x="28.0" y="922.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">the contract</text>
+<rect x="121.8" y="909.0" width="14.0" height="14.0" rx="2" fill="#534831" stroke="#F4B02A" stroke-width="1.6"/>
+<text x="141.8" y="922.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">the snapshot</text>
+<rect x="241.8" y="909.0" width="14.0" height="14.0" rx="2" fill="#56394e" stroke="#FF6AAE" stroke-width="1.6"/>
+<text x="261.8" y="922.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">the engine</text>
+<rect x="347.2" y="909.0" width="14.0" height="14.0" rx="2" fill="#354660" stroke="#6AA6FF" stroke-width="1.6"/>
+<text x="367.2" y="922.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">the control panel</text>
+<rect x="492.2" y="909.0" width="14.0" height="14.0" rx="2" fill="#424852" stroke="#A7B1BF" stroke-width="1.6"/>
+<text x="512.2" y="922.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">the example's code</text>
 <rect x="8.0" y="935.0" width="14.0" height="14.0" rx="2" fill="#1F232A" stroke="#8D939C" stroke-width="1" stroke-dasharray="5 3"/>
-<text x="28.0" y="948.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">une classe de Qt, de Python ou d'un autre paquet d'edustem</text>
+<text x="28.0" y="948.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 13px;">a class from Qt, Python or another edustem package</text>
 </svg>

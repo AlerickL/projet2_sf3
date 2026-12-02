@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="198" viewBox="0 0 360 198">
+<title>UML : contract-finished</title>
+<desc>[Diagramme UML : contract-finished]
+Simulation[S, P = None] (abstraite)
+  + «property» finished : bool {readOnly}
+  ...
+  ...
+  + reset() (en italique : abstrait)
+  + step() (en italique : abstrait)
+  ...</desc>
+<rect x="0" y="0" width="360" height="198" fill="#FFFFFF"/>
+<rect x="8.0" y="22.0" width="344.0" height="168.0" rx="4" fill="#f2f8f8" stroke="none" stroke-width="1"/>
+<path d="M8.0,62.0 V26.0 Q8.0,22.0 12.0,22.0 H348.0 Q352.0,22.0 352.0,26.0 V62.0 Z" fill="#c7e2de"/>
+<rect x="8.0" y="22.0" width="344.0" height="168.0" rx="4" fill="none" stroke="#00796B" stroke-width="1.6"/>
+<text x="140.5" y="48.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold; font-style: italic;">Simulation</text>
+<line x1="8.0" y1="62.0" x2="352.0" y2="62.0" stroke="#00796B" stroke-width="1"/>
+<text x="18.0" y="79.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ «property» finished : bool {readOnly}</text>
+<text x="18.0" y="97.0" fill="#5C636E" style="font-family: Consolas; font-size: 13px;">...</text>
+<line x1="8.0" y1="108.0" x2="352.0" y2="108.0" stroke="#00796B" stroke-width="1"/>
+<text x="18.0" y="125.0" fill="#5C636E" style="font-family: Consolas; font-size: 13px;">...</text>
+<text x="18.0" y="143.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ reset()</text>
+<text x="18.0" y="161.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ step()</text>
+<text x="18.0" y="179.0" fill="#5C636E" style="font-family: Consolas; font-size: 13px;">...</text>
+<rect x="255.9" y="10.0" width="90.1" height="20.0" rx="0" fill="#FFFFFF" stroke="#00796B" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="260.9" y="24.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">S, P = None</text>
+</svg>

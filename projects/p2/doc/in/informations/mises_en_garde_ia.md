@@ -16,11 +16,35 @@ Il est impératif que vous compreniez que l'objectif n'est pas de produire le lo
 
 À la limite, ce projet spécifique n'a aucune valeur en soi si ce n'est que de vous donner l'opportunité de développer vos compétences en considérant les critères énumérés plus haut. D'innombrables projets similaires pourraient vous donner les mêmes opportunités.
 
-Par conséquent, on vous recommande fortement d'utiliser les outils d'intelligence artificielle uniquement pour répondre à des questions qu'un enseignant vous répondrait. Vous ne devriez pas le considérer comme un collègue qui vous aide à réaliser le projet, sous aucune forme. Par exemple, demander à l'IA de suggérer quelle est la prochaine étape d'un projet est aussi dommageable que de lui demander d'écrire du code.
+Par conséquent, on vous recommande fortement d'utiliser les outils d'intelligence artificielle uniquement pour répondre à des questions auxquelles un enseignant répondrait. Vous ne devriez pas les considérer comme un collègue qui vous aide à réaliser le projet, sous aucune forme. Par exemple, demander à l'IA de suggérer quelle est la prochaine étape d'un projet est aussi dommageable que de lui demander d'écrire du code.
+
+### Déclarer un usage
+
+Tout usage de l'intelligence artificielle se déclare. Un usage non déclaré est pénalisé (voir la section suivante).
+
+| Où | Pour quel usage |
+| :--- | :--- |
+| les références du document de modélisation, `doc/out/mod/phys_<nom>.md` | un usage qui touche la modélisation ou ce document |
+| le rapport final, `doc/out/final/rapport_final.md`, dans la réponse de la section qui traite de la partie touchée | tout autre usage, dans le code ou dans un autre document |
+| le rapport final, section « Points bonis » | un usage qui touche un ajout présenté pour des points bonis |
+
+Pour chaque usage, indiquez :
+- l'outil et la date;
+- la question posée ou la demande faite;
+- la partie touchée : section, fichier ou classe;
+- ce que vous avez retenu de la réponse.
+
+Une déclaration ne dispense pas de comprendre. Tout membre peut avoir à expliquer ou à modifier n'importe quelle partie du projet, y compris celle qu'un autre membre a faite.
 
 ### Conséquences d'un comportement inapproprié
 
-Vous devez respecter les règles discutées en classe et formalisées dans le document [Code de conduite lié à l'IA et au travail collaboratif](https://cvm.moodle.decclic.qc.ca/mod/page/view.php?id=57191) disponible sur Moodle. Rappelez-vous que si vous n'êtes pas capables d'expliquer un élément du projet qui a été remis, vous aurez **systématiquement 0** pour plagiat. Il est mieux de remettre un travail imparfait issu de vos propres efforts que de soumettre un travail complet réalisé par d'autres. Sachez que ce projet est réalisé facilement par l'IA. Soyez aussi informés qu'il est plutôt facile pour l'enseignant de détecter de tels usages. 
+Vous devez respecter les règles discutées en classe et formalisées dans le document [Code de conduite lié à l'IA et au travail collaboratif](https://cvm.moodle.decclic.qc.ca/mod/page/view.php?id=57191) disponible sur Moodle.
+
+Pour juger de l'usage de l'intelligence artificielle, l'enseignant peut demander à tout membre d'**expliquer ou de modifier** n'importe quelle partie du projet. Un usage abusif entraîne une pénalité graduée en **trois niveaux**, jusqu'à la note de 0 %. Les niveaux et leurs montants sont dans la feuille « Pénalités » du [classeur des grilles d'évaluation](../../out/final/grilles_evaluation.xlsx). Le premier niveau vise déjà un membre qui a de la difficulté à expliquer un élément remis ; le deuxième, un membre incapable de l'expliquer.
+
+La pénalité s'applique au membre concerné. Quand l'usage ne peut être attribué à un membre, elle s'applique à toute l'équipe.
+
+Il est mieux de remettre un travail imparfait issu de vos propres efforts que de soumettre un travail complet réalisé par d'autres. Sachez que ce projet est réalisé facilement par l'IA. Soyez aussi informés qu'il est plutôt facile pour l'enseignant de détecter de tels usages. 
 
 
 [^travail_equipe]: L'apprentissage du **travail d'équipe** en informatique est difficile et plus particulièrement dans un contexte académique de niveau collégial. Les raisons sont nombreuses mais on peut tout de même en réunir plusieurs sous le thème des disparités existantes entre les étudiants (compétence technique, maturité, expérience, compétences en communication, manque de temps, manque de motivation, ...). Ces disparités sont souvent la source de conflits et de frustrations pouvant nuire à l'apprentissage ainsi qu'à la réussite du projet. C'est pourquoi il est important d'être confronté rapidement à ces réalités et d'apprendre à les gérer efficacement. Finalement, le travail d'équipe est maintenant incontournable en industrie.
@@ -34,7 +58,7 @@ Vous devez respecter les règles discutées en classe et formalisées dans le do
     - lui-même et sur son environnement
     - en élaborant et en adaptant des plans d'action. 
     
-    Les caractéristiques principales de l'agentivité (adjectif lié au concept d'agentivité "*agency*") sont :
+    Les caractéristiques principales de l'agentivité (en anglais *agency*, d'où l'adjectif agentique) sont :
 
     - Intentionnalité : Les actions sont délibérées et visent un but.
     - Planification et adaptation : La capacité de décomposer un objectif complexe en une suite de tâches simples et d'ajuster dynamiquement cette suite en fonction des obstacles et des nouvelles informations.

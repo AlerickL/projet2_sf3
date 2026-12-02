@@ -1,33 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="858" height="1045" viewBox="0 0 858 1045">
+<svg xmlns="http://www.w3.org/2000/svg" width="701" height="1345" viewBox="0 0 701 1345">
 <title>UML : synthesis-engine</title>
-<desc>[Diagramme UML : synthesis-engine] Cadres des modules : edustem.pyside6.simulation › core › q_simulation_engine : QSimulationEngine, RunState, DeliveryPolicy, q_simulation_engine ; hors cadre : QObject.
+<desc>[Diagramme UML : synthesis-engine] Cadres des modules : edustem.pyside6.simulab › core › q_simulation_engine : QSimulationEngine, RunState ; hors cadre : QObject.
 QObject (de PySide6.QtCore)
-QSimulationEngine[Sim : Simulation[Any]]
-  -- constantes --
+QSimulationEngine[Sim : Simulation[Any, Any]]
+  -- constants --
   + DefaultDeliveryPeriod : int = 16 {readOnly} (souligné : de classe ou de module)
-  -- signaux --
+  -- signals --
   + snapshotReady : Signal(Snapshot)
   + runStateChanged : Signal(RunState)
   + simulationReset : Signal()
+  + simulationFinished : Signal()
   + errorOccurred : Signal(str)
-  + settingsChanged : Signal()
+  + configChanged : Signal(EngineConfig)
+  + parametersChanged : Signal(object)
   + shutDownChanged : Signal()
-  -- construction et état de marche --
+  -- construction and running state --
   + __init__(simulation : Sim, parent : QObject | None = None, *, threaded : bool = True)
   + runState() : RunState {query}
   + errorMessage() : str {query}
   + lastSnapshot() : Snapshot[Any] | None {query}
+  + isFinished() : bool {query}
   + isThreaded() : bool {query}
   + isShutDown() : bool {query}
-  -- commandes --
+  -- commands --
   + start()
   + pause()
   + togglePause()
   + stepOnce()
+  + tickOnce()
   + reset()
   + modify(modification : Callable[[Sim], object], *, reset : bool = False)
   + shutdown()
-  -- réglages --
+  -- configuration --
+  + config() : EngineConfig {query}
+  + setConfig(config : EngineConfig)
+  + defaultConfig() : EngineConfig {query}
+  + restoreDefaultConfig()
   + speed() : float {query}
   + setSpeed(factor : float)
   + tickPeriod() : int {query}
@@ -36,118 +44,115 @@ QSimulationEngine[Sim : Simulation[Any]]
   + setDeliveryPeriod(milliseconds : int)
   + deliveryPolicy() : DeliveryPolicy {query}
   + setDeliveryPolicy(policy : DeliveryPolicy)
-  -- mesures --
+  -- parameters --
+  + parameters() : Any {query}
+  + setParameters(parameters : Any)
+  + changeParameters(**changes : object)
+  + defaultParameters() : Any {query}
+  + restoreDefaultParameters()
+  + restoreDefaults()
+  -- measurements --
   + deliveryRate() : float {query}
   + deliveryLoad() : float {query}
+  + droppedTime() : float {query}
 «enumeration» RunState
   Stopped = 0
   Running = 1
   Error = 2
-«enumeration» DeliveryPolicy
-  Lockstep = 0
-  Latest = 1
-  OnDemand = 2
-«utility» q_simulation_engine
-  + periodForRate(hertz : float) : int (souligné : de classe ou de module)
 QSimulationEngine hérite de QObject
-RunState est imbriquée dans QSimulationEngine
-DeliveryPolicy est imbriquée dans QSimulationEngine</desc>
-<rect x="0" y="0" width="858" height="1045" fill="#1F232A"/>
-<path d="M4.0,92.0 H182.2 V109.0 H853.8 V1041.0 H4.0 Z" fill="none" stroke="#A4ABB6" stroke-width="1"/>
-<text x="12.0" y="104.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 11px; font-weight: bold;">edustem.pyside6.simulation</text>
-<path d="M16.0,121.0 H57.0 V138.0 H841.8 V1029.0 H16.0 Z" fill="none" stroke="#A4ABB6" stroke-width="1"/>
+RunState est imbriquée dans QSimulationEngine</desc>
+<rect x="0" y="0" width="701" height="1345" fill="#1F232A"/>
+<path d="M4.0,92.0 H163.5 V109.0 H697.3 V1341.0 H4.0 Z" fill="none" stroke="#A4ABB6" stroke-width="1"/>
+<text x="12.0" y="104.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 11px; font-weight: bold;">edustem.pyside6.simulab</text>
+<path d="M16.0,121.0 H57.0 V138.0 H685.3 V1329.0 H16.0 Z" fill="none" stroke="#A4ABB6" stroke-width="1"/>
 <text x="24.0" y="133.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 11px; font-weight: bold;">core</text>
-<path d="M28.0,150.0 H162.6 V167.0 H829.8 V1017.0 H28.0 Z" fill="none" stroke="#A4ABB6" stroke-width="1"/>
+<path d="M28.0,150.0 H162.6 V167.0 H673.3 V1317.0 H28.0 Z" fill="none" stroke="#A4ABB6" stroke-width="1"/>
 <text x="36.0" y="162.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 11px; font-weight: bold;">q_simulation_engine</text>
-<polyline points="273.9,191.0 273.9,79.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
-<polygon points="273.9,68.0 280.5,79.0 267.3,79.0" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
-<polyline points="623.1,253.0 519.7,253.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
-<circle cx="513.7" cy="253.0" r="6" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
-<line x1="507.7" y1="253.0" x2="519.7" y2="253.0" stroke="#A4ABB6" stroke-width="1.3"/>
-<line x1="513.7" y1="247.0" x2="513.7" y2="259.0" stroke="#A4ABB6" stroke-width="1.3"/>
-<polyline points="615.3,401.0 519.7,401.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
-<circle cx="513.7" cy="401.0" r="6" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
-<line x1="507.7" y1="401.0" x2="519.7" y2="401.0" stroke="#A4ABB6" stroke-width="1.3"/>
-<line x1="513.7" y1="395.0" x2="513.7" y2="407.0" stroke="#A4ABB6" stroke-width="1.3"/>
-<rect x="219.7" y="8.0" width="108.4" height="60.0" rx="4" fill="#1F232A" stroke="#8D939C" stroke-width="1" stroke-dasharray="5 3"/>
-<text x="245.9" y="34.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QObject</text>
-<text x="231.4" y="55.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">PySide6.QtCore</text>
-<rect x="40.0" y="191.0" width="467.7" height="814.0" rx="4" fill="#312e39" stroke="none" stroke-width="1"/>
-<path d="M40.0,231.0 V195.0 Q40.0,191.0 44.0,191.0 H503.7 Q507.7,191.0 507.7,195.0 V231.0 Z" fill="#56394e"/>
-<rect x="40.0" y="191.0" width="467.7" height="814.0" rx="4" fill="none" stroke="#FF6AAE" stroke-width="1.6"/>
-<text x="207.4" y="217.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QSimulationEngine</text>
-<line x1="40.0" y1="231.0" x2="507.7" y2="231.0" stroke="#FF6AAE" stroke-width="1"/>
-<text x="244.9" y="250.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">constantes</text>
+<polyline points="283.0,191.0 283.0,79.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<polygon points="283.0,68.0 289.6,79.0 276.4,79.0" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
+<polyline points="553.9,253.0 537.9,253.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<circle cx="531.9" cy="253.0" r="6" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="525.9" y1="253.0" x2="537.9" y2="253.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<line x1="531.9" y1="247.0" x2="531.9" y2="259.0" stroke="#A4ABB6" stroke-width="1.3"/>
+<rect x="228.8" y="8.0" width="108.4" height="60.0" rx="4" fill="#1F232A" stroke="#8D939C" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="255.0" y="34.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QObject</text>
+<text x="240.5" y="55.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">PySide6.QtCore</text>
+<rect x="40.0" y="191.0" width="485.9" height="1114.0" rx="4" fill="#312e39" stroke="none" stroke-width="1"/>
+<path d="M40.0,231.0 V195.0 Q40.0,191.0 44.0,191.0 H521.9 Q525.9,191.0 525.9,195.0 V231.0 Z" fill="#56394e"/>
+<rect x="40.0" y="191.0" width="485.9" height="1114.0" rx="4" fill="none" stroke="#FF6AAE" stroke-width="1.6"/>
+<text x="216.5" y="217.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QSimulationEngine</text>
+<line x1="40.0" y1="231.0" x2="525.9" y2="231.0" stroke="#FF6AAE" stroke-width="1"/>
+<text x="257.0" y="250.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">constants</text>
 <text x="50.0" y="268.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ DefaultDeliveryPeriod : int = 16 {readOnly}</text>
 <line x1="50.0" y1="271.0" x2="365.0" y2="271.0" stroke="#E8EAED" stroke-width="1"/>
-<line x1="40.0" y1="279.0" x2="507.7" y2="279.0" stroke="#FF6AAE" stroke-width="1"/>
-<text x="252.9" y="298.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">signaux</text>
+<line x1="40.0" y1="279.0" x2="525.9" y2="279.0" stroke="#FF6AAE" stroke-width="1"/>
+<text x="264.5" y="298.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">signals</text>
 <text x="50.0" y="316.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ snapshotReady : Signal(Snapshot)</text>
 <text x="50.0" y="334.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ runStateChanged : Signal(RunState)</text>
 <text x="50.0" y="352.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ simulationReset : Signal()</text>
-<text x="50.0" y="370.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ errorOccurred : Signal(str)</text>
-<text x="50.0" y="388.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ settingsChanged : Signal()</text>
-<text x="50.0" y="406.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ shutDownChanged : Signal()</text>
-<line x1="40.0" y1="417.0" x2="507.7" y2="417.0" stroke="#FF6AAE" stroke-width="1"/>
-<text x="188.9" y="436.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">construction et état de marche</text>
-<text x="50.0" y="454.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ __init__(simulation : Sim,</text>
-<text x="127.0" y="472.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">parent : QObject | None = None, *,</text>
-<text x="127.0" y="490.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">threaded : bool = True)</text>
-<text x="50.0" y="508.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ runState() : RunState {query}</text>
-<text x="50.0" y="526.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ errorMessage() : str {query}</text>
-<text x="50.0" y="544.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ lastSnapshot() : Snapshot[Any] | None {query}</text>
-<text x="50.0" y="562.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ isThreaded() : bool {query}</text>
-<text x="50.0" y="580.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ isShutDown() : bool {query}</text>
-<line x1="40.0" y1="591.0" x2="507.7" y2="591.0" stroke="#FF6AAE" stroke-width="1"/>
-<text x="240.4" y="610.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">commandes</text>
-<text x="50.0" y="628.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ start()</text>
-<text x="50.0" y="646.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ pause()</text>
-<text x="50.0" y="664.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ togglePause()</text>
-<text x="50.0" y="682.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ stepOnce()</text>
-<text x="50.0" y="700.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ reset()</text>
-<text x="50.0" y="718.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ modify(modification : Callable[[Sim], object], *,</text>
-<text x="113.0" y="736.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">reset : bool = False)</text>
-<text x="50.0" y="754.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ shutdown()</text>
-<line x1="40.0" y1="765.0" x2="507.7" y2="765.0" stroke="#FF6AAE" stroke-width="1"/>
-<text x="250.9" y="784.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">réglages</text>
-<text x="50.0" y="802.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ speed() : float {query}</text>
-<text x="50.0" y="820.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setSpeed(factor : float)</text>
-<text x="50.0" y="838.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ tickPeriod() : int {query}</text>
-<text x="50.0" y="856.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setTickPeriod(milliseconds : int)</text>
-<text x="50.0" y="874.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ deliveryPeriod() : int {query}</text>
-<text x="50.0" y="892.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setDeliveryPeriod(milliseconds : int)</text>
-<text x="50.0" y="910.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ deliveryPolicy() : DeliveryPolicy {query}</text>
-<text x="50.0" y="928.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setDeliveryPolicy(policy : DeliveryPolicy)</text>
-<line x1="40.0" y1="939.0" x2="507.7" y2="939.0" stroke="#FF6AAE" stroke-width="1"/>
-<text x="251.4" y="958.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">mesures</text>
-<text x="50.0" y="976.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ deliveryRate() : float {query}</text>
-<text x="50.0" y="994.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ deliveryLoad() : float {query}</text>
-<rect x="338.8" y="179.0" width="162.9" height="20.0" rx="0" fill="#262B33" stroke="#FF6AAE" stroke-width="1" stroke-dasharray="5 3"/>
-<text x="343.8" y="193.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Sim : Simulation[Any]</text>
-<rect x="623.1" y="191.0" width="107.4" height="124.0" rx="4" fill="#312e39" stroke="none" stroke-width="1"/>
-<path d="M623.1,251.0 V195.0 Q623.1,191.0 627.1,191.0 H726.4 Q730.4,191.0 730.4,195.0 V251.0 Z" fill="#56394e"/>
-<rect x="623.1" y="191.0" width="107.4" height="124.0" rx="4" fill="none" stroke="#FF6AAE" stroke-width="1.6"/>
-<text x="634.8" y="215.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
-<text x="644.8" y="237.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">RunState</text>
-<line x1="623.1" y1="251.0" x2="730.4" y2="251.0" stroke="#FF6AAE" stroke-width="1"/>
-<text x="633.1" y="268.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Stopped = 0</text>
-<text x="633.1" y="286.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Running = 1</text>
-<text x="633.1" y="304.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Error = 2</text>
-<rect x="615.3" y="339.0" width="123.0" height="124.0" rx="4" fill="#312e39" stroke="none" stroke-width="1"/>
-<path d="M615.3,399.0 V343.0 Q615.3,339.0 619.3,339.0 H734.2 Q738.2,339.0 738.2,343.0 V399.0 Z" fill="#56394e"/>
-<rect x="615.3" y="339.0" width="123.0" height="124.0" rx="4" fill="none" stroke="#FF6AAE" stroke-width="1.6"/>
-<text x="634.8" y="363.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
-<text x="627.3" y="385.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">DeliveryPolicy</text>
-<line x1="615.3" y1="399.0" x2="738.2" y2="399.0" stroke="#FF6AAE" stroke-width="1"/>
-<text x="625.3" y="416.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Lockstep = 0</text>
-<text x="625.3" y="434.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Latest = 1</text>
-<text x="625.3" y="452.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">OnDemand = 2</text>
-<rect x="535.7" y="487.0" width="282.1" height="88.0" rx="4" fill="#312e39" stroke="none" stroke-width="1"/>
-<path d="M535.7,547.0 V491.0 Q535.7,487.0 539.7,487.0 H813.8 Q817.8,487.0 817.8,491.0 V547.0 Z" fill="#56394e"/>
-<rect x="535.7" y="487.0" width="282.1" height="88.0" rx="4" fill="none" stroke="#FF6AAE" stroke-width="1.6"/>
-<text x="654.8" y="511.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«utility»</text>
-<text x="605.8" y="533.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">q_simulation_engine</text>
-<line x1="535.7" y1="547.0" x2="817.8" y2="547.0" stroke="#FF6AAE" stroke-width="1"/>
-<text x="545.7" y="564.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ periodForRate(hertz : float) : int</text>
-<line x1="545.7" y1="567.0" x2="797.7" y2="567.0" stroke="#E8EAED" stroke-width="1"/>
+<text x="50.0" y="370.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ simulationFinished : Signal()</text>
+<text x="50.0" y="388.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ errorOccurred : Signal(str)</text>
+<text x="50.0" y="406.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ configChanged : Signal(EngineConfig)</text>
+<text x="50.0" y="424.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ parametersChanged : Signal(object)</text>
+<text x="50.0" y="442.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ shutDownChanged : Signal()</text>
+<line x1="40.0" y1="453.0" x2="525.9" y2="453.0" stroke="#FF6AAE" stroke-width="1"/>
+<text x="198.0" y="472.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">construction and running state</text>
+<text x="50.0" y="490.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ __init__(simulation : Sim,</text>
+<text x="127.0" y="508.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">parent : QObject | None = None, *,</text>
+<text x="127.0" y="526.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">threaded : bool = True)</text>
+<text x="50.0" y="544.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ runState() : RunState {query}</text>
+<text x="50.0" y="562.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ errorMessage() : str {query}</text>
+<text x="50.0" y="580.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ lastSnapshot() : Snapshot[Any] | None {query}</text>
+<text x="50.0" y="598.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ isFinished() : bool {query}</text>
+<text x="50.0" y="616.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ isThreaded() : bool {query}</text>
+<text x="50.0" y="634.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ isShutDown() : bool {query}</text>
+<line x1="40.0" y1="645.0" x2="525.9" y2="645.0" stroke="#FF6AAE" stroke-width="1"/>
+<text x="252.5" y="664.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">commands</text>
+<text x="50.0" y="682.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ start()</text>
+<text x="50.0" y="700.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ pause()</text>
+<text x="50.0" y="718.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ togglePause()</text>
+<text x="50.0" y="736.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ stepOnce()</text>
+<text x="50.0" y="754.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ tickOnce()</text>
+<text x="50.0" y="772.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ reset()</text>
+<text x="50.0" y="790.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ modify(modification : Callable[[Sim], object], *,</text>
+<text x="113.0" y="808.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">reset : bool = False)</text>
+<text x="50.0" y="826.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ shutdown()</text>
+<line x1="40.0" y1="837.0" x2="525.9" y2="837.0" stroke="#FF6AAE" stroke-width="1"/>
+<text x="246.0" y="856.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">configuration</text>
+<text x="50.0" y="874.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ config() : EngineConfig {query}</text>
+<text x="50.0" y="892.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setConfig(config : EngineConfig)</text>
+<text x="50.0" y="910.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ defaultConfig() : EngineConfig {query}</text>
+<text x="50.0" y="928.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ restoreDefaultConfig()</text>
+<text x="50.0" y="946.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ speed() : float {query}</text>
+<text x="50.0" y="964.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setSpeed(factor : float)</text>
+<text x="50.0" y="982.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ tickPeriod() : int {query}</text>
+<text x="50.0" y="1000.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setTickPeriod(milliseconds : int)</text>
+<text x="50.0" y="1018.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ deliveryPeriod() : int {query}</text>
+<text x="50.0" y="1036.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setDeliveryPeriod(milliseconds : int)</text>
+<text x="50.0" y="1054.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ deliveryPolicy() : DeliveryPolicy {query}</text>
+<text x="50.0" y="1072.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setDeliveryPolicy(policy : DeliveryPolicy)</text>
+<line x1="40.0" y1="1083.0" x2="525.9" y2="1083.0" stroke="#FF6AAE" stroke-width="1"/>
+<text x="251.5" y="1102.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">parameters</text>
+<text x="50.0" y="1120.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ parameters() : Any {query}</text>
+<text x="50.0" y="1138.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setParameters(parameters : Any)</text>
+<text x="50.0" y="1156.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ changeParameters(**changes : object)</text>
+<text x="50.0" y="1174.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ defaultParameters() : Any {query}</text>
+<text x="50.0" y="1192.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ restoreDefaultParameters()</text>
+<text x="50.0" y="1210.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ restoreDefaults()</text>
+<line x1="40.0" y1="1221.0" x2="525.9" y2="1221.0" stroke="#FF6AAE" stroke-width="1"/>
+<text x="243.0" y="1240.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">measurements</text>
+<text x="50.0" y="1258.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ deliveryRate() : float {query}</text>
+<text x="50.0" y="1276.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ deliveryLoad() : float {query}</text>
+<text x="50.0" y="1294.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ droppedTime() : float {query}</text>
+<rect x="320.6" y="179.0" width="199.3" height="20.0" rx="0" fill="#262B33" stroke="#FF6AAE" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="325.6" y="193.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Sim : Simulation[Any, Any]</text>
+<rect x="553.9" y="191.0" width="107.4" height="124.0" rx="4" fill="#312e39" stroke="none" stroke-width="1"/>
+<path d="M553.9,251.0 V195.0 Q553.9,191.0 557.9,191.0 H657.3 Q661.3,191.0 661.3,195.0 V251.0 Z" fill="#56394e"/>
+<rect x="553.9" y="191.0" width="107.4" height="124.0" rx="4" fill="none" stroke="#FF6AAE" stroke-width="1.6"/>
+<text x="565.6" y="215.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«enumeration»</text>
+<text x="575.6" y="237.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">RunState</text>
+<line x1="553.9" y1="251.0" x2="661.3" y2="251.0" stroke="#FF6AAE" stroke-width="1"/>
+<text x="563.9" y="268.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Stopped = 0</text>
+<text x="563.9" y="286.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Running = 1</text>
+<text x="563.9" y="304.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Error = 2</text>
 </svg>

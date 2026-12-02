@@ -3,13 +3,13 @@
 <desc>[Diagramme UML : simulab-window]
 QMainWindow (de PySide6.QtWidgets)
 QSimulabWindow
-  -- panneaux --
+  -- panels --
   + __init__(parent : QWidget | None = None)
   + addSimulationPanel(panel : QSimulationPanel[Any])
   + panels() : list[QSimulationPanel[Any]] {query}
   + currentPanel() : QSimulationPanel[Any] | None {query}
   + setCurrentPanel(panel : QSimulationPanel[Any])
-  -- panneau de commande --
+  -- control panel --
   + controlPanel() : QSimulationControlPanel {query}
   ...
 QSimulabWindow hérite de QMainWindow</desc>
@@ -24,14 +24,14 @@ QSimulabWindow hérite de QMainWindow</desc>
 <rect x="8.0" y="128.0" width="420.4" height="226.0" rx="4" fill="none" stroke="#C5D64A" stroke-width="1.6"/>
 <text x="155.7" y="154.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QSimulabWindow</text>
 <line x1="8.0" y1="168.0" x2="428.4" y2="168.0" stroke="#C5D64A" stroke-width="1"/>
-<text x="191.2" y="187.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">panneaux</text>
+<text x="200.7" y="187.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">panels</text>
 <text x="18.0" y="205.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ __init__(parent : QWidget | None = None)</text>
 <text x="18.0" y="223.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ addSimulationPanel(panel : QSimulationPanel[Any])</text>
 <text x="18.0" y="241.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ panels() : list[QSimulationPanel[Any]] {query}</text>
 <text x="18.0" y="259.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ currentPanel() : QSimulationPanel[Any] | None {query}</text>
 <text x="18.0" y="277.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setCurrentPanel(panel : QSimulationPanel[Any])</text>
 <line x1="8.0" y1="288.0" x2="428.4" y2="288.0" stroke="#C5D64A" stroke-width="1"/>
-<text x="152.7" y="307.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">panneau de commande</text>
+<text x="181.7" y="307.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">control panel</text>
 <text x="18.0" y="325.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ controlPanel() : QSimulationControlPanel {query}</text>
 <text x="18.0" y="343.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 13px;">...</text>
 </svg>

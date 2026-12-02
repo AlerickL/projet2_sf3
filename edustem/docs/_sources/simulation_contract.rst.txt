@@ -1,17 +1,26 @@
 Contrat d'une simulation
 ========================
 
-.. qtmodule:: edustem.pyside6.simulation.core.simulation_contract
+.. qtmodule:: edustem.pyside6.simulab.core.simulation_contract
 
 Diagramme de classes
 --------------------
 
-Le contrat, ses fonctions et l'instantané, avec les simulations de l'exemple de l'aiguille, en UML.
-Chaque classe y est dans le cadre de son module, lui-même dans ceux de ses paquets, comme dans le
-chemin d'un import ; une classe de Qt, de Python ou d'une autre partie d'edustem reste hors des
-cadres, en pointillé. ``Snapshot`` et les deux états de l'exemple portent ``«dataclass»``
+Le contrat et l'instantané, la configuration du moteur et l'énumération de ses flux de livraison,
+les fonctions du module, la vérification d'une simulation, puis les simulations de l'exemple de
+l'aiguille, en UML. Chaque classe y est dans le cadre de son module, lui-même dans ceux de ses
+paquets, comme dans le chemin d'un import ; une classe de Qt, de Python ou d'une autre partie
+d'edustem reste hors des cadres, en pointillé. Le contrat, ``Simulation``, est à droite, sous sa
+base ; l'instantané et la configuration du moteur sont à gauche. Les deux boîtes ``«utility»``
+s'étendent sous les deux colonnes. ``Simulation`` et ``Snapshot`` ont deux paramètres de type :
+*S*, le type de l'état figé, et *P*, celui des paramètres, ``None`` pour une simulation sans
+paramètres. Les deux simulations de l'exemple n'ont pas de paramètres : leur héritage ne lie que
+*S*. ``Snapshot``, ``EngineConfig`` et les deux états de l'exemple portent ``«dataclass»``
 au-dessus de leur nom et ``{frozen=True}`` sous lui. Chacun est une classe de données de Python,
 déclarée par ``@dataclass(frozen=True)``, dont les champs ne se réaffectent plus après la création.
+
+``DeliveryPolicy`` est une énumération de ce module. Le moteur la porte aussi sous un autre nom,
+``QSimulationEngine.DeliveryPolicy`` : le même objet, et non une énumération imbriquée.
 
 .. image:: uml/synthesis-contract-light.svg
    :class: only-light

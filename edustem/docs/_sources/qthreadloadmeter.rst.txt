@@ -1,0 +1,4 @@
+Classe QThreadLoadMeter
+=======================
+
+.. qtclass:: edustem.pyside6.simulab.core.q_thread_load_meter.QThreadLoadMeter

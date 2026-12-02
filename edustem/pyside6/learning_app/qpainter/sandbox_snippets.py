@@ -3,9 +3,10 @@
 Chaque fragment est un court extrait, prêt à insérer dans l'éditeur puis à
 adapter : un geste vu dans une notion du cours, avec des valeurs lisibles
 sur le canevas de 480 × 360. Les fragments sont regroupés par notion, dans
-l'ordre du cours : onze groupes, de 1.2 à 4.3, sans 1.4. Un dernier
-groupe, « Python », réunit des gestes du Python de base (boucle, hasard,
-point sur un cercle).
+l'ordre du cours : onze groupes, de 1.2 à 4.3, sans 1.4, puis 6.2 (des
+gestes dont le bilan de l'atelier montre le coût). Un dernier groupe,
+« Python », réunit des gestes du Python de base (boucle, hasard, point sur
+un cercle).
 
 Chaque fragment s'exécute seul, sans erreur, avec les noms fournis par
 `drawing_sandbox.ProvidedNames` : c'est vérifié par
@@ -149,6 +150,29 @@ SnippetGroups: list[tuple[str, list[Snippet]]] = [
                 "    tilePainter.drawEllipse(10, 10, 40, 40)\n"
                 "painter.drawImage(40, 40, tile)"),
         Snippet("Opacité", "painter.setOpacity(0.5)"),
+    ]),
+    ("6.2 Le stylo et le pinceau", [
+        Snippet("Zigzag d'un seul trait (cher)",
+                "points = [QPointF(20 + index * 440 / 19, 30 if index % 2 == 0 else 330)\n"
+                "          for index in range(20)]\n"
+                "painter.setRenderHint(QPainter.RenderHint.Antialiasing)\n"
+                'painter.setPen(QPen(QColor("#1d3557"), 2))\n'
+                "painter.drawPolyline(points)"),
+        Snippet("Le même zigzag en segments",
+                "points = [QPointF(20 + index * 440 / 19, 30 if index % 2 == 0 else 330)\n"
+                "          for index in range(20)]\n"
+                "painter.setRenderHint(QPainter.RenderHint.Antialiasing)\n"
+                'painter.setPen(QPen(QColor("#1d3557"), 2))\n'
+                "for start, end in zip(points[:-1], points[1:]):\n"
+                "    painter.drawLine(start, end)"),
+        Snippet("Vingt cartes en dégradé conique",
+                "gradient = QConicalGradient(QPointF(240, 180), 0)\n"
+                'gradient.setColorAt(0, QColor("gold"))\n'
+                'gradient.setColorAt(1, QColor("tomato"))\n'
+                "painter.setPen(Qt.PenStyle.NoPen)\n"
+                "painter.setBrush(gradient)\n"
+                "for index in range(20):\n"
+                "    painter.drawRect(QRectF(10 + 3 * index, 10 + 2 * index, 400, 300))"),
     ]),
     ("Python", [
         Snippet("Boucle sur une grille",

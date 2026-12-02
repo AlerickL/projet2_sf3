@@ -186,18 +186,18 @@ def edustem_doc_url(cls: type, member: str | Callable[..., object] = "") -> str:
         member: Nom d'un membre documenté sur cette page : méthode, signal,
             propriété, champ, énumération imbriquée ou l'une de ses valeurs
             (« start », « runStateChanged », « RunState.Running ») ; ou une
-            fonction libre rattachée à la page (`frozen_copy`) ; vide pour
+            fonction libre rattachée à la page (`frozenCopy`) ; vide pour
             la page entière.
 
     Returns:
         L'adresse `file://` de la page, suivie de l'ancre du membre s'il est donné.
 
     Exemple :
-        >>> from edustem.pyside6.simulation.core.simulation_contract import Simulation, frozen_copy
+        >>> from edustem.pyside6.simulab.core.simulation_contract import Simulation, frozenCopy
         >>> edustem_doc_url(Simulation, "step").rpartition("/")[2]
-        'simulation.html#edustem.pyside6.simulation.core.simulation_contract.Simulation.step'
-        >>> edustem_doc_url(Simulation, frozen_copy).rpartition("/")[2]
-        'simulation.html#edustem.pyside6.simulation.core.simulation_contract.frozen_copy'
+        'simulation.html#edustem.pyside6.simulab.core.simulation_contract.Simulation.step'
+        >>> edustem_doc_url(Simulation, frozenCopy).rpartition("/")[2]
+        'simulation.html#edustem.pyside6.simulab.core.simulation_contract.frozenCopy'
     """
     url = edustem_page_url(cls.__name__.lower())
     if not member:

@@ -1265,8 +1265,7 @@ class QAbstractRangeSpinBox[T: (int, float)](QAbstractSpinBox, metaclass=QABCMet
 
     def __replacesAllText(self, event: QKeyEvent) -> bool:
         """Vrai si une frappe remplace tout le texte : taper, coller ou effacer quand tout est sélectionné."""
-        edit = self.lineEdit()
-        if not edit.hasSelectedText() or len(edit.selectedText()) != len(edit.text()):
+        if not self.__isAllSelected():
             return False
         if event.matches(QKeySequence.StandardKey.Paste):
             return True
@@ -1686,7 +1685,7 @@ class QRealRangeSpinBox(QAbstractRangeSpinBox[float]):
         return self.__decimals
 
     @Slot(int)
-    def setDecimals(self, digits: int) -> None:
+    def setDecimals(self, decimals: int) -> None:
         """Fixe le nombre de décimales, en réexprimant les limites, les bornes et le pas simple.
 
         Les valeurs sont arrondies au nouveau pas. `decimalsChanged` est émis, puis
@@ -1694,23 +1693,23 @@ class QRealRangeSpinBox(QAbstractRangeSpinBox[float]):
         nombre n'émet rien.
 
         Args:
-            digits: Le nouveau nombre de décimales.
+            decimals: Le nouveau nombre de décimales.
 
         Raises:
-            TypeError: Si *digits* n'est pas un `int`, ou si c'est un `bool`.
-            ValueError: Si *digits* n'est pas entre 0 et 15.
+            TypeError: Si *decimals* n'est pas un `int`, ou si c'est un `bool`.
+            ValueError: Si *decimals* n'est pas entre 0 et 15.
         """
-        if isinstance(digits, bool) or not isinstance(digits, int): # pyright: ignore[reportUnnecessaryIsInstance]
-            raise TypeError(f"decimals must be an int, got {type(digits).__name__}.")
-        if not 0 <= digits <= self._MaxDecimals:
+        if isinstance(decimals, bool) or not isinstance(decimals, int): # pyright: ignore[reportUnnecessaryIsInstance]
+            raise TypeError(f"decimals must be an int, got {type(decimals).__name__}.")
+        if not 0 <= decimals <= self._MaxDecimals:
             raise ValueError(f"decimals must be between 0 and {self._MaxDecimals}.")
-        if digits == self.__decimals:
+        if decimals == self.__decimals:
             return
 
         def change() -> None:
-            self.__decimals = digits
+            self.__decimals = decimals
 
-        self._rebase(change, lambda: self.decimalsChanged.emit(digits))
+        self._rebase(change, lambda: self.decimalsChanged.emit(decimals))
 
     @override
     def textFromValue(self, value: float) -> str:

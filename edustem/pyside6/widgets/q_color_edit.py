@@ -401,11 +401,11 @@ class QColorEdit(QWidget):
     """
 
     @overload
-    def __init__(self, parent: QWidget | None = None, *, orientation: Qt.Orientation = Qt.Orientation.Horizontal,
+    def __init__(self, parent: QWidget | None = None, /, *, orientation: Qt.Orientation = Qt.Orientation.Horizontal,
                  eyedropperButton: EyedropperButton = EyedropperButton.Corner) -> None: ...
 
     @overload
-    def __init__(self, color: QColor, orientation: Qt.Orientation = Qt.Orientation.Horizontal,
+    def __init__(self, color: QColor | None = None, orientation: Qt.Orientation = Qt.Orientation.Horizontal,
                  parent: QWidget | None = None, *,
                  eyedropperButton: EyedropperButton = EyedropperButton.Corner) -> None: ...
 

@@ -1,34 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="622" height="274" viewBox="0 0 622 274">
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="394" viewBox="0 0 640 394">
 <title>UML : simulab-panel-exports</title>
 <desc>[Diagramme UML : simulab-panel-exports]
-QSimulationPanel[Sim : Simulation[Any]] (abstraite)
-  -- abstraites --
+QSimulationPanel[Sim : Simulation[Any, Any]] (abstraite)
+  -- abstract --
   + exportStateTable(state : Any) : dict[str, np.ndarray] | None {query} (en italique : abstrait)
   + exportPlotTables() : dict[str, dict[str, np.ndarray]] | None {query} (en italique : abstrait)
   + exportImages() : dict[str, QImage] | None {query} (en italique : abstrait)
-  + exportParameters() : dict[str, object] | None {query} (en italique : abstrait)
-  + importParameters(values : dict[str, object]) (en italique : abstrait)
   ...
-  -- redéfinissables --
+  -- overridable --
   + exportedFilePrefix() : str {query}
-  ...</desc>
-<rect x="0" y="0" width="622" height="274" fill="#1F232A"/>
-<rect x="8.0" y="22.0" width="606.0" height="244.0" rx="4" fill="#2e3434" stroke="none" stroke-width="1"/>
-<path d="M8.0,62.0 V26.0 Q8.0,22.0 12.0,22.0 H610.0 Q614.0,22.0 614.0,26.0 V62.0 Z" fill="#495138"/>
-<rect x="8.0" y="22.0" width="606.0" height="244.0" rx="4" fill="none" stroke="#C5D64A" stroke-width="1.6"/>
-<text x="246.0" y="48.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold; font-style: italic;">QSimulationPanel</text>
-<line x1="8.0" y1="62.0" x2="614.0" y2="62.0" stroke="#C5D64A" stroke-width="1"/>
-<text x="284.5" y="81.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">abstraites</text>
+  ...
+  + exportView() : dict[str, object] | None {query}
+  + importView(values : dict[str, object])
+  -- provided --
+  ...
+  + exportParameters() : dict[str, object] | None {query}
+  + importParameters(values : dict[str, object])
+  + exportExperiment() : dict[str, object] {query}
+  + importExperiment(document : object)</desc>
+<rect x="0" y="0" width="640" height="394" fill="#1F232A"/>
+<rect x="8.0" y="22.0" width="624.2" height="364.0" rx="4" fill="#2e3434" stroke="none" stroke-width="1"/>
+<path d="M8.0,62.0 V26.0 Q8.0,22.0 12.0,22.0 H628.2 Q632.2,22.0 632.2,26.0 V62.0 Z" fill="#495138"/>
+<rect x="8.0" y="22.0" width="624.2" height="364.0" rx="4" fill="none" stroke="#C5D64A" stroke-width="1.6"/>
+<text x="255.1" y="48.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold; font-style: italic;">QSimulationPanel</text>
+<line x1="8.0" y1="62.0" x2="632.2" y2="62.0" stroke="#C5D64A" stroke-width="1"/>
+<text x="297.6" y="81.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">abstract</text>
 <text x="18.0" y="99.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ exportStateTable(state : Any) : dict[str, np.ndarray] | None {query}</text>
 <text x="18.0" y="117.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ exportPlotTables() : dict[str, dict[str, np.ndarray]] | None {query}</text>
 <text x="18.0" y="135.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ exportImages() : dict[str, QImage] | None {query}</text>
-<text x="18.0" y="153.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ exportParameters() : dict[str, object] | None {query}</text>
-<text x="18.0" y="171.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ importParameters(values : dict[str, object])</text>
-<text x="18.0" y="189.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 13px;">...</text>
-<line x1="8.0" y1="200.0" x2="614.0" y2="200.0" stroke="#C5D64A" stroke-width="1"/>
-<text x="271.5" y="219.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">redéfinissables</text>
-<text x="18.0" y="237.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ exportedFilePrefix() : str {query}</text>
-<text x="18.0" y="255.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 13px;">...</text>
-<rect x="445.2" y="10.0" width="162.9" height="20.0" rx="0" fill="#262B33" stroke="#C5D64A" stroke-width="1" stroke-dasharray="5 3"/>
-<text x="450.2" y="24.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Sim : Simulation[Any]</text>
+<text x="18.0" y="153.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 13px;">...</text>
+<line x1="8.0" y1="164.0" x2="632.2" y2="164.0" stroke="#C5D64A" stroke-width="1"/>
+<text x="289.1" y="183.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">overridable</text>
+<text x="18.0" y="201.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ exportedFilePrefix() : str {query}</text>
+<text x="18.0" y="219.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 13px;">...</text>
+<text x="18.0" y="237.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ exportView() : dict[str, object] | None {query}</text>
+<text x="18.0" y="255.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ importView(values : dict[str, object])</text>
+<line x1="8.0" y1="266.0" x2="632.2" y2="266.0" stroke="#C5D64A" stroke-width="1"/>
+<text x="296.1" y="285.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">provided</text>
+<text x="18.0" y="303.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 13px;">...</text>
+<text x="18.0" y="321.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ exportParameters() : dict[str, object] | None {query}</text>
+<text x="18.0" y="339.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ importParameters(values : dict[str, object])</text>
+<text x="18.0" y="357.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ exportExperiment() : dict[str, object] {query}</text>
+<text x="18.0" y="375.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ importExperiment(document : object)</text>
+<rect x="427.0" y="10.0" width="199.3" height="20.0" rx="0" fill="#262B33" stroke="#C5D64A" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="432.0" y="24.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Sim : Simulation[Any, Any]</text>
 </svg>

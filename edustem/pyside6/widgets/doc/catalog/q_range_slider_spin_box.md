@@ -19,7 +19,7 @@ Un curseur à deux poignées et une boîte à intervalle liés, toujours synchro
 | Limites | `setLimits(minimum, maximum)`, `limits()`. Par défaut, celles du curseur : `[0, 99]` en entiers, `[0.0, 1.0]` en réels. |
 | Intervalle choisi | `setRange(lower, upper)`, un slot, qui trie ses arguments ; `range()`, `lowerValue()`, `upperValue()` |
 | Tout l'intervalle | `length()`, `center()` ; `setLength`, `widenBy(pas)` ; `moveCenter`, `moveLowerValue`, `moveUpperValue`, `shiftBy(pas)`, à longueur constante |
-| Règles | Celles de `QRangeSlider` : `setOverlapAllowed(bool)`, `setCollisionMode(QRangeSliderSpinBox.CollisionMode.Pushing)`. `setSingleStep(v)` vaut pour les deux widgets, `setPageStep(v)` pour le curseur seul. |
+| Règles | Celles de `QRangeSlider` : `setOverlapAllowed(bool)`, `setCollisionMode(QRangeSliderSpinBox.CollisionMode.Pushing)`. `setSingleStep(step)` vaut pour les deux widgets, `setPageStep(step)` pour le curseur seul. |
 | Affichage | `setPrefix(str)`, `setSuffix(str)` pour la boîte ; `setTickPosition`, `setTickInterval` pour le curseur. `setTracking(False)` : l'intervalle ne change qu'au relâchement ou à la touche Entrée. |
 | Réel seulement | `setDecimals(n)`, `2` par défaut, pour les deux widgets |
 | Signaux | `rangeChanged(lower, upper)`, une seule fois par changement ; `lowerValueChanged`, `upperValueChanged`, `limitsChanged(minimum, maximum)`, `editingFinished()`. En réels : `decimalsChanged(int)`. |

@@ -9,7 +9,7 @@ from edustem.pyside6.uml.gui import (
 from . import edustem_frames
 
 LATEX_LABEL = UmlClass("QLatexLabel", "widget", compartments=(
-    ("signaux", (
+    ("signals", (
         "+ latexChanged : Signal(str)",
         "+ rendererChanged : Signal(QObject)",
         "+ displayModeChanged : Signal(bool)",
@@ -26,12 +26,12 @@ LATEX_LABEL = UmlClass("QLatexLabel", "widget", compartments=(
         "+ renderFailed : Signal(str)",
     )),
     ("construction", (
-        "+ __init__(parent : QWidget | None = None, *, renderer : QAbstractLatexRenderer | None = None, "
+        "+ __init__(parent : QWidget | None = None, /, *, renderer : QAbstractLatexRenderer | None = None, "
         "errorMode : ErrorMode = ErrorMode.Message)",
-        "+ __init__(latex : str, parent : QWidget | None = None, *, renderer : QAbstractLatexRenderer | None = None, "
+        "+ __init__(latex : str = \"\", parent : QWidget | None = None, *, renderer : QAbstractLatexRenderer | None = None, "
         "errorMode : ErrorMode = ErrorMode.Message)",
     )),
-    ("source et moteur", (
+    ("source and renderer", (
         "+ latex() : str {query}",
         "+ setLatex(latex : str)",
         "+ clear()",
@@ -39,7 +39,7 @@ LATEX_LABEL = UmlClass("QLatexLabel", "widget", compartments=(
         "+ setRenderer(renderer : QAbstractLatexRenderer)",
         "+ refresh()",
     )),
-    ("présentation", (
+    ("presentation", (
         "+ displayMode() : bool {query}",
         "+ setDisplayMode(display : bool)",
         "+ alignment() : Qt.AlignmentFlag {query}",
@@ -53,13 +53,13 @@ LATEX_LABEL = UmlClass("QLatexLabel", "widget", compartments=(
         "+ updateInterval() : int {query}",
         "+ setUpdateInterval(milliseconds : int)",
     )),
-    ("rendu impossible", (
+    ("rendering failure", (
         "+ errorMode() : ErrorMode {query}",
         "+ setErrorMode(mode : ErrorMode)",
         "+ errorString() : str {query}",
         "+ fallbackText() : str {query}",
     )),
-    ("état et export", (
+    ("state and export", (
         "+ renderState() : RenderState {query}",
         "+ svgData() : bytes {query}",
         "+ mathML() : str {query}",
@@ -68,7 +68,7 @@ LATEX_LABEL = UmlClass("QLatexLabel", "widget", compartments=(
         "+ copySvg()",
         "+ copyMathML()",
     )),
-    ("géométrie", (
+    ("geometry", (
         "+ ascent() : float {query}",
         "+ descent() : float {query}",
         "+ baselineOffset() : int {query}",
@@ -80,7 +80,7 @@ SCALE_MODE = enumeration_class("ScaleMode", ("Natural = 0", "ShrinkToFit = 1", "
 ERROR_MODE = enumeration_class("ErrorMode", ("Message = 0", "Raw = 1", "HideAndReport = 2", "Hide = 3"), "widget")
 
 ABSTRACT_RENDERER = UmlClass("QAbstractLatexRenderer", "support", abstract=True, compartments=(
-    ("signaux", ("+ readyChanged : Signal(bool)",)),
+    ("signals", ("+ readyChanged : Signal(bool)",)),
     ("", (
         "{abstract} + submit(client : QLatexRenderClient, revision : int, request : QLatexRenderRequest)",
         "{abstract} + cancel(client : QLatexRenderClient)",
@@ -89,13 +89,13 @@ ABSTRACT_RENDERER = UmlClass("QAbstractLatexRenderer", "support", abstract=True,
 ))
 
 MATHJAX_RENDERER = UmlClass("QMathJaxRenderer", "support", compartments=(
-    ("signaux", ("+ engineFailed : Signal(str)",)),
+    ("signals", ("+ engineFailed : Signal(str)",)),
     ("construction", (
         "+ __init__(parent : QObject | None = None, *, source : Source = Source.Local, "
         "localPath : str | Path | None = None, timeoutMs : int = 15000, cacheEntries : int = 128, "
         "cacheBytes : int = 8 * 1024 * 1024)",
     )),
-    ("moteur", (
+    ("engine", (
         "+ source() : Source {query}",
         "+ scriptPath() : Path {query}",
         "+ timeout() : int {query}",
@@ -105,7 +105,7 @@ MATHJAX_RENDERER = UmlClass("QMathJaxRenderer", "support", compartments=(
         "+ reload()",
         "+ close()",
     )),
-    ("file et cache", (
+    ("queue and cache", (
         "+ pendingCount() : int {query}",
         "+ conversionCount() : int {query}",
         "+ cacheEntryCount() : int {query}",

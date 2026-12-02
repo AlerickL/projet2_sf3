@@ -9,25 +9,25 @@ from edustem.pyside6.uml.gui import (
 from . import edustem_frames
 
 COLOR_BOX = UmlClass("QColorBox", "widget", compartments=(
-    ("alias", ("{static} + EyedropperButton : type[EyedropperButton] {readOnly}",)),
-    ("signaux", (
+    ("aliases", ("{static} + EyedropperButton : type[EyedropperButton] {readOnly}",)),
+    ("signals", (
         "+ colorChanged : Signal(QColor)",
         "+ useAlphaChanged : Signal(bool)",
         "+ eyedropperButtonChanged : Signal(EyedropperButton)",
     )),
     ("construction", (
-        "+ __init__(parent : QWidget | None = None, *, useAlpha : bool = True, "
+        "+ __init__(parent : QWidget | None = None, /, *, useAlpha : bool = True, "
         "eyedropperButton : EyedropperButton = EyedropperButton.Corner)",
-        "+ __init__(initColor : QColor, useAlpha : bool = True, parent : QWidget | None = None, *, "
+        "+ __init__(initColor : QColor | None = None, useAlpha : bool = True, parent : QWidget | None = None, *, "
         "eyedropperButton : EyedropperButton = EyedropperButton.Corner)",
     )),
-    ("couleur", (
+    ("color", (
         "+ color() : QColor {query}",
         "+ setColor(newColor : QColor)",
         "+ useAlpha() : bool {query}",
         "+ setUseAlpha(value : bool)",
     )),
-    ("pipette", (
+    ("eyedropper", (
         "+ eyedropperButton() : EyedropperButton {query}",
         "+ setEyedropperButton(button : EyedropperButton)",
         "+ screenColorPicker() : QScreenColorPicker",
@@ -37,7 +37,7 @@ COLOR_BOX = UmlClass("QColorBox", "widget", compartments=(
 
 # The picker, in extract: its own sheet shows it whole.
 SCREEN_COLOR_PICKER = UmlClass("QScreenColorPicker", "support", compartments=(
-    ("signaux", (
+    ("signals", (
         "+ colorSelected : Signal(QColor)",
         "+ canceled : Signal()",
         ELLIPSIS,

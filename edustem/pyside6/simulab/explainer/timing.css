@@ -1,0 +1,155 @@
+/* The laboratory of the rates, « Laboratoire des cadences » (timing.js, T-353): the section, its figure (the settings, the three
+   balls and the counters, the rails, the sentence of the moment, the situations, the legend), the
+   full-width card of the home screen, and the links that lead to it. The tokens of :root only: the
+   colour says who owns an element, as in the chronograms (doc 22). The controls reuse the bars of
+   the chronograms (.fig-panel.v-barre, explainer.css). */
+.timing { display: flex; flex-direction: column; gap: 14px; }
+.timing h1 { font-size: 1.9rem; }
+.timing > .home-lead, .timing > .home-note { max-width: 780px; }
+.t-lab { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+.t-h2 { margin: 0; font: 700 1.15rem var(--font-display); }
+.t-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* The settings, compact, so that the figure comes into the first screen (doc 59, n° 3): the bars of
+   the simulation and of the engine across the width; the interface and the screen side by side; the
+   commands and the animation side by side. Each slider its name and its value above it. */
+.t-panel.v-barre.fig-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+.t-panel > [data-group="simulation"], .t-panel > [data-group="engine"] { grid-column: 1 / -1; }
+.t-panel .ctl-row:has(> .t-slider) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 22px; }
+.t-panel .ctl-row:has(> .t-slider:only-child) { grid-template-columns: minmax(0, 1fr); }
+.t-slider { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "name value" "input input"; align-items: center; gap: 0 10px; white-space: normal; }
+.t-slider .ctl-name { grid-area: name; min-width: 0; color: var(--ink); }
+.t-slider .ctl-value { grid-area: value; min-width: 0; text-align: right; }
+.t-panel .t-slider input[type="range"] { grid-area: input; width: 100%; min-width: 0; }
+.t-panel .t-state { margin-left: 6px; font-weight: 600; }
+/* The pace of the animation, said in full: it may wrap on a narrow bar. */
+.t-panel [data-group="animation"] .ctl-range { flex-wrap: wrap; white-space: normal; }
+/* The state in the colour of its state, as on the band of the chronograms (doc 59, n° 18). */
+.t-panel .t-state[data-state="run"] { color: var(--st-run); }
+.t-panel .t-state[data-state="stop"] { color: var(--st-stop); }
+
+/* The same ball three times, then the counters. */
+.t-top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px 28px; align-items: center; }
+.t-balls { display: flex; gap: 14px; }
+.t-ball { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.t-ball-frame {
+  --t-ball: 14px; position: relative; width: 90px; height: 80px; overflow: hidden;
+  background: var(--bg); border: 1px solid var(--line); border-bottom: 2px solid var(--muted); border-radius: 4px 4px 0 0;
+}
+.t-ball-dot { position: absolute; left: calc(50% - var(--t-ball) / 2); bottom: 0; width: var(--t-ball); height: var(--t-ball); border-radius: 50%; }
+/* The height of the computed ball, dashed in the two other frames: the gap becomes a distance
+   (doc 59, n° 12). */
+.t-ball-delivered .t-ball-frame::after, .t-ball-shown .t-ball-frame::after {
+  content: ""; position: absolute; left: 0; right: 0; border-top: 1px dashed var(--engine);
+  bottom: calc((100% - var(--t-ball)) * var(--t-computed, 0) + var(--t-ball) / 2);
+}
+.t-ball-computed .t-ball-dot { background: var(--engine); }
+.t-ball-delivered .t-ball-dot { background: var(--gui-in); }
+.t-ball-shown .t-ball-dot { background: var(--gui); }
+.t-ball figcaption { display: flex; flex-direction: column; align-items: center; line-height: 1.25; }
+.t-ball-name { font-weight: 600; font-size: 0.86rem; }
+.t-ball-computed .t-ball-name { color: var(--engine); }
+.t-ball-delivered .t-ball-name { color: var(--gui-in); }
+.t-ball-shown .t-ball-name { color: var(--gui); }
+.t-ball-step { font: 0.78rem var(--font-mono); color: var(--ink); }
+.t-counters { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 16px; align-items: baseline; }
+.t-counters > div { display: contents; }
+.t-counters dt { font-size: 0.86rem; color: var(--muted); }
+/* The counters change at each image: lighter than the rails and the sentence (doc 59, n° 17). */
+.t-counters dd { margin: 0; font: 500 1.1rem/1.25 var(--font-mono); text-align: right; font-variant-numeric: tabular-nums; }
+.t-counters .t-rates dd { font: 0.8rem/1.4 var(--font-mono); color: var(--ink); }
+.t-counters .t-rates dd span { white-space: nowrap; }
+.t-counters .t-lagging dd { grid-column: 1 / -1; font: 700 0.95rem var(--font-body); color: var(--ink); text-align: right; }
+
+/* The rails, drawn on a canvas at the width of the figure; the sentence of the moment under them. */
+.t-rails { display: block; width: 100%; height: 200px; }
+.t-sentence { margin: 0; font-size: 0.95rem; min-height: 3.2em; }
+.t-rebuilt { margin: 0; padding: 4px 10px; font-size: 0.82rem; border-left: 3px solid var(--fresh); border-radius: 0 4px 4px 0; background: color-mix(in srgb, var(--fresh) 7%, var(--panel)); }
+
+/* The situations (T-362): a band of the accent, so that the eye finds it; one card per situation,
+   a button: its number in a badge, its title, its hook, its four rails in small. The card pressed
+   takes the accent: its border, its badge filled, a tinted ground; apart from the frame of the
+   focus (doc 59, n° 26). Then what to look at and the links that explain it, under the cards. */
+.t-situations {
+  display: flex; flex-direction: column; gap: 10px; padding: 12px 14px 14px;
+  background: color-mix(in srgb, var(--fresh) 5%, var(--panel)); border: 1px solid color-mix(in srgb, var(--fresh) 30%, var(--line));
+  border-top: 3px solid var(--fresh); border-radius: 0 0 8px 8px;
+}
+.t-situations-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
+.t-situations .t-h2 { font-size: 1.3rem; }
+.t-situations-lead { margin: 0; font-size: 0.86rem; color: var(--muted); }
+/* Three cards a line on a desktop: nine situations, three full lines. */
+.t-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 8px; }
+.t-card {
+  display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 8px 10px 9px; text-align: left;
+  font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; cursor: pointer;
+}
+.t-card:hover { border-color: var(--ink); }
+.t-card[aria-pressed="true"] { border-color: var(--fresh); box-shadow: inset 0 0 0 1px var(--fresh); background: color-mix(in srgb, var(--fresh) 10%, var(--panel)); }
+.t-card-head { display: flex; align-items: baseline; gap: 7px; }
+.t-card-n {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%;
+  font: 600 0.74rem var(--font-mono); color: var(--fresh); border: 1.5px solid var(--fresh); transform: translateY(-1px);
+}
+.t-card[aria-pressed="true"] .t-card-n { color: var(--panel); background: var(--fresh); }
+.t-card-title { font: 700 0.95rem/1.2 var(--font-display); }
+.t-card-hook { font-size: 0.8rem; line-height: 1.3; color: var(--muted); }
+.t-card[aria-pressed="true"] .t-card-hook { color: var(--ink); }
+.t-card-rails { display: block; margin-top: auto; padding-top: 4px; }
+.t-card-rails svg { display: block; width: 100%; height: auto; }
+.t-look-box { display: flex; flex-direction: column; gap: 6px; padding: 8px 12px; background: var(--panel); border-left: 3px solid var(--fresh); border-radius: 0 6px 6px 0; }
+.t-look { margin: 0; }
+.t-look-links { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; font-size: 0.86rem; }
+.t-look-links:empty { display: none; }
+.t-links-head { color: var(--muted); }
+
+/* The legend: one column, its notes under it. */
+.t-legend { column-width: auto; padding-top: 10px; border-top: 1px solid var(--grid); }
+.t-legend canvas.t-glyph { flex: none; display: inline-block; }
+.t-legend .legend-col { margin-bottom: 6px; }
+.t-further { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; font-size: 0.92rem; }
+
+/* The card of the laboratory, alone in its group: across the width, its vignette on the left. */
+.home-group.single .cards { grid-template-columns: minmax(0, 1fr); }
+.home-group.single .card.tool { flex-direction: row; }
+.home-group.single .tool-figure { flex: 0 0 440px; min-height: 0; border-bottom: 0; border-right: 1px solid var(--line); }
+
+/* The links to the laboratory: right under the chronogram of a step (doc 59, n° 23), and in the method. */
+.lab-row { grid-column: 1 / -1; margin: 0; font-size: 0.86rem; text-align: right; }
+
+@media (max-width: 760px) {
+  .home-group.single .card.tool { flex-direction: column; }
+  .home-group.single .tool-figure { flex: none; border-right: 0; border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 640px) {
+  .t-top { grid-template-columns: minmax(0, 1fr); }
+  .t-balls { justify-content: center; }
+  /* A phone: the balls, the rails and the sentence first, then the situations, then the settings
+     (doc 59, n° 3 and 4). */
+  .t-lab > .t-top { order: 1; }
+  .t-lab > .t-rails { order: 2; }
+  .t-lab > .t-sentence { order: 3; }
+  .t-lab > .t-situations { order: 4; }
+  .t-lab > .t-panel { order: 5; }
+  .t-lab > .t-rebuilt { order: 6; }
+  .t-lab > .t-legend { order: 7; }
+  .t-panel.v-barre.fig-panel { grid-template-columns: minmax(0, 1fr); }
+  /* A target of 28 px for the finger; the track stays thin (doc 59, n° 11). */
+  .t-panel .t-slider input[type="range"] { height: 28px; }
+}
+@media (max-width: 480px) {
+  .timing h1 { font-size: 1.45rem; }
+  /* One frame less: the figure takes the width of the page (doc 59, n° 10). */
+  .t-lab { padding: 0; border: 0; background: none; }
+  .t-panel.v-barre.fig-panel { padding: 4px; }
+  .t-panel .ctl-row:has(> .t-slider) { grid-template-columns: minmax(0, 1fr); }
+  .t-ball-frame { width: 72px; height: 72px; --t-ball: 12px; }
+  .t-counters dd { font-size: 1rem; }
+  /* The situations, two cards a line: the band keeps a thin margin (doc 59, n° 28). */
+  .t-situations { padding: 10px 8px 10px; }
+  .t-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .t-card { padding: 7px 7px 8px; }
+  .t-card-title { font-size: 0.88rem; }
+  .t-card-hook { font-size: 0.76rem; }
+  .lab-row { text-align: left; }
+}

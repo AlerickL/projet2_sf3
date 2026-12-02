@@ -17,8 +17,8 @@ from . import edustem_frames
 ABSTRACT_WIDGET = name_only(UmlClass("QAbstractWidget", "support", abstract=True))
 
 BASE = UmlClass("QAbstractRangeSliderSpinBox", "widget", abstract=True, template="T : (int, float)", compartments=(
-    ("alias", ("{static} + CollisionMode : type[CollisionMode] = QAbstractRangeSlider.CollisionMode {readOnly}",)),
-    ("signaux", (
+    ("aliases", ("{static} + CollisionMode : type[CollisionMode] = QAbstractRangeSlider.CollisionMode {readOnly}",)),
+    ("signals", (
         "+ editingFinished : Signal()",
         "{abstract} + lowerValueChanged : Signal(T)",
         "{abstract} + upperValueChanged : Signal(T)",
@@ -29,7 +29,7 @@ BASE = UmlClass("QAbstractRangeSliderSpinBox", "widget", abstract=True, template
         "+ __init__(slider : QAbstractRangeSlider[T], spinBox : QAbstractRangeSpinBox[T], "
         "orientation : Qt.Orientation = Qt.Orientation.Horizontal, parent : QWidget | None = None)",
     )),
-    ("limites", (
+    ("limits", (
         "+ minimum() : T {query}",
         "+ setMinimum(minimum : T)",
         "+ maximum() : T {query}",
@@ -37,7 +37,7 @@ BASE = UmlClass("QAbstractRangeSliderSpinBox", "widget", abstract=True, template
         "+ limits() : tuple[T, T] {query}",
         "+ setLimits(minimum : T, maximum : T)",
     )),
-    ("intervalle choisi", (
+    ("selected range", (
         "+ lowerValue() : T {query}",
         "+ setLowerValue(lower : T)",
         "+ upperValue() : T {query}",
@@ -45,7 +45,7 @@ BASE = UmlClass("QAbstractRangeSliderSpinBox", "widget", abstract=True, template
         "+ range() : tuple[T, T] {query}",
         "+ setRange(lower : T, upper : T)",
     )),
-    ("tout l'intervalle", (
+    ("whole range", (
         "+ length() : T {query}",
         "+ setLength(length : T)",
         "+ widenBy(steps : int)",
@@ -55,7 +55,7 @@ BASE = UmlClass("QAbstractRangeSliderSpinBox", "widget", abstract=True, template
         "+ moveUpperValue(upper : T)",
         "+ shiftBy(steps : int)",
     )),
-    ("pas et suivi", (
+    ("steps and tracking", (
         "+ resolution() : T {query}",
         "+ singleStep() : T {query}",
         "+ setSingleStep(step : T)",
@@ -64,13 +64,13 @@ BASE = UmlClass("QAbstractRangeSliderSpinBox", "widget", abstract=True, template
         "+ hasTracking() : bool {query}",
         "+ setTracking(enable : bool)",
     )),
-    ("rencontre des bornes", (
+    ("bound collisions", (
         "+ overlapAllowed() : bool {query}",
         "+ setOverlapAllowed(allowed : bool)",
         "+ collisionMode() : CollisionMode {query}",
         "+ setCollisionMode(mode : CollisionMode)",
     )),
-    ("texte et boîte", (
+    ("text and box", (
         "+ text() : str {query}",
         "+ textFromRange(lower : T, upper : T) : str {query}",
         "+ intervalFormat() : QIntervalFormat {query}",
@@ -82,7 +82,7 @@ BASE = UmlClass("QAbstractRangeSliderSpinBox", "widget", abstract=True, template
         "+ isFreeEntryEnabled() : bool {query}",
         "+ setFreeEntryEnabled(enabled : bool)",
     )),
-    ("curseur et disposition", (
+    ("slider and layout", (
         "+ orientation() : Qt.Orientation {query}",
         "+ setOrientation(orientation : Qt.Orientation)",
         "+ tickPosition() : QSlider.TickPosition {query}",
@@ -93,20 +93,22 @@ BASE = UmlClass("QAbstractRangeSliderSpinBox", "widget", abstract=True, template
 ))
 
 RANGE_SLIDER_SPIN_BOX = UmlClass("QRangeSliderSpinBox", "widget", compartments=(
-    ("signaux", (
+    ("signals", (
         "+ lowerValueChanged : Signal(int)",
         "+ upperValueChanged : Signal(int)",
         "+ rangeChanged : Signal(int, int)",
         "+ limitsChanged : Signal(int, int)",
     )),
     ("construction", (
-        "+ __init__(parent : QWidget | None = None)",
-        "+ __init__(orientation : Qt.Orientation, parent : QWidget | None = None)",
+        "+ __init__(parent : QWidget | None = None, /)",
+        # The default, Qt.Orientation.Horizontal as in the base, elided: with it, two such boxes
+        # side by side would exceed the width of a sheet.
+        "+ __init__(orientation : Qt.Orientation = …, parent : QWidget | None = None)",
     )),
 ))
 
 REAL_RANGE_SLIDER_SPIN_BOX = UmlClass("QRealRangeSliderSpinBox", "widget", compartments=(
-    ("signaux", (
+    ("signals", (
         "+ lowerValueChanged : Signal(float)",
         "+ upperValueChanged : Signal(float)",
         "+ rangeChanged : Signal(float, float)",
@@ -114,12 +116,14 @@ REAL_RANGE_SLIDER_SPIN_BOX = UmlClass("QRealRangeSliderSpinBox", "widget", compa
         "+ decimalsChanged : Signal(int)",
     )),
     ("construction", (
-        "+ __init__(parent : QWidget | None = None)",
-        "+ __init__(orientation : Qt.Orientation, parent : QWidget | None = None)",
+        "+ __init__(parent : QWidget | None = None, /)",
+        # The default, Qt.Orientation.Horizontal as in the base, elided: with it, two such boxes
+        # side by side would exceed the width of a sheet.
+        "+ __init__(orientation : Qt.Orientation = …, parent : QWidget | None = None)",
     )),
-    ("décimales", (
+    ("decimals", (
         "+ decimals() : int {query}",
-        "+ setDecimals(digits : int)",
+        "+ setDecimals(decimals : int)",
     )),
 ))
 

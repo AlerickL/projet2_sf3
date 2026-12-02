@@ -43,7 +43,7 @@ class TranslationFile:
     """Les fichiers de traduction d'un paquet, un ``.ts`` et un ``.qm`` par langue.
 
     Les fichiers se nomment ``<name>_<language>.ts`` et ``<name>_<language>.qm``, dans
-    *directory*, comme ``simulation_fr.ts``. Les textes viennent des modules Python de *sources*,
+    *directory*, comme ``simulab_fr.ts``. Les textes viennent des modules Python de *sources*,
     des fichiers ou des dossiers parcourus en profondeur. Les dossiers ``tests``, ``demo``,
     ``doc``, ``__work__`` et ``__pycache__`` sont ignorés : leurs textes ne paraissent pas dans
     l'interface.

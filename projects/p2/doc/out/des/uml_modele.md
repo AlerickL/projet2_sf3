@@ -4,7 +4,7 @@
 
 Ce document assemble tous les diagrammes de classes UML du modèle de votre simulation. Consultez le guide [Le diagramme de classes UML](../../in/guides/diagramme_classes_uml.md) avant de commencer.
 
-Seules les classes du modèle sont attendues : la simulation, son état figé et les classes qui portent la physique. Les classes de l'interface graphique n'en font pas partie, ni la vue ni le panneau. Les classes fournies par `edustem`, comme `Simulation`, apparaissent comme une simple boîte portant leur nom.
+Seules les classes du modèle sont attendues : la simulation, ses paramètres, son état figé et les classes qui portent la physique. Les classes de l'interface graphique n'en font pas partie, ni la vue ni le panneau. Les classes fournies par `edustem`, comme `Simulation`, apparaissent comme une simple boîte portant leur nom.
 
 Les diagrammes sont des fichiers image déposés dans le dossier `doc/out/assets/`. Le format PNG est recommandé. Chaque image est insérée ici, accompagnée de quelques mots d'explication. Le fichier source d'un diagramme, s'il existe, va dans `doc/out/work/`. Une image s'insère ainsi :
 
@@ -20,7 +20,7 @@ Remplacez le contenu des sections par le vôtre, puis retirez les consignes en i
 
 ### Simulation et état
 
-*Présentez la classe de votre simulation, son état figé et leur lien avec la classe `Simulation` fournie.*
+*Présentez la classe de votre simulation, ses paramètres, son état figé et leur lien avec la classe `Simulation` fournie.*
 
 ### Physique et intégration
 

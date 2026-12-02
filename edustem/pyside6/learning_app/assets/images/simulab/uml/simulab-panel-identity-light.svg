@@ -1,32 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="338" height="256" viewBox="0 0 338 256">
+<svg xmlns="http://www.w3.org/2000/svg" width="356" height="256" viewBox="0 0 356 256">
 <title>UML : simulab-panel-identity</title>
 <desc>[Diagramme UML : simulab-panel-identity]
-QSimulationPanel[Sim : Simulation[Any]] (abstraite)
-  -- abstraites --
+QSimulationPanel[Sim : Simulation[Any, Any]] (abstraite)
+  -- abstract --
   + shortTitle() : str {query} (en italique : abstrait)
   + longTitle() : str {query} (en italique : abstrait)
   + summary() : str {query} (en italique : abstrait)
   + description() : str {query} (en italique : abstrait)
   ...
-  -- redéfinissables --
+  -- overridable --
   + icon() : QIcon | None {query}
   ...</desc>
-<rect x="0" y="0" width="338" height="256" fill="#FFFFFF"/>
-<rect x="8.0" y="22.0" width="322.1" height="226.0" rx="4" fill="#f8f8f2" stroke="none" stroke-width="1"/>
-<path d="M8.0,62.0 V26.0 Q8.0,22.0 12.0,22.0 H326.1 Q330.1,22.0 330.1,26.0 V62.0 Z" fill="#dee2c7"/>
-<rect x="8.0" y="22.0" width="322.1" height="226.0" rx="4" fill="none" stroke="#6B7D00" stroke-width="1.6"/>
-<text x="104.1" y="48.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold; font-style: italic;">QSimulationPanel</text>
-<line x1="8.0" y1="62.0" x2="330.1" y2="62.0" stroke="#6B7D00" stroke-width="1"/>
-<text x="142.6" y="81.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">abstraites</text>
+<rect x="0" y="0" width="356" height="256" fill="#FFFFFF"/>
+<rect x="8.0" y="22.0" width="340.3" height="226.0" rx="4" fill="#f8f8f2" stroke="none" stroke-width="1"/>
+<path d="M8.0,62.0 V26.0 Q8.0,22.0 12.0,22.0 H344.3 Q348.3,22.0 348.3,26.0 V62.0 Z" fill="#dee2c7"/>
+<rect x="8.0" y="22.0" width="340.3" height="226.0" rx="4" fill="none" stroke="#6B7D00" stroke-width="1.6"/>
+<text x="113.2" y="48.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold; font-style: italic;">QSimulationPanel</text>
+<line x1="8.0" y1="62.0" x2="348.3" y2="62.0" stroke="#6B7D00" stroke-width="1"/>
+<text x="155.7" y="81.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">abstract</text>
 <text x="18.0" y="99.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ shortTitle() : str {query}</text>
 <text x="18.0" y="117.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ longTitle() : str {query}</text>
 <text x="18.0" y="135.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ summary() : str {query}</text>
 <text x="18.0" y="153.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ description() : str {query}</text>
 <text x="18.0" y="171.0" fill="#5C636E" style="font-family: Consolas; font-size: 13px;">...</text>
-<line x1="8.0" y1="182.0" x2="330.1" y2="182.0" stroke="#6B7D00" stroke-width="1"/>
-<text x="129.6" y="201.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">redéfinissables</text>
+<line x1="8.0" y1="182.0" x2="348.3" y2="182.0" stroke="#6B7D00" stroke-width="1"/>
+<text x="147.2" y="201.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">overridable</text>
 <text x="18.0" y="219.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ icon() : QIcon | None {query}</text>
 <text x="18.0" y="237.0" fill="#5C636E" style="font-family: Consolas; font-size: 13px;">...</text>
-<rect x="161.2" y="10.0" width="162.9" height="20.0" rx="0" fill="#FFFFFF" stroke="#6B7D00" stroke-width="1" stroke-dasharray="5 3"/>
-<text x="166.2" y="24.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Sim : Simulation[Any]</text>
+<rect x="143.0" y="10.0" width="199.3" height="20.0" rx="0" fill="#FFFFFF" stroke="#6B7D00" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="148.0" y="24.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Sim : Simulation[Any, Any]</text>
 </svg>

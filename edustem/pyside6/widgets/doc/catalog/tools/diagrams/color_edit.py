@@ -9,8 +9,8 @@ from edustem.pyside6.uml.gui import (
 from . import edustem_frames
 
 COLOR_EDIT = UmlClass("QColorEdit", "widget", compartments=(
-    ("alias", ("{static} + EyedropperButton : type[EyedropperButton] {readOnly}",)),
-    ("signaux", (
+    ("aliases", ("{static} + EyedropperButton : type[EyedropperButton] {readOnly}",)),
+    ("signals", (
         "+ colorChanged : Signal(QColor)",
         "+ colorSpaceChanged : Signal(ColorSpace)",
         "+ valueNotationChanged : Signal(ValueNotation)",
@@ -24,12 +24,12 @@ COLOR_EDIT = UmlClass("QColorEdit", "widget", compartments=(
         "+ eyedropperButtonChanged : Signal(EyedropperButton)",
     )),
     ("construction", (
-        "+ __init__(parent : QWidget | None = None, *, orientation : Qt.Orientation = Qt.Orientation.Horizontal, "
+        "+ __init__(parent : QWidget | None = None, /, *, orientation : Qt.Orientation = Qt.Orientation.Horizontal, "
         "eyedropperButton : EyedropperButton = EyedropperButton.Corner)",
-        "+ __init__(color : QColor, orientation : Qt.Orientation = Qt.Orientation.Horizontal, "
+        "+ __init__(color : QColor | None = None, orientation : Qt.Orientation = Qt.Orientation.Horizontal, "
         "parent : QWidget | None = None, *, eyedropperButton : EyedropperButton = EyedropperButton.Corner)",
     )),
-    ("couleur et canaux", (
+    ("color and channels", (
         "+ color() : QColor {query}",
         "+ setColor(color : QColor)",
         "+ channelCount() : int {query}",
@@ -44,7 +44,7 @@ COLOR_EDIT = UmlClass("QColorEdit", "widget", compartments=(
         "+ isDialogEnabled() : bool {query}",
         "+ setDialogEnabled(enable : bool)",
     )),
-    ("espace et notation", (
+    ("color space and notation", (
         "+ colorSpace() : ColorSpace {query}",
         "+ setColorSpace(space : ColorSpace)",
         "+ availableColorSpaces() : list[ColorSpace] {query}",
@@ -52,13 +52,13 @@ COLOR_EDIT = UmlClass("QColorEdit", "widget", compartments=(
         "+ valueNotation() : ValueNotation {query}",
         "+ setValueNotation(notation : ValueNotation)",
     )),
-    ("bandes", (
+    ("bands", (
         "+ isExpanded() : bool {query}",
         "+ setExpanded(expanded : bool)",
         "+ isAlphaVisible() : bool {query}",
         "+ setAlphaVisible(visible : bool)",
     )),
-    ("plan", (
+    ("plane", (
         "+ isPlaneVisible() : bool {query}",
         "+ setPlaneVisible(visible : bool)",
         "+ planes() : list[tuple[int, int]] {query}",
@@ -71,7 +71,7 @@ COLOR_EDIT = UmlClass("QColorEdit", "widget", compartments=(
         "+ showPlanePopup()",
         "+ isPlanePopupVisible() : bool {query}",
     )),
-    ("saisie des valeurs", (
+    ("value entry", (
         "+ isTextVisible() : bool {query}",
         "+ setTextVisible(visible : bool)",
         "+ textWidth() : int {query}",
@@ -79,13 +79,13 @@ COLOR_EDIT = UmlClass("QColorEdit", "widget", compartments=(
         "+ naturalTextWidth() : int {query}",
         "+ editAsText()",
     )),
-    ("pipette", (
+    ("eyedropper", (
         "+ eyedropperButton() : EyedropperButton {query}",
         "+ setEyedropperButton(button : EyedropperButton)",
         "+ screenColorPicker() : QScreenColorPicker",
         "+ pickScreenColor()",
     )),
-    ("présentation", (
+    ("presentation", (
         "+ orientation() : Qt.Orientation {query}",
         "+ setOrientation(orientation : Qt.Orientation)",
         "+ textDirection() : TextDirection {query}",
@@ -97,7 +97,7 @@ COLOR_EDIT = UmlClass("QColorEdit", "widget", compartments=(
         "+ hasFrame() : bool {query}",
         "+ setFrame(frame : bool)",
     )),
-    ("parties offertes", (
+    ("offered parts", (
         "+ isExpandToggleVisible() : bool {query}",
         "+ setExpandToggleVisible(visible : bool)",
         "+ isAlphaToggleVisible() : bool {query}",
@@ -121,7 +121,7 @@ TEXT_DIRECTION = enumeration_class("TextDirection", ("Perpendicular = 0", "Align
 
 # The picker, in extract: its own sheet shows it whole.
 SCREEN_COLOR_PICKER = UmlClass("QScreenColorPicker", "support", compartments=(
-    ("signaux", (
+    ("signals", (
         "+ colorSelected : Signal(QColor)",
         "+ canceled : Signal()",
         ELLIPSIS,

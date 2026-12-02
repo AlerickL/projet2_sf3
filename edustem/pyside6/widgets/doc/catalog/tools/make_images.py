@@ -17,12 +17,14 @@ Les widgets de `_HOVERED` sont rendus comme survolés par la souris, sans que
 le pointeur paraisse. Au repos, le style Windows 11 réduit `QRealScrollBar` à
 un mince trait ; survolée, elle montre sa gouttière et ses flèches.
 
-Les widgets de la simulation (`edustem.pyside6.simulation.widgets`) sont
+Les widgets de la simulation (`edustem.pyside6.simulab.widgets`) sont
 branchés à un vrai `QSimulationEngine`, comme dans une application. Leur
 simulation, `_Hands`, est définie ici : des aiguilles qui tournent. Le
 moteur tourne pendant `_SETTLE_MS` avant la capture, puis s'arrête. Le
 panneau montre donc un état de marche, un temps et une charge mesurés, et non des
-valeurs inventées.
+valeurs inventées. Seule la charge du fil de l'interface est fixe
+(`_GUI_THREAD_LOAD`, celle d'un panneau seul) : le vrai mesureur compterait
+tous les widgets du script, et la part « Other » saturerait la barre.
 
 La pipette, `QScreenColorPicker`, est un `QObject` : rien ne se voit au repos. Son
 image montre une prise en cours, le réticule et le panneau, recadrée autour
@@ -34,7 +36,10 @@ Le panneau de commande donne une série de six images : ses trois niveaux de
 contenu, en colonne puis en bande. Les six panneaux pilotent le même moteur
 et se rendent au même instant : seule leur mise en forme diffère. Le
 catalogue affiche une série à l'échelle `_SERIES_SCALE`, pour que les trois
-colonnes tiennent côte à côte.
+colonnes tiennent côte à côte. Deux autres images montrent le menu du bouton
+Step, puis celui du bouton Reset, ouvert sous un panneau à l'arrêt
+(`_command_menu`) : le menu est une fenêtre à lui, collée sur l'image du
+panneau.
 
 Simulab, `QSimulabWindow`, est rendue avec les panneaux minimaux des
 exemples, les balles et le trafic, comme dans sa démo, mais sans traduction
@@ -70,13 +75,15 @@ import numpy as np
 from PySide6.QtCore import QEventLoop, QLineF, QMargins, QPoint, QPointF, QRect, QSize, Qt, QTimer
 from PySide6.QtGui import (QColor, QEnterEvent, QGuiApplication, QImage, QPainter, QPalette, QPen, QPixmap, QScreen,
                            QTextOption)
-from PySide6.QtWidgets import QApplication, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QApplication, QFormLayout, QMenu, QToolButton, QVBoxLayout, QWidget
 
+from .....gui.offscreen_font import use_windows_font
 from ....q_color_box import QColorBox
 from ....q_color_edit import QColorEdit
 from ....q_domain_explorer_box import QDomainExplorerBox
 from ....q_image_label import QImageLabel
 from ....q_latex_label import QLatexLabel
+from ....q_measure_label import QMeasureLabel
 from ....q_python_code_view import QPythonCodeView
 from ....q_screen_color_picker import QScreenColorPicker
 from ....q_range_slider import QRangeSlider, QRealRangeSlider
@@ -87,11 +94,12 @@ from ....q_segmented_bar import QSegmentedBar
 from ....q_slider_spin_box import QRealSliderSpinBox, QSliderSpinBox
 from ....q_state_indicator_bar import QStateIndicatorBar, QStateSet
 from ....q_text_label import QTextLabel
-from .....simulation.core import QSimulationEngine, Simulation, frozen_copy, periodForRate
-from .....simulation.examples.bouncing_balls.q_bouncing_balls_panel import QBouncingBallsPanel
-from .....simulation.examples.traffic.q_traffic_panel import QTrafficPanel
-from .....simulation.widgets import QSimulabWindow, QSimulationControlPanel, QSimulationView
-from .....simulation.widgets.q_simulation_tab_widget import QSimulationTabWidget
+from .....simulab.core import (EngineConfig, QSimulationEngine, QThreadLoadMeter, Simulation, frozenCopy,
+                               periodForRate)
+from .....simulab.examples.bouncing_balls.q_bouncing_balls_panel import QBouncingBallsPanel
+from .....simulab.examples.traffic.q_traffic_panel import QTrafficPanel
+from .....simulab.widgets import QSimulabWindow, QSimulationControlPanel, QSimulationView
+from .....simulab.widgets.q_simulation_tab_widget import QSimulationTabWidget
 
 _DOC_DIR = Path(__file__).resolve().parents[1]
 _IMAGES_DIR = _DOC_DIR / "images"
@@ -103,8 +111,9 @@ _DIAL_SIZE = 50         # a dial as found in a settings panel
 _HOVERED = {"QRealScrollBar"}
 _HOVER_DELAY_MS = 600
 _VIEW_SIZE = 160        # a small simulation view, square
-# Time given to the engine before the capture: the panel reads its measures four times a second.
-_SETTLE_MS = {"QSimulationView": 300, "QSimulationControlPanel": 2500, "QSimulabWindow": 3000,
+# Time given to the engine before the capture: the panel reads its measures four times a second, over the last half
+# second, which must leave out the construction and the first layouts.
+_SETTLE_MS = {"QSimulationView": 300, "QSimulationControlPanel": 5000, "QSimulabWindow": 5000,
               "QSimulationPanel": 1500}
 _PANEL_HAND_COUNT = 80_000  # a numpy workload, so that the load bar shows its parts
 _PICKER_AIM = 36           # the pixel aimed by the eyedropper, in pixels of the screen above the positive charge
@@ -112,6 +121,8 @@ _PICKER_ROOM = 40          # logical pixels kept around the pixel aimed, for the
 _SERIES_SCALE = 0.75        # the scale of a series, so that three columns of the panel fit side by side
 # The scale of a single image shown smaller: Simulab, whose control then matches the bands of the series.
 _SHOWN_SCALES = {"QSimulabWindow": _SERIES_SCALE}
+# The load of the GUI thread read by the panels and by Simulab, measured for one control panel alone (T-531).
+_GUI_THREAD_LOAD = 0.09
 _SIMULAB_SPEED = 20.0  # the speed of the traffic in the capture of Simulab, shown by its control
 _SIMULAB_SIZE = QSize(1000, 660)  # logical pixels: the menus, the tabs, a panel, the control in a band
 _PANEL_PAGE_SIZE = QSize(640, 420)  # logical pixels: the header of Simulab and a minimal panel under it
@@ -213,6 +224,20 @@ def _text_label() -> QWidget:
     label.setFrameShape(QTextLabel.Shape.StyledPanel)
     label.setContentsMargins(8, 3, 8, 3)
     return _width(label)
+
+
+def _measure_label() -> QWidget:
+    # The measures of a pendulum, framed to show the fixed size; the energy outgrows its template and is elided.
+    measures = QWidget()
+    form = QFormLayout(measures)
+    form.setContentsMargins(0, 0, 0, 0)
+    for name, template, text in (("Time", "-0000.000 s", "12.400 s"), ("Angle", "-000.0°", "-1.1°"),
+                                 ("Energy", "000.0 mJ", "1234.5 mJ")):
+        label = QMeasureLabel(template)
+        label.setFrameShape(QMeasureLabel.Shape.StyledPanel)
+        label.setText(text)
+        form.addRow(name, label)
+    return measures
 
 
 def _image_label() -> QWidget:
@@ -387,8 +412,13 @@ class _Hands(Simulation[_HandsState]):
         np.mod(self.__angles, 360.0, out=self.__angles)
 
     @override
-    def frozen_state(self) -> _HandsState:
-        return _HandsState(frozen_copy(self.__angles))
+    def frozenState(self) -> _HandsState:
+        return _HandsState(frozenCopy(self.__angles))
+
+    @override
+    def engineConfig(self) -> EngineConfig:
+        # A tick of 60 Hz: the hands follow the clock, and the panels show the rates of a paced engine.
+        return EngineConfig(tickPeriod=periodForRate(60.0))
 
 
 def _hands_view(parent: QWidget | None = None) -> QSimulationView[_HandsState]:
@@ -433,6 +463,43 @@ _engines: list[QSimulationEngine[Any]] = []
 _views: list[QWidget] = []
 
 
+def _install_fixed_load_meter(app: QApplication) -> None:
+    """Remplace le mesureur de charge du fil de l'interface par un mesureur à valeur fixe, `_GUI_THREAD_LOAD`.
+
+    Le vrai mesureur compte tout le fil, donc les six panneaux d'une série
+    et leur vue : la part « Other » saturerait la barre, ce qu'un panneau
+    seul ne coûte pas. Une valeur fixe rend aussi les images stables d'une
+    machine à l'autre. L'aide des tests (`QFixedLoadMeter`) ne sert pas
+    ici : les tests ne sont pas distribués, l'outil l'est.
+    """
+
+    # Defined in a function: a module level class derived from Qt would ask for a q_*.py module.
+    class _QFixedLoadMeter(QThreadLoadMeter):
+        """Un mesureur dont la mesure est fixe : son témoin ne démarre jamais."""
+
+        @override
+        def hasMeasure(self) -> bool:
+            return True
+
+        @override
+        def load(self) -> float:
+            return _GUI_THREAD_LOAD
+
+        @override
+        def blockedRatio(self) -> float:
+            return 0.0
+
+        @override
+        def longestBlock(self) -> float:
+            return 0.0
+
+    for meter in app.findChildren(QThreadLoadMeter, "", Qt.FindChildOption.FindDirectChildrenOnly):
+        meter.setParent(None)
+        meter.deleteLater()
+    # forCurrentThread() returns the meter that is a child of the application.
+    _QFixedLoadMeter(app)
+
+
 def _simulation_view() -> QWidget:
     view = _hands_view()
     view.setFixedSize(_VIEW_SIZE, _VIEW_SIZE)
@@ -475,10 +542,65 @@ def _simulation_control_panels() -> dict[str, QWidget]:
         band.setFixedWidth(width)
     _views.append(view)
     view.show()
-    engine.setTickPeriod(periodForRate(60))
     engine.start()
     _engines.append(engine)
     return panels
+
+
+def _command_menu(button_name: str) -> QPixmap:
+    """Rend un panneau de commande en colonne, au niveau ``Minimal``, le menu de son bouton *button_name* ouvert.
+
+    Le menu est une fenêtre à lui : le panneau se rend comme dans
+    `_capture`, puis le menu se colle sous le bouton, à sa place à l'écran.
+    Le moteur est à l'arrêt : les deux entrées de chaque menu, Step et Tick,
+    ou Reset et Restore defaults, sont actives.
+    """
+    view = _hands_view()
+    rng = np.random.default_rng(1)
+    engine = QSimulationEngine(_Hands(rng.uniform(-30.0, 30.0, 3), rng.uniform(0.0, 360.0, 3)), view)
+    panel = QSimulationControlPanel(engine)
+    panel.setDetail(QSimulationControlPanel.Detail.Minimal)
+    panel.setView(view)
+    frame = QWidget()
+    QVBoxLayout(frame).addWidget(panel, 0, Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop)
+    frame.show()
+    _pause(300)
+    frame.resize(frame.sizeHint())
+    QApplication.processEvents()
+    panel.refreshMeasures()
+    button = cast(QToolButton, panel.findChild(QToolButton, button_name))
+    menu = cast(QMenu, button.menu())
+    menu.popup(button.mapToGlobal(QPoint(0, button.height())))
+    _pause(300)
+    at = button.mapTo(panel, QPoint(0, button.height())) + QPoint(_MARGIN, _MARGIN)
+    size = panel.size().grownBy(QMargins(_MARGIN, _MARGIN, _MARGIN, _MARGIN))
+    size = size.expandedTo(QSize(at.x() + menu.width() + _MARGIN, at.y() + menu.height() + _MARGIN))
+    ratio = panel.devicePixelRatioF()
+    pixmap = QPixmap(round(size.width() * ratio), round(size.height() * ratio))
+    pixmap.setDevicePixelRatio(ratio)
+    pixmap.fill(panel.palette().window().color())
+    panel.render(pixmap, QPoint(_MARGIN, _MARGIN))
+    painter = QPainter(pixmap)
+    painter.drawPixmap(at, menu.grab())
+    painter.end()
+    menu.hide()
+    engine.shutdown()
+    frame.close()
+    frame.deleteLater()
+    view.deleteLater()
+    return pixmap
+
+
+def _command_menus() -> dict[str, QPixmap]:
+    """Rend les deux menus du panneau de commande, celui de Step puis celui de Reset, chacun ouvert sous son bouton."""
+    return {"q_simulation_control_panel_step_menu.png": _command_menu("stepButton"),
+            "q_simulation_control_panel_reset_menu.png": _command_menu("resetButton")}
+
+
+# Class name -> builder of more images of its sheet, rendered apart, as a menu open over its widget.
+_EXTRA_IMAGES: dict[str, Callable[[], dict[str, QPixmap]]] = {
+    "QSimulationControlPanel": _command_menus,
+}
 
 
 def _simulab_window() -> QWidget:
@@ -514,6 +636,7 @@ _BUILDERS: dict[str, Callable[[], QWidget | dict[str, QWidget]]] = {
     "QColorEdit": _color_edit,
     "QLatexLabel": _latex_label,
     "QTextLabel": _text_label,
+    "QMeasureLabel": _measure_label,
     "QImageLabel": _image_label,
     "QPythonCodeView": _python_code_view,
     "QScreenColorPicker": _screen_color_picker,
@@ -655,12 +778,16 @@ def main(names: list[str]) -> int:
     # instance() is typed as a QCoreApplication; this script only ever creates a QApplication.
     app = cast(QApplication, QApplication.instance() or QApplication(sys.argv[:1]))
     app.styleHints().setColorScheme(Qt.ColorScheme.Light)
+    use_windows_font()  # natively nothing changes; offscreen, the font of Windows instead of none
+    _install_fixed_load_meter(app)
     _IMAGES_DIR.mkdir(parents=True, exist_ok=True)
     widths: dict[str, int] = {}
     for name in names or list(_BUILDERS):
         built = _BUILDERS[name]()
         widgets = built if isinstance(built, dict) else {image_name(name): built}
         pixmaps = _capture(widgets, name in _HOVERED, _SETTLE_MS.get(name, 0))
+        if name in _EXTRA_IMAGES:
+            pixmaps |= _EXTRA_IMAGES[name]()
         while _engines:
             _engines.pop().shutdown()
         while _views:

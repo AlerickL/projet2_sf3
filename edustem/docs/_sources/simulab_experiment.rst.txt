@@ -1,0 +1,118 @@
+.. _simulab-experiment:
+
+Le fichier de l'expérience
+==========================
+
+Simulab range une expérience dans un fichier JSON : les paramètres de la simulation, les options
+d'affichage du panneau, et de quoi reconnaître le fichier. La commande *File › Export experiment…*
+l'écrit, *File › Import experiment…* le lit. Le panneau en fournit le contenu par
+`~edustem.pyside6.simulab.widgets.q_simulation_panel.QSimulationPanel.exportExperiment` et
+l'applique par `~edustem.pyside6.simulab.widgets.q_simulation_panel.QSimulationPanel.importExperiment`.
+La configuration du moteur n'y va pas : elle change l'allure de la simulation, pas son résultat.
+
+Un exemple
+----------
+
+Le fichier d'une simulation de pendule, avec deux options d'affichage : ::
+
+    {
+      "format": "simulab-experiment",
+      "version": 1,
+      "simulation": "Pendulum",
+      "parameters": {"nodeCount": 2, "initialAngles": [2.0943951023931953, 2.0943951023931953],
+                     "masses": [1.0, 1.0], "gravity": 9.81},
+      "view": {"showTrace": true, "showForces": false}
+    }
+
+Les clés
+--------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 18 22 60
+
+   * - Clé
+     - Présence
+     - Valeur
+   * - ``format``
+     - toujours
+     - ``"simulab-experiment"``, la constante
+       `~edustem.pyside6.simulab.widgets.q_simulation_panel.QSimulationPanel.ExperimentFormat`
+   * - ``version``
+     - toujours
+     - l'entier ``1``, la constante
+       `~edustem.pyside6.simulab.widgets.q_simulation_panel.QSimulationPanel.ExperimentVersion`
+   * - ``simulation``
+     - toujours
+     - le nom de la classe de la simulation de départ du panneau
+   * - ``parameters``
+     - si la simulation a des paramètres
+     - une clé par champ de ses paramètres, en unités du modèle, telle que la rend
+       `~edustem.pyside6.simulab.core.simulation_contract.parametersToDict` : un ``tuple`` devient
+       une liste, un membre d'énumération son nom
+   * - ``view``
+     - si le panneau a des options d'affichage
+     - les options, telles que les rend
+       `~edustem.pyside6.simulab.widgets.q_simulation_panel.QSimulationPanel.exportView`
+
+La lecture
+----------
+
+Une section absente ne change rien ; une section partielle ne change que ses clés. Chaque valeur
+d'un paramètre se convertit selon l'annotation de son champ
+(`~edustem.pyside6.simulab.core.simulation_contract.parametersFromDict`) : un entier est accepté
+pour un réel, jamais un booléen pour un nombre. Tout est vérifié avant le moindre changement :
+les paramètres d'abord, sans effet, puis les options d'affichage s'appliquent, puis les
+paramètres. Une valeur refusée ne laisse donc rien de changé. Un paramètre marqué ``reset``,
+s'il change, réinitialise la simulation.
+
+La lecture refuse un fichier, avec un message en anglais, dans ces cas :
+
+.. list-table::
+   :header-rows: 1
+   :widths: 45 55
+
+   * - Cas
+     - Message
+   * - le fichier n'est pas un objet JSON
+     - ``not a Simulab experiment: expected a JSON object``
+   * - ``format`` manque ou diffère, comme dans un fichier d'une version plus ancienne de Simulab
+     - ``not a Simulab experiment: the key "format" must be "simulab-experiment"``
+   * - ``version`` n'est pas l'entier ``1``
+     - ``experiment version {v!r} is not supported: expected 1``
+   * - ``simulation`` nomme une autre simulation
+     - ``this file holds an experiment of {other}, not of {mine}``
+   * - une clé autre que les cinq
+     - ``unknown key {key!r} in the experiment``
+   * - ``parameters`` pour un panneau sans paramètres, ou ``view`` pour un panneau sans options
+     - ``this panel has no {section}``
+   * - ``parameters`` ou ``view`` n'est pas un objet JSON
+     - ``{section} must be a JSON object``
+   * - une valeur refusée par les paramètres ou par les options
+     - son message, précédé de la section : ``parameters: …`` ou ``view: …``
+
+Le schéma
+---------
+
+Le schéma JSON du fichier (JSON Schema, version 2020-12). Il décrit la forme ; les valeurs
+permises de chaque paramètre et de chaque option dépendent de la simulation et du panneau. ::
+
+    {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "title": "Simulab experiment",
+      "type": "object",
+      "required": ["format", "version", "simulation"],
+      "additionalProperties": false,
+      "properties": {
+        "format": {"const": "simulab-experiment"},
+        "version": {"const": 1},
+        "simulation": {"type": "string", "minLength": 1},
+        "parameters": {"type": "object", "propertyNames": {"pattern": "^[a-z][A-Za-z0-9]*$"},
+                       "additionalProperties": {"$ref": "#/$defs/value"}},
+        "view": {"type": "object", "propertyNames": {"pattern": "^[a-z][A-Za-z0-9]*$"}}
+      },
+      "$defs": {
+        "scalar": {"type": ["boolean", "integer", "number", "string"]},
+        "value": {"oneOf": [{"$ref": "#/$defs/scalar"}, {"type": "array", "items": {"$ref": "#/$defs/scalar"}}]}
+      }
+    }

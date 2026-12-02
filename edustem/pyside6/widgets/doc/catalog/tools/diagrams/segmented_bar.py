@@ -14,10 +14,10 @@ from . import edustem_frames
 _COLOR = "QColor | Qt.GlobalColor | str"
 
 SEGMENTED_BAR = UmlClass("QSegmentedBar", "widget", compartments=(
-    ("signaux", ("+ levelChanged : Signal(Level)",)),
+    ("signals", ("+ levelChanged : Signal(Level)",)),
     ("construction", (
-        "+ __init__(parent : QWidget | None = None)",
-        "+ __init__(title : str, parent : QWidget | None = None)",
+        "+ __init__(parent : QWidget | None = None, /)",
+        "+ __init__(title : str = \"\", parent : QWidget | None = None)",
     )),
     ("segments", (
         "+ count() : int {query}",
@@ -36,7 +36,7 @@ SEGMENTED_BAR = UmlClass("QSegmentedBar", "widget", compartments=(
         "+ setSegmentSuffix(index : int, suffix : str | None)",
         "+ segmentText(index : int) : str {query}",
     )),
-    ("valeurs et échelle", (
+    ("values and scale", (
         "+ values() : list[float] {query}",
         "+ setValues(values : Sequence[float])",
         "+ value(index : int) : float {query}",
@@ -47,7 +47,7 @@ SEGMENTED_BAR = UmlClass("QSegmentedBar", "widget", compartments=(
         "+ maximum() : float {query}",
         "+ setMaximum(maximum : float)",
     )),
-    ("niveau", (
+    ("level", (
         "+ level() : Level {query}",
         "+ warningThreshold() : float {query}",
         "+ setWarningThreshold(threshold : float)",
@@ -66,7 +66,7 @@ SEGMENTED_BAR = UmlClass("QSegmentedBar", "widget", compartments=(
         "+ thresholdMarks() : ThresholdMark {query}",
         "+ setThresholdMarks(marks : ThresholdMark)",
     )),
-    ("texte", (
+    ("text", (
         "+ title() : str {query}",
         "+ setTitle(title : str)",
         "+ decimals() : int {query}",
@@ -81,7 +81,7 @@ SEGMENTED_BAR = UmlClass("QSegmentedBar", "widget", compartments=(
         "+ summaryText() : str {query}",
         "+ toolTipText() : str {query}",
     )),
-    ("disposition", (
+    ("layout", (
         "+ displayMode() : DisplayMode {query}",
         "+ setDisplayMode(mode : DisplayMode)",
         "+ legendContent() : TextContent {query}",

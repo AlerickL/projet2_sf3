@@ -1,29 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="287" height="268" viewBox="0 0 287 268">
+<svg xmlns="http://www.w3.org/2000/svg" width="367" height="340" viewBox="0 0 367 340">
 <title>UML : contract</title>
 <desc>[Diagramme UML : contract]
 ABC (de abc)
-Simulation[S] (abstraite)
+Simulation[S, P = None] (abstraite)
   + «property» dt : float {readOnly} (en italique : abstrait)
+  + «property» finished : bool {readOnly}
+  + __init__(parameters : P | None = None)
   + reset() (en italique : abstrait)
   + step() (en italique : abstrait)
-  + frozen_state() : S {query} (en italique : abstrait)
+  + frozenState() : S {query} (en italique : abstrait)
+  + parameters() : P {query}
+  + engineConfig() : EngineConfig {query}
 Simulation hérite de ABC</desc>
-<rect x="0" y="0" width="287" height="268" fill="#1F232A"/>
-<polyline points="143.6,128.0 143.6,79.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
-<polygon points="143.6,68.0 150.2,79.0 137.0,79.0" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
-<rect x="118.0" y="8.0" width="51.2" height="60.0" rx="4" fill="#1F232A" stroke="#8D939C" stroke-width="1" stroke-dasharray="5 3"/>
-<text x="128.6" y="34.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">ABC</text>
-<text x="133.6" y="55.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">abc</text>
-<rect x="8.0" y="128.0" width="271.2" height="132.0" rx="4" fill="#28333a" stroke="none" stroke-width="1"/>
-<path d="M8.0,168.0 V132.0 Q8.0,128.0 12.0,128.0 H275.2 Q279.2,128.0 279.2,132.0 V168.0 Z" fill="#2f4f52"/>
-<rect x="8.0" y="128.0" width="271.2" height="132.0" rx="4" fill="none" stroke="#4DD0C0" stroke-width="1.6"/>
-<text x="104.1" y="154.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold; font-style: italic;">Simulation</text>
-<line x1="8.0" y1="168.0" x2="279.2" y2="168.0" stroke="#4DD0C0" stroke-width="1"/>
+<rect x="0" y="0" width="367" height="340" fill="#1F232A"/>
+<polyline points="183.6,128.0 183.6,79.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
+<polygon points="183.6,68.0 190.2,79.0 177.0,79.0" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
+<rect x="158.0" y="8.0" width="51.2" height="60.0" rx="4" fill="#1F232A" stroke="#8D939C" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="168.6" y="34.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">ABC</text>
+<text x="173.6" y="55.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">abc</text>
+<rect x="8.0" y="128.0" width="351.2" height="204.0" rx="4" fill="#28333a" stroke="none" stroke-width="1"/>
+<path d="M8.0,168.0 V132.0 Q8.0,128.0 12.0,128.0 H355.2 Q359.2,128.0 359.2,132.0 V168.0 Z" fill="#2f4f52"/>
+<rect x="8.0" y="128.0" width="351.2" height="204.0" rx="4" fill="none" stroke="#4DD0C0" stroke-width="1.6"/>
+<text x="144.1" y="154.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold; font-style: italic;">Simulation</text>
+<line x1="8.0" y1="168.0" x2="359.2" y2="168.0" stroke="#4DD0C0" stroke-width="1"/>
 <text x="18.0" y="185.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ «property» dt : float {readOnly}</text>
-<line x1="8.0" y1="196.0" x2="279.2" y2="196.0" stroke="#4DD0C0" stroke-width="1"/>
-<text x="18.0" y="213.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ reset()</text>
-<text x="18.0" y="231.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ step()</text>
-<text x="18.0" y="249.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ frozen_state() : S {query}</text>
-<rect x="255.9" y="116.0" width="17.3" height="20.0" rx="0" fill="#262B33" stroke="#4DD0C0" stroke-width="1" stroke-dasharray="5 3"/>
-<text x="260.9" y="130.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">S</text>
+<text x="18.0" y="203.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ «property» finished : bool {readOnly}</text>
+<line x1="8.0" y1="214.0" x2="359.2" y2="214.0" stroke="#4DD0C0" stroke-width="1"/>
+<text x="18.0" y="231.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ __init__(parameters : P | None = None)</text>
+<text x="18.0" y="249.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ reset()</text>
+<text x="18.0" y="267.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ step()</text>
+<text x="18.0" y="285.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ frozenState() : S {query}</text>
+<text x="18.0" y="303.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ parameters() : P {query}</text>
+<text x="18.0" y="321.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ engineConfig() : EngineConfig {query}</text>
+<rect x="263.2" y="116.0" width="90.1" height="20.0" rx="0" fill="#262B33" stroke="#4DD0C0" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="268.2" y="130.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">S, P = None</text>
 </svg>

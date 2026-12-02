@@ -28,6 +28,13 @@ sous lui (`frozen_data_class`, T-309, T-320). Une classe imbriquée se relie à 
 contient par un cercle marqué d'une croix, du côté de celle-ci. Un
 compartiment peut porter un titre (UML 2).
 
+Tout texte dessiné est en anglais, comme les noms du code : les titres des
+compartiments, en minuscules comme les groupes de membres de la
+documentation de Qt, les libellés des relations, les titres des blocs et la
+légende (T-346). La prose du guide autour des diagrammes reste en français,
+comme le texte pour les relecteurs (`diagram_text`), qui cite ces textes
+tels qu'ils sont dessinés.
+
 Chaque classe porte la couleur de son thème (`THEMES`) : le contrat,
 l'instantané, le moteur, le panneau de commande, la vue, Simulab. Le code de l'application est
 en gris ; une classe de Qt, de Python ou d'une autre partie d'edustem, en
@@ -38,14 +45,14 @@ la carte d'une synthèse, dont les boîtes d'une même pile ont la même
 largeur (``uniform``).
 
 Les diagrammes de la synthèse du chapitre 1 suivent la référence UML de
-l'explainer du moteur (``simulation/explainer/uml.js``, T-208, T-216).
+l'explainer du moteur (``simulab/explainer/uml.js``, T-208, T-216).
 Ils alignent leurs cellules en colonnes (``grid``). La carte se lit en
 blocs titrés, de haut en bas (``blocks``) : les classes fondamentales,
 chacune sous sa base ; les énumérations imbriquées, chacune sous sa
 classe ; les fonctions utilitaires. Les diagrammes détaillés montrent
 chaque classe du moteur et de ses exemples dans le cadre de son module,
 lui-même dans ceux de ses paquets, comme le chemin d'un import
-(``packages``) : ``edustem.pyside6.simulation``, puis ``core``,
+(``packages``) : ``edustem.pyside6.simulab``, puis ``core``,
 ``widgets`` ou ``examples``, puis le module. Une classe de Qt, de
 Python ou d'une autre partie d'edustem reste hors des cadres. Les
 diagrammes des étapes n'ont pas de cadres : à 620 pixels, ils n'auraient
@@ -80,6 +87,7 @@ from ...uml.gui import (
     cell_classes, diagram_classes, enumeration_class, external_class, frames_gap, frozen_data_class, member_marks,
     name_only, svg_size, used_themes,
 )
+from ...gui.offscreen_font import use_windows_font
 from ...uml.widgets import offscreen_application, png_file, svg_file, write_diagram, write_svg
 from ..common.image_assets import IMAGES_ROOT
 from ..common.q_step_walkthrough import QStepWalkthrough
@@ -98,14 +106,14 @@ DOCS_DIAGRAMS = ("synthesis-library-overview", "synthesis-contract", "synthesis-
 # label of the guide. The explainer shows this palette, colours and order (T-317): its cross test reads
 # these entries (uml_engine.test.js).
 THEMES: dict[str, UmlTheme] = {
-    "contract": UmlTheme("#00796B", "#4DD0C0", "le contrat"),
-    "snapshot": UmlTheme("#B26A00", "#F4B02A", "l'instantané"),
-    "engine": UmlTheme("#C2185B", "#FF6AAE", "le moteur"),
-    "panel": UmlTheme("#1A5FE0", "#6AA6FF", "le panneau de commande"),
-    "view": UmlTheme("#6A3FC8", "#B39DFF", "la vue"),
+    "contract": UmlTheme("#00796B", "#4DD0C0", "the contract"),
+    "snapshot": UmlTheme("#B26A00", "#F4B02A", "the snapshot"),
+    "engine": UmlTheme("#C2185B", "#FF6AAE", "the engine"),
+    "panel": UmlTheme("#1A5FE0", "#6AA6FF", "the control panel"),
+    "view": UmlTheme("#6A3FC8", "#B39DFF", "the view"),
     "simulab": UmlTheme("#6B7D00", "#C5D64A", "Simulab"),
-    "application": UmlTheme("#5F6B7A", "#A7B1BF", "le code de l'exemple"),
-    EXTERNAL: replace(DEFAULT_THEMES[EXTERNAL], label="une classe de Qt, de Python ou d'un autre paquet d'edustem"),
+    "application": UmlTheme("#5F6B7A", "#A7B1BF", "the example's code"),
+    EXTERNAL: replace(DEFAULT_THEMES[EXTERNAL], label="a class from Qt, Python or another edustem package"),
 }
 
 # The colour of each theme in words, for the reviewers, who do not see the image.
@@ -122,8 +130,9 @@ COLOR_NAMES = {
 
 # The widest a diagram may be, in pixels: it is never scaled down. A step shows its diagram in the
 # explanation, 642 pixels wide at the least (topic 1.3, default window); a synthesis, in 899 pixels.
-# The base of the panels of Simulab (chapter 4), with its type parameter, needs 622 (T-312).
-STEP_MAX_WIDTH = 625
+# The base of the panels of Simulab (chapter 4), with its type parameter, needed 622 (T-312); since its bound
+# names the two type parameters of the contract, Simulation[Any, Any] (T-675), it needs 640 (T-686).
+STEP_MAX_WIDTH = 640
 SYNTHESIS_MAX_WIDTH = 860
 
 # ---------------------------------------------------------------- the classes of the library
@@ -134,48 +143,68 @@ ABC_CLASS = external_class("ABC", "abc")
 QABSTRACT_WIDGET = external_class("QAbstractWidget", "edustem.pyside6.widgets")
 QMAIN_WINDOW = external_class("QMainWindow", "PySide6.QtWidgets")
 
+# The contract: its type parameters, S for the frozen state and P for the parameters (None: no parameters).
+# Its members: the two properties, the constructor, then the operations, abstract first.
+SIMULATION_TEMPLATE = "S, P = None"
+SIMULATION_PROPERTIES = ("{abstract} + «property» dt : float {readOnly}", "+ «property» finished : bool {readOnly}")
+SIMULATION_INIT = "+ __init__(parameters : P | None = None)"
+SIMULATION_OPERATIONS = ("{abstract} + reset()", "{abstract} + step()", "{abstract} + frozenState() : S {query}",
+                         "+ parameters() : P {query}", "+ engineConfig() : EngineConfig {query}")
 SIMULATION = UmlClass(
-    "Simulation", "contract", template="S", abstract=True,
-    compartments=(
-        ("", ("{abstract} + «property» dt : float {readOnly}",)),
-        ("", ("{abstract} + reset()", "{abstract} + step()", "{abstract} + frozen_state() : S {query}")),
-    ),
+    "Simulation", "contract", template=SIMULATION_TEMPLATE, abstract=True,
+    compartments=(("", SIMULATION_PROPERTIES), ("", (SIMULATION_INIT,) + SIMULATION_OPERATIONS)),
 )
 
-SNAPSHOT = frozen_data_class("Snapshot", "snapshot", template="S", compartments=(("", (
+SNAPSHOT = frozen_data_class("Snapshot", "snapshot", template=SIMULATION_TEMPLATE, compartments=(("", (
     "+ time : float {readOnly}",
-    "+ step_count : int {readOnly}",
+    "+ stepCount : int {readOnly}",
     "+ dt : float {readOnly}",
     "+ state : S {readOnly}",
-    "+ steps_per_second : float = 0.0 {readOnly}",
+    "+ stepsPerSecond : float = 0.0 {readOnly}",
     "+ lagging : bool = False {readOnly}",
-    "+ compute_load : float = 0.0 {readOnly}",
-    "+ copy_load : float = 0.0 {readOnly}",
+    "+ computeLoad : float = 0.0 {readOnly}",
+    "+ copyLoad : float = 0.0 {readOnly}",
+    "+ finished : bool = False {readOnly}",
+    "+ parameters : P = None {readOnly}",
 )),))
 
-SNAPSHOT_USED = frozen_data_class("Snapshot", "snapshot", template="S",
+SNAPSHOT_USED = frozen_data_class("Snapshot", "snapshot", template=SIMULATION_TEMPLATE,
                                   compartments=(("", SNAPSHOT.compartments[0][1][:4] + (ELLIPSIS,)),))
 
-# The snapshot, reduced to the measures of the engine thread.
-SNAPSHOT_MEASURES = frozen_data_class("Snapshot", "snapshot", template="S",
-                                      compartments=(("", (ELLIPSIS,) + SNAPSHOT.compartments[0][1][4:]),))
+# The snapshot, reduced to the measures of the engine thread (the field finished, after them, is not one).
+SNAPSHOT_MEASURES = frozen_data_class("Snapshot", "snapshot", template=SIMULATION_TEMPLATE,
+                                      compartments=(("", (ELLIPSIS,) + SNAPSHOT.compartments[0][1][4:8] + (ELLIPSIS,)),))
 
-CONTRACT_UTILITY = UmlClass(
-    "simulation_contract", "contract", stereotype="utility",
-    compartments=(("", ("{static} + frozen_copy(array : np.ndarray) : np.ndarray",)),),
+CONTRACT_FUNCTIONS = (
+    "{static} + frozenCopy(array : np.ndarray) : np.ndarray",
+    "{static} + periodForRate(hertz : float) : int",
+    "{static} + parametersToDict(parameters : Any) : dict[str, object]",
+    "{static} + parametersFromDict(parameters : P, values : Mapping[str, object]) : P",
+    "{static} + needsReset(old : Any, new : Any) : bool",
 )
+CONTRACT_UTILITY = UmlClass("simulation_contract", "contract", stereotype="utility",
+                            compartments=(("", CONTRACT_FUNCTIONS),))
+# The functions of the contract one at a time, as a step of the guide shows them.
+FROZEN_COPY_UTILITY = UmlClass("simulation_contract", "contract", stereotype="utility",
+                               compartments=(("", (CONTRACT_FUNCTIONS[0], ELLIPSIS)),))
+PERIOD_UTILITY = UmlClass("simulation_contract", "contract", stereotype="utility",
+                          compartments=(("", (CONTRACT_FUNCTIONS[1], ELLIPSIS)),))
 
 CHECK_UTILITY = UmlClass(
     "simulation_check", "contract", stereotype="utility",
-    compartments=(("", ("{static} + check_simulation(simulation : Simulation[Any], steps : int = 5) : list[str]",)),),
+    compartments=(("", ("{static} + checkSimulation(simulation : Simulation[Any, Any], steps : int = 5, "
+                        "changes : Mapping[str, object] | None = None) : list[str]",)),),
 )
 
+# The signals of the engine, in the order of the reference of the explainer (uml.js).
 ENGINE_SIGNALS = (
     "+ snapshotReady : Signal(Snapshot)",
     "+ runStateChanged : Signal(RunState)",
     "+ simulationReset : Signal()",
+    "+ simulationFinished : Signal()",
     "+ errorOccurred : Signal(str)",
-    "+ settingsChanged : Signal()",
+    "+ configChanged : Signal(EngineConfig)",
+    "+ parametersChanged : Signal(object)",
     "+ shutDownChanged : Signal()",
 )
 ENGINE_CONSTRUCTION = (
@@ -183,13 +212,21 @@ ENGINE_CONSTRUCTION = (
     "+ runState() : RunState {query}",
     "+ errorMessage() : str {query}",
     "+ lastSnapshot() : Snapshot[Any] | None {query}",
+    "+ isFinished() : bool {query}",
     "+ isThreaded() : bool {query}",
     "+ isShutDown() : bool {query}",
 )
 ENGINE_COMMANDS = (
-    "+ start()", "+ pause()", "+ togglePause()", "+ stepOnce()", "+ reset()",
+    "+ start()", "+ pause()", "+ togglePause()", "+ stepOnce()", "+ tickOnce()", "+ reset()",
     "+ modify(modification : Callable[[Sim], object], *, reset : bool = False)",
     "+ shutdown()",
+)
+# The configuration of the engine, whole, then field by field.
+ENGINE_CONFIG_ACCESS = (
+    "+ config() : EngineConfig {query}",
+    "+ setConfig(config : EngineConfig)",
+    "+ defaultConfig() : EngineConfig {query}",
+    "+ restoreDefaultConfig()",
 )
 ENGINE_SETTINGS = (
     "+ speed() : float {query}",
@@ -201,27 +238,57 @@ ENGINE_SETTINGS = (
     "+ deliveryPolicy() : DeliveryPolicy {query}",
     "+ setDeliveryPolicy(policy : DeliveryPolicy)",
 )
-ENGINE_MEASURES = ("+ deliveryRate() : float {query}", "+ deliveryLoad() : float {query}")
+# The parameters of the simulation, as the engine keeps them: the engine does not know their type, P.
+ENGINE_PARAMETERS = (
+    "+ parameters() : Any {query}",
+    "+ setParameters(parameters : Any)",
+    "+ changeParameters(**changes : object)",
+    "+ defaultParameters() : Any {query}",
+    "+ restoreDefaultParameters()",
+    "+ restoreDefaults()",
+)
+ENGINE_MEASURES = ("+ deliveryRate() : float {query}", "+ deliveryLoad() : float {query}",
+                   "+ droppedTime() : float {query}")
 ENGINE_CONSTANTS = ("{static} + DefaultDeliveryPeriod : int = 16 {readOnly}",)
 
 
 def engine(*compartments: tuple[str, tuple[str, ...]]) -> UmlClass:
     """Le moteur, réduit aux compartiments donnés."""
-    return UmlClass("QSimulationEngine", "engine", template="Sim : Simulation[Any]", compartments=compartments)
+    return UmlClass("QSimulationEngine", "engine", template="Sim : Simulation[Any, Any]", compartments=compartments)
 
 
 ENGINE = engine(
-    ("constantes", ENGINE_CONSTANTS), ("signaux", ENGINE_SIGNALS), ("construction et état de marche", ENGINE_CONSTRUCTION),
-    ("commandes", ENGINE_COMMANDS), ("réglages", ENGINE_SETTINGS), ("mesures", ENGINE_MEASURES),
+    ("constants", ENGINE_CONSTANTS), ("signals", ENGINE_SIGNALS), ("construction and running state", ENGINE_CONSTRUCTION),
+    ("commands", ENGINE_COMMANDS), ("configuration", ENGINE_CONFIG_ACCESS + ENGINE_SETTINGS),
+    ("parameters", ENGINE_PARAMETERS), ("measurements", ENGINE_MEASURES),
 )
 RUN_STATE = UmlClass("RunState", "engine", stereotype="enumeration",
                      compartments=(("", ("Stopped = 0", "Running = 1", "Error = 2")),))
+# The configuration of the engine and its flows of delivery, declared in core/simulation_contract.py, in the
+# colour of the engine they configure. QSimulationEngine.DeliveryPolicy is another name of the enumeration, not
+# a nested one: no diagram draws it inside the engine.
 DELIVERY_POLICY = UmlClass("DeliveryPolicy", "engine", stereotype="enumeration",
                            compartments=(("", ("Lockstep = 0", "Latest = 1", "OnDemand = 2")),))
-PERIOD_UTILITY = UmlClass(
-    "q_simulation_engine", "engine", stereotype="utility",
-    compartments=(("", ("{static} + periodForRate(hertz : float) : int",)),),
-)
+ENGINE_CONFIG = frozen_data_class("EngineConfig", "engine", compartments=(
+    ("", ("{static} + DefaultDeliveryPeriod : int = 16 {readOnly}",)),
+    ("", ("+ speed : float = 1.0 {readOnly}",
+          "+ tickPeriod : int = 0 {readOnly}",
+          "+ deliveryPeriod : int = 16 {readOnly}",
+          "+ deliveryPolicy : DeliveryPolicy = OnDemand {readOnly}")),
+))
+# The load meter of the GUI thread, in the colour of the engine, as in the explainer: reading a measure starts
+# its probe, so only isProbing() is a {query}.
+LOAD_METER = UmlClass("QThreadLoadMeter", "engine", compartments=(
+    ("constants", ("{static} + Window : float = 2.0 {readOnly}", "{static} + ProbeInterval : int = 10 {readOnly}")),
+    ("construction", (
+        "+ __init__(parent : QObject | None = None, *, clock : Callable[[], float] = time.perf_counter, "
+        "threadClock : Callable[[], float] | None = None)",
+        "{static} + threadTime() : float",
+        "{static} + forCurrentThread() : QThreadLoadMeter",
+    )),
+    ("measurements", ("+ hasMeasure() : bool", "+ load() : float", "+ blockedRatio() : float",
+                      "+ longestBlock() : float", "+ isProbing() : bool {query}")),
+))
 
 PANEL_CONSTRUCTION = (
     "+ __init__(parent : QWidget | None = None)",
@@ -255,9 +322,9 @@ PANEL_SETTINGS = (
     "+ refreshRate() : float {query}",
     "+ setRefreshRate(hertz : float)",
 )
-PANEL_COMMANDS = ("+ togglePause()", "+ stepOnce()", "+ reset()", "+ applySpeed(factor : float)",
-                  "+ applyTickChoice(index : int)", "+ applyDeliveryChoice(index : int)")
-PANEL_RECEPTION = ("+ showRunState(runState : QSimulationEngine.RunState)", "+ showSettings()",
+PANEL_COMMANDS = ("+ togglePause()", "+ stepOnce()", "+ tickOnce()", "+ reset()", "+ restoreDefaults()",
+                  "+ applySpeed(factor : float)", "+ applyTickChoice(index : int)", "+ applyDeliveryChoice(index : int)")
+PANEL_RECEPTION = ("+ showRunState(runState : QSimulationEngine.RunState)", "+ showConfig(config : EngineConfig)",
                    "+ showSnapshot(snapshot : Snapshot[Any])", "+ showError(message : str)",
                    "+ countFrame(seconds : float)", "+ refreshMeasures()")
 
@@ -268,14 +335,14 @@ def panel(*compartments: tuple[str, tuple[str, ...]]) -> UmlClass:
 
 
 PANEL = panel(
-    ("constantes", ("{static} + TickRates : tuple[int, ...] = (10, 30, 60, 120) {readOnly}",
+    ("constants", ("{static} + TickRates : tuple[int, ...] = (10, 30, 60, 120) {readOnly}",
                     "{static} + DeliveryRates : tuple[int, ...] = (15, 30, 60) {readOnly}",
                     "{static} + RefreshIntervalMs : int = 250 {readOnly}")),
-    ("signaux", ("+ speedEditorChanged : Signal(SpeedEditor)",)),
-    ("construction, moteur et vue", PANEL_CONSTRUCTION),
-    ("réglages du panneau", PANEL_SETTINGS),
-    ("commandes vers le moteur", PANEL_COMMANDS),
-    ("réception des signaux du moteur et de la vue", PANEL_RECEPTION),
+    ("signals", ("+ speedEditorChanged : Signal(SpeedEditor)", "+ defaultsRestored : Signal()")),
+    ("construction, engine and view", PANEL_CONSTRUCTION),
+    ("panel settings", PANEL_SETTINGS),
+    ("commands to the engine", PANEL_COMMANDS),
+    ("display", PANEL_RECEPTION),
 )
 
 
@@ -291,32 +358,38 @@ SETTING = _enumeration("Setting", ("Speed = 1", "TickPeriod = 2", "DeliveryPerio
 COMPACT_GROUP = _enumeration("CompactGroup", ("Bars = 1", "Details = 2", "Buttons = 4", "Spacing = 8"))
 SPEED_EDITOR = _enumeration("SpeedEditor", ("SpinBox = 0", "Slider = 1", "Presets = 2"))
 COLOR_ROLE = _enumeration("ColorRole", ("Inactive = 0", "Stopped = 1", "Running = 2", "Lagging = 3", "Error = 4",
-                                        "Compute = 5", "Copy = 6", "Slots = 7", "Drawing = 8",
-                                        "NormalLoad = 9", "HighLoad = 10", "SaturatedLoad = 11"))
+                                        "Compute = 5", "Copy = 6", "Slots = 7", "Drawing = 8", "OtherWork = 9",
+                                        "NormalLoad = 10", "HighLoad = 11", "SaturatedLoad = 12"))
 ZONE_STYLE = _enumeration("ZoneStyle", ("Headings = 0", "GroupBoxes = 1"))
 
 _VIEW_OPERATIONS = ("+ __init__(stateType : type[S], parent : QWidget | None = None)",
                     "+ snapshot() : Snapshot[S] | None {query}",
                     "+ showSnapshot(snapshot : Snapshot[Any])",
                     "{abstract} + paintState(painter : QPainter, state : S)")
+_FIT_IN_VIEW = ("# _fitInView(painter : QPainter, rect : QRectF, viewport : QRectF | None = None, "
+                "margin : float = 0.0, yUp : bool = True) : float")
 VIEW = UmlClass(
     "QSimulationView", "view", template="S", abstract=True,
     compartments=(
-        ("signaux", ("+ framePainted : Signal(float)",)),
-        ("", _VIEW_OPERATIONS + ("+ renderImage(size : QSize | None = None) : QImage",
-                                 "# _fitInView(painter : QPainter, rect : QRectF, viewport : QRectF | None = None, "
-                                 "margin : float = 0.0, yUp : bool = True) : float",)),
-        ("événements", ("+ paintEvent(event : QPaintEvent)",)),
+        ("signals", ("+ framePainted : Signal(float)",)),
+        ("", _VIEW_OPERATIONS + ("+ renderImage(size : QSize | None = None) : QImage", _FIT_IN_VIEW)),
+        ("events", ("+ paintEvent(event : QPaintEvent)",)),
     ),
 )
-# The view of 2.2, without the protected framing, which the guide leaves for later (T-260).
+# The view of 2.2, as its first step reads it: renderImage() waits for 4.3, and the protected framing,
+# _fitInView(), comes with the drawing of the balls (VIEW_FIT).
 VIEW_BASE = UmlClass(
     "QSimulationView", "view", template="S", abstract=True,
     compartments=(
-        ("signaux", ("+ framePainted : Signal(float)",)),
+        ("signals", ("+ framePainted : Signal(float)",)),
         ("", _VIEW_OPERATIONS + (ELLIPSIS,)),
-        ("événements", ("+ paintEvent(event : QPaintEvent)",)),
+        ("events", ("+ paintEvent(event : QPaintEvent)",)),
     ),
+)
+# The view, reduced to the protected framing that a derived view calls in paintState() (2.2).
+VIEW_FIT = UmlClass(
+    "QSimulationView", "view", template="S", abstract=True,
+    compartments=(("", ("{abstract} + paintState(painter : QPainter, state : S)", _FIT_IN_VIEW, ELLIPSIS)),),
 )
 # The view, reduced to what a derived view uses or provides.
 VIEW_DERIVED = UmlClass(
@@ -333,7 +406,7 @@ VIEW_DERIVED_INIT = UmlClass(
 )
 # The view, reduced to the signal that the panel counts.
 VIEW_FRAMES = UmlClass("QSimulationView", "view", template="S", abstract=True,
-                       compartments=(("signaux", ("+ framePainted : Signal(float)",)), ("", (ELLIPSIS,))))
+                       compartments=(("signals", ("+ framePainted : Signal(float)",)), ("", (ELLIPSIS,))))
 
 # ---------------------------------------------------------------- the classes of the example
 
@@ -341,28 +414,35 @@ CLOCK_HAND_STATE = frozen_data_class("ClockHandState", "application", compartmen
     ("", ("+ angle : float {readOnly}", "+ «property» / arrow : str {readOnly}")),))
 CLOCK_HAND = UmlClass("ClockHand", "application", compartments=(
     ("", ("+ «property» dt : float {readOnly}",)),
-    ("", ("+ __init__()", "+ reset()", "+ step()", "+ frozen_state() : ClockHandState {query}",
-          "+ set_rate(degrees_per_second : float)")),
+    ("", ("+ __init__()", "+ reset()", "+ step()", "+ frozenState() : ClockHandState {query}",
+          "+ setRate(degreesPerSecond : float)")),
 ))
 BOUNCING_BALLS_STATE = frozen_data_class("BouncingBallsState", "application")
+BOUNCING_BALLS_PARAMETERS = frozen_data_class("BouncingBallsParameters", "application")
 BOUNCING_BALLS = UmlClass("BouncingBalls", "application")
 BALLS_WINDOW = UmlClass("QBouncingBallsWindow", "application")
 BALLS_VIEW = UmlClass("QBouncingBallsView", "application", compartments=(
-    ("signaux", ("+ pixelsPerMetreChanged : Signal(float)",)),
-    ("constantes", ("{static} + BackgroundColor : QColor {readOnly}", "{static} + BallColor : QColor {readOnly}",
-                    "{static} + BoxColor : QColor {readOnly}")),
+    ("signals", ("+ pixelsPerMetreChanged : Signal(float)",)),
+    ("constants", ("{static} + BackgroundColor : QColor {readOnly}", "{static} + BallColor : QColor {readOnly}",
+                    "{static} + BoxColor : QColor {readOnly}", "{static} # _Margin : int {readOnly}")),
     ("", ("+ __init__(parent : QWidget | None = None)", "+ pixelsPerMetre() : float {query}",
           "+ showSnapshot(snapshot : Snapshot[Any])", "+ paintState(painter : QPainter, state : BouncingBallsState)",
           "+ sizeHint() : QSize {query}")),
-    ("événements", ("+ resizeEvent(event : QResizeEvent)",)),
+    ("events", ("+ resizeEvent(event : QResizeEvent)",)),
+))
+# The view of the balls, reduced to its drawing and the margin it passes to the framing (2.2).
+BALLS_VIEW_PAINT = UmlClass("QBouncingBallsView", "application", compartments=(
+    ("constants", ("{static} # _Margin : int {readOnly}",)),
+    ("", ("+ paintState(painter : QPainter, state : BouncingBallsState)", ELLIPSIS)),
 ))
 TRAFFIC_VIEW = UmlClass("QTrafficView", "application", compartments=(
-    ("constantes", ("{static} + BackgroundColor : QColor {readOnly}", "{static} + RoadColor : QColor {readOnly}",
+    ("constants", ("{static} + BackgroundColor : QColor {readOnly}", "{static} + RoadColor : QColor {readOnly}",
                     "{static} + SpeedColors : tuple[QColor, ...] {readOnly}")),
     ("", ("+ __init__(parent : QWidget | None = None)", "+ paintState(painter : QPainter, state : TrafficState)",
           "+ sizeHint() : QSize {query}")),
 ))
 TRAFFIC_STATE = frozen_data_class("TrafficState", "application")
+TRAFFIC_PARAMETERS = frozen_data_class("TrafficParameters", "application")
 TRAFFIC = UmlClass("Traffic", "application")
 TRAFFIC_WINDOW = UmlClass("QTrafficWindow", "application")
 TRAFFIC_VIEW_DERIVED = UmlClass("QTrafficView", "application", compartments=(
@@ -373,8 +453,8 @@ MULTI_STATE = frozen_data_class("MultiClockHandState", "application", compartmen
     ("", ("+ angles : np.ndarray {readOnly}", "+ «property» / arrows : str {readOnly}")),))
 MULTI_HAND = UmlClass("MultiClockHand", "application", compartments=(
     ("", ("+ «property» dt : float {readOnly}",)),
-    ("", ("+ __init__(count : int = 4)", "+ reset()", "+ step()", "+ frozen_state() : MultiClockHandState {query}",
-          "+ set_rate(degrees_per_second : float)")),
+    ("", ("+ __init__(count : int = 4)", "+ reset()", "+ step()", "+ frozenState() : MultiClockHandState {query}",
+          "+ setRate(degreesPerSecond : float)")),
 ))
 
 # ---------------------------------------------------------------- Simulab (chapter 4)
@@ -398,31 +478,55 @@ PANEL_BASE_EXPORTS = (
     "{abstract} + exportStateTable(state : Any) : dict[str, np.ndarray] | None {query}",
     "{abstract} + exportPlotTables() : dict[str, dict[str, np.ndarray]] | None {query}",
     "{abstract} + exportImages() : dict[str, QImage] | None {query}",
-    "{abstract} + exportParameters() : dict[str, object] | None {query}",
-    "{abstract} + importParameters(values : dict[str, object])",
 )
-PANEL_BASE_REDEFINABLE = ("+ icon() : QIcon | None {query}", "+ exportedFilePrefix() : str {query}")
+# The redefinable methods: the identity, then the parameters shown and the display options.
+PANEL_BASE_REDEFINABLE = ("+ icon() : QIcon | None {query}", "+ exportedFilePrefix() : str {query}",
+                          "+ showParameters(parameters : Any)", "+ exportView() : dict[str, object] | None {query}",
+                          "+ importView(values : dict[str, object])")
+# The provided methods: the engine and the check, then the parameters and the file of the experiment.
 PANEL_BASE_PROVIDED = ("+ engine() : QSimulationEngine[Sim] {query}", "+ checkSimulation() : list[str] {query}",
-                       "+ shutdown()")
+                       "+ shutdown()", "+ exportParameters() : dict[str, object] | None {query}",
+                       "+ importParameters(values : dict[str, object])",
+                       "+ exportExperiment() : dict[str, object] {query}", "+ importExperiment(document : object)")
+PANEL_BASE_CONSTANTS = ('{static} + ExperimentFormat : str = "simulab-experiment" {readOnly}',
+                        "{static} + ExperimentVersion : int = 1 {readOnly}")
 
 
 def panel_base(*compartments: tuple[str, tuple[str, ...]]) -> UmlClass:
     """La base des panneaux de Simulab, réduite aux compartiments donnés."""
-    return UmlClass("QSimulationPanel", "simulab", template="Sim : Simulation[Any]", abstract=True,
+    return UmlClass("QSimulationPanel", "simulab", template="Sim : Simulation[Any, Any]", abstract=True,
                     compartments=compartments)
 
 
 PANEL_BASE = panel_base(
-    ("signaux", PANEL_BASE_SIGNALS),
+    ("constants", PANEL_BASE_CONSTANTS),
+    ("signals", PANEL_BASE_SIGNALS),
     ("", (PANEL_BASE_INIT,)),
-    ("abstraites", PANEL_BASE_IDENTITY + PANEL_BASE_SETTINGS + PANEL_BASE_EXPORTS),
-    ("redéfinissables", PANEL_BASE_REDEFINABLE),
-    ("fournies", PANEL_BASE_PROVIDED),
+    ("abstract", PANEL_BASE_IDENTITY + PANEL_BASE_SETTINGS + PANEL_BASE_EXPORTS),
+    ("overridable", PANEL_BASE_REDEFINABLE),
+    ("provided", PANEL_BASE_PROVIDED),
 )
+PANEL_CHECK = ("{static} + checkPanel(panel : QSimulationPanel[Any], changes : dict[str, object] | None = None, "
+               "viewChanges : dict[str, object] | None = None) : list[str]")
 PANEL_CHECK_UTILITY = UmlClass(
     "panel_check", "simulab", stereotype="utility",
-    compartments=(("", ("{static} + check_panel(panel : QSimulationPanel[Any], "
-                        "changes : dict[str, object] | None = None) : list[str]",)),),
+    compartments=(("", (PANEL_CHECK, "{static} + checkPanelCost(panel : QSimulationPanel[Any]) : list[str]")),),
+)
+# The tool tips of a panel (T-717): the help that writes them, and the bounds that checkPanel() looks for.
+PANEL_TOOL_TIP = ("{static} + panelToolTip(title : str, summary : str, widget : QWidget | None = None, *, "
+                  "default : float | str | None = None, unit : str = \"\", valueText : Callable[[float], str] "
+                  "| None = None, choices : bool = False, detail : str = \"\") : str")
+PANEL_TOOL_TIP_UTILITY = UmlClass(
+    "panel_tool_tip", "simulab", stereotype="utility",
+    compartments=(("", (PANEL_TOOL_TIP, "{static} + toolTipBounds(widget : QWidget) : tuple[str, str] | None")),),
+)
+# The constructor of the minimal panel, in 4.2, presents panelToolTip() alone: the bounds behind the ellipsis.
+PANEL_TOOL_TIP_ONLY = UmlClass(
+    "panel_tool_tip", "simulab", stereotype="utility", compartments=(("", (PANEL_TOOL_TIP, ELLIPSIS)),),
+)
+# The step of 4.2 presents checkPanel() alone: the cost warnings (T-579) behind the ellipsis.
+PANEL_CHECK_ONLY = UmlClass(
+    "panel_check", "simulab", stereotype="utility", compartments=(("", (PANEL_CHECK, ELLIPSIS)),),
 )
 
 
@@ -445,26 +549,27 @@ SIMULAB_SETTINGS = ("+ restoreSettings() : bool", "+ saveSettings()")
 # (the actions of its menus, the display of the control panel, its dialogs) is left to the documentation,
 # behind the ellipsis.
 SIMULAB_WINDOW = simulab_window(
-    ("panneaux", SIMULAB_PANELS),
-    ("panneau de commande", (SIMULAB_CONTROL,)),
-    ("exportations et configuration", SIMULAB_EXPORTS + SIMULAB_SETTINGS),
-    ("événements", ("+ closeEvent(event : QCloseEvent)",)),
+    ("panels", SIMULAB_PANELS),
+    ("control panel", (SIMULAB_CONTROL,)),
+    ("exports and configuration", SIMULAB_EXPORTS + SIMULAB_SETTINGS),
+    ("events", ("+ closeEvent(event : QCloseEvent)",)),
     ("", (ELLIPSIS,)),
 )
 # The commands of the menus, nested in the window (the map of the library, T-317).
 SIMULAB_COMMAND = enumeration_class("Command", (
     "ExportState = 0", "ExportImages = 1", "ImportParameters = 2", "ExportParameters = 3",
-    "OpenExportDirectory = 4", "Quit = 5", "CopyImage = 6", "RestoreDefaultParameters = 7", "TogglePause = 8",
+    "OpenExportDirectory = 4", "Quit = 5", "CopyImage = 6", "RestoreDefaults = 7", "TogglePause = 8",
     "Step = 9", "Reset = 10", "CheckSimulation = 11", "NextSimulation = 12", "PreviousSimulation = 13",
-    "PanelDetails = 14", "KeyboardShortcuts = 15", "About = 16", "ExportPlotData = 17",
+    "PanelDetails = 14", "KeyboardShortcuts = 15", "About = 16", "ExportPlotData = 17", "Tick = 18",
 ), "simulab")
-# The test case of a panel (simulation/widgets/panel_test_case.py, T-315), a unittest.TestCase.
+# The test case of a panel (simulab/widgets/panel_test_case.py, T-315), a unittest.TestCase.
 TEST_CASE = external_class("TestCase", "unittest")
 PANEL_TEST_CASE_SET_UP = ("{static} + setUpClass()", "+ setUp()", "+ tearDown()")
 PANEL_TEST_CASE_TRACK = "+ track[P : QSimulationPanel[Any]](panel : P) : P"
-PANEL_TEST_CASE_WAIT = "+ wait_until(condition : Callable[[], bool], timeout_ms : int = 5000) : bool"
-PANEL_TEST_CASE_ASSERT = ("+ assert_follows_contract(panel : QSimulationPanel[Any], "
-                          "changes : dict[str, object] | None = None)")
+PANEL_TEST_CASE_WAIT = "+ waitUntil(condition : Callable[[], bool], timeoutMs : int = 5000) : bool"
+PANEL_TEST_CASE_ASSERT = ("+ assertFollowsContract(panel : QSimulationPanel[Any], "
+                          "changes : dict[str, object] | None = None, viewChanges : dict[str, object] | None = None)")
+PANEL_TEST_CASE_WARN = "+ warnAboutCost(panel : QSimulationPanel[Any]) : list[str]"
 
 
 def panel_test_case(*members: str) -> UmlClass:
@@ -473,45 +578,47 @@ def panel_test_case(*members: str) -> UmlClass:
 
 
 PANEL_TEST_CASE = panel_test_case(*PANEL_TEST_CASE_SET_UP, PANEL_TEST_CASE_TRACK, PANEL_TEST_CASE_WAIT,
-                                  PANEL_TEST_CASE_ASSERT)
+                                  PANEL_TEST_CASE_ASSERT, PANEL_TEST_CASE_WARN)
 
 # The two panels of the guide (topic_4_2_minimal_panel.py, topic_4_3_complete_panel.py): the code of
-# the example, in grey. Their redefinitions in a compartment of their own.
+# the example, in grey. Their redefinitions in a compartment of their own. The base provides the
+# parameters and the file of the experiment: the minimal panel shows the parameters it receives, the
+# complete one adds a display option.
 _MINIMAL_REDEFINED = (
+    "+ showParameters(parameters : BouncingBallsParameters)",
     "+ shortTitle() : str {query}", "+ longTitle() : str {query}", "+ summary() : str {query}",
     "+ description() : str {query}", "+ view() : QBouncingBallsView {query}",
     "+ updateSettings(runState : QSimulationEngine.RunState)",
     "+ exportStateTable(state : Any) : dict[str, np.ndarray] | None {query}",
     "+ exportPlotTables() : dict[str, dict[str, np.ndarray]] | None {query}",
     "+ exportImages() : dict[str, QImage] | None {query}",
-    "+ exportParameters() : dict[str, object] | None {query}",
-    "+ importParameters(values : dict[str, object])",
 )
 MINIMAL_PANEL = UmlClass("QMinimalBallsPanel", "application", compartments=(
-    ("", ("+ __init__(parent : QWidget | None = None)", "+ ballCount() : int {query}",
-          "+ setBallCount(count : int)", "- __applyBallCount(count : int)")),
-    ("redéfinitions", _MINIMAL_REDEFINED),
+    # _settingsForm(): the form of its settings, protected, where a derived panel adds its own rows (D25).
+    ("", ("+ __init__(parent : QWidget | None = None)", "# _settingsForm() : QFormLayout {query}",
+          "- __applyBallCount(count : int)")),
+    ("overrides", _MINIMAL_REDEFINED),
 ))
 COMPLETE_PANEL = UmlClass("QCompleteBallsPanel", "application", compartments=(
     ("", ("+ __init__(parent : QWidget | None = None)", "- __recordEnergy(snapshot : Snapshot[Any])",
-          "- __clearEnergy()")),
+          "- __clearEnergy()", "- __applyWhiteBackground(white : bool)")),
     # Its exports announce their type without None: the complete panel always returns a value.
-    ("redéfinitions", ("+ shortTitle() : str {query}", "+ exportedFilePrefix() : str {query}",
+    ("overrides", ("+ shortTitle() : str {query}", "+ exportedFilePrefix() : str {query}",
                        "+ exportStateTable(state : Any) : dict[str, np.ndarray] {query}",
                        "+ exportPlotTables() : dict[str, dict[str, np.ndarray]] {query}",
                        "+ exportImages() : dict[str, QImage] {query}",
-                       "+ exportParameters() : dict[str, object] {query}",
-                       "+ importParameters(values : dict[str, object])")),
+                       "+ exportView() : dict[str, object] {query}",
+                       "+ importView(values : dict[str, object])")),
 ))
 
 # The tests of the two panels of the guide (4.2, 4.3): the code of the example, in grey.
 MINIMAL_PANEL_TESTS = UmlClass("MinimalBallsPanelTests", "application", compartments=(
-    ("", ("+ test_follows_the_contract()",)),))
-_COMPLETE_PANEL_TESTS_SET_UP = ("+ setUp()", "+ test_follows_the_contract()")
+    ("", ("+ testFollowsTheContract()",)),))
+_COMPLETE_PANEL_TESTS_SET_UP = ("+ setUp()", "+ testFollowsTheContract()")
 COMPLETE_PANEL_TESTS = UmlClass("CompleteBallsPanelTests", "application", compartments=(
     ("", ("+ panel : QCompleteBallsPanel",)),
-    ("", _COMPLETE_PANEL_TESTS_SET_UP + ("+ energy_point_count() : int {query}",
-                                         "+ test_energy_table_grows_then_clears()")),))
+    ("", _COMPLETE_PANEL_TESTS_SET_UP + ("+ energyTimes() : list[float] {query}",
+                                         "+ testEnergyTableGrowsThenClears()")),))
 
 # Between the base of a panel and a panel derived from it: room for the binding of its type parameter.
 _BINDING_GAP = 60.0
@@ -520,7 +627,7 @@ _BINDING_GAP = 60.0
 
 
 # The frames of the synthesis of chapter 1, as the paths of the imports (explainer, T-208).
-LIBRARY_PACKAGE = "edustem.pyside6.simulation"
+LIBRARY_PACKAGE = "edustem.pyside6.simulab"
 
 
 def _library(subpackage: str, *modules: tuple[str, tuple[str, ...]]) -> UmlPackage:
@@ -533,18 +640,18 @@ def _library(subpackage: str, *modules: tuple[str, tuple[str, ...]]) -> UmlPacka
 _BASE_GAP = frames_gap(0, 3, 22.0)
 
 # The map of chapter 1: its blocks, each under a short title, and the gaps after its rows.
-_MAP_BLOCKS = ((0, "Classes fondamentales"), (2, "Énumérations imbriquées"), (3, "Fonctions utilitaires"))
+_MAP_BLOCKS = ((0, "Fundamental classes"), (2, "Nested enumerations"), (3, "Utility functions"))
 _MAP_ROW_GAPS = (16.0, 26.0, 26.0, 26.0)
 # The gap between the columns of the map of the library, narrower than on another map: with the column
 # of Simulab, it keeps to SYNTHESIS_MAX_WIDTH (T-317). The explainer draws its map with the same gap.
 _LIBRARY_MAP_COLUMN_GAP = 16.0
 # Its blocks and its gaps: two more rows of fundamental classes, the base of the test case of a panel
 # and the test case, before the nested enumerations (T-317).
-_LIBRARY_MAP_BLOCKS = ((0, "Classes fondamentales"), (4, "Énumérations imbriquées"), (5, "Fonctions utilitaires"))
+_LIBRARY_MAP_BLOCKS = ((0, "Fundamental classes"), (4, "Nested enumerations"), (5, "Utility functions"))
 _LIBRARY_MAP_ROW_GAPS = (16.0, 26.0, 16.0, 26.0, 26.0, 26.0)
 
 # The first column of the panel: wide enough for the line of QWidget to pass clear of the tab of the
-# frame edustem.pyside6.simulation, narrow enough for the view to stand over the panel.
+# frame edustem.pyside6.simulab, narrow enough for the view to stand over the panel.
 _PANEL_BASE_COLUMN = 320.0
 
 
@@ -561,50 +668,67 @@ def _map_cell(cell: UmlClass | tuple[UmlClass, ...] | None) -> UmlClass | tuple[
 # middle, and below it the multiplicity and the role of its end.
 _LABELLED_ROW_GAP = 90.0
 
+# Where the two simulations of the example reach Simulation in the synthesis of the contract, as a fraction of its
+# lower side: near its right end, clear of the two boxes «utility» centred below it.
+_CONTRACT_LANE = 0.9
+
 # The engine keeps the last snapshot it delivers (lastSnapshot()): an association, not a dependency.
-_KEEPS_LAST_SNAPSHOT = UmlEdge("assoc", "QSimulationEngine", "Snapshot", "livre", target_multiplicity="0..1",
+_KEEPS_LAST_SNAPSHOT = UmlEdge("assoc", "QSimulationEngine", "Snapshot", "delivers", target_multiplicity="0..1",
                                role="- lastSnapshot")
 
 
-def _example_diagram(name: str, simulation: UmlClass, view: UmlClass, window: UmlClass, state: UmlClass) -> UmlDiagram:
+# The width of the last column of an example: its label, the binding of the two type parameters of the contract,
+# beside the line of the inheritance of the simulation.
+_BINDING_COLUMN = 326.0
+# The gap between the columns of an example: room for the multiplicities and the roles of the compositions.
+_EXAMPLE_COLUMN_GAP = 72.0
+
+
+def _example_diagram(name: str, simulation: UmlClass, view: UmlClass, window: UmlClass, state: UmlClass,
+                     parameters: UmlClass) -> UmlDiagram:
     """Les classes d'un exemple et leurs relations, réduites à leur nom, comme le code les construit.
 
     La fenêtre possède la vue, le moteur et le panneau : elle les crée et
     les garde dans ses attributs privés. Le moteur possède la simulation,
     par son worker. Le panneau garde le moteur et la vue qu'on lui passe ;
-    la fenêtre lit l'état figé de chaque instantané. La fenêtre est au
+    la fenêtre lit l'état figé du dernier instantané. La fenêtre est au
     centre, sous sa base : la vue à sa gauche, le moteur à sa droite, le
     panneau en dessous, l'état figé en haut à gauche. Ainsi, aucun trait
     n'en croise un autre. Les boîtes d'une colonne ont la même largeur : le
     trait de l'héritage de la simulation passe sur sa gauche, et son
-    étiquette tient dans la dernière colonne.
+    étiquette tient dans la dernière colonne. Cette étiquette lie les deux
+    paramètres de type du contrat : l'état figé et les paramètres, que le
+    diagramme nomme sans les dessiner.
     """
     window_name, view_name, simulation_name = window.name, view.name, simulation.name
-    binding = f"S = {state.name}"
+    state_binding = f"S = {state.name}"
     return UmlDiagram(name, (
         (state, QMAIN_WINDOW, name_only(SIMULATION)),
         (name_only(VIEW), None, simulation),
         (view, window, name_only(ENGINE)),
         (None, name_only(PANEL), None),
-    ), (UmlEdge("inherit", simulation_name, "Simulation", binding, source_at=0.12, target_at=0.12),
-        UmlEdge("inherit", view_name, "QSimulationView", binding),
+    ), (UmlEdge("inherit", simulation_name, "Simulation", f"{state_binding}, P = {parameters.name}", source_at=0.05,
+                target_at=0.05),
+        UmlEdge("inherit", view_name, "QSimulationView", state_binding),
         UmlEdge("inherit", window_name, "QMainWindow"),
         UmlEdge("compose", window_name, view_name, source_multiplicity="1", target_multiplicity="1", role="- view"),
         UmlEdge("compose", window_name, "QSimulationEngine", source_multiplicity="1", target_multiplicity="1",
                 role="- engine"),
         UmlEdge("compose", window_name, "QSimulationControlPanel", source_multiplicity="1", target_multiplicity="1",
                 role="- panel"),
-        UmlEdge("compose", "QSimulationEngine", simulation_name, "exécute", source_multiplicity="1",
+        UmlEdge("compose", "QSimulationEngine", simulation_name, "runs", source_multiplicity="1",
                 target_multiplicity="1"),
         UmlEdge("assoc", "QSimulationControlPanel", "QSimulationEngine", target_multiplicity="0..1", role="- engine",
                 source_at=0.85),
         # No label: beside its first segment, it would cross the composition of the panel. The text says it.
         UmlEdge("assoc", "QSimulationControlPanel", view_name, target_multiplicity="0..1", role="- view",
                 source_at=0.15),
-        UmlEdge("depend", window_name, state.name, "lit", source_at=0.15)),
+        UmlEdge("depend", window_name, state.name, "reads", source_at=0.15)),
         # Under the simulation, room for its two multiplicities; under the window, for those of the panel,
         # clear of the lane of its two associations.
-        grid=True, uniform=True, column_gap=96.0, row_gaps=(None, 80.0, 100.0))
+        grid=True, uniform=True, column_gap=_EXAMPLE_COLUMN_GAP, row_gaps=(None, 80.0, 100.0),
+        # The last column holds the binding of the two type parameters, beside the line of the inheritance.
+        column_widths=(0.0, 0.0, _BINDING_COLUMN))
 
 
 def _diagrams() -> dict[str, UmlDiagram]:
@@ -612,70 +736,88 @@ def _diagrams() -> dict[str, UmlDiagram]:
     diagrams = [
         # 1.1, 2.1, 3.1: the contract.
         UmlDiagram("contract", ((ABC_CLASS,), (SIMULATION,)), (UmlEdge("inherit", "Simulation", "ABC"),)),
+        # 2.1, 3.1: the contract reduced to its parameters, P, and to the configuration it proposes.
+        UmlDiagram("contract-parameters", ((UmlClass(
+            "Simulation", "contract", template=SIMULATION_TEMPLATE, abstract=True,
+            compartments=(("", (ELLIPSIS,)), ("", (SIMULATION_INIT, ELLIPSIS) + SIMULATION_OPERATIONS[3:]))),),)),
         # 1.1: the two functions of the contract.
-        UmlDiagram("frozen-copy", ((CONTRACT_UTILITY,),)),
+        UmlDiagram("frozen-copy", ((FROZEN_COPY_UTILITY,),)),
         UmlDiagram("check-simulation", ((CHECK_UTILITY,),)),
         # 1.2: the engine, one part at a time.
         UmlDiagram("engine-construction", (
             (QOBJECT,),
-            (engine(("construction et état de marche", ENGINE_CONSTRUCTION[:1] + (ENGINE_CONSTRUCTION[1],
+            (engine(("construction and running state", ENGINE_CONSTRUCTION[:1] + (ENGINE_CONSTRUCTION[1],
                                                                         ENGINE_CONSTRUCTION[3],
-                                                                        ENGINE_CONSTRUCTION[4], ELLIPSIS))),),
+                                                                        ENGINE_CONSTRUCTION[5], ELLIPSIS))),),
         ), (UmlEdge("inherit", "QSimulationEngine", "QObject"),)),
         UmlDiagram("engine-snapshots", (
-            (engine(("signaux", (ENGINE_SIGNALS[0], ELLIPSIS)),
-                    ("construction et état de marche", ("+ lastSnapshot() : Snapshot[Any] | None {query}", ELLIPSIS))),),
+            (engine(("signals", (ENGINE_SIGNALS[0], ELLIPSIS)),
+                    ("construction and running state", ("+ lastSnapshot() : Snapshot[Any] | None {query}", ELLIPSIS))),),
             (SNAPSHOT_USED,),
         ), (_KEEPS_LAST_SNAPSHOT,), grid=True, row_gaps=(_LABELLED_ROW_GAP,)),
         UmlDiagram("engine-states", (
-            (engine(("signaux", (ENGINE_SIGNALS[1], ELLIPSIS)),
-                    ("construction et état de marche", ("+ runState() : RunState {query}", ELLIPSIS))),),
+            (engine(("signals", (ENGINE_SIGNALS[1], ELLIPSIS)),
+                    ("construction and running state", ("+ runState() : RunState {query}", ELLIPSIS))),),
             (RUN_STATE,),
         ), (UmlEdge("nest", "RunState", "QSimulationEngine"),)),
         UmlDiagram("engine-commands", (
-            (engine(("signaux", (ENGINE_SIGNALS[2], ELLIPSIS)),
-                    ("commandes", ENGINE_COMMANDS[:5] + (ENGINE_COMMANDS[6], ELLIPSIS))),),
+            (engine(("signals", (ENGINE_SIGNALS[2], ELLIPSIS)),
+                    ("commands", ENGINE_COMMANDS[:4] + (ENGINE_COMMANDS[5], ENGINE_COMMANDS[7], ELLIPSIS))),),
         )),
-        UmlDiagram("engine-rhythms", (
-            (engine(("constantes", ENGINE_CONSTANTS),
-                    ("réglages", ENGINE_SETTINGS[:6] + (ELLIPSIS,))),),
+        # 1.2, 3.4: the configuration of the engine, field by field; the accesses to the whole configuration,
+        # before them, behind the first ellipsis.
+        UmlDiagram("engine-config-fields", (
+            (engine(("constants", ENGINE_CONSTANTS),
+                    ("configuration", (ELLIPSIS,) + ENGINE_SETTINGS[:6] + (ELLIPSIS,))),),
+        )),
+        # The configuration of the engine as a whole: the accesses of the engine, its signal, and the frozen
+        # data class it exchanges (declared in the contract).
+        UmlDiagram("engine-config", (
+            (engine(("signals", (ENGINE_SIGNALS[5], ELLIPSIS)), ("configuration", ENGINE_CONFIG_ACCESS + (ELLIPSIS,))),),
+            (ENGINE_CONFIG,),
+        ), (UmlEdge("depend", "QSimulationEngine", "EngineConfig"),)),
+        # The parameters of the simulation, as the engine keeps them (3.3), and the command that restores
+        # every default.
+        UmlDiagram("engine-parameters", (
+            (engine(("signals", (ENGINE_SIGNALS[6], ELLIPSIS)), ("parameters", ENGINE_PARAMETERS)),),
         )),
         UmlDiagram("engine-modify", (
-            (engine(("commandes", (ENGINE_COMMANDS[5], ELLIPSIS))),),
+            (engine(("commands", (ENGINE_COMMANDS[6], ELLIPSIS))),),
         )),
         # 3.6: the errors; 3.7: the shutdown.
         UmlDiagram("engine-errors", (
-            (engine(("signaux", (ENGINE_SIGNALS[1], ENGINE_SIGNALS[2], ELLIPSIS)),
-                    ("construction et état de marche", (ENGINE_CONSTRUCTION[1], ENGINE_CONSTRUCTION[2], ELLIPSIS))),),
+            (engine(("signals", (ENGINE_SIGNALS[1], ENGINE_SIGNALS[4], ELLIPSIS)),
+                    ("construction and running state", (ENGINE_CONSTRUCTION[1], ENGINE_CONSTRUCTION[2], ELLIPSIS))),),
             (RUN_STATE,),
         ), (UmlEdge("nest", "RunState", "QSimulationEngine"),)),
         UmlDiagram("engine-shutdown", (
-            (engine(("signaux", (ENGINE_SIGNALS[4], ELLIPSIS)),
-                    ("construction et état de marche", (ENGINE_CONSTRUCTION[0], ENGINE_CONSTRUCTION[4], ENGINE_CONSTRUCTION[5],
+            (engine(("signals", (ENGINE_SIGNALS[7], ELLIPSIS)),
+                    ("construction and running state", (ENGINE_CONSTRUCTION[0], ENGINE_CONSTRUCTION[5], ENGINE_CONSTRUCTION[6],
                                               ELLIPSIS)),
-                    ("commandes", (ENGINE_COMMANDS[6], ELLIPSIS))),),
+                    ("commands", (ENGINE_COMMANDS[7], ELLIPSIS))),),
         )),
-        # 3.4: the delivery policy.
+        # 3.4: the delivery policy. The enumeration is declared in the contract, at the level of the module;
+        # QSimulationEngine.DeliveryPolicy is another name of it, not a nested enumeration: the engine uses it.
         UmlDiagram("engine-delivery-policy", (
-            (engine(("réglages", (ENGINE_SETTINGS[6], ENGINE_SETTINGS[7], ELLIPSIS))),),
+            (engine(("configuration", (ELLIPSIS, ENGINE_SETTINGS[6], ENGINE_SETTINGS[7], ELLIPSIS))),),
             (DELIVERY_POLICY,),
-        ), (UmlEdge("nest", "DeliveryPolicy", "QSimulationEngine"),)),
+        ), (UmlEdge("depend", "QSimulationEngine", "DeliveryPolicy"),)),
         # 1.3: the panel, one part per step.
         UmlDiagram("panel", (
             (QWIDGET,),
-            (panel(("construction et moteur", PANEL_CONSTRUCTION[:4] + (ELLIPSIS,))),),
+            (panel(("construction and engine", PANEL_CONSTRUCTION[:4] + (ELLIPSIS,))),),
         ), (UmlEdge("inherit", "QSimulationControlPanel", "QWidget"),)),
         UmlDiagram("panel-detail", (
-            (panel(("réglages du panneau", PANEL_SETTINGS[:4] + (ELLIPSIS,))),),
+            (panel(("panel settings", PANEL_SETTINGS[:4] + (ELLIPSIS,))),),
             (BLOCK, DETAIL),
         ), (UmlEdge("nest", "Block", "QSimulationControlPanel"),
             UmlEdge("nest", "Detail", "QSimulationControlPanel"))),
         UmlDiagram("panel-settings", (
-            (panel(("réglages du panneau", PANEL_SETTINGS[4:6] + (ELLIPSIS,))),),
+            (panel(("panel settings", PANEL_SETTINGS[4:6] + (ELLIPSIS,))),),
             (SETTING,),
         ), (UmlEdge("nest", "Setting", "QSimulationControlPanel"),)),
         UmlDiagram("panel-layout", (
-            (panel(("réglages du panneau", PANEL_SETTINGS[8:14] + (ELLIPSIS,))),),
+            (panel(("panel settings", PANEL_SETTINGS[8:16] + (ELLIPSIS,))),),
             (COMPACT_GROUP,),
         ), (UmlEdge("nest", "CompactGroup", "QSimulationControlPanel"),)),
         # 2.2: the base of the views, then the view of the balls, derived from it.
@@ -684,12 +826,15 @@ def _diagrams() -> dict[str, UmlDiagram]:
             UmlEdge("inherit", "QSimulationView", "QAbstractWidget"))),
         UmlDiagram("view-balls", ((VIEW_DERIVED,), (BALLS_VIEW,)), (
             UmlEdge("inherit", "QBouncingBallsView", "QSimulationView", "S = BouncingBallsState"),)),
+        # 2.2: the framing, a protected method of the base that the view of the balls calls.
+        UmlDiagram("view-fit", ((VIEW_FIT,), (BALLS_VIEW_PAINT,)), (
+            UmlEdge("inherit", "QBouncingBallsView", "QSimulationView", "S = BouncingBallsState"),)),
         # 3.1: the view of the traffic, derived from the base.
         UmlDiagram("view-traffic", ((VIEW_DERIVED_INIT,), (TRAFFIC_VIEW,)), (
             UmlEdge("inherit", "QTrafficView", "QSimulationView", "S = TrafficState"),)),
         # 3.5: the measures of a snapshot and of the delivery; the slow view, derived from the view of the example.
         UmlDiagram("snapshot-measures", (
-            (engine(("mesures", ENGINE_MEASURES)),),
+            (engine(("measurements", ENGINE_MEASURES)),),
             (SNAPSHOT_MEASURES,),
         ), (_KEEPS_LAST_SNAPSHOT,), grid=True, row_gaps=(_LABELLED_ROW_GAP,)),
         UmlDiagram("view-slow", ((VIEW_DERIVED,), (TRAFFIC_VIEW_DERIVED,), (SLOW_DIAGRAM_VIEW,)), (
@@ -697,10 +842,10 @@ def _diagrams() -> dict[str, UmlDiagram]:
             UmlEdge("inherit", "QSlowDiagramView", "QTrafficView"))),
         # 2.3: the panel counts the frames of a view; the period of a rate.
         UmlDiagram("panel-view", (
-            (panel(("construction, moteur et vue", PANEL_CONSTRUCTION[4:6] + (ELLIPSIS,)),
-                   ("réception des signaux du moteur et de la vue", (PANEL_RECEPTION[4], ELLIPSIS))),),
+            (panel(("construction, engine and view", PANEL_CONSTRUCTION[4:6] + (ELLIPSIS,)),
+                   ("display", (PANEL_RECEPTION[4], ELLIPSIS))),),
             (VIEW_FRAMES,),
-        ), (UmlEdge("assoc", "QSimulationControlPanel", "QSimulationView", "compte les images de",
+        ), (UmlEdge("assoc", "QSimulationControlPanel", "QSimulationView", "counts the frames of",
                     target_multiplicity="0..1", role="- view"),), grid=True,
             row_gaps=(_LABELLED_ROW_GAP,)),
         UmlDiagram("period-for-rate", ((PERIOD_UTILITY,),)),
@@ -710,15 +855,16 @@ def _diagrams() -> dict[str, UmlDiagram]:
         # example. The synthesis relies on these columns and on the colours: its text gives them (T-272).
         UmlDiagram("synthesis-chapter2-overview", (
             tuple(tuple(name_only(c) for c in column) for column in (
-                (SIMULATION, SNAPSHOT, CHECK_UTILITY, ENGINE, PERIOD_UTILITY),
+                (SIMULATION, SNAPSHOT, CHECK_UTILITY, ENGINE, ENGINE_CONFIG, PERIOD_UTILITY),
                 (VIEW, PANEL),
-                (BOUNCING_BALLS, BOUNCING_BALLS_STATE, BALLS_VIEW, BALLS_WINDOW),
+                (BOUNCING_BALLS, BOUNCING_BALLS_PARAMETERS, BOUNCING_BALLS_STATE, BALLS_VIEW, BALLS_WINDOW),
             )),
         ), legend=True, uniform=True, layout_text=True),
         _example_diagram("synthesis-chapter2-example", BOUNCING_BALLS, name_only(BALLS_VIEW), BALLS_WINDOW,
-                         BOUNCING_BALLS_STATE),
+                         BOUNCING_BALLS_STATE, BOUNCING_BALLS_PARAMETERS),
         # The synthesis of chapter 3: the classes of the traffic example, laid out as those of the balls.
-        _example_diagram("synthesis-chapter3-example", TRAFFIC, name_only(TRAFFIC_VIEW), TRAFFIC_WINDOW, TRAFFIC_STATE),
+        _example_diagram("synthesis-chapter3-example", TRAFFIC, name_only(TRAFFIC_VIEW), TRAFFIC_WINDOW, TRAFFIC_STATE,
+                         TRAFFIC_PARAMETERS),
         # The synthesis of chapter 1: a map of every element the chapter covers, with the legend
         # of the colours, then every class in full, in three diagrams.
         # The map, as the one of the explainer (T-208): one column per part, in blocks from top to
@@ -734,7 +880,7 @@ def _diagrams() -> dict[str, UmlDiagram]:
             ((CONTRACT_UTILITY, CHECK_UTILITY), None, None, None),
             (CLOCK_HAND, CLOCK_HAND_STATE, MULTI_HAND, MULTI_STATE),
         )), legend=True, uniform=True, grid=True, compact=True, row_gaps=_MAP_ROW_GAPS,
-            blocks=_MAP_BLOCKS + ((4, "Classes de l'exemple"),), layout_text=True),
+            blocks=_MAP_BLOCKS + ((4, "Example classes"),), layout_text=True),
         # The map of the library alone, for the documentation: the map of the explainer, class for
         # class, with the view, Simulab and every member of the library the chapter leaves for later.
         # Its page names its columns and its parts: its text gives them, with the colours (T-272).
@@ -745,48 +891,54 @@ def _diagrams() -> dict[str, UmlDiagram]:
         # under its base TestCase, takes two more rows of the fundamental classes, in this column only.
         UmlDiagram("synthesis-library-overview", tuple(tuple(_map_cell(cell) for cell in row) for row in (
             (ABC_CLASS, QOBJECT, QWIDGET, QABSTRACT_WIDGET, QMAIN_WINDOW),
-            ((SIMULATION, SNAPSHOT), ENGINE, PANEL, VIEW, (SIMULAB_WINDOW, PANEL_BASE)),
+            ((SIMULATION, SNAPSHOT), (ENGINE, LOAD_METER, ENGINE_CONFIG, DELIVERY_POLICY), PANEL, VIEW,
+             (SIMULAB_WINDOW, PANEL_BASE)),
             (None, None, None, None, TEST_CASE),
             (None, None, None, None, PANEL_TEST_CASE),
-            (None, (RUN_STATE, DELIVERY_POLICY),
+            (None, RUN_STATE,
              (BLOCK, DETAIL, SETTING, COMPACT_GROUP, SPEED_EDITOR, COLOR_ROLE, ZONE_STYLE), None, SIMULAB_COMMAND),
-            ((CONTRACT_UTILITY, CHECK_UTILITY), PERIOD_UTILITY, None, None, PANEL_CHECK_UTILITY),
+            ((CONTRACT_UTILITY, CHECK_UTILITY), None, None, None, (PANEL_CHECK_UTILITY, PANEL_TOOL_TIP_UTILITY)),
         )), legend=True, uniform=True, grid=True, compact=True, column_gap=_LIBRARY_MAP_COLUMN_GAP,
             row_gaps=_LIBRARY_MAP_ROW_GAPS, blocks=_LIBRARY_MAP_BLOCKS, layout_text=True),
-        # The contract: core/simulation_contract.py holds Simulation, Snapshot and frozen_copy();
-        # core/simulation_check.py, check_simulation(), in a frame of its own; the example, in
-        # examples/clock_hand/clock_hand.py. The box «utility» of simulation_contract lies under
-        # Snapshot, not under Simulation as in the explainer: the column of Simulation stays free for
-        # the inheritance of the two simulations of the example, which meet in one line.
+        # The contract: core/simulation_contract.py holds Simulation, Snapshot, the configuration of the
+        # engine and the functions of the module; core/simulation_check.py, checkSimulation(), in a frame
+        # of its own; the example, in examples/clock_hand/clock_hand.py. The two boxes «utility», too wide
+        # for a column (checkSimulation() has three parameters since T-675), each span both columns, centred
+        # under Simulation, on the right, and the snapshot and the configuration of the engine, on the left.
+        # The two simulations of the example meet in one line, on the right of Simulation (_CONTRACT_LANE),
+        # which passes clear of the two boxes «utility» and of the tabs of the frames, on the left.
         UmlDiagram("synthesis-contract", (
-            (ABC_CLASS, None),
-            (SIMULATION, (SNAPSHOT, CONTRACT_UTILITY)),
-            (None, CHECK_UTILITY),
+            (None, ABC_CLASS),
+            ((SNAPSHOT, ENGINE_CONFIG, DELIVERY_POLICY), SIMULATION),
+            (CONTRACT_UTILITY, SPAN),
+            (CHECK_UTILITY, SPAN),
             (CLOCK_HAND, MULTI_HAND),
             (CLOCK_HAND_STATE, MULTI_STATE),
         ), (UmlEdge("inherit", "Simulation", "ABC"),
-            UmlEdge("inherit", "ClockHand", "Simulation", "S = ClockHandState"),
-            UmlEdge("inherit", "MultiClockHand", "Simulation", "S = MultiClockHandState"),
+            UmlEdge("inherit", "ClockHand", "Simulation", "S = ClockHandState", target_at=_CONTRACT_LANE),
+            UmlEdge("inherit", "MultiClockHand", "Simulation", "S = MultiClockHandState", target_at=_CONTRACT_LANE),
             UmlEdge("depend", "ClockHand", "ClockHandState"),
             UmlEdge("depend", "MultiClockHand", "MultiClockHandState")),
-            grid=True, row_gaps=(_BASE_GAP, frames_gap(1, 1, 12.0), frames_gap(2, 3, 30.0)),
+            # A narrower gap between the columns, as before T-686.
+            grid=True, column_gap=28.0,
+            row_gaps=(_BASE_GAP, None, frames_gap(1, 1, 12.0), frames_gap(2, 3, 30.0)),
             packages=(UmlPackage(LIBRARY_PACKAGE, packages=(
-                _library("core", ("simulation_contract", ("Simulation", "Snapshot", "simulation_contract")),
+                _library("core", ("simulation_contract", ("Simulation", "Snapshot", "EngineConfig", "DeliveryPolicy",
+                                                          "simulation_contract")),
                          ("simulation_check", ("simulation_check",))),
                 UmlPackage("examples", packages=(_library("clock_hand", ("clock_hand", (
                     "ClockHand", "MultiClockHand", "ClockHandState", "MultiClockHandState"))),)),
             )),)),
-        # The engine: core/q_simulation_engine.py holds the engine, its two nested enumerations
-        # and periodForRate().
+        # The engine: core/q_simulation_engine.py holds the engine and its nested enumeration. Its
+        # configuration and periodForRate() lie in the contract (synthesis-contract).
         UmlDiagram("synthesis-engine", (
             (QOBJECT, None),
-            (ENGINE, (RUN_STATE, DELIVERY_POLICY, PERIOD_UTILITY)),
+            (ENGINE, RUN_STATE),
         ), (UmlEdge("inherit", "QSimulationEngine", "QObject"),
-            UmlEdge("nest", "RunState", "QSimulationEngine"),
-            UmlEdge("nest", "DeliveryPolicy", "QSimulationEngine")),
+            UmlEdge("nest", "RunState", "QSimulationEngine")),
             grid=True, column_gap=28.0, row_gaps=(_BASE_GAP,),
             packages=(UmlPackage(LIBRARY_PACKAGE, packages=(_library("core", ("q_simulation_engine", (
-                "QSimulationEngine", "RunState", "DeliveryPolicy", "q_simulation_engine"))),)),)),
+                "QSimulationEngine", "RunState"))),)),)),
         # The panel and the view: widgets/q_simulation_view.py above, widgets/q_simulation_control_panel.py
         # below, each class under its base (QAbstractWidget, of edustem, for the view). The view
         # stands over the right part of the panel, so that the diagram keeps to its width; the first
@@ -810,44 +962,54 @@ def _diagrams() -> dict[str, UmlDiagram]:
         # 4.1: Simulab, its window and the base of its panels, one part per step.
         UmlDiagram("simulab-window", (
             (QMAIN_WINDOW,),
-            (simulab_window(("panneaux", SIMULAB_PANELS), ("panneau de commande", (SIMULAB_CONTROL, ELLIPSIS))),),
+            (simulab_window(("panels", SIMULAB_PANELS), ("control panel", (SIMULAB_CONTROL, ELLIPSIS))),),
         ), (UmlEdge("inherit", "QSimulabWindow", "QMainWindow"),)),
         UmlDiagram("simulab-panel", ((QABSTRACT_WIDGET,), (PANEL_BASE,)), (
             UmlEdge("inherit", "QSimulationPanel", "QAbstractWidget"),)),
         UmlDiagram("simulab-panels", (
-            (simulab_window(("panneaux", SIMULAB_PANELS[1:4] + (ELLIPSIS,))),),
+            (simulab_window(("panels", SIMULAB_PANELS[1:4] + (ELLIPSIS,))),),
             (name_only(PANEL_BASE),),
-        ), (UmlEdge("compose", "QSimulabWindow", "QSimulationPanel", "un onglet par panneau", source_multiplicity="1",
+        ), (UmlEdge("compose", "QSimulabWindow", "QSimulationPanel", "one tab per panel", source_multiplicity="1",
                     target_multiplicity="0..*"),), grid=True, row_gaps=(_LABELLED_ROW_GAP,)),
         UmlDiagram("simulab-panel-identity", (
-            (panel_base(("abstraites", PANEL_BASE_IDENTITY + (ELLIPSIS,)),
-                        ("redéfinissables", (PANEL_BASE_REDEFINABLE[0], ELLIPSIS))),),
+            (panel_base(("abstract", PANEL_BASE_IDENTITY + (ELLIPSIS,)),
+                        ("overridable", (PANEL_BASE_REDEFINABLE[0], ELLIPSIS))),),
         )),
         UmlDiagram("simulab-panel-engine", (
-            (panel_base(("", (PANEL_BASE_INIT,)), ("fournies", PANEL_BASE_PROVIDED), ("", (ELLIPSIS,))),),
+            (panel_base(("", (PANEL_BASE_INIT,)), ("provided", PANEL_BASE_PROVIDED[:3] + (ELLIPSIS,)), ("", (ELLIPSIS,))),),
             (name_only(ENGINE),),
         ), (UmlEdge("compose", "QSimulationPanel", "QSimulationEngine", source_multiplicity="1",
                     target_multiplicity="1", role="- engine"),), grid=True, row_gaps=(_LABELLED_ROW_GAP,)),
         UmlDiagram("simulab-panel-settings", (
-            (panel_base(("abstraites", PANEL_BASE_SETTINGS + (ELLIPSIS,))),),
+            (panel_base(("abstract", PANEL_BASE_SETTINGS + (ELLIPSIS,))),),
         )),
+        # The exports: the tables and the images, abstract; the file of the experiment, provided by the base,
+        # with the display options a panel may redefine.
         UmlDiagram("simulab-panel-exports", (
-            (panel_base(("abstraites", PANEL_BASE_EXPORTS + (ELLIPSIS,)),
-                        ("redéfinissables", (PANEL_BASE_REDEFINABLE[1], ELLIPSIS))),),
+            (panel_base(("abstract", PANEL_BASE_EXPORTS + (ELLIPSIS,)),
+                        ("overridable", (PANEL_BASE_REDEFINABLE[1], ELLIPSIS, *PANEL_BASE_REDEFINABLE[3:])),
+                        ("provided", (ELLIPSIS, *PANEL_BASE_PROVIDED[3:]))),),
+        )),
+        # The parameters of the simulation in a panel: shown by the panel, imported and exported by the base.
+        UmlDiagram("simulab-panel-parameters", (
+            (panel_base(("overridable", (ELLIPSIS, PANEL_BASE_REDEFINABLE[2], ELLIPSIS)),
+                        ("provided", (ELLIPSIS, PANEL_BASE_PROVIDED[3], PANEL_BASE_PROVIDED[4], ELLIPSIS))),),
         )),
         UmlDiagram("simulab-panel-signals", (
-            (panel_base(("signaux", PANEL_BASE_SIGNALS), ("", (ELLIPSIS,))),),
+            (panel_base(("signals", PANEL_BASE_SIGNALS), ("", (ELLIPSIS,))),),
         )),
         # 4.2: the minimal panel of the balls, derived from the base; the check of a panel.
-        UmlDiagram("minimal-panel", ((name_only(PANEL_BASE),), (MINIMAL_PANEL,)), (
+        # Under it, the help of the tool tips, which its constructor calls (T-727).
+        UmlDiagram("minimal-panel", ((name_only(PANEL_BASE),), (MINIMAL_PANEL,), (PANEL_TOOL_TIP_ONLY,)), (
             UmlEdge("inherit", "QMinimalBallsPanel", "QSimulationPanel", "Sim = BouncingBalls"),),
             grid=True, row_gaps=(_BINDING_GAP,)),
-        UmlDiagram("check-panel", ((PANEL_CHECK_UTILITY,),)),
+        UmlDiagram("check-panel", ((PANEL_CHECK_ONLY,),)),
         # 4.2: the test case of a panel, under its base of Python, the panels it keeps, and the test of the
-        # minimal panel. wait_until(), presented in 4.3, behind the ellipsis.
+        # minimal panel. warnAboutCost(), presented in 4.2 too; waitUntil(), presented in 4.3, behind the ellipsis.
         UmlDiagram("panel-test-case", (
             (TEST_CASE,),
-            (panel_test_case(*PANEL_TEST_CASE_SET_UP, PANEL_TEST_CASE_TRACK, PANEL_TEST_CASE_ASSERT, ELLIPSIS),),
+            (panel_test_case(*PANEL_TEST_CASE_SET_UP, PANEL_TEST_CASE_TRACK, PANEL_TEST_CASE_ASSERT,
+                             PANEL_TEST_CASE_WARN, ELLIPSIS),),
             (MINIMAL_PANEL_TESTS, name_only(PANEL_BASE)),
         ), (UmlEdge("inherit", "PanelTestCase", "TestCase"),
             UmlEdge("inherit", "MinimalBallsPanelTests", "PanelTestCase", target_at=0.317),
@@ -859,9 +1021,9 @@ def _diagrams() -> dict[str, UmlDiagram]:
             UmlEdge("inherit", "QCompleteBallsPanel", "QMinimalBallsPanel")),
             grid=True, row_gaps=(_BINDING_GAP, None)),
         UmlDiagram("engine-reset", (
-            (engine(("signaux", (ENGINE_SIGNALS[0], ENGINE_SIGNALS[2], ELLIPSIS))),),
+            (engine(("signals", (ENGINE_SIGNALS[0], ENGINE_SIGNALS[2], ELLIPSIS))),),
         )),
-        # 4.3: the tests of the complete panel, in two steps: setUp() and the contract, then wait_until().
+        # 4.3: the tests of the complete panel, in two steps: setUp() and the contract, then waitUntil().
         UmlDiagram("complete-panel-set-up", (
             (panel_test_case("+ setUp()", PANEL_TEST_CASE_TRACK, PANEL_TEST_CASE_ASSERT, ELLIPSIS),),
             (UmlClass("CompleteBallsPanelTests", "application", compartments=(
@@ -876,15 +1038,33 @@ def _diagrams() -> dict[str, UmlDiagram]:
             (UmlClass("QSimulationView", "view", template="S", abstract=True, compartments=(
                 ("", ("+ renderImage(size : QSize | None = None) : QImage", ELLIPSIS)),)),),
         )),
-        # The synthesis of chapter 4, in five diagrams: the base of the panels and check_panel(), the window
+        # 4.4: a simulation that has an end and a panel that launches it. The contract reduced to finished
+        # and to the two methods that set it and clear it; the engine reduced to the end, with the snapshot
+        # that carries it.
+        UmlDiagram("contract-finished", (
+            (UmlClass("Simulation", "contract", template=SIMULATION_TEMPLATE, abstract=True, compartments=(
+                ("", (SIMULATION_PROPERTIES[1], ELLIPSIS)),
+                ("", (ELLIPSIS,) + SIMULATION_OPERATIONS[:2] + (ELLIPSIS,)))),),
+        )),
+        UmlDiagram("engine-finish", (
+            (engine(("signals", (ENGINE_SIGNALS[0], ENGINE_SIGNALS[2], ENGINE_SIGNALS[3], ELLIPSIS)),
+                    ("construction and running state", (ENGINE_CONSTRUCTION[3], ENGINE_CONSTRUCTION[4],
+                                                        ELLIPSIS))),),
+            (frozen_data_class("Snapshot", "snapshot", template=SIMULATION_TEMPLATE, compartments=(("", (
+                SNAPSHOT.compartments[0][1][0], ELLIPSIS, SNAPSHOT.compartments[0][1][3], ELLIPSIS,
+                SNAPSHOT.compartments[0][1][8], ELLIPSIS)),)),),
+        ), (_KEEPS_LAST_SNAPSHOT,), grid=True, row_gaps=(_LABELLED_ROW_GAP,)),
+        # The synthesis of chapter 4, in five diagrams: the base of the panels and checkPanel(), the window
         # and the test case of a panel, each in the frames of its modules; the relations of Simulab and of
         # the panels of the guide and of the test case of a panel, reduced to their names; the two panels of the
         # guide, with their members.
-        UmlDiagram("synthesis-chapter4-panel", ((QABSTRACT_WIDGET,), (PANEL_BASE,), (PANEL_CHECK_UTILITY,)), (
+        UmlDiagram("synthesis-chapter4-panel", ((QABSTRACT_WIDGET,), (PANEL_BASE,), (PANEL_CHECK_UTILITY,),
+                                                (PANEL_TOOL_TIP_UTILITY,)), (
             UmlEdge("inherit", "QSimulationPanel", "QAbstractWidget"),),
-            grid=True, row_gaps=(_BASE_GAP, frames_gap(1, 1, 12.0)),
+            grid=True, row_gaps=(_BASE_GAP, frames_gap(1, 1, 12.0), frames_gap(1, 1, 12.0)),
             packages=(UmlPackage(LIBRARY_PACKAGE, packages=(_library(
-                "widgets", ("q_simulation_panel", ("QSimulationPanel",)), ("panel_check", ("panel_check",))),)),)),
+                "widgets", ("q_simulation_panel", ("QSimulationPanel",)), ("panel_check", ("panel_check",)),
+                ("panel_tool_tip", ("panel_tool_tip",))),)),)),
         UmlDiagram("synthesis-chapter4-window", ((QMAIN_WINDOW,), (SIMULAB_WINDOW,)), (
             UmlEdge("inherit", "QSimulabWindow", "QMainWindow"),),
             grid=True, row_gaps=(_BASE_GAP,),
@@ -902,7 +1082,7 @@ def _diagrams() -> dict[str, UmlDiagram]:
             (None, name_only(COMPLETE_PANEL), None),
         ), (UmlEdge("compose", "QSimulabWindow", "QSimulationControlPanel", source_multiplicity="1",
                     target_multiplicity="1", role="- control"),
-            UmlEdge("compose", "QSimulabWindow", "QSimulationPanel", "un onglet par panneau", source_multiplicity="1",
+            UmlEdge("compose", "QSimulabWindow", "QSimulationPanel", "one tab per panel", source_multiplicity="1",
                     target_multiplicity="0..*"),
             UmlEdge("compose", "QSimulationPanel", "QSimulationEngine", source_multiplicity="1",
                     target_multiplicity="1", role="- engine"),
@@ -965,9 +1145,14 @@ def diagram_text(name: str) -> str:
         suffix = f" ({' ; '.join(details)})" if details else ""
         lines.append(f"{edge.source} {words[edge.kind]} {edge.target}{suffix}")
     if diagram.legend:
-        lines.append("Légende : " + " ; ".join(f"{COLOR_NAMES[theme]}, {THEMES[theme].label}"
+        lines.append("Légende : " + " ; ".join(f"{COLOR_NAMES[theme]}, {_drawn_label(theme)}"
                                               for theme in used_themes(diagram, THEMES)))
     return "\n".join(lines)
+
+
+def _drawn_label(theme: str) -> str:
+    """Le libellé d'un thème, tel que la légende le dessine, en anglais : cité entre guillemets dans le texte."""
+    return f"« {THEMES[theme].label} »"
 
 
 def _append_members(lines: list[str], uml_class: UmlClass) -> None:
@@ -1017,9 +1202,9 @@ def _columns_text(diagram: UmlDiagram) -> str:
     for column, parts in enumerate(columns_parts):
         text = f"colonne {column + 1}"
         if len(parts) == 1:
-            text += f", {THEMES[parts[0]].label}, en {COLOR_NAMES[parts[0]]}"
+            text += f", {_drawn_label(parts[0])}, en {COLOR_NAMES[parts[0]]}"
         elif parts:
-            named = [f"{THEMES[part].label} en {COLOR_NAMES[part]}" for part in parts]
+            named = [f"{_drawn_label(part)} en {COLOR_NAMES[part]}" for part in parts]
             text += ", " + ", ".join(named[:-1]) + " et " + named[-1]
         columns.append(text)
     stacks = "" if diagram.grid else ", chacune une pile de boîtes, de haut en bas"
@@ -1136,6 +1321,7 @@ def write_all() -> list[Path]:
 def main() -> int:
     """Dessine tous les diagrammes, sans affichage."""
     _app = offscreen_application()
+    use_windows_font()  # the offscreen platform has no system font of its own
     for path in write_all():
         print(path.name)
     return 0

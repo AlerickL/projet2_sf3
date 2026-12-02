@@ -1,4 +1,4 @@
 Classe QTrafficView
 ===================
 
-.. qtclass:: edustem.pyside6.simulation.examples.traffic.q_traffic_view.QTrafficView
+.. qtclass:: edustem.pyside6.simulab.examples.traffic.q_traffic_view.QTrafficView

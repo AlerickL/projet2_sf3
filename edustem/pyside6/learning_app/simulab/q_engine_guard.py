@@ -7,7 +7,7 @@ moteur derrière lui. Décrite en mots dans l'explication de la première
 étape qui crée un moteur, jamais montrée.
 
 Dépendance locale assumée : le moteur de simulation d'edustem
-(`simulation/core/q_simulation_engine.py`), que cet outil garde.
+(`simulab/core/q_simulation_engine.py`), que cet outil garde.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from PySide6.QtCore import QEvent, QObject
 from PySide6.QtWidgets import QWidget
 from shiboken6 import isValid
 
-from ...simulation.core.q_simulation_engine import QSimulationEngine
+from ...simulab.core.q_simulation_engine import QSimulationEngine
 
 
 class QEngineGuard(QObject):

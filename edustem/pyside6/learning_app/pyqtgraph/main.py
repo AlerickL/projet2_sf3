@@ -3,7 +3,7 @@
 
 """Application d'apprentissage interactif : visualiser des données avec PyQtGraph.
 
-Quatre chapitres, dix-neuf notions : les graphiques 2D, la géométrie et
+Quatre chapitres, vingt notions : les graphiques 2D, la géométrie et
 les champs dans le plan, la visualisation 3D, puis une synthèse, un tableau
 de bord.
 
@@ -25,6 +25,7 @@ from .topic_1_5_layout import QTopicLayoutTab
 from .topic_1_6_statistics import QTopicStatisticsTab
 from .topic_1_7_view import QTopicViewTab
 from .topic_1_8_signals import QTopicSignalsTab
+from .topic_1_9_growing_series import QTopicGrowingSeriesTab
 from .topic_2_1_polygons import QTopicPolygonsTab
 from .topic_2_2_transformations import QTopicTransformationsTab
 from .topic_2_3_polygon_series import QTopicPolygonSeriesTab
@@ -74,6 +75,17 @@ _Glossary = glossary_html(
          "un contour et un fond, qui donne un résultat (notion 1.3)"),
         ("tampon", "", "un tableau de taille fixe qui garde les dernières mesures (notion 1.4)"),
         ("fenêtre glissante", "", "les dernières secondes d'un flux, qui avancent avec le temps"),
+        ("capacité doublée", "", "un tableau qui réserve plus de cases qu'il n'en faut, et double sa "
+         "capacité quand elle manque : ajouter une mesure ne recopie pas les autres (notion 1.9)"),
+        ("rafraîchissement", "", "donner ses données à une courbe, puis la redessiner ; le dessin vient "
+         "au tour suivant de la boucle d'événements (notion 1.9)"),
+        ("réduction au nombre de pixels", "<code>setDownsampling()</code>", "ne tracer que quelques "
+         "points par colonne de pixels ; <code>\"peak\"</code> garde le minimum et le maximum "
+         "(notion 1.9)"),
+        ("anticrénelage", "<code>antialias</code>", "des bords de trait adoucis ; un trait épais "
+         "anticrénelé coûte cher sur une longue série (notion 1.9)"),
+        ("enveloppe d'une série", "", "le minimum et le maximum de chaque colonne de mesures, dont "
+         "les colonnes fusionnent deux à deux quand elles sont pleines (notion 1.9)"),
         ("échelle logarithmique", "<code>setLogMode()</code>", "un axe où chaque graduation vaut "
          "dix fois la précédente ; une <i>décade</i> est l'écart entre deux puissances de 10"),
         ("histogramme, tranche", "<code>np.histogram</code>", "le nombre de mesures dans chaque "
@@ -146,6 +158,16 @@ _Glossary = glossary_html(
     ],
     ["widget, fenêtre", "parent, enfant", "signal, slot", "accesseur, mutateur", "contrôle",
      "sélecteur numérique", "case à cocher", "liste déroulante", "bouton", "minuteur"],
+    [
+        ("mise en page", "", "le calcul, par Qt, de la taille et de la place de chaque widget d'une "
+         "fenêtre ; il se refait quand le texte d'une étiquette change, sauf si sa taille est fixe "
+         "(notion 4.1)"),
+        ("taille fixe, gabarit", "<code>setFixedSize()</code>", "une taille que le layout ne peut "
+         "plus changer, dans les deux sens ; le gabarit est le texte le plus long qu'une étiquette "
+         "écrira, mesuré pour calculer cette taille (notion 4.1)"),
+        ("minuteur précis", "<code>Qt.TimerType.PreciseTimer</code>", "un minuteur qui tient son "
+         "intervalle ; un minuteur ordinaire peut appeler son slot en retard (notion 4.1)"),
+    ],
     library="PyQtGraph",
 )
 
@@ -158,7 +180,8 @@ _Chapter1Introduction = (
     "avec un <b>pinceau</b>. Le chapitre trace des courbes et des mesures avec leurs "
     "incertitudes, fait réagir un graphique à la souris, l'anime en temps réel, compose une "
     "figure de plusieurs graphiques et résume des mesures répétées. Il finit par la vue elle-même, "
-    "qu'on pilote, et par les signaux qu'un graphique émet. L'objectif est de savoir "
+    "qu'on pilote, par les signaux qu'un graphique émet, et par une série qui croît sans fin, "
+    "dont on garde l'affichage léger. L'objectif est de savoir "
     "construire un graphique clair, interactif et fidèle aux données."
 )
 _Chapter2Introduction = (
@@ -235,6 +258,8 @@ _Chapter1Synthesis = (
     "un profil, ajustement automatique axe par axe, souris limitée et bornes.</li>"
     "<li><b>1.8</b> Chaque axe passe en échelle logarithmique, où la zone visible compte en "
     "exposants ; chaque signal a un émetteur, un moment et des arguments.</li>"
+    "<li><b>1.9</b> Une série gardée depuis le départ se retrace à coût borné : réduite au nombre "
+    "de pixels, d'un trait d'un pixel, par son enveloppe, à son propre rythme.</li>"
     "</ul>"
     "Un graphique est un assemblage d'éléments graphiques. Celui qu'on veut changer ensuite est "
     "gardé dans un attribut, et se modifie sans que le reste soit redessiné : c'est la clé du "
@@ -243,10 +268,15 @@ _Chapter1Synthesis = (
     "continue, un nuage pour des mesures isolées, des barres d'erreur pour une incertitude, un "
     "histogramme pour une distribution. Le graphique de Playfair, en 1786, montrait déjà deux "
     "courbes et l'écart entre elles, comme le remplissage entre deux courbes de la notion 1.3."
-    "<br><br>Les deux dernières notions montrent l'autre face de l'interaction. La vue se règle "
+    "<br><br>Les notions 1.7 et 1.8 montrent l'autre face de l'interaction. La vue se règle "
     "par le code autant qu'à la souris, et chaque changement s'annonce par un signal. Le choix du "
     "signal compte : de la souris seule ou aussi du code, en direct ou à la fin du geste. Il évite "
     "les boucles, les échos et les calculs inutiles."
+    "<br><br>La vitesse de PyQtGraph n'est pas acquise d'office : elle se mesure. Un graphique ne "
+    "dessine pas quand on lui donne ses données, mais au tour suivant de la boucle d'événements, et "
+    "ce dessin coûte selon ce qu'on trace et comment. Une longue série demande de tracer ce que "
+    "l'écran peut montrer, et pas davantage : au plus quelques points par colonne de pixels, d'un "
+    "trait fin, à un rythme que l'œil peut suivre."
     "<br><br>PyQtGraph mise sur la vitesse et l'interaction. Pour une figure à publier, figée "
     "et soignée, matplotlib est la bibliothèque la plus répandue en Python. Les deux se "
     "complètent : l'une pour explorer et surveiller, l'autre pour imprimer."
@@ -311,14 +341,17 @@ _Chapter3Synthesis = (
 )
 _Chapter4Introduction = (
     "Ce dernier chapitre réunit les gestes du guide dans une seule page : un tableau de bord, "
-    "qui surveille une plaque chauffée. Il n'apporte aucun geste nouveau. L'objectif est de "
-    "savoir composer plusieurs graphiques qui répondent ensemble à une question, et de les "
-    "tenir à jour."
+    "qui surveille une plaque chauffée. Il n'apporte que deux réglages nouveaux : une étiquette "
+    "dont le texte change souvent garde une taille fixe, et un minuteur précis tient son "
+    "intervalle. L'objectif est de savoir composer plusieurs "
+    "graphiques qui répondent ensemble à une question, et de les tenir à jour."
 )
 _Chapter4Synthesis = (
     "<ul>"
     "<li><b>4.1</b> Un tableau de bord réunit une carte, un capteur en temps réel, un seuil "
-    "d'alerte et des statistiques, mis à jour par un seul minuteur.</li>"
+    "d'alerte et des statistiques. Deux minuteurs le tiennent à jour : celui des mesures, "
+    "précis pour suivre l'horloge, et celui, plus lent, d'une lecture de taille fixe, qui "
+    "épargne une mise en page à chaque texte.</li>"
     "</ul>"
     "Un tableau de bord est une composition : chaque graphique répond à une question, et tous "
     "montrent le même instant. Le plus difficile n'est pas le code, mais le choix : quoi "
@@ -327,7 +360,7 @@ _Chapter4Synthesis = (
     "réunis sur une seule image."
     "<br><br>Les tableaux de bord sont partout : salles de contrôle, laboratoires, suivi d'une "
     "usine ou d'un serveur. Les gestes du guide suffisent pour en construire un. Pour un vrai "
-    "capteur, seule la façon d'obtenir chaque mesure change ; le tampon, le minuteur et les "
+    "capteur, seule la façon d'obtenir chaque mesure change ; le tampon, les minuteurs et les "
     "graphiques restent les mêmes."
 )
 
@@ -346,7 +379,8 @@ def buildWindow() -> QWalkthroughWindow:
     window.addGlossary(_Glossary)
     window.addChapter("Chapitre 1 — Graphiques 2D", _Chapter1Introduction,
                       [QTopicLinesTab, QTopicScatterTab, QTopicInteractionTab, QTopicRealTimeTab,
-                       QTopicLayoutTab, QTopicStatisticsTab, QTopicViewTab, QTopicSignalsTab],
+                       QTopicLayoutTab, QTopicStatisticsTab, QTopicViewTab, QTopicSignalsTab,
+                       QTopicGrowingSeriesTab],
                       imageUrl=_Images["chapter1"].path, imageCaption=_Images["chapter1"].caption,
                       synthesis=_Chapter1Synthesis, synthesisImageUrl=_Images["chapter1-synthesis"].path,
                       synthesisImageCaption=_Images["chapter1-synthesis"].caption,
@@ -356,9 +390,10 @@ def buildWindow() -> QWalkthroughWindow:
                                      "application et widget", "layouts courants", "signaux et slots",
                                      "accesseur et mutateur", "constantes Qt", "QLabel", "QPushButton",
                                      "QCheckBox", "QSlider", "QTimer", "QFileDialog", "QPointF",
-                                     "QComboBox", "QSplitter", "Slot", "dictionnaires"],
-                      summary="courbes, nuages de points, interaction, temps réel, statistiques, vue et "
-                              "signaux")
+                                     "QComboBox", "QSplitter", "Slot", "dictionnaires", "module time",
+                                     "boucle d'événements"],
+                      summary="courbes, nuages de points, interaction, temps réel, statistiques, vue, "
+                              "signaux et séries sans fin")
     window.addChapter("Chapitre 2 — Géométrie et champs", _Chapter2Introduction,
                       [QTopicPolygonsTab, QTopicTransformationsTab, QTopicPolygonSeriesTab, QTopicHeatMapTab,
                        QTopicVectorFieldTab],
@@ -380,6 +415,7 @@ def buildWindow() -> QWalkthroughWindow:
                       imageUrl=_Images["chapter4"].path, imageCaption=_Images["chapter4"].caption,
                       synthesis=_Chapter4Synthesis, synthesisImageUrl=_Images["chapter4-synthesis"].path,
                       synthesisImageCaption=_Images["chapter4-synthesis"].caption,
+                      prerequisites=["QFontMetrics"],
                       summary="un tableau de bord qui réunit les gestes du guide")
     return window
 

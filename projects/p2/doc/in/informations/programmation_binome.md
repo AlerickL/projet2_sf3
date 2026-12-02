@@ -44,10 +44,12 @@ Pour garantir le succès dans un contexte d'apprentissage :
 | Domination <br> souvent par l'étudiant le plus expérimenté qui se met au poste de conducteur, y reste et fait tous les rôles | Forcer l'alternance <br> Vous devez vous discipliner et exiger des changements de rôle fréquents (minuterie). Il faut comprendre que c'est une excellente opportunité pour apprendre à expliquer, discuter, échanger, socialiser, ... |
 | Passivité du navigateur <br> "*Il n'y a rien à faire*" | Rôle actif <br> Exiger que le navigateur entre en production dans certaines périodes de travail où le conducteur est occupé (rédaction de tests, de documentations, de *refactoring*, ...). |
 | Silence <br> travail en solitaire car l'autre ne participe pas | Règle de communication <br> Il est essentiel que le navigateur verbalise ses réflexions et ses suggestions tout au long du processus. La participation active demande un effort soutenu qui est parfois plus difficile du côté navigateur que conducteur. |
-| Problème persistant <br> lors de conflit, certaines solutions restent difficiles à trouver ou à mettre de l'avant | Adresser le problème <br> Insister sur le fait de régler des problèmes de bonne façon : on ne laisse pas traîner un problème, on ne le règle pas partiellement, on accepte de faire des compromis, on écoute l'autre et on tente de verbaliser nos opinions le mieux possible. En fait, on règle ses problèmes en adultes professionnels! |
+| Problème persistant <br> lors de conflit, certaines solutions restent difficiles à trouver ou à mettre de l'avant | S'attaquer au problème <br> Insister sur le fait de régler des problèmes de bonne façon : on ne laisse pas traîner un problème, on ne le règle pas partiellement, on accepte de faire des compromis, on écoute l'autre et on tente de verbaliser nos opinions le mieux possible. En fait, on règle ses problèmes en adultes professionnels! |
 | Illusion du rôle lié au conducteur <br> "*le conducteur a le rôle le plus important, en tant que navigateur je ne suis là qu'à titre de soutien*" | Clarifier les rôles <br> En fait, le rôle du navigateur est le plus important et le plus difficile. Évidemment, le conducteur produit le code, mais c'est le navigateur qui guide : avancement cohérent, qualité du code et de la structure, dynamique d'équipe, communication et coordination globales, prises de notes diverses, etc. |
 
-## 4. Adaptation à une équipe de 3 individus
+## 4. Adaptation à un trio
+
+Une équipe de quatre forme deux binômes. Une équipe de trois forme un trio, et une équipe de cinq, un binôme et un trio. Les membres permutent souvent d'un binôme ou d'un trio à l'autre.
 
 Lorsque le groupe est composé de trois étudiants, il est possible d'adapter la méthode du *pair-programming* de deux façons distinctes :
 - ajout d'un troisième rôle
@@ -76,7 +78,7 @@ Cette approche permet de bénéficier de l'expertise supplémentaire du troisiè
 
 ### Priorité à l'alternance des rôles
 
-Avec des équipes de trois individus, l'alternance des rôles **doit** être réalisée par **tous** les membres. Cet aspect est crucial afin que chacun puisse expérimenter les différents rôles et contribuer de manière équilibrée au projet.
+Dans un trio, l'alternance des rôles **doit** être réalisée par **tous** les membres. Cet aspect est crucial afin que chacun puisse expérimenter les différents rôles et contribuer de manière équilibrée au projet.
 
 Exceptionnellement, l'étudiant ayant le rôle d'éclaireur peut être dispensé de l'alternance des rôles pour se concentrer sur la tâche en cours de production. Cette dérogation doit être décidée en accord avec les autres membres de l'équipe et rester une exception non renouvelable lors de la prochaine permutation des rôles.
 

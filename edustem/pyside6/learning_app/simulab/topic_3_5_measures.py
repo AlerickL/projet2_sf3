@@ -1,14 +1,15 @@
 """Notion 3.5 : mesurer le retard et la charge de l'application du trafic, puis réduire le coût du calcul et du dessin.
 
 La page assemble l'application du trafic comme la fenêtre des balles et
-celle du trafic, lit les mesures de chaque instantané, puis les met à
+celle du trafic, lit les mesures du dernier instantané sur un minuteur, puis les met à
 l'épreuve : un pas écrit en Python pur, le même pas vectorisé, une vitesse
 que le moteur ne suit plus, un dessin case par case, puis le dessin de la
 vue de l'exemple, par une `QImage`. Le code du sujet est le source réel de
-l'exemple `edustem.pyside6.simulation.examples.traffic`.
+l'exemple `edustem.pyside6.simulab.examples.traffic`.
 
 Étapes couvertes : récapitulatif, l'application du trafic ; les mesures d'un
-instantané et de la livraison ; `Detail.Extended` ; le verrou global de
+instantané et de la livraison, lues sur un minuteur ; `Detail.Extended` ;
+le coût d'une mesure affichée, la taille fixe et le minuteur ; le verrou global de
 Python, un pas en Python pur puis vectorisé ; le retard ; le dessin case par
 case ; le dessin par une `QImage` indexée. L'étape « À vous » fait choisir
 la route, le pas et la vitesse.
@@ -17,7 +18,8 @@ Code propre à la notion, au niveau du module : `LoopTraffic`, le pas en
 Python pur, et `QSlowDiagramView`, une vue lente exprès.
 
 Plomberie, jamais montrée : `pauseEnginesWhileHidden` met le moteur en
-pause quand la page est cachée ; `_resetState` débranche le panneau, remet
+pause quand la page est cachée ; `_resetState` arrête et détruit le
+minuteur des mesures, débranche le panneau, remet
 son contenu au défaut, arrête et détruit les moteurs, retire la vue lente et
 remplace la vue par une vue neuve, créée par la méthode montrée
 `createView()`.
@@ -29,19 +31,20 @@ directement les attributs de la page, sans objet de contexte intermédiaire
 
 from __future__ import annotations
 
-from typing import Any, override
+from typing import override
 
 import numpy as np
-from PySide6.QtCore import QRectF, Slot
+from PySide6.QtCore import QRectF, QTimer, Slot
 from PySide6.QtGui import QPainter
 from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
 
-from ...simulation.core.q_simulation_engine import QSimulationEngine, periodForRate
-from ...simulation.core.simulation_contract import Snapshot
-from ...simulation.examples.traffic.q_traffic_view import QTrafficView
-from ...simulation.examples.traffic.q_traffic_window import QTrafficWindow
-from ...simulation.examples.traffic.traffic import Traffic, TrafficState
-from ...simulation.widgets.q_simulation_control_panel import QSimulationControlPanel
+from ...simulab.core.q_simulation_engine import QSimulationEngine
+from ...simulab.core.simulation_contract import Snapshot
+from ...simulab.examples.traffic.q_traffic_view import QTrafficView
+from ...simulab.examples.traffic.q_traffic_window import QTrafficWindow
+from ...simulab.examples.traffic.traffic import Traffic, TrafficParameters, TrafficState
+from ...simulab.widgets.q_simulation_control_panel import QSimulationControlPanel
+from ...widgets.q_measure_label import QMeasureLabel
 from ..common.doc_urls import edustem_doc_url, qt_doc_url
 from ..common.private_members import private_member
 from ..common.q_control_panel import QControlPanel
@@ -55,17 +58,18 @@ class LoopTraffic(Traffic):
     """Lente exprès : le pas traite les voitures une à une, par une boucle Python."""
 
     @override
-    def next_speeds(self, speeds: np.ndarray, gaps: np.ndarray, dawdle: np.ndarray) -> np.ndarray:
+    def nextSpeeds(self, speeds: np.ndarray, gaps: np.ndarray, dawdle: np.ndarray) -> np.ndarray:
         """Rend les vitesses du pas suivant, par les règles 1 à 3, voiture par voiture.
 
         Reçoit trois tableaux de forme (n,) : les vitesses et les cases libres,
         entiers, puis un booléen par voiture. Rend un tableau neuf de forme
-        (n,), entiers. Le résultat est celui de `Traffic.next_speeds`.
+        (n,), entiers. Le résultat est celui de `Traffic.nextSpeeds`.
         """
         result = np.empty_like(speeds)
+        maxSpeed = self.parameters().maxSpeed  # lue une fois, hors de la boucle
         for car in range(len(speeds)):
             # 1. accélérer, jusqu'à la vitesse maximale
-            speed = min(int(speeds[car]) + 1, self.max_speed)
+            speed = min(int(speeds[car]) + 1, maxSpeed)
             # 2. freiner : jamais plus de cases que les cases libres devant
             speed = min(speed, int(gaps[car]))
             # 3. ralentir au hasard, si la voiture roule
@@ -83,17 +87,17 @@ class QSlowDiagramView(QTrafficView):
         """Dessine l'historique, un fillRect() par voiture et par rang."""
         colors = self.SpeedColors
         last = len(colors) - 1
-        cellWidth = self.width() / state.road_length
+        cellWidth = self.width() / state.roadLength
         rowHeight = self.height() / len(state.history)
         # la lenteur : deux boucles Python, un appel de dessin par voiture et par rang
-        for row, speeds in enumerate(state.ordered_history().tolist()):
+        for row, speeds in enumerate(state.orderedHistory().tolist()):
             for cell, speed in enumerate(speeds):
                 if speed >= 0:
                     cellRect = QRectF(
                         cell * cellWidth, row * rowHeight, cellWidth, rowHeight
                     )
                     painter.fillRect(
-                        cellRect, colors[min(speed * last // state.max_speed, last)]
+                        cellRect, colors[min(speed * last // state.maxSpeed, last)]
                     )
 
 
@@ -115,6 +119,8 @@ class QTopicMeasuresTab(QWidget):
             une vue neuve à chaque rejeu.
         slowView: La vue lente, créée par l'étape « Le dessin lent » ; None
             avant elle, et de nouveau après l'étape du remède, qui la détruit.
+        measureTimer: Le minuteur qui lit les mesures, créé par
+            `connectMeasures`, ou None avant lui.
         panel: Le panneau de commande, créé une seule fois par
             `createPanel`, sans moteur.
         applicationRow: Le layout qui range la vue et le panneau côte à côte.
@@ -136,6 +142,8 @@ class QTopicMeasuresTab(QWidget):
         "Chaque instantané porte les mesures du fil du moteur ; le moteur mesure lui-même la livraison, "
         "dans le fil de l'interface.",
         "La charge d'un fil est la part de son temps passée à travailler.",
+        "Une mesure affichée se lit sur un minuteur, quelques fois par seconde, dans une étiquette de taille "
+        "fixe : un texte changé à chaque instantané fait refaire la mise en page et le dessin.",
         "Un seul fil exécute du Python à la fois : un pas en Python pur qui sature son fil peut figer "
         "l'interface, même s'il a son propre fil.",
         "numpy traite tout un tableau d'un coup : le pas passe bien moins de temps en Python, et numpy "
@@ -146,16 +154,17 @@ class QTopicMeasuresTab(QWidget):
         "de la notion 3.1.",
     ]
     KeyApis = [
-        "Snapshot.steps_per_second", "Snapshot.lagging", "Snapshot.compute_load", "Snapshot.copy_load",
-        "QSimulationEngine.deliveryRate", "QSimulationEngine.deliveryLoad",
+        "Snapshot.stepsPerSecond", "Snapshot.lagging", "Snapshot.computeLoad", "Snapshot.copyLoad",
+        "QSimulationEngine.deliveryRate", "QSimulationEngine.deliveryLoad", "QSimulationEngine.droppedTime",
         "QSimulationControlPanel.Detail", "QSimulationControlPanel.setDetail",
-        "QSimulationControlPanel.setHighLoadThreshold", "Traffic.next_speeds", "QTrafficView",
+        "QSimulationControlPanel.setHighLoadThreshold", "Traffic.nextSpeeds", "QTrafficView",
     ]
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.engine: QSimulationEngine[Traffic] | None = None
         self.slowView: QSlowDiagramView | None = None
+        self.measureTimer: QTimer | None = None
 
         self.createView()
         self.createPanel()
@@ -193,8 +202,15 @@ class QTopicMeasuresTab(QWidget):
         pauseEnginesWhileHidden(self)
 
     def _resetState(self) -> None:
-        """Débranche le panneau, arrête les moteurs, retire la vue lente, remplace la vue, vide la lecture."""
+        """Arrête le minuteur, débranche le panneau, arrête les moteurs, retire la vue lente, remplace la vue.
+
+        Vide ensuite la lecture.
+        """
         self.controls.resetControls()
+        if self.measureTimer is not None:
+            self.measureTimer.stop()
+            self.measureTimer.deleteLater()
+            self.measureTimer = None
         self.panel.setEngine(None)
         self.panel.setView(None)
         self.panel.setDetail(QSimulationControlPanel.Detail.Partial)
@@ -225,29 +241,34 @@ class QTopicMeasuresTab(QWidget):
     def setUpTraffic(self) -> None:
         """Crée le moteur du trafic, puis branche la vue et le panneau.
 
-        Fait ensuite compter les images, puis règle le tic.
+        Fait ensuite compter les images. Le tic est celui que propose le trafic.
         """
         self.engine = QSimulationEngine(Traffic(), self)
         self.engine.snapshotReady.connect(self.view.showSnapshot)
         self.panel.setEngine(self.engine)
         self.panel.setView(self.view)
-        self.engine.setTickPeriod(periodForRate(60.0))
 
     def connectMeasures(self) -> None:
-        """Branche la lecture des mesures sur la livraison."""
-        self.engine.snapshotReady.connect(self.showMeasures)
+        """Lit les mesures sur un minuteur, cinq fois par seconde."""
+        self.measureTimer = QTimer(self)
+        self.measureTimer.setInterval(200)
+        self.measureTimer.timeout.connect(self.showMeasures)
+        self.measureTimer.start()
 
-    @Slot(Snapshot)
-    def showMeasures(self, snapshot: Snapshot[Any]) -> None:
+    @Slot()
+    def showMeasures(self) -> None:
         """Écrit les mesures du fil du moteur, puis celles de la livraison.
 
-        Les mesures du fil du moteur sont portées par l'instantané.
+        Les mesures du fil du moteur sont portées par le dernier instantané.
         """
+        snapshot = self.engine.lastSnapshot()
+        if snapshot is None:
+            return
         self.readout.setText(
-            f"Fil du moteur : steps_per_second -> {snapshot.steps_per_second:.0f}, "
+            f"Fil du moteur : stepsPerSecond -> {snapshot.stepsPerSecond:.0f}, "
             f"lagging -> {snapshot.lagging}, "
-            f"compute_load -> {snapshot.compute_load:.2f}, "
-            f"copy_load -> {snapshot.copy_load:.2f}\n"
+            f"computeLoad -> {snapshot.computeLoad:.2f}, "
+            f"copyLoad -> {snapshot.copyLoad:.2f}\n"
             "Fil de l'interface : "
             f"self.engine.deliveryRate() -> {self.engine.deliveryRate():.0f}, "
             f"self.engine.deliveryLoad() -> {self.engine.deliveryLoad():.2f}")
@@ -256,28 +277,29 @@ class QTopicMeasuresTab(QWidget):
         """Montre tous les blocs du panneau."""
         self.panel.setDetail(QSimulationControlPanel.Detail.Extended)
 
+    def _labelCostOnly(self) -> None:
+        """Des mesures et une règle : rien ne s'exécute."""
+
     def useSimulation(self, simulation: Traffic) -> None:
         """Arrête et détruit le moteur, puis en crée un neuf sur *simulation*.
 
-        Le moteur neuf est branché et réglé comme avant.
+        Le moteur neuf est branché comme avant, au tic que propose la simulation.
         """
         self.engine.shutdown()
         self.engine.deleteLater()
         self.engine = QSimulationEngine(simulation, self)
         self.engine.snapshotReady.connect(self.view.showSnapshot)
-        self.engine.snapshotReady.connect(self.showMeasures)
         self.panel.setEngine(self.engine)
-        self.engine.setTickPeriod(periodForRate(60.0))
 
     def runLoopTraffic(self) -> None:
         """Fait tourner le pas en Python pur : grande route, mille voitures, à ×500."""
-        self.useSimulation(LoopTraffic(count=1000, road_length=2000))
+        self.useSimulation(LoopTraffic(TrafficParameters(count=1000, roadLength=2000)))
         self.engine.setSpeed(500.0)
         self.engine.start()
 
     def runVectorTraffic(self) -> None:
         """Fait tourner le pas vectorisé de l'exemple : même route, même vitesse."""
-        self.useSimulation(Traffic(count=1000, road_length=2000))
+        self.useSimulation(Traffic(TrafficParameters(count=1000, roadLength=2000)))
         self.engine.setSpeed(500.0)
         self.engine.start()
 
@@ -319,10 +341,11 @@ class QTopicMeasuresTab(QWidget):
         Le démarre ensuite.
         """
         roadLength, count = self.roadCombo.currentData()
+        parameters = TrafficParameters(count=count, roadLength=roadLength)
         if self.stepCombo.currentData() == "python":
-            simulation = LoopTraffic(count=count, road_length=roadLength)
+            simulation = LoopTraffic(parameters)
         else:
-            simulation = Traffic(count=count, road_length=roadLength)
+            simulation = Traffic(parameters)
         self.useSimulation(simulation)
         self.engine.setSpeed(self.speedCombo.currentData())
         self.engine.start()
@@ -349,7 +372,7 @@ class QTopicMeasuresTab(QWidget):
                     "<li>la vue branchée sur la livraison dans la méthode qui construit le moteur "
                     "(règle du branchement, notion 1.2), le panneau branché sur le moteur, et le "
                     "compte des images par <code>setView()</code> (notion 2.3) ;</li>"
-                    "<li>le tic à 60 Hz, un pas par seconde à ×1 ; la livraison garde son défaut, "
+                    "<li>le tic que propose le trafic, 60 Hz, un pas par seconde à ×1 ; la livraison garde son défaut, "
                     "16 ms (notion 1.2).</li>"
                     "</ul>"
                     "Le moteur est arrêté."
@@ -363,13 +386,13 @@ class QTopicMeasuresTab(QWidget):
                 explanation=(
                     "Chaque instantané porte quatre mesures du fil du moteur :"
                     "<ul>"
-                    "<li><code>steps_per_second</code> : les pas calculés par seconde ;</li>"
+                    "<li><code>stepsPerSecond</code> : les pas calculés par seconde ;</li>"
                     "<li><code>lagging</code> : vrai si le dernier tic n'a pas pu calculer tous les "
                     "pas dus, le <b>retard</b> ;</li>"
-                    "<li><code>compute_load</code> : la part du temps du fil du moteur passée à "
+                    "<li><code>computeLoad</code> : la part du temps du fil du moteur passée à "
                     "calculer, de 0 à 1 ;</li>"
-                    "<li><code>copy_load</code> : la part passée à copier l'état, dans "
-                    "<code>frozen_state()</code>.</li>"
+                    "<li><code>copyLoad</code> : la part passée à copier l'état, dans "
+                    "<code>frozenState()</code>.</li>"
                     "</ul>"
                     "Le champ <code>lagging</code> porte sur le dernier tic. Les trois autres portent "
                     "sur la dernière fenêtre de mesure, une demi-seconde. Avant la première mesure, "
@@ -380,25 +403,46 @@ class QTopicMeasuresTab(QWidget):
                     "mesures, que l'instantané ne peut pas porter. Le moteur les prend lui-même, "
                     "dans le fil de l'interface. La méthode <code>deliveryRate()</code> rend les "
                     "instantanés livrés par seconde, et <code>deliveryLoad()</code> la part du temps "
-                    "passée dans les slots de <code>snapshotReady</code>, de 0 à 1. Le slot "
-                    "<code>showMeasures()</code> écrit les deux groupes dans la lecture, à chaque "
-                    "livraison."
+                    "passée dans les slots de <code>snapshotReady</code>, de 0 à 1."
+                    "<br><br>La méthode <code>connectMeasures()</code> lit les deux groupes sur un "
+                    "minuteur, comme la barre d'état de la fenêtre des balles (notion 2.3). Le "
+                    "minuteur <code>self.measureTimer</code>, un <code>QTimer</code> enfant de la "
+                    "page, émet <code>timeout</code> toutes les 200 ms. Le slot "
+                    "<code>showMeasures()</code> lit alors le dernier instantané, par "
+                    "<code>lastSnapshot()</code>, puis écrit les deux groupes dans la lecture ; "
+                    "avant la première livraison, il ne fait rien. La page démarre son minuteur à "
+                    "l'étape même, sans <code>showEvent()</code> : quand on quitte la notion, ce "
+                    "guide met le moteur en pause, et le texte, inchangé, ne coûte plus rien. Dans "
+                    "votre panneau, ne faites pas ainsi : démarrez le minuteur dans "
+                    "<code>showEvent()</code>, arrêtez-le dans <code>hideEvent()</code>, et écrivez "
+                    "dans un <code>QMeasureLabel</code>, comme la fenêtre des balles (notion 2.3). La "
+                    "lecture, elle, reste l'outil du guide, une étiquette ordinaire. Cinq lectures par seconde "
+                    "suffisent : une mesure écrite à chaque livraison coûterait cher, pour un nombre "
+                    "que personne n'a le temps de lire (étape « Une mesure affichée : taille fixe et "
+                    "minuteur »). Le diagramme montre une troisième mesure du moteur, "
+                    "<code>droppedTime()</code>, le temps simulé qu'il n'a pas pu calculer : l'étape "
+                    "« Un moteur qui ne suit pas » la présente."
                     "<br><br>Chaque charge est une part de la barre <b>Load</b> du panneau "
                     "(notion 1.3) :"
                     "<ul>"
-                    "<li><code>compute_load</code> donne la part <b>Compute</b> ;</li>"
-                    "<li><code>copy_load</code>, la part <b>Copy</b> ;</li>"
+                    "<li><code>computeLoad</code> donne la part <b>Compute</b> ;</li>"
+                    "<li><code>copyLoad</code>, la part <b>Copy</b> ;</li>"
                     "<li><code>deliveryLoad()</code>, la part <b>Slots</b> ;</li>"
                     "<li>la part <b>Drawing</b> ne vient pas du moteur : le panneau la tire de la "
                     "durée des images que la vue lui annonce, depuis <code>setView()</code> "
-                    "(notion 2.3).</li>"
+                    "(notion 2.3) ;</li>"
+                    "<li>la part <b>Other</b> non plus : c'est le temps de processeur de tout le fil "
+                    "de l'interface, moins <b>Slots</b> et <b>Drawing</b>. Elle compte la mise en "
+                    "page, le dessin des autres widgets et le reste de l'application, et reste à 0 "
+                    "les deux premières secondes d'une marche, le temps d'une première mesure. "
+                    "Après une pause de moins de 4 s, la mesure est déjà là.</li>"
                     "</ul>"
                     "Le champ <code>lagging</code> reste faux dans deux cas : au tic le plus rapide, "
                     "qui fait un pas par tic sans rien devoir, et en flux synchrone, qui fait aussi "
                     "un pas par tic. Le retard se lit alors sur la vitesse effective du panneau "
                     "(<b>Effective speed</b>)."
                     "<br><br><i>Essai</i> : <b>Start</b>, puis ×10 dans le panneau (<b>Speed</b>). "
-                    "Le champ <code>steps_per_second</code> avoisine 10, comme "
+                    "Le champ <code>stepsPerSecond</code> avoisine 10, comme "
                     "<code>deliveryRate()</code> : "
                     "en flux tiré, un instantané ne part que s'il y a un pas neuf, et au plus un par "
                     "période de livraison. Les charges restent près de 0."
@@ -407,7 +451,7 @@ class QTopicMeasuresTab(QWidget):
                 codeSource=(self.connectMeasures, self.showMeasures),
                 diagram=uml_diagram("snapshot-measures"),
                 references=[
-                    ("Snapshot.compute_load", edustem_doc_url(Snapshot, "compute_load")),
+                    ("Snapshot.computeLoad", edustem_doc_url(Snapshot, "computeLoad")),
                     ("QSimulationEngine.deliveryLoad", edustem_doc_url(QSimulationEngine, "deliveryLoad")),
                 ],
             ),
@@ -416,8 +460,8 @@ class QTopicMeasuresTab(QWidget):
                 explanation=(
                     "La barre <b>Load</b> est déjà là au niveau par défaut, "
                     "<code>Detail.Partial</code> (notion 1.3). Ses parts <b>Compute</b> et "
-                    "<b>Copy</b> sont la charge du fil du moteur ; <b>Slots</b> et <b>Drawing</b>, "
-                    "celle du fil de l'interface. Le pourcentage, à droite, est le total "
+                    "<b>Copy</b> sont la charge du fil du moteur ; <b>Slots</b>, <b>Drawing</b> et "
+                    "<b>Other</b>, celle du fil de l'interface. Le pourcentage, à droite, est le total "
                     "des deux fils ; l'infobulle de la barre donne le total de chacun."
                     + QStepWalkthrough.DiagramMarker +
                     "La pastille ronde, à côté de la barre, dit le niveau de la charge. Elle compare "
@@ -430,8 +474,8 @@ class QTopicMeasuresTab(QWidget):
                     "</ul>"
                     "La méthode <code>setHighLoadThreshold()</code> change le seuil élevé. Elle "
                     "reçoit une fraction, de 0 à 1 : <code>0.7</code> par défaut. Au tic le plus "
-                    "rapide, la pastille ne compare que la part de l'interface, <b>Slots</b> et "
-                    "<b>Drawing</b>, aux mêmes seuils. Le moteur y prend par choix tout le temps "
+                    "rapide, la pastille ne compare que la part de l'interface, <b>Slots</b>, "
+                    "<b>Drawing</b> et <b>Other</b>, aux mêmes seuils. Le moteur y prend par choix tout le temps "
                     "que l'interface lui laisse : un total élevé n'y signale aucun problème. "
                     "Au-dessus du niveau normal, le contour de la barre prend la couleur de la "
                     "pastille."
@@ -463,20 +507,79 @@ class QTopicMeasuresTab(QWidget):
                 ],
             ),
             QStepWalkthrough.Step(
+                title="Une mesure affichée : taille fixe et minuteur",
+                explanation=(
+                    "Une mesure affichée coûte au fil de l'interface, et ce coût tombe surtout dans "
+                    "la part <b>Other</b>. Un <code>QLabel</code> ordinaire prend la taille de son "
+                    "texte. Quand ce texte change, l'étiquette demande une nouvelle mise en page à "
+                    "son parent, et la demande remonte de parent en parent. Dans Simulab, "
+                    "l'application à onglets du chapitre 4, sans la protection décrite plus bas, "
+                    "elle atteint le <code>QTabWidget</code>, "
+                    "le widget de Qt qui range les pages dans des onglets : il redessine alors tout "
+                    "l'onglet, puis l'image part à l'écran. Le slot qui a écrit le texte n'en paie "
+                    "presque rien : la mise en page et le dessin viennent plus tard, dans la boucle "
+                    "d'événements. Ils ne comptent donc pas dans <b>Slots</b>, mais dans "
+                    "<b>Other</b>."
+                    "<br><br>Mesuré sur la machine de mise au point, Simulab en plein écran, sans "
+                    "cette protection : un seul <code>QLabel</code> changé à chaque instantané "
+                    "coûtait environ 7 ms par "
+                    "changement. À une soixantaine d'instantanés par seconde, c'est près de 40 % "
+                    "d'un cœur, pour un nombre que personne n'a le temps de lire. Deux remèdes, "
+                    "ensemble :"
+                    "<ul>"
+                    "<li><b>une taille fixe.</b> Un <code>QMeasureLabel</code> (notion 2.3) a une "
+                    "taille minimale égale à sa taille maximale, réglée sur son gabarit. Qt ne "
+                    "demande alors aucune mise en page quand le texte change : seule l'étiquette se "
+                    "redessine. Dans un banc de mesure, soixante changements par seconde dans un "
+                    "onglet en plein écran, le fil de l'interface passe de 87 % de son temps avec un "
+                    "<code>QLabel</code> à 9 % avec un <code>QMeasureLabel</code>. Une largeur "
+                    "minimale seule ne suffit pas, ni une politique de taille <code>Fixed</code> : "
+                    "la politique empêche le layout d'étirer l'étiquette, mais sa taille conseillée "
+                    "suit encore le texte, et la demande remonte. Le fil reste alors à 89 % et "
+                    "79 %. Seules une taille minimale et une taille maximale égales l'arrêtent ;</li>"
+                    "<li><b>un minuteur.</b> Même de taille fixe, une étiquette changée à chaque "
+                    "instantané se redessine à chaque instantané. Lue quatre à dix fois par seconde "
+                    "dans <code>lastSnapshot()</code>, comme la barre d'état des fenêtres d'exemple, "
+                    "elle ne coûte presque plus rien.</li>"
+                    "</ul>"
+                    "Simulab suit la même règle pour ses propres étiquettes. Le temps simulé et le "
+                    "nombre de pas du panneau de commande, et le temps de la barre d'état de Simulab, "
+                    "sont des <code>QMeasureLabel</code> lus quatre fois par seconde. Ses onglets "
+                    "arrêtent aussi une demande de mise en page qui ne change aucune de leurs "
+                    "tailles : une étiquette fautive y coûte moins, mais pas rien. Mesuré dans "
+                    "Simulab, en plein écran, et non dans le banc : le panneau des balles, la vue "
+                    "figée, un <code>QLabel</code> d'énergie forcé à changer à chaque instantané. Le "
+                    "fil de l'interface y passait 81 % de son temps sans cette protection, 33 % avec "
+                    "elle ; le même panneau, sans étiquette changée, 13 %."
+                    "<br><br>Ce que montre la barre <b>Load</b>, dès lors : une part <b>Other</b> "
+                    "élevée se cherche d'abord hors de la vue. Une étiquette changée à chaque "
+                    "instantané, un graphique redessiné trop souvent, ou le plein écran lui-même : "
+                    "peindre le fond et envoyer l'image à l'écran coûte environ 20 % d'un cœur à "
+                    "soixante images par seconde, quel que soit le contenu. Les valeurs dépendent de "
+                    "la machine ; les rapports restent."
+                ),
+                run=self._labelCostOnly,
+                codeSource=(),
+                references=[("QMeasureLabel", edustem_doc_url(QMeasureLabel))],
+            ),
+            QStepWalkthrough.Step(
                 title="Un pas en Python pur : le verrou global",
                 explanation=(
                     "La classe <code>LoopTraffic</code> est lente exprès. Elle hérite de "
-                    "<code>Traffic</code> et redéfinit <code>next_speeds()</code>, le point "
+                    "<code>Traffic</code> et redéfinit <code>nextSpeeds()</code>, le point "
                     "d'extension de l'exemple (notion 3.1). Ses règles sont les mêmes, et son "
                     "résultat aussi. Mais elle traite les voitures une à une, par une boucle Python, "
                     "là où l'exemple traite tout le tableau d'un coup. Elle lit la vitesse maximale "
-                    "par la propriété <code>max_speed</code>, puisque l'attribut privé de "
-                    "<code>Traffic</code> lui est fermé."
+                    "dans les paramètres en vigueur, <code>self.parameters().maxSpeed</code>, comme "
+                    "l'exemple (notion 3.1), une seule fois, avant la boucle : la mesure ne compte "
+                    "ainsi que la boucle elle-même."
                     "<br><br>La méthode <code>useSimulation(simulation)</code> remplace le moteur, "
                     "comme celle de la notion 3.4 : elle arrête l'ancien par <code>shutdown()</code>, "
                     "le détruit par <code>deleteLater()</code>, puis en crée un neuf. Celle-ci "
-                    "refait les branchements et les rythmes du récapitulatif, et rebranche la "
-                    "lecture des mesures, <code>showMeasures()</code>. Le compte des images reste "
+                    "refait les branchements du récapitulatif ; le moteur neuf prend le tic que propose "
+                    "la simulation. La lecture des "
+                    "mesures suit d'elle-même : son minuteur lit <code>self.engine</code>, le moteur "
+                    "neuf. Le compte des images reste aussi "
                     "branché : il relie la vue au panneau, sans passer par le moteur."
                     "<br><br>La méthode <code>runLoopTraffic()</code> fait tourner "
                     "<code>LoopTraffic</code> sur une route de 2 000 cases et 1 000 voitures, à "
@@ -505,7 +608,7 @@ class QTopicMeasuresTab(QWidget):
                 run=self.runLoopTraffic,
                 codeSource=(LoopTraffic, self.useSimulation, self.runLoopTraffic),
                 references=[
-                    ("Traffic.next_speeds", edustem_doc_url(Traffic, "next_speeds")),
+                    ("Traffic.nextSpeeds", edustem_doc_url(Traffic, "nextSpeeds")),
                     ("QSimulationEngine.shutdown", edustem_doc_url(QSimulationEngine, "shutdown")),
                 ],
             ),
@@ -513,7 +616,7 @@ class QTopicMeasuresTab(QWidget):
                 title="Le même pas, vectorisé",
                 explanation=(
                     "La même route, la même vitesse, mais le pas de l'exemple : la méthode "
-                    "<code>Traffic.next_speeds()</code> traite tout le tableau d'un coup, par "
+                    "<code>Traffic.nextSpeeds()</code> traite tout le tableau d'un coup, par "
                     "<code>np.minimum()</code> et un masque (notion 3.1). numpy fait sa boucle en "
                     "C, hors de l'interpréteur Python."
                     "<br><br>Le gain a deux causes, dans cet ordre :"
@@ -566,7 +669,7 @@ class QTopicMeasuresTab(QWidget):
                     "charge ; ce guide emploie la version ordinaire."
                 ),
                 run=self.runVectorTraffic,
-                references=[("Traffic.next_speeds", edustem_doc_url(Traffic, "next_speeds"))],
+                references=[("Traffic.nextSpeeds", edustem_doc_url(Traffic, "nextSpeeds"))],
             ),
             QStepWalkthrough.Step(
                 title="Un moteur qui ne suit pas : le retard",
@@ -584,19 +687,28 @@ class QTopicMeasuresTab(QWidget):
                     "fraction, et abandonne les pas entiers qu'il n'a pas eu le temps de faire. Sur "
                     "une machine plus rapide, si le bandeau ne passe pas à <b>Lagging</b>, la "
                     "liste « Vitesse » de l'étape « À vous » va plus loin."
-                    "<br><br>Trois signes du retard :"
+                    "<br><br>Quatre signes du retard :"
                     "<ul>"
                     "<li>le bandeau du panneau passe à <b>Lagging</b> ;</li>"
                     "<li><code>lagging -> True</code> dans la lecture ;</li>"
                     "<li>la vitesse effective (<b>Effective speed</b>) reste bien sous ×5000, et "
-                    "<b>Steps/s</b> sous les pas attendus.</li>"
+                    "<b>Steps/s</b> sous les pas attendus ;</li>"
+                    "<li>en marche, l'infobulle de la barre <b>Load</b> donne le temps simulé abandonné "
+                    "depuis la réinitialisation (« Not computed »), même s'il vaut 0. À la pause, "
+                    "la barre se vide, et la ligne avec elle. La méthode <code>droppedTime()</code> du "
+                    "moteur le rend, en secondes ; une réinitialisation le remet à 0.</li>"
                     "</ul>"
                     "Les remèdes : baisser la vitesse ; alléger le pas ; ou allonger <code>dt</code>, "
-                    "si le modèle le permet, pour faire moins de pas par seconde simulée. Un seul pas "
-                    "plus long que la période du tic fait toujours prendre du retard."
+                    "si le modèle le permet, pour faire moins de pas par seconde simulée. Un pas plus "
+                    "long que la période du tic ne suffit pas à faire prendre du retard : un tic fait "
+                    "toujours au moins un pas, puis s'arrête à la fin de sa période. Le retard naît "
+                    "quand un tic doit plus de pas qu'il n'en peut faire dans sa période. Le pas "
+                    "lourd de la notion 3.4, à ×6, ne devait jamais plus d'un pas par tic : pas de "
+                    "retard."
                 ),
                 run=self.overloadEngine,
-                references=[("Snapshot.lagging", edustem_doc_url(Snapshot, "lagging"))],
+                references=[("Snapshot.lagging", edustem_doc_url(Snapshot, "lagging")),
+                            ("QSimulationEngine.droppedTime", edustem_doc_url(QSimulationEngine, "droppedTime"))],
             ),
             QStepWalkthrough.Step(
                 title="Le dessin lent : une case à la fois",
@@ -604,7 +716,7 @@ class QTopicMeasuresTab(QWidget):
                     "La classe <code>QSlowDiagramView</code> est lente exprès. Elle dérive de la vue "
                     "de l'exemple, <code>QTrafficView</code>, et ne redéfinit que "
                     "<code>paintState()</code>, comme <code>LoopTraffic</code> ne redéfinit que "
-                    "<code>next_speeds()</code>. Elle hérite donc tout le reste : de la base "
+                    "<code>nextSpeeds()</code>. Elle hérite donc tout le reste : de la base "
                     "<code>QSimulationView</code>, l'instantané gardé, la mesure de chaque image et "
                     "<code>framePainted</code> (notion 2.2) ; de <code>QTrafficView</code>, le fond, "
                     "la politique de taille et les couleurs <code>SpeedColors</code> (notion 3.1). "
@@ -618,7 +730,7 @@ class QTopicMeasuresTab(QWidget):
                     "<code>speed &gt;= 0</code> saute les cases vides, -1, et chaque voiture reçoit "
                     "son propre <code>fillRect()</code>, de la couleur de sa vitesse rapportée à la "
                     "vitesse maximale."
-                    "<br><br>Le calcul <code>min(speed * last // state.max_speed, last)</code> "
+                    "<br><br>Le calcul <code>min(speed * last // state.maxSpeed, last)</code> "
                     "est la règle des couleurs de la vue de l'exemple (notion 3.1, étape « Le "
                     "diagramme : une QImage sur l'historique »), appliquée à une seule vitesse, en Python."
                     "<br><br>La méthode <code>drawCellByCell()</code> refait le moteur, puis branche "

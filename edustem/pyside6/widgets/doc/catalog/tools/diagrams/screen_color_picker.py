@@ -7,7 +7,7 @@ from edustem.pyside6.uml.gui import UmlClass, UmlDiagram, UmlEdge, enumeration_c
 from . import edustem_frames
 
 SCREEN_COLOR_PICKER = UmlClass("QScreenColorPicker", "widget", compartments=(
-    ("signaux", (
+    ("signals", (
         "+ currentColorChanged : Signal(QColor)",
         "+ colorSelected : Signal(QColor)",
         "+ canceled : Signal()",
@@ -16,7 +16,7 @@ SCREEN_COLOR_PICKER = UmlClass("QScreenColorPicker", "widget", compartments=(
     ("construction", (
         "+ __init__(parent : QObject | None = None)",
     )),
-    ("prise", (
+    ("picking", (
         "+ start()",
         "+ select()",
         "+ cancel()",
@@ -26,13 +26,13 @@ SCREEN_COLOR_PICKER = UmlClass("QScreenColorPicker", "widget", compartments=(
         "+ currentColor() : QColor {query}",
         "+ pickMode() : PickMode {query}",
     )),
-    ("référence et aperçu", (
+    ("reference and preview", (
         "+ referenceColor() : QColor {query}",
         "+ setReferenceColor(color : QColor)",
         "+ previewWidget() : QWidget | None {query}",
         "+ setPreviewWidget(widget : QWidget | None)",
     )),
-    ("loupe et zone moyennée", (
+    ("magnifier and averaged area", (
         "+ zoom() : int {query}",
         "+ setZoom(zoom : int)",
         "+ loupeSize() : int {query}",
@@ -43,7 +43,7 @@ SCREEN_COLOR_PICKER = UmlClass("QScreenColorPicker", "widget", compartments=(
         "+ setSampleSize(size : int)",
         "+ sampleShape() : SampleShape {query}",
     )),
-    ("historique et icône", (
+    ("history and icon", (
         "{static} + history() : list[QColor]",
         "{static} + clearHistory()",
         "{static} + paintIcon(painter : QPainter, rect : QRectF, color : QColor)",

@@ -291,6 +291,7 @@ class QLatexLabel(QWidget):
     def __init__(
         self,
         parent: QWidget | None = None,
+        /,
         *,
         renderer: QAbstractLatexRenderer | None = None,
         errorMode: ErrorMode = ErrorMode.Message,
@@ -299,7 +300,7 @@ class QLatexLabel(QWidget):
     @overload
     def __init__(
         self,
-        latex: str,
+        latex: str = "",
         parent: QWidget | None = None,
         *,
         renderer: QAbstractLatexRenderer | None = None,

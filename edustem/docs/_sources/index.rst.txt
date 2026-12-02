@@ -17,6 +17,7 @@ des interfaces Qt.
 
    q_latex_label
    q_text_label
+   q_measure_label
    q_image_label
    q_interval_format
    q_number_format

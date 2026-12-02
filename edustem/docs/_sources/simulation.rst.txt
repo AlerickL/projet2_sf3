@@ -1,5 +1,5 @@
 Classe Simulation
 =================
 
-.. qtclass:: edustem.pyside6.simulation.core.simulation_contract.Simulation
-   :related: frozen_copy, edustem.pyside6.simulation.core.simulation_check.check_simulation
+.. qtclass:: edustem.pyside6.simulab.core.simulation_contract.Simulation
+   :related: frozenCopy, periodForRate, parametersToDict, parametersFromDict, needsReset, edustem.pyside6.simulab.core.simulation_check.checkSimulation

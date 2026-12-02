@@ -2,7 +2,7 @@
 <title>UML : panel-detail</title>
 <desc>[Diagramme UML : panel-detail]
 QSimulationControlPanel
-  -- réglages du panneau --
+  -- panel settings --
   + visibleBlocks() : Block {query}
   + setVisibleBlocks(blocks : Block)
   + detail() : Detail | None {query}
@@ -35,7 +35,7 @@ Detail est imbriquée dans QSimulationControlPanel</desc>
 <rect x="20.4" y="8.0" width="267.5" height="160.0" rx="4" fill="none" stroke="#6AA6FF" stroke-width="1.6"/>
 <text x="66.2" y="34.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QSimulationControlPanel</text>
 <line x1="20.4" y1="48.0" x2="288.0" y2="48.0" stroke="#6AA6FF" stroke-width="1"/>
-<text x="96.2" y="67.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">réglages du panneau</text>
+<text x="116.7" y="67.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">panel settings</text>
 <text x="30.4" y="85.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ visibleBlocks() : Block {query}</text>
 <text x="30.4" y="103.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setVisibleBlocks(blocks : Block)</text>
 <text x="30.4" y="121.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ detail() : Detail | None {query}</text>

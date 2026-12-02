@@ -1,13 +1,14 @@
 """Notion 3.2 : tester la simulation du trafic, sans moteur, puis sa vue, sans fil.
 
 La notion écrit les tests du lecteur, la classe `TrafficTests`, un
-`unittest.TestCase` dont les méthodes suivent PEP 8, et les lance dans le
+`unittest.TestCase` dont les méthodes suivent la convention de Qt, comme
+la simulation qu'ils éprouvent, et les lance dans le
 guide : une `unittest.TestSuite`, un `unittest.TestResult`, un verdict par
 test dans la lecture. Le nom de ce module ne commence pas par ``test_`` :
 la découverte des tests du dépôt ne lance pas `TrafficTests`.
 
 Étapes couvertes : récapitulatif de `Traffic` ; le contrat
-(`check_simulation()`) dans un test ; les invariants ; un cas connu, sans
+(`checkSimulation()`) dans un test ; les invariants ; un cas connu, sans
 hasard ; la trajectoire rejouée ; une valeur refusée (`assertRaises()`) ; la
 vue, avec un moteur sans fil. L'étape « À vous » lance tous les tests sur
 une variante fautive de la simulation.
@@ -30,11 +31,11 @@ import numpy as np
 from PySide6.QtCore import Slot
 from PySide6.QtWidgets import QApplication, QVBoxLayout, QWidget
 
-from ...simulation.core.q_simulation_engine import QSimulationEngine
-from ...simulation.core.simulation_check import check_simulation
-from ...simulation.core.simulation_contract import Simulation
-from ...simulation.examples.traffic.q_traffic_view import QTrafficView
-from ...simulation.examples.traffic.traffic import Traffic
+from ...simulab.core.q_simulation_engine import QSimulationEngine
+from ...simulab.core.simulation_check import checkSimulation
+from ...simulab.core.simulation_contract import Simulation
+from ...simulab.examples.traffic.q_traffic_view import QTrafficView
+from ...simulab.examples.traffic.traffic import Traffic, TrafficParameters
 from ..common.doc_urls import edustem_doc_url, numpy_doc_url
 from ..common.q_control_panel import QControlPanel
 from ..common.q_readout_label import QReadoutLabel
@@ -57,7 +58,8 @@ _VariantsTable = (
     "dépassent la vitesse maximale</td><td>les invariants, le cas connu, la circulation "
     "libre</td></tr>"
     "<tr><td><code>UnseededTraffic</code></td><td>tire son hasard d'un générateur créé une seule "
-    "fois, que <code>reset()</code> ne recrée pas</td><td>la trajectoire rejouée, seule</td></tr>"
+    "fois, que <code>reset()</code> ne recrée pas</td><td>le contrat, par ses changements, et la "
+    "trajectoire rejouée</td></tr>"
     "</table>"
 )
 
@@ -65,42 +67,43 @@ _VariantsTable = (
 class TrafficTests(unittest.TestCase):
     """Les tests du lecteur : la simulation sans moteur, puis sa vue sans fil."""
 
-    def __init__(self, method_name: str = "runTest", traffic_class: type[Traffic] = Traffic) -> None:
-        """Prépare le test nommé *method_name* pour la classe *traffic_class*."""
-        super().__init__(method_name)
-        self.traffic_class = traffic_class  # Traffic, ou une variante à éprouver
+    def __init__(self, methodName: str = "runTest", trafficClass: type[Traffic] = Traffic) -> None:
+        """Prépare le test nommé *methodName* pour la classe *trafficClass*."""
+        super().__init__(methodName)
+        self.trafficClass = trafficClass  # Traffic, ou une variante à éprouver
 
     @classmethod
     def setUpClass(cls) -> None:
         """Crée l'application Qt si aucune n'existe encore : la vue en a besoin."""
         cls.app = QApplication.instance() or QApplication([])
 
-    def test_follows_the_contract(self) -> None:
-        """La simulation respecte le contrat.
+    def testFollowsTheContract(self) -> None:
+        """La simulation respecte le contrat, paramètres changés compris.
 
         Elle le respecte sans voiture, avec une seule, et sur une route pleine.
         """
+        changes = {"maxSpeed": 3, "slowdown": 0.5}
         for count in (0, 1, 80, 400):
-            self.assertEqual(check_simulation(self.traffic_class(count)), [])
+            traffic = self.trafficClass(TrafficParameters(count=count))
+            self.assertEqual(checkSimulation(traffic, changes=changes), [])
 
-    def test_invariants_hold(self) -> None:
+    def testInvariantsHold(self) -> None:
         """À chaque pas : aucune collision, vitesses permises, file dans l'ordre."""
-        traffic = self.traffic_class()
-        road_length, count, max_speed = (
-            traffic.road_length, traffic.count, traffic.max_speed
-        )
+        traffic = self.trafficClass()
+        p = traffic.parameters()
+        roadLength, count, maxSpeed = p.roadLength, p.count, p.maxSpeed
         for _ in range(500):
             traffic.step()
-            state = traffic.frozen_state()
+            state = traffic.frozenState()
             # une voiture par case : autant de cases distinctes que de voitures
             self.assertEqual(len(np.unique(state.positions)), count)
-            self.assertTrue(((state.speeds >= 0) & (state.speeds <= max_speed)).all())
+            self.assertTrue(((state.speeds >= 0) & (state.speeds <= maxSpeed)).all())
             # personne ne dépasse : les cases libres, voiture par voiture,
             # font le tour une seule fois
-            gaps = (np.roll(state.positions, -1) - state.positions - 1) % road_length
-            self.assertEqual(gaps.sum(), road_length - count)
+            gaps = (np.roll(state.positions, -1) - state.positions - 1) % roadLength
+            self.assertEqual(gaps.sum(), roadLength - count)
 
-    def test_known_speeds(self) -> None:
+    def testKnownSpeeds(self) -> None:
         """Les règles 1 à 3 sur quatre voitures, aux probabilités 0 et 1.
 
         Les vitesses attendues sont calculées à la main.
@@ -109,50 +112,52 @@ class TrafficTests(unittest.TestCase):
         gaps = np.array([3, 1, 9, 0])
         never = np.array([False, False, False, False])
         always = np.array([True, True, True, True])
-        steady = self.traffic_class(slowdown=0.0)  # personne ne ralentit au hasard
+        # personne ne ralentit au hasard
+        steady = self.trafficClass(TrafficParameters(slowdown=0.0))
         self.assertEqual(
-            steady.next_speeds(speeds, gaps, never).tolist(), [1, 1, 5, 0]
+            steady.nextSpeeds(speeds, gaps, never).tolist(), [1, 1, 5, 0]
         )
-        dawdling = self.traffic_class(slowdown=1.0)  # chaque voiture qui roule ralentit
+        # chaque voiture qui roule ralentit
+        dawdling = self.trafficClass(TrafficParameters(slowdown=1.0))
         self.assertEqual(
-            dawdling.next_speeds(speeds, gaps, always).tolist(), [0, 0, 4, 0]
+            dawdling.nextSpeeds(speeds, gaps, always).tolist(), [0, 0, 4, 0]
         )
 
-    def test_free_flow_without_slowdown(self) -> None:
+    def testFreeFlowWithoutSlowdown(self) -> None:
         """Sans ralentissement, avec de la place : chaque voiture roule au maximum."""
-        traffic = self.traffic_class(count=20, slowdown=0.0)
+        parameters = TrafficParameters(count=20, slowdown=0.0)
+        traffic = self.trafficClass(parameters)
         for _ in range(10):
             traffic.step()
         self.assertEqual(
-            traffic.frozen_state().speeds.tolist(), [traffic.max_speed] * 20
+            traffic.frozenState().speeds.tolist(), [parameters.maxSpeed] * 20
         )
 
-    def test_reset_replays_the_trajectory(self) -> None:
+    def testResetReplaysTheTrajectory(self) -> None:
         """Après chaque reset(), cinquante pas mènent au même état."""
-        traffic = self.traffic_class()
+        traffic = self.trafficClass()
         runs = []
         for _ in range(2):
             traffic.reset()
             for _ in range(50):
                 traffic.step()
-            runs.append(traffic.frozen_state().positions.tolist())
+            runs.append(traffic.frozenState().positions.tolist())
         self.assertEqual(runs[0], runs[1])
 
-    def test_rejects_invalid_settings(self) -> None:
+    def testRejectsInvalidParameters(self) -> None:
         """Une probabilité hors de [0, 1] et trop de voitures lèvent ValueError."""
-        traffic = self.traffic_class()
         with self.assertRaises(ValueError):
-            traffic.set_slowdown(1.5)
+            TrafficParameters(slowdown=1.5)
         with self.assertRaises(ValueError):
-            traffic.set_count(traffic.road_length + 1)
+            TrafficParameters(count=401, roadLength=400)
 
-    def test_view_receives_each_step(self) -> None:
+    def testViewReceivesEachStep(self) -> None:
         """Un moteur sans fil livre à la vue l'instantané de chaque pas.
 
         La livraison se fait sans attente.
         """
         view = QTrafficView()
-        engine = QSimulationEngine(self.traffic_class(), threaded=False)
+        engine = QSimulationEngine(self.trafficClass(), threaded=False)
         # le moteur est arrêté à la fin du test, même si une assertion échoue
         self.addCleanup(engine.shutdown)
         engine.snapshotReady.connect(view.showSnapshot)
@@ -161,18 +166,18 @@ class TrafficTests(unittest.TestCase):
         # dix passages au plus
         for _ in range(10):
             QApplication.processEvents()
-            if view.snapshot() is not None and view.snapshot().step_count == 1:
+            if view.snapshot() is not None and view.snapshot().stepCount == 1:
                 break
         self.assertIsNotNone(view.snapshot())
-        self.assertEqual(view.snapshot().step_count, 1)
+        self.assertEqual(view.snapshot().stepCount, 1)
 
 
 class CrashingTraffic(Traffic):
     """Fautive exprès : sans la règle 2, une voiture rattrape celle qui la précède."""
 
     @override
-    def next_speeds(self, speeds: np.ndarray, gaps: np.ndarray, dawdle: np.ndarray) -> np.ndarray:
-        speeds = np.minimum(speeds + 1, self.max_speed)
+    def nextSpeeds(self, speeds: np.ndarray, gaps: np.ndarray, dawdle: np.ndarray) -> np.ndarray:
+        speeds = np.minimum(speeds + 1, self.parameters().maxSpeed)
         # la faute : aucune règle 2, la vitesse ignore les cases libres devant
         slowed = dawdle & (speeds > 0)
         speeds[slowed] -= 1
@@ -186,7 +191,7 @@ class SpeedingTraffic(Traffic):
     """
 
     @override
-    def next_speeds(self, speeds: np.ndarray, gaps: np.ndarray, dawdle: np.ndarray) -> np.ndarray:
+    def nextSpeeds(self, speeds: np.ndarray, gaps: np.ndarray, dawdle: np.ndarray) -> np.ndarray:
         speeds = speeds + 1  # la faute : aucun plafond
         speeds = np.minimum(speeds, gaps)
         slowed = dawdle & (speeds > 0)
@@ -200,17 +205,16 @@ class UnseededTraffic(Traffic):
     La méthode reset() ne le recrée pas.
     """
 
-    def __init__(self, count: int = 80, road_length: int = 400, max_speed: int = 5, slowdown: float = 0.25,
-                 seed: int = 0) -> None:
-        super().__init__(count, road_length, max_speed, slowdown, seed)
+    def __init__(self, parameters: TrafficParameters = TrafficParameters()) -> None:
+        super().__init__(parameters)
         # la faute : créé ici, jamais dans reset()
-        self.__rng = np.random.default_rng(seed)
+        self.__rng = np.random.default_rng(parameters.seed)
 
     @override
-    def next_speeds(self, speeds: np.ndarray, gaps: np.ndarray, dawdle: np.ndarray) -> np.ndarray:
+    def nextSpeeds(self, speeds: np.ndarray, gaps: np.ndarray, dawdle: np.ndarray) -> np.ndarray:
         # le masque reçu est remplacé par un tirage du générateur jamais recréé
-        dawdle = self.__rng.random(len(speeds)) < self.slowdown
-        return super().next_speeds(speeds, gaps, dawdle)
+        dawdle = self.__rng.random(len(speeds)) < self.parameters().slowdown
+        return super().nextSpeeds(speeds, gaps, dawdle)
 
 
 class QTopicTestsTab(QWidget):
@@ -251,8 +255,8 @@ class QTopicTestsTab(QWidget):
         "fils.",
     ]
     KeyApis = [
-        "check_simulation", "Traffic.next_speeds", "Traffic.reset", "Traffic.set_slowdown",
-        "Traffic.set_count", "QSimulationEngine.isThreaded", "QSimulationEngine.stepOnce",
+        "checkSimulation", "Traffic.nextSpeeds", "Traffic.reset", "TrafficParameters",
+        "QSimulationEngine.isThreaded", "QSimulationEngine.stepOnce",
         "QSimulationView.snapshot", "unittest.TestCase", "unittest.TestCase.assertRaises",
     ]
 
@@ -306,27 +310,27 @@ class QTopicTestsTab(QWidget):
 
     def runContractTest(self) -> None:
         """Lance le test du contrat sur Traffic."""
-        self.runTests(Traffic, ["test_follows_the_contract"])
+        self.runTests(Traffic, ["testFollowsTheContract"])
 
     def runInvariantTest(self) -> None:
         """Lance le test des invariants sur Traffic."""
-        self.runTests(Traffic, ["test_invariants_hold"])
+        self.runTests(Traffic, ["testInvariantsHold"])
 
     def runKnownCaseTest(self) -> None:
         """Lance les deux tests des cas connus sur Traffic."""
-        self.runTests(Traffic, ["test_known_speeds", "test_free_flow_without_slowdown"])
+        self.runTests(Traffic, ["testKnownSpeeds", "testFreeFlowWithoutSlowdown"])
 
     def runTrajectoryTest(self) -> None:
         """Lance le test de la trajectoire rejouée sur Traffic."""
-        self.runTests(Traffic, ["test_reset_replays_the_trajectory"])
+        self.runTests(Traffic, ["testResetReplaysTheTrajectory"])
 
     def runRejectionTest(self) -> None:
         """Lance le test des valeurs refusées sur Traffic."""
-        self.runTests(Traffic, ["test_rejects_invalid_settings"])
+        self.runTests(Traffic, ["testRejectsInvalidParameters"])
 
     def runViewTest(self) -> None:
         """Lance le test de la vue sur Traffic."""
-        self.runTests(Traffic, ["test_view_receives_each_step"])
+        self.runTests(Traffic, ["testViewReceivesEachStep"])
 
     def connectControls(self) -> None:
         """Relie la liste au slot qui lance tous les tests sur la simulation choisie."""
@@ -336,9 +340,9 @@ class QTopicTestsTab(QWidget):
     def testChosenVariant(self) -> None:
         """Lance tous les tests de TrafficTests sur la simulation choisie."""
         self.runTests(self.variantCombo.currentData(), [
-            "test_follows_the_contract", "test_invariants_hold", "test_known_speeds",
-            "test_free_flow_without_slowdown", "test_reset_replays_the_trajectory",
-            "test_rejects_invalid_settings", "test_view_receives_each_step",
+            "testFollowsTheContract", "testInvariantsHold", "testKnownSpeeds",
+            "testFreeFlowWithoutSlowdown", "testResetReplaysTheTrajectory",
+            "testRejectsInvalidParameters", "testViewReceivesEachStep",
         ])
 
     def _exploreBrokenTraffic(self) -> None:
@@ -357,9 +361,9 @@ class QTopicTestsTab(QWidget):
                 explanation=(
                     "Rien de nouveau : la simulation de la notion 3.1. Son plan rappelle le contrat, "
                     "implémenté (<code>dt</code>, <code>reset()</code>, <code>step()</code>, "
-                    "<code>frozen_state()</code>), la méthode de règles <code>next_speeds()</code>, et "
-                    "les réglages de la simulation, lus par quatre propriétés et changés par "
-                    "trois méthodes <code>set_…()</code>."
+                    "<code>frozenState()</code>), la méthode de règles <code>nextSpeeds()</code>, et "
+                    "la configuration qu'elle propose. Ses paramètres sont déclarés dans "
+                    "<code>TrafficParameters</code> (notion 3.1)."
                     "<br><br>Cette notion la vérifie sans moteur, par des tests : du code qui "
                     "appelle la simulation et compare ce qu'elle rend à ce qui est attendu. Les "
                     "tests s'écrivent avec le module <code>unittest</code> de Python. Le guide les "
@@ -370,11 +374,15 @@ class QTopicTestsTab(QWidget):
                 references=[("Traffic", edustem_doc_url(Traffic))],
             ),
             QStepWalkthrough.Step(
-                title="Le contrat d'abord : check_simulation() dans un test",
+                title="Le contrat d'abord : checkSimulation() dans un test",
                 explanation=(
                     "La classe <code>TrafficTests</code> hérite de <code>unittest.TestCase</code>. Son plan "
-                    "montre ses tests : chaque méthode dont le nom commence par <code>test_</code> "
-                    "en est un, et ses noms suivent PEP 8, comme le code de la simulation. Un test "
+                    "montre ses tests : chaque méthode dont le nom commence par <code>test</code> "
+                    "en est un. Ses noms suivent la convention de Qt, en <i>camelCase</i>, comme le "
+                    "code de la simulation qu'elle éprouve : <code>testFollowsTheContract()</code>. "
+                    "La classe hérite pourtant de <code>unittest.TestCase</code>, qui n'est pas de "
+                    "Qt : un test qui éprouve un code du moteur suit la convention de ce code (notion "
+                    "1.1, étape « checkSimulation() »). Un test "
                     "réussit s'il se termine sans exception ; une assertion fausse le fait "
                     "échouer. La méthode <code>setUpClass()</code> prépare l'application Qt dont la vue a "
                     "besoin (étape « Tester la vue sans fil »)."
@@ -382,16 +390,21 @@ class QTopicTestsTab(QWidget):
                     "à lancer, comme celui de <code>TestCase</code> (<code>\"runTest\"</code> est "
                     "le nom par défaut de <code>unittest</code>), plus la classe de simulation à "
                     "éprouver, <code>Traffic</code> par défaut. Chaque test crée sa simulation par "
-                    "<code>self.traffic_class(…)</code>. L'étape « À vous » s'en sert pour éprouver "
+                    "<code>self.trafficClass(…)</code>, qui reçoit des paramètres comme "
+                    "<code>Traffic</code>. L'étape « À vous » s'en sert pour éprouver "
                     "des variantes fautives avec les mêmes tests. Hors du guide, ce constructeur "
                     "est inutile : la classe ne redéfinit pas <code>__init__</code>, et chaque test "
                     "crée directement <code>Traffic(…)</code>."
                     "<br><br>Le premier test vérifie le contrat par "
-                    "<code>check_simulation()</code> (notion 1.1), sans en recopier les règles, "
+                    "<code>checkSimulation()</code> (notion 1.1), sans en recopier les règles, "
                     "dans quatre cas : aucune voiture, une seule, la route par défaut, et la route "
-                    "pleine. La méthode <code>assertEqual(a, b)</code> échoue si les deux valeurs diffèrent. "
+                    "pleine. Il passe aussi des changements, <code>changes</code> (notion 2.1) : "
+                    "une vitesse maximale de 3 et une probabilité de 0,5. La fonction vérifie alors "
+                    "qu'après ces changements, <code>reset()</code> donne l'état d'une simulation "
+                    "neuve construite avec eux, puis qu'après quelques pas les deux états restent "
+                    "égaux. La méthode <code>assertEqual(a, b)</code> échoue si les deux valeurs diffèrent. "
                     "Sur la route pleine, aucune voiture ne bouge ; la fonction "
-                    "<code>check_simulation()</code> exige pourtant que l'état change en cinq pas. Il change : l'historique gagne "
+                    "<code>checkSimulation()</code> exige pourtant que l'état change en cinq pas. Il change : l'historique gagne "
                     "un rang par pas, et <code>head</code> et <code>filled</code> avancent."
                     "<br><br><b>Lancer des tests.</b> La méthode <code>runTests()</code> crée un test par nom, "
                     "les réunit dans une <code>unittest.TestSuite</code>, une suite de tests, et "
@@ -405,10 +418,10 @@ class QTopicTestsTab(QWidget):
                     "de l'exemple : <code>python -m unittest</code> (notion 2.3)."
                 ),
                 run=self.runContractTest,
-                codeSource=(Outline(Tests, complete=["__init__", "test_follows_the_contract"]), self.runTests,
+                codeSource=(Outline(Tests, complete=["__init__", "testFollowsTheContract"]), self.runTests,
                             self.runContractTest),
                 references=[
-                    ("check_simulation", edustem_doc_url(Simulation, check_simulation)),
+                    ("checkSimulation", edustem_doc_url(Simulation, checkSimulation)),
                     ("unittest.TestResult", _TestResultUrl),
                 ],
             ),
@@ -433,13 +446,13 @@ class QTopicTestsTab(QWidget):
                     "voitures conservé se vérifie avec le premier invariant."
                 ),
                 run=self.runInvariantTest,
-                codeSource=(Tests.test_invariants_hold, self.runInvariantTest),
+                codeSource=(Tests.testInvariantsHold, self.runInvariantTest),
                 references=[("numpy.unique", numpy_doc_url("unique"))],
             ),
             QStepWalkthrough.Step(
                 title="Un cas connu, sans hasard",
                 explanation=(
-                    "La méthode <code>next_speeds()</code> reçoit le masque du hasard en argument : elle se "
+                    "La méthode <code>nextSpeeds()</code> reçoit le masque du hasard en argument : elle se "
                     "teste donc sans hasard, sur quatre voitures calculées à la main. "
                     "Les variables <code>never</code> et <code>always</code> sont des masques, faux ou vrais "
                     "partout. Chacun va avec la probabilité qui lui correspond, 0 ou 1 : le masque "
@@ -459,38 +472,42 @@ class QTopicTestsTab(QWidget):
                     "vitesse maximale en dix pas."
                 ),
                 run=self.runKnownCaseTest,
-                codeSource=(Tests.test_known_speeds, Tests.test_free_flow_without_slowdown,
+                codeSource=(Tests.testKnownSpeeds, Tests.testFreeFlowWithoutSlowdown,
                             self.runKnownCaseTest),
-                references=[("Traffic.next_speeds", edustem_doc_url(Traffic, "next_speeds"))],
+                references=[("Traffic.nextSpeeds", edustem_doc_url(Traffic, "nextSpeeds"))],
             ),
             QStepWalkthrough.Step(
                 title="La trajectoire rejouée après reset()",
                 explanation=(
-                    "La fonction <code>check_simulation()</code> compare l'état juste après "
-                    "<code>reset()</code>, pas ce qui suit. Or, dans le trafic, le hasard ne sert "
-                    "que dans <code>step()</code> (notion 3.1). Un générateur créé une seule fois "
-                    "passerait donc la vérification du contrat, et seule la trajectoire changerait "
-                    "d'une réinitialisation à l'autre."
+                    "Sans changements, la fonction <code>checkSimulation()</code> compare l'état "
+                    "juste après <code>reset()</code>, pas ce qui suit. Or, dans le trafic, le hasard "
+                    "ne sert que dans <code>step()</code> (notion 3.1). Un générateur créé une seule "
+                    "fois passerait donc cette vérification, et seule la trajectoire changerait "
+                    "d'une réinitialisation à l'autre. Avec <code>changes</code>, la fonction fait "
+                    "quelques pas et pourrait le voir (étape « À vous ») ; un test dédié le dit "
+                    "clairement, sans dépendre des changements choisis."
                     "<br><br>Ce test la vérifie : deux fois de suite, <code>reset()</code>, "
                     "cinquante pas, puis les positions. Les deux listes doivent être égales. Le "
                     "contrat demande que <code>reset()</code> restaure tout l'état initial : le "
                     "générateur du hasard en fait partie."
                 ),
                 run=self.runTrajectoryTest,
-                codeSource=(Tests.test_reset_replays_the_trajectory, self.runTrajectoryTest),
+                codeSource=(Tests.testResetReplaysTheTrajectory, self.runTrajectoryTest),
                 references=[("Traffic.reset", edustem_doc_url(Traffic, "reset"))],
             ),
             QStepWalkthrough.Step(
                 title="Une valeur refusée : assertRaises()",
                 explanation=(
-                    "Les réglages de la simulation refusent une valeur invalide par "
-                    "<code>ValueError</code> (notion 3.1). Ce garde-fou se teste aussi. "
+                    "Les paramètres refusent une valeur invalide par <code>ValueError</code>, dès "
+                    "leur construction, par <code>__post_init__()</code> (notion 3.1). Ce refus se "
+                    "teste aussi. "
                     "L'instruction <code>with self.assertRaises(ValueError):</code> ouvre un bloc qui doit lever "
                     "cette exception : le test échoue si le bloc se termine sans elle. Deux cas : "
-                    "une probabilité de 1,5, et une voiture de plus que de cases."
+                    "une probabilité de 1,5, et une voiture de plus que de cases. Le test n'a pas "
+                    "besoin de simulation : il éprouve la classe des paramètres."
                 ),
                 run=self.runRejectionTest,
-                codeSource=(Tests.test_rejects_invalid_settings, self.runRejectionTest),
+                codeSource=(Tests.testRejectsInvalidParameters, self.runRejectionTest),
                 references=[("unittest.TestCase.assertRaises", _AssertRaisesUrl)],
             ),
             QStepWalkthrough.Step(
@@ -528,7 +545,7 @@ class QTopicTestsTab(QWidget):
                     "à son moteur. La notion 3.3 lit cette fenêtre."
                 ),
                 run=self.runViewTest,
-                codeSource=(Tests.setUpClass, Tests.test_view_receives_each_step, self.runViewTest),
+                codeSource=(Tests.setUpClass, Tests.testViewReceivesEachStep, self.runViewTest),
                 references=[
                     ("QSimulationEngine.isThreaded", edustem_doc_url(QSimulationEngine, "isThreaded")),
                     ("unittest.TestCase.addCleanup", _AddCleanupUrl),
@@ -544,13 +561,18 @@ class QTopicTestsTab(QWidget):
                     "<code>testChosenVariant()</code> lance tous les tests de "
                     "<code>TrafficTests</code> sur cette classe."
                     "<br><br>Les trois autres sont des variantes fautives exprès. Chacune hérite "
-                    "de <code>Traffic</code> et redéfinit <code>next_speeds()</code>, le point "
+                    "de <code>Traffic</code> et redéfinit <code>nextSpeeds()</code>, le point "
                     "d'extension de la notion 3.1 :<br>" + _VariantsTable +
-                    "<br><br>La variante <code>UnseededTraffic</code> passe toutes les autres vérifications, "
-                    "<code>check_simulation()</code> comprise. Elle remplace le masque reçu par "
+                    "<br><br>La variante <code>UnseededTraffic</code> remplace le masque reçu par "
                     "le tirage d'un générateur privé, créé dans son constructeur : "
-                    "<code>reset()</code> ne le recrée jamais. Sans le test de la trajectoire, "
-                    "rien ne la trahirait."
+                    "<code>reset()</code> ne le recrée jamais. Sans changements, "
+                    "<code>checkSimulation()</code> ne la verrait pas. Avec les changements du "
+                    "test du contrat, elle compare l'état après cinq pas à celui d'une simulation "
+                    "neuve, et le générateur jamais recréé la trahit. La lecture n'en dit que "
+                    "<code>FAIL</code>. Appelée seule, la fonction rendrait une phrase qui suppose une "
+                    "copie d'un paramètre, la cause la plus fréquente de cet écart ; ici, la cause est "
+                    "le générateur. Le test de la trajectoire nomme la faute directement : on écrit "
+                    "les deux."
                     "<br><br>Choisissez chaque variante, lisez quels tests échouent, puis "
                     "revenez à <code>Traffic</code>."
                 ),

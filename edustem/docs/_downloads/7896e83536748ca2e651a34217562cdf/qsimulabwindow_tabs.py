@@ -4,9 +4,9 @@ import sys
 
 from PySide6.QtWidgets import QApplication, QWidget
 
-from edustem.pyside6.simulation.examples.bouncing_balls.q_bouncing_balls_panel import QBouncingBallsPanel
-from edustem.pyside6.simulation.examples.traffic.q_traffic_panel import QTrafficPanel
-from edustem.pyside6.simulation.widgets.q_simulab_window import QSimulabWindow
+from edustem.pyside6.simulab.examples.bouncing_balls.q_bouncing_balls_panel import QBouncingBallsPanel
+from edustem.pyside6.simulab.examples.traffic.q_traffic_panel import QTrafficPanel
+from edustem.pyside6.simulab.widgets.q_simulab_window import QSimulabWindow
 
 
 def build() -> QWidget:

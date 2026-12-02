@@ -299,10 +299,11 @@ class QStateIndicatorBar(QWidget):
     """
 
     @overload
-    def __init__(self, parent: QWidget | None = None) -> None: ...
+    def __init__(self, parent: QWidget | None = None, /) -> None: ...
 
     @overload
-    def __init__(self, orientation: Qt.Orientation, parent: QWidget | None = None) -> None: ...
+    def __init__(self, orientation: Qt.Orientation = Qt.Orientation.Horizontal,
+                 parent: QWidget | None = None) -> None: ...
 
     def __init__(self, orientation: Qt.Orientation | QWidget | None = Qt.Orientation.Horizontal,
                  parent: QWidget | None = None) -> None:

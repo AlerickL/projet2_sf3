@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="531" height="256" viewBox="0 0 531 256">
+<title>UML : simulab-panel-parameters</title>
+<desc>[Diagramme UML : simulab-panel-parameters]
+QSimulationPanel[Sim : Simulation[Any, Any]] (abstraite)
+  -- overridable --
+  ...
+  + showParameters(parameters : Any)
+  ...
+  -- provided --
+  ...
+  + exportParameters() : dict[str, object] | None {query}
+  + importParameters(values : dict[str, object])
+  ...</desc>
+<rect x="0" y="0" width="531" height="256" fill="#FFFFFF"/>
+<rect x="8.0" y="22.0" width="515.0" height="226.0" rx="4" fill="#f8f8f2" stroke="none" stroke-width="1"/>
+<path d="M8.0,62.0 V26.0 Q8.0,22.0 12.0,22.0 H519.0 Q523.0,22.0 523.0,26.0 V62.0 Z" fill="#dee2c7"/>
+<rect x="8.0" y="22.0" width="515.0" height="226.0" rx="4" fill="none" stroke="#6B7D00" stroke-width="1.6"/>
+<text x="200.5" y="48.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold; font-style: italic;">QSimulationPanel</text>
+<line x1="8.0" y1="62.0" x2="523.0" y2="62.0" stroke="#6B7D00" stroke-width="1"/>
+<text x="234.5" y="81.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">overridable</text>
+<text x="18.0" y="99.0" fill="#5C636E" style="font-family: Consolas; font-size: 13px;">...</text>
+<text x="18.0" y="117.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ showParameters(parameters : Any)</text>
+<text x="18.0" y="135.0" fill="#5C636E" style="font-family: Consolas; font-size: 13px;">...</text>
+<line x1="8.0" y1="146.0" x2="523.0" y2="146.0" stroke="#6B7D00" stroke-width="1"/>
+<text x="241.5" y="165.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">provided</text>
+<text x="18.0" y="183.0" fill="#5C636E" style="font-family: Consolas; font-size: 13px;">...</text>
+<text x="18.0" y="201.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ exportParameters() : dict[str, object] | None {query}</text>
+<text x="18.0" y="219.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ importParameters(values : dict[str, object])</text>
+<text x="18.0" y="237.0" fill="#5C636E" style="font-family: Consolas; font-size: 13px;">...</text>
+<rect x="317.8" y="10.0" width="199.3" height="20.0" rx="0" fill="#FFFFFF" stroke="#6B7D00" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="322.8" y="24.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Sim : Simulation[Any, Any]</text>
+</svg>

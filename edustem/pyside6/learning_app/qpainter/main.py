@@ -6,7 +6,7 @@
 On n'y apprend pas à peindre un widget : on apprend à dessiner. L'apprenant
 crée sa propre image (`QImage`), y dessine avec un `QPainter`, puis la
 confie au canevas du guide (`QDrawingCanvas`, voir `q_drawing_canvas.py`),
-qui l'affiche. Cinq chapitres, quinze notions.
+qui l'affiche. Six chapitres, dix-sept notions.
 
 L'assemblage de la fenêtre est entièrement délégué à `QWalkthroughWindow`
 (voir `common/q_walkthrough_app.py`) : ce fichier ne fait que déclarer son
@@ -47,6 +47,8 @@ from .topic_4_2_clipping import QTopicClippingTab
 from .topic_4_3_images import QTopicImagesTab, drawIcons
 from .topic_5_1_illustration import QTopicIllustrationTab
 from .topic_5_2_workshop import QTopicWorkshopTab
+from .topic_6_1_measure import QTopicMeasureTab
+from .topic_6_2_stroke_fill_cost import QTopicStrokeFillCostTab
 
 
 # Les termes employés par l'application.
@@ -74,6 +76,11 @@ _Glossary = glossary_html(
         ("composition", "<code>CompositionMode</code>", "la façon de combiner ce qu'on dessine "
          "avec ce qui est déjà là"),
         ("source, destination", "", "ce qu'on dessine, et ce qui est déjà dans l'image"),
+        ("format", "<code>QImage.Format</code>", "la façon dont une image range ses pixels ; en "
+         "<code>Format_ARGB32_Premultiplied</code>, chaque composante est déjà multipliée par "
+         "l'alpha, et le peintre y mélange les couleurs plus vite (notion 6.1)"),
+        ("stylo cosmétique", "<code>QPen(couleur, 0)</code>", "un stylo qui trace toujours un "
+         "pixel, quelle que soit l'échelle, par un chemin de dessin rapide (notions 3.2 et 6.2)"),
     ])],
     [
         ("canevas", "<code>self.canvas</code>", "affiche l'image qu'on lui confie par "
@@ -128,7 +135,8 @@ _IntroductionOutcomes = [
     "limiter le dessin à une zone, combiner des couches, et dessiner des images dans d'autres "
     "images ;",
     "décomposer une illustration en gestes simples, puis écrire vos propres programmes de "
-    "dessin.",
+    "dessin ;",
+    "mesurer ce que coûte un dessin, et reconnaître les gestes qui coûtent cher.",
 ]
 _IntroductionFurtherReading = [
     f'<a href="{qt_page_url("paintsystem")}">Le système de dessin de Qt</a> (en anglais) : le '
@@ -181,6 +189,18 @@ _Chapter5Introduction = (
     "que vous l'écrivez. L'objectif est de savoir décomposer un dessin complet en gestes "
     "simples, puis de passer de la lecture à l'écriture : composer vos propres dessins, en "
     "réutilisant librement tout ce que le guide a présenté."
+)
+_Chapter6Introduction = (
+    "Jusqu'ici, chaque dessin paraissait instantané. Dès qu'on dessine beaucoup, ou souvent, "
+    "comme une courbe redessinée trente fois par seconde, le temps compte : à trente images par "
+    "seconde, chaque image dispose d'environ 33 millisecondes (1000 / 30), calcul compris. Ce "
+    "chapitre mesure ce que coûtent des choix du guide : le format de l'image, le trait, le "
+    "remplissage, le texte. Quelques mots s'ajoutent. Une <b>durée</b> se mesure avec une "
+    "horloge ; la <b>médiane</b> de plusieurs mesures en donne une valeur stable. Un "
+    "<b>rapport</b> compare deux durées : il dit combien de fois l'une dépasse l'autre. Les "
+    "durées changent d'un ordinateur à l'autre, les rapports beaucoup moins. L'objectif est de "
+    "savoir mesurer un dessin, et de reconnaître les gestes qui coûtent cher avant qu'ils ne "
+    "ralentissent une application."
 )
 
 # Synthèse de chaque chapitre (skill, §6) : chaque notion en une phrase, du recul, une ouverture.
@@ -294,8 +314,56 @@ _Chapter5Synthesis = (
     "artistique : des règles simples, un peu de hasard, et des formes qu'on n'aurait pas "
     "dessinées à la main."
 )
+_Chapter6Synthesis = (
+    "<ul>"
+    "<li><b>6.1</b> Une durée se mesure par <code>time.perf_counter()</code>, juste autour du "
+    "bloc du peintre. La médiane de plusieurs mesures est stable, et deux dessins se comparent "
+    "par le rapport de leurs durées. Le format de la surface change le coût de ce qu'on y "
+    "dessine, pour chaque dessin à sa façon.</li>"
+    "<li><b>6.2</b> L'anticrénelage coûte plusieurs fois le trait crénelé, l'épaisseur seule "
+    "peu. Un trait épais d'un seul tenant en zigzag serré coûte des dizaines de fois les mêmes "
+    "segments séparés ; le stylo cosmétique l'évite. Un dégradé coûte plus qu'une couleur "
+    "unie, le conique bien plus, et <code>QStaticText</code> redessine un texte plus vite.</li>"
+    "</ul>"
+    "Un seul appel aide quand chaque dessin est minuscule, comme des points : il épargne le coût "
+    "fixe de chaque appel. Il nuit quand il fait d'un trait épais une seule forme repliée sur "
+    "elle-même : ce qui coûte alors n'est pas l'appel, c'est le contour à remplir. "
+    "Les deux notions mènent à la même conduite : mesurer avant d'optimiser. La plupart des "
+    "gestes coûtent peu. Quelques-uns coûtent des dizaines de fois plus, et ils ne se devinent "
+    "pas : des points isolés vont même un peu moins vite sur une surface prémultipliée. Le "
+    "tableau résume les gestes mesurés, avec l'ordre de grandeur du gain sur la machine où ce "
+    "guide a été écrit."
+    "<table border='1' cellspacing='0' cellpadding='4'>"
+    "<tr><th>Pour dessiner plus vite</th><th>Le geste</th><th>Ce qu'on perd</th>"
+    "<th>Gain mesuré</th></tr>"
+    "<tr><td>des traits anticrénelés</td>"
+    "<td>une surface <code>Format_ARGB32_Premultiplied</code></td><td>rien à l'écran</td>"
+    "<td>5 à 10 fois</td></tr>"
+    "<tr><td>un trait épais en zigzag serré</td><td>des segments séparés</td>"
+    "<td>presque rien, pour un trait opaque</td><td>des dizaines de fois</td></tr>"
+    "<tr><td>un trait épais en zigzag serré</td><td>le stylo cosmétique</td>"
+    "<td>l'épaisseur : le trait n'a plus qu'un pixel</td><td>des dizaines de fois</td></tr>"
+    "<tr><td>beaucoup de points</td><td>un seul appel, <code>drawPoints()</code></td>"
+    "<td>rien</td><td>2 à 6 fois</td></tr>"
+    "<tr><td>un grand remplissage</td><td>une couleur unie plutôt qu'un dégradé</td>"
+    "<td>l'effet</td><td>plusieurs fois (linéaire, radial), plusieurs dizaines de fois "
+    "(conique)</td></tr>"
+    "<tr><td>des traits nombreux</td><td>sans anticrénelage</td><td>le lissé</td>"
+    "<td>2 à 5 fois</td></tr>"
+    "<tr><td>un texte redessiné souvent</td><td><code>QStaticText</code></td><td>rien</td>"
+    "<td>1,5 à 2 fois</td></tr>"
+    "</table>"
+    "<br>Un rapport mesuré ici peut changer ailleurs : on remesure sur la machine visée. "
+    "L'image ci-contre pose douze fois un même secteur, dessiné une seule fois dans une petite "
+    "image : plutôt que de redessiner ce qui ne change pas, on le garde dans une image."
+    "<br><br>D'autres choix pèsent sur le coût : la résolution de l'écran, où un pixel du "
+    "dessin en couvre plusieurs, la transparence et les modes de composition, et le moteur qui "
+    "dessine, logiciel ou carte graphique (OpenGL). Pour un programme entier, un "
+    "<b>profileur</b>, comme le module <code>cProfile</code> de Python, dit où passe le temps, "
+    "fonction par fonction : c'est la mesure à faire avant de toucher au dessin."
+)
 _Syntheses = {1: _Chapter1Synthesis, 2: _Chapter2Synthesis, 3: _Chapter3Synthesis, 4: _Chapter4Synthesis,
-              5: _Chapter5Synthesis}
+              5: _Chapter5Synthesis, 6: _Chapter6Synthesis}
 
 
 def buildWindow() -> QWalkthroughWindow:
@@ -340,6 +408,12 @@ def buildWindow() -> QWalkthroughWindow:
                       **_illustration(5),
                       summary="une illustration interactive, puis l'atelier, où vous écrivez vos "
                               "propres programmes de dessin")
+    window.addChapter("Chapitre 6 — Le coût du dessin", _Chapter6Introduction,
+                      [QTopicMeasureTab, QTopicStrokeFillCostTab],
+                      prerequisites=["module time", "module statistics", "fonctions comme valeurs",
+                                     "lambda", "QPushButton"],
+                      **_illustration(6),
+                      summary="ce que coûte chaque choix de dessin, et comment le mesurer")
     return window
 
 

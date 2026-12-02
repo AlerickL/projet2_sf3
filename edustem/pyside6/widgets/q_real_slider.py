@@ -285,11 +285,11 @@ class QRealSliderMixin:
     # -- Conversions ---------------------------------------------------------
 
     @staticmethod
-    def _toBase(v: float, decimals: int) -> int:
-        """Arrondit *v* en un nombre entier de pas de ``10**-decimals``, comme `QDoubleSpinBox`."""
-        return rounded_to_steps(v, decimals)
+    def _toBase(value: float, decimals: int) -> int:
+        """Arrondit *value* en un nombre entier de pas de ``10**-decimals``, comme `QDoubleSpinBox`."""
+        return rounded_to_steps(value, decimals)
 
-    def baseFromValue(self, v: float) -> int:
+    def baseFromValue(self, value: float) -> int:
         """Convertit une valeur réelle en la position entière que Qt emploie en dessous.
 
         La valeur est arrondie aux décimales, mais elle n'est pas bornée à l'intervalle. On
@@ -299,35 +299,35 @@ class QRealSliderMixin:
         décade : ``-2000`` pour ``0.01``, ``3000`` pour ``1000``.
 
         Args:
-            v: La valeur réelle.
+            value: La valeur réelle.
 
         Returns:
             La position entière, ``30`` pour ``0.3`` à 2 décimales en linéaire.
 
         Raises:
-            TypeError: Si *v* n'est pas un nombre.
-            ValueError: Si *v* n'est pas fini, ou si, en logarithmique, il s'arrondit à zéro ou
-                à un nombre négatif.
+            TypeError: Si *value* n'est pas un nombre.
+            ValueError: Si *value* n'est pas fini, ou si, en logarithmique, il s'arrondit à zéro
+                ou à un nombre négatif.
         """
         if self.__isLogarithmic():
-            return self.__logPosition(self.__roundedValue(v))
-        return self._toBase(v, self._decimals)
+            return self.__logPosition(self.__roundedValue(value))
+        return self._toBase(value, self._decimals)
 
-    def valueFromBase(self, i: int) -> float:
+    def valueFromBase(self, position: int) -> float:
         """Convertit une position entière de Qt en valeur réelle, arrondie aux décimales.
 
-        La valeur n'est pas bornée à l'intervalle. En logarithmique, elle vaut
-        :math:`10^{i/1000}`, arrondie aux décimales.
+        La valeur n'est pas bornée à l'intervalle. En logarithmique, pour la position
+        :math:`p`, elle vaut :math:`10^{p/1000}`, arrondie aux décimales.
 
         Args:
-            i: La position entière.
+            position: La position entière.
 
         Returns:
             La valeur réelle, ``-0.07`` pour ``-7`` à 2 décimales en linéaire.
         """
         if self.__isLogarithmic():
-            return self._toBase(10.0 ** (i / 10 ** self._LogDecimals), self._decimals) / self.__unitsPerValue
-        return i / self.__unitsPerValue
+            return self._toBase(10.0 ** (position / 10 ** self._LogDecimals), self._decimals) / self.__unitsPerValue
+        return position / self.__unitsPerValue
 
     def _lengthToBase(self, length: float) -> int:
         """Convertit une longueur le long du curseur en nombre entier de positions de Qt.
@@ -382,7 +382,7 @@ class QRealSliderMixin:
         return self._decimals
 
     @Slot(int)
-    def setDecimals(self, digits: int) -> None:
+    def setDecimals(self, decimals: int) -> None:
         """Change le nombre de décimales.
 
         Les bornes, la valeur et les pas sont exprimés à nouveau dans la nouvelle résolution,
@@ -391,33 +391,33 @@ class QRealSliderMixin:
         changé.
 
         Args:
-            digits: Le nouveau nombre de décimales, de 0 à 15.
+            decimals: Le nouveau nombre de décimales, de 0 à 15.
 
         Raises:
-            TypeError: Si *digits* n'est pas un `int`, ou si c'est un `bool`.
-            ValueError: Si *digits* n'est pas entre 0 et 15, si l'intervalle dépasserait, dans
+            TypeError: Si *decimals* n'est pas un `int`, ou si c'est un `bool`.
+            ValueError: Si *decimals* n'est pas entre 0 et 15, si l'intervalle dépasserait, dans
                 la nouvelle résolution, ce que Qt peut compter, ou si, en logarithmique, le
                 minimum s'arrondirait à zéro. Le curseur reste alors inchangé.
         """
-        if isinstance(digits, bool) or not isinstance(digits, int): # pyright: ignore[reportUnnecessaryIsInstance]
-            raise TypeError(f"decimals must be an int, got {type(digits).__name__}.")
-        if not 0 <= digits <= self._MaxDecimals:
+        if isinstance(decimals, bool) or not isinstance(decimals, int): # pyright: ignore[reportUnnecessaryIsInstance]
+            raise TypeError(f"decimals must be an int, got {type(decimals).__name__}.")
+        if not 0 <= decimals <= self._MaxDecimals:
             raise ValueError(f"decimals must be between 0 and {self._MaxDecimals}.")
-        if digits == self._decimals:
+        if decimals == self._decimals:
             return
 
         oldMin, oldMax, oldValue = self.minimum(), self.maximum(), self.value()
-        minU = self._toBase(oldMin, digits)
-        maxU = self._toBase(oldMax, digits)
-        valueU = max(minU, min(maxU, self._toBase(oldValue, digits)))
-        self.__checkedBaseRange(minU, maxU, digits)
+        minU = self._toBase(oldMin, decimals)
+        maxU = self._toBase(oldMax, decimals)
+        valueU = max(minU, min(maxU, self._toBase(oldValue, decimals)))
+        self.__checkedBaseRange(minU, maxU, decimals)
         if self.__isLogarithmic():
-            self.__checkLogMinimum(minU / 10 ** digits)
+            self.__checkLogMinimum(minU / 10 ** decimals)
 
         self.__guard = True       # the base signals report the old units: re-emitted below in the new ones
         try:
-            self._decimals = digits
-            self.__unitsPerValue = 10 ** digits
+            self._decimals = decimals
+            self.__unitsPerValue = 10 ** decimals
             if self.__isLogarithmic():
                 self.__setLogState(minU / self.__unitsPerValue, maxU / self.__unitsPerValue,
                                    valueU / self.__unitsPerValue)
@@ -428,7 +428,7 @@ class QRealSliderMixin:
         finally:
             self.__guard = False
 
-        self.__emit("decimalsChanged", digits)
+        self.__emit("decimalsChanged", decimals)
         if (self.minimum(), self.maximum()) != (oldMin, oldMax):
             self.__emit("rangeChanged", self.minimum(), self.maximum())
         if self.value() != oldValue:
@@ -506,21 +506,22 @@ class QRealSliderMixin:
         return self.valueFromBase(self.__baseMinimum())
 
     @Slot(float)
-    def setMinimum(self, lo: float) -> None:
+    def setMinimum(self, minimum: float) -> None:
         """Change la borne inférieure de l'intervalle.
 
-        Si le maximum est plus petit que *lo*, il devient égal à *lo*, comme dans
+        Si le maximum est plus petit que *minimum*, il devient égal à *minimum*, comme dans
         `QAbstractSlider.setMinimum`.
 
         Args:
-            lo: La nouvelle borne inférieure, arrondie aux décimales.
+            minimum: La nouvelle borne inférieure, arrondie aux décimales.
 
         Raises:
-            TypeError: Si *lo* n'est pas un nombre.
-            ValueError: Si *lo* n'est pas fini, si l'intervalle dépasserait ce que Qt peut
-                compter, ou si, en logarithmique, *lo* s'arrondit à zéro ou à un nombre négatif.
+            TypeError: Si *minimum* n'est pas un nombre.
+            ValueError: Si *minimum* n'est pas fini, si l'intervalle dépasserait ce que Qt peut
+                compter, ou si, en logarithmique, *minimum* s'arrondit à zéro ou à un nombre
+                négatif.
         """
-        self.setRange(lo, max(self.maximum(), lo))
+        self.setRange(minimum, max(self.maximum(), minimum))
 
     def maximum(self) -> float:
         """La borne supérieure de l'intervalle.
@@ -532,33 +533,33 @@ class QRealSliderMixin:
         return self.valueFromBase(self.__baseMaximum())
 
     @Slot(float)
-    def setMaximum(self, hi: float) -> None:
+    def setMaximum(self, maximum: float) -> None:
         """Change la borne supérieure de l'intervalle.
 
-        Si le minimum est plus grand que *hi*, il devient égal à *hi*, comme dans
+        Si le minimum est plus grand que *maximum*, il devient égal à *maximum*, comme dans
         `QAbstractSlider.setMaximum`.
 
         Args:
-            hi: La nouvelle borne supérieure, arrondie aux décimales.
+            maximum: La nouvelle borne supérieure, arrondie aux décimales.
 
         Raises:
-            TypeError: Si *hi* n'est pas un nombre.
-            ValueError: Si *hi* n'est pas fini, si l'intervalle dépasserait ce que Qt peut
+            TypeError: Si *maximum* n'est pas un nombre.
+            ValueError: Si *maximum* n'est pas fini, si l'intervalle dépasserait ce que Qt peut
                 compter, ou si, en logarithmique, le minimum deviendrait nul ou négatif.
         """
-        self.setRange(min(self.minimum(), hi), hi)
+        self.setRange(min(self.minimum(), maximum), maximum)
 
     @Slot(float, float)
-    def setRange(self, lo: float, hi: float) -> None:
+    def setRange(self, minimum: float, maximum: float) -> None:
         """Change les deux bornes de l'intervalle.
 
-        Les bornes sont arrondies aux décimales. Un *hi* plus petit que *lo* devient égal à
-        *lo*, comme dans `QAbstractSlider.setRange`. La valeur est ensuite bornée au nouvel
-        intervalle.
+        Les bornes sont arrondies aux décimales. Un *maximum* plus petit que *minimum* devient
+        égal à *minimum*, comme dans `QAbstractSlider.setRange`. La valeur est ensuite bornée au
+        nouvel intervalle.
 
         Args:
-            lo: La nouvelle borne inférieure.
-            hi: La nouvelle borne supérieure.
+            minimum: La nouvelle borne inférieure.
+            maximum: La nouvelle borne supérieure.
 
         Raises:
             TypeError: Si une borne n'est pas un nombre.
@@ -566,8 +567,8 @@ class QRealSliderMixin:
                 compter, ou si, en logarithmique, le minimum s'arrondit à zéro ou à un nombre
                 négatif. Le curseur reste alors inchangé.
         """
-        minU = self._toBase(lo, self._decimals)
-        maxU = max(minU, self._toBase(hi, self._decimals))
+        minU = self._toBase(minimum, self._decimals)
+        maxU = max(minU, self._toBase(maximum, self._decimals))
         self.__checkedBaseRange(minU, maxU, self._decimals)
         if not self.__isLogarithmic():
             self.__setBaseRange(minU, maxU)
@@ -598,22 +599,22 @@ class QRealSliderMixin:
         return self.valueFromBase(self.__baseValue())
 
     @Slot(float)
-    def setValue(self, v: float) -> None:
+    def setValue(self, value: float) -> None:
         """Change la valeur du curseur.
 
         La valeur est arrondie aux décimales, puis bornée à l'intervalle.
 
         Args:
-            v: La nouvelle valeur.
+            value: La nouvelle valeur.
 
         Raises:
-            TypeError: Si *v* n'est pas un nombre, ou si c'est un `bool`.
-            ValueError: Si *v* n'est pas fini.
+            TypeError: Si *value* n'est pas un nombre, ou si c'est un `bool`.
+            ValueError: Si *value* n'est pas fini.
         """
         if not self.__isLogarithmic():
-            self.__setBaseValue(self.__clampedBase(v))
+            self.__setBaseValue(self.__clampedBase(value))
             return
-        exact = self.__clampedLogValue(v)
+        exact = self.__clampedLogValue(value)
         position = self.__logPosition(exact)
         self.__logPinned = (position, exact)
         self.__setBaseValue(position)            # relays valueChanged if the position moves
@@ -639,22 +640,22 @@ class QRealSliderMixin:
         return self.__logValueAt(position)
 
     @Slot(float)
-    def setSliderPosition(self, v: float) -> None:
+    def setSliderPosition(self, position: float) -> None:
         """Déplace la poignée.
 
         La position est arrondie aux décimales, puis bornée à l'intervalle.
 
         Args:
-            v: La nouvelle position.
+            position: La nouvelle position.
 
         Raises:
-            TypeError: Si *v* n'est pas un nombre.
-            ValueError: Si *v* n'est pas fini.
+            TypeError: Si *position* n'est pas un nombre.
+            ValueError: Si *position* n'est pas fini.
         """
         if not self.__isLogarithmic():
-            self.__setBaseSliderPosition(self.__clampedBase(v))
+            self.__setBaseSliderPosition(self.__clampedBase(position))
             return
-        exact = self.__clampedLogValue(v)
+        exact = self.__clampedLogValue(position)
         position = self.__logPosition(exact)
         self.__logPinned = (position, exact)
         self.__setBaseSliderPosition(position)
@@ -675,20 +676,20 @@ class QRealSliderMixin:
         return self._lengthFromBase(self.__baseSingleStep())
 
     @Slot(float)
-    def setSingleStep(self, s: float) -> None:
+    def setSingleStep(self, step: float) -> None:
         """Change le pas des flèches du clavier, pour l'échelle courante.
 
         Le pas appliqué vaut au moins la résolution. Le pas demandé est gardé pour un
         changement de décimales, et pour un retour à cette échelle.
 
         Args:
-            s: Le nouveau pas, en décades en logarithmique.
+            step: Le nouveau pas, en décades en logarithmique.
 
         Raises:
-            TypeError: Si *s* n'est pas un nombre.
-            ValueError: Si *s* n'est pas un nombre fini strictement positif.
+            TypeError: Si *step* n'est pas un nombre.
+            ValueError: Si *step* n'est pas un nombre fini strictement positif.
         """
-        self.__requestedSingleSteps[self.__scale] = self.__checkedStep(s)
+        self.__requestedSingleSteps[self.__scale] = self.__checkedStep(step)
         self._applyBaseSteps()
 
     def pageStep(self) -> float:
@@ -702,20 +703,20 @@ class QRealSliderMixin:
         return self._lengthFromBase(self.__basePageStep())
 
     @Slot(float)
-    def setPageStep(self, p: float) -> None:
+    def setPageStep(self, step: float) -> None:
         """Change le pas des touches de page et d'un clic dans la piste, pour l'échelle courante.
 
         Le pas appliqué vaut au moins la résolution. Le pas demandé est gardé pour un
         changement de décimales, et pour un retour à cette échelle.
 
         Args:
-            p: Le nouveau pas, en décades en logarithmique.
+            step: Le nouveau pas, en décades en logarithmique.
 
         Raises:
-            TypeError: Si *p* n'est pas un nombre.
-            ValueError: Si *p* n'est pas un nombre fini strictement positif.
+            TypeError: Si *step* n'est pas un nombre.
+            ValueError: Si *step* n'est pas un nombre fini strictement positif.
         """
-        self.__requestedPageSteps[self.__scale] = self.__checkedStep(p)
+        self.__requestedPageSteps[self.__scale] = self.__checkedStep(step)
         self._applyBaseSteps()
 
     def __checkedStep(self, s: float) -> float:
@@ -921,7 +922,7 @@ class QRealSlider(QRealSliderMixin, QSlider):  # pyright: ignore[reportIncompati
 
     @override
     @Slot(float)
-    def setTickInterval(self, t: float) -> None:
+    def setTickInterval(self, interval: float) -> None:
         """Change l'intervalle entre deux graduations, pour l'échelle courante.
 
         ``0`` ou un intervalle négatif laisse le curseur choisir, ou donne une graduation par
@@ -929,14 +930,15 @@ class QRealSlider(QRealSliderMixin, QSlider):  # pyright: ignore[reportIncompati
         demandé est gardé pour un changement de décimales, et pour un retour à cette échelle.
 
         Args:
-            t: Le nouvel intervalle, dans l'unité de la valeur, en décades en logarithmique.
+            interval: Le nouvel intervalle, dans l'unité de la valeur, en décades en
+                logarithmique.
 
         Raises:
-            TypeError: Si *t* n'est pas un nombre, ou si c'est un `bool`.
-            ValueError: Si *t* n'est pas fini.
+            TypeError: Si *interval* n'est pas un nombre, ou si c'est un `bool`.
+            ValueError: Si *interval* n'est pas fini.
         """
-        self._toBase(t, self._decimals)       # type and finiteness
-        self.__requestedTickIntervals = {**self.__requestedTickIntervals, self.scale(): max(0.0, float(t))}
+        self._toBase(interval, self._decimals)       # type and finiteness
+        self.__requestedTickIntervals = {**self.__requestedTickIntervals, self.scale(): max(0.0, float(interval))}
         self._applyBaseSteps()
 
     # -- Private ---------------------------------------------------------------

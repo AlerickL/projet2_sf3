@@ -1,4 +1,4 @@
 Classe MultiClockHand
 =====================
 
-.. qtclass:: edustem.pyside6.simulation.examples.clock_hand.clock_hand.MultiClockHand
+.. qtclass:: edustem.pyside6.simulab.examples.clock_hand.clock_hand.MultiClockHand

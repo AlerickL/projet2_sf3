@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="546" height="466" viewBox="0 0 546 466">
+<svg xmlns="http://www.w3.org/2000/svg" width="546" height="704" viewBox="0 0 546 704">
 <title>UML : minimal-panel</title>
 <desc>[Diagramme UML : minimal-panel]
 QSimulationPanel (abstraite)
 QMinimalBallsPanel
   + __init__(parent : QWidget | None = None)
-  + ballCount() : int {query}
-  + setBallCount(count : int)
+  # _settingsForm() : QFormLayout {query}
   - __applyBallCount(count : int)
-  -- redéfinitions --
+  -- overrides --
+  + showParameters(parameters : BouncingBallsParameters)
   + shortTitle() : str {query}
   + longTitle() : str {query}
   + summary() : str {query}
@@ -17,10 +17,11 @@ QMinimalBallsPanel
   + exportStateTable(state : Any) : dict[str, np.ndarray] | None {query}
   + exportPlotTables() : dict[str, dict[str, np.ndarray]] | None {query}
   + exportImages() : dict[str, QImage] | None {query}
-  + exportParameters() : dict[str, object] | None {query}
-  + importParameters(values : dict[str, object])
+«utility» panel_tool_tip
+  + panelToolTip(title : str, summary : str, widget : QWidget | None = None, *, default : float | str | None = None, unit : str = "", valueText : Callable[[float], str] | None = None, choices : bool = False, detail : str = "") : str (souligné : de classe ou de module)
+  ...
 QMinimalBallsPanel hérite de QSimulationPanel (Sim = BouncingBalls)</desc>
-<rect x="0" y="0" width="546" height="466" fill="#1F232A"/>
+<rect x="0" y="0" width="546" height="704" fill="#1F232A"/>
 <polyline points="272.8,108.0 272.8,59.0" fill="none" stroke="#A4ABB6" stroke-width="1.3"/>
 <polygon points="272.8,48.0 279.4,59.0 266.2,59.0" fill="#1F232A" stroke="#A4ABB6" stroke-width="1.3"/>
 <text x="278.8" y="82.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">Sim = BouncingBalls</text>
@@ -28,17 +29,17 @@ QMinimalBallsPanel hérite de QSimulationPanel (Sim = BouncingBalls)</desc>
 <path d="M195.2,48.0 V12.0 Q195.2,8.0 199.2,8.0 H346.4 Q350.4,8.0 350.4,12.0 V48.0 Z" fill="#495138"/>
 <rect x="195.2" y="8.0" width="155.2" height="40.0" rx="4" fill="none" stroke="#C5D64A" stroke-width="1.6"/>
 <text x="207.8" y="34.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold; font-style: italic;">QSimulationPanel</text>
-<rect x="8.0" y="108.0" width="529.6" height="350.0" rx="4" fill="#2c323a" stroke="none" stroke-width="1"/>
+<rect x="8.0" y="108.0" width="529.6" height="314.0" rx="4" fill="#2c323a" stroke="none" stroke-width="1"/>
 <path d="M8.0,148.0 V112.0 Q8.0,108.0 12.0,108.0 H533.6 Q537.6,108.0 537.6,112.0 V148.0 Z" fill="#424852"/>
-<rect x="8.0" y="108.0" width="529.6" height="350.0" rx="4" fill="none" stroke="#A7B1BF" stroke-width="1.6"/>
+<rect x="8.0" y="108.0" width="529.6" height="314.0" rx="4" fill="none" stroke="#A7B1BF" stroke-width="1.6"/>
 <text x="203.3" y="134.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QMinimalBallsPanel</text>
 <line x1="8.0" y1="148.0" x2="537.6" y2="148.0" stroke="#A7B1BF" stroke-width="1"/>
 <text x="18.0" y="165.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ __init__(parent : QWidget | None = None)</text>
-<text x="18.0" y="183.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ ballCount() : int {query}</text>
-<text x="18.0" y="201.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setBallCount(count : int)</text>
-<text x="18.0" y="219.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">- __applyBallCount(count : int)</text>
-<line x1="8.0" y1="230.0" x2="537.6" y2="230.0" stroke="#A7B1BF" stroke-width="1"/>
-<text x="239.3" y="249.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">redéfinitions</text>
+<text x="18.0" y="183.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;"># _settingsForm() : QFormLayout {query}</text>
+<text x="18.0" y="201.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">- __applyBallCount(count : int)</text>
+<line x1="8.0" y1="212.0" x2="537.6" y2="212.0" stroke="#A7B1BF" stroke-width="1"/>
+<text x="247.8" y="231.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">overrides</text>
+<text x="18.0" y="249.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ showParameters(parameters : BouncingBallsParameters)</text>
 <text x="18.0" y="267.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ shortTitle() : str {query}</text>
 <text x="18.0" y="285.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ longTitle() : str {query}</text>
 <text x="18.0" y="303.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ summary() : str {query}</text>
@@ -48,6 +49,25 @@ QMinimalBallsPanel hérite de QSimulationPanel (Sim = BouncingBalls)</desc>
 <text x="18.0" y="375.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ exportStateTable(state : Any) : dict[str, np.ndarray] | None {query}</text>
 <text x="18.0" y="393.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ exportPlotTables() : dict[str, dict[str, np.ndarray]] | None {query}</text>
 <text x="18.0" y="411.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ exportImages() : dict[str, QImage] | None {query}</text>
-<text x="18.0" y="429.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ exportParameters() : dict[str, object] | None {query}</text>
-<text x="18.0" y="447.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ importParameters(values : dict[str, object])</text>
+<rect x="29.8" y="482.0" width="485.9" height="214.0" rx="4" fill="#2e3434" stroke="none" stroke-width="1"/>
+<path d="M29.8,542.0 V486.0 Q29.8,482.0 33.8,482.0 H511.8 Q515.8,482.0 515.8,486.0 V542.0 Z" fill="#495138"/>
+<rect x="29.8" y="482.0" width="485.9" height="214.0" rx="4" fill="none" stroke="#C5D64A" stroke-width="1.6"/>
+<text x="250.8" y="506.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«utility»</text>
+<text x="224.3" y="528.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">panel_tool_tip</text>
+<line x1="29.8" y1="542.0" x2="515.8" y2="542.0" stroke="#C5D64A" stroke-width="1"/>
+<text x="39.8" y="559.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ panelToolTip(title : str, summary : str,</text>
+<line x1="39.8" y1="562.0" x2="333.8" y2="562.0" stroke="#E8EAED" stroke-width="1"/>
+<text x="144.8" y="577.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">widget : QWidget | None = None, *,</text>
+<line x1="144.8" y1="580.0" x2="382.8" y2="580.0" stroke="#E8EAED" stroke-width="1"/>
+<text x="144.8" y="595.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">default : float | str | None = None,</text>
+<line x1="144.8" y1="598.0" x2="396.8" y2="598.0" stroke="#E8EAED" stroke-width="1"/>
+<text x="144.8" y="613.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">unit : str = "",</text>
+<line x1="144.8" y1="616.0" x2="256.8" y2="616.0" stroke="#E8EAED" stroke-width="1"/>
+<text x="144.8" y="631.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">valueText : Callable[[float], str] | None = None,</text>
+<line x1="144.8" y1="634.0" x2="487.8" y2="634.0" stroke="#E8EAED" stroke-width="1"/>
+<text x="144.8" y="649.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">choices : bool = False,</text>
+<line x1="144.8" y1="652.0" x2="305.8" y2="652.0" stroke="#E8EAED" stroke-width="1"/>
+<text x="144.8" y="667.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">detail : str = "") : str</text>
+<line x1="144.8" y1="670.0" x2="312.8" y2="670.0" stroke="#E8EAED" stroke-width="1"/>
+<text x="39.8" y="685.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 13px;">...</text>
 </svg>

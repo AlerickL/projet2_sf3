@@ -7,15 +7,15 @@ from edustem.pyside6.uml.gui import UmlClass, UmlDiagram, UmlEdge, enumeration_c
 from . import edustem_frames
 
 IMAGE_LABEL = UmlClass("QImageLabel", "widget", compartments=(
-    ("signaux", (
+    ("signals", (
         "+ pixmapChanged : Signal()",
         "+ scaleModeChanged : Signal(ScaleMode)",
         "+ transformationModeChanged : Signal(Qt.TransformationMode)",
         "+ alignmentChanged : Signal(Qt.AlignmentFlag)",
     )),
     ("construction", (
-        "+ __init__(parent : QWidget | None = None)",
-        "+ __init__(pixmap : QPixmap, parent : QWidget | None = None)",
+        "+ __init__(parent : QWidget | None = None, /)",
+        "+ __init__(pixmap : QPixmap | None = None, parent : QWidget | None = None)",
     )),
     ("image", (
         "+ pixmap() : QPixmap {query}",
@@ -23,7 +23,7 @@ IMAGE_LABEL = UmlClass("QImageLabel", "widget", compartments=(
         "+ clear()",
         "+ hasPixmap() : bool {query}",
     )),
-    ("mise à l'échelle", (
+    ("scaling", (
         "+ scaleMode() : ScaleMode {query}",
         "+ setScaleMode(mode : ScaleMode)",
         "+ transformationMode() : Qt.TransformationMode {query}",
@@ -31,7 +31,7 @@ IMAGE_LABEL = UmlClass("QImageLabel", "widget", compartments=(
         "+ alignment() : Qt.AlignmentFlag {query}",
         "+ setAlignment(alignment : Qt.AlignmentFlag)",
     )),
-    ("affichage", (
+    ("display", (
         "+ imageRect() : QRectF {query}",
     )),
 ))

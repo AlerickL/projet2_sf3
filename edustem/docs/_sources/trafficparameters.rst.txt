@@ -1,0 +1,4 @@
+Classe TrafficParameters
+========================
+
+.. qtclass:: edustem.pyside6.simulab.examples.traffic.traffic.TrafficParameters

@@ -1,17 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="385" height="122" viewBox="0 0 385 122">
+<svg xmlns="http://www.w3.org/2000/svg" width="582" height="140" viewBox="0 0 582 140">
 <title>UML : check-simulation</title>
 <desc>[Diagramme UML : check-simulation]
 «utility» simulation_check
-  + check_simulation(simulation : Simulation[Any], steps : int = 5) : list[str] (souligné : de classe ou de module)</desc>
-<rect x="0" y="0" width="385" height="122" fill="#1F232A"/>
-<rect x="8.0" y="8.0" width="369.4" height="106.0" rx="4" fill="#28333a" stroke="none" stroke-width="1"/>
-<path d="M8.0,68.0 V12.0 Q8.0,8.0 12.0,8.0 H373.4 Q377.4,8.0 377.4,12.0 V68.0 Z" fill="#2f4f52"/>
-<rect x="8.0" y="8.0" width="369.4" height="106.0" rx="4" fill="none" stroke="#4DD0C0" stroke-width="1.6"/>
-<text x="170.7" y="32.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«utility»</text>
-<text x="133.2" y="54.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">simulation_check</text>
-<line x1="8.0" y1="68.0" x2="377.4" y2="68.0" stroke="#4DD0C0" stroke-width="1"/>
-<text x="18.0" y="85.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ check_simulation(simulation : Simulation[Any],</text>
-<line x1="18.0" y1="88.0" x2="354.0" y2="88.0" stroke="#E8EAED" stroke-width="1"/>
-<text x="151.0" y="103.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">steps : int = 5) : list[str]</text>
-<line x1="151.0" y1="106.0" x2="347.0" y2="106.0" stroke="#E8EAED" stroke-width="1"/>
+  + checkSimulation(simulation : Simulation[Any, Any], steps : int = 5, changes : Mapping[str, object] | None = None) : list[str] (souligné : de classe ou de module)</desc>
+<rect x="0" y="0" width="582" height="140" fill="#1F232A"/>
+<rect x="8.0" y="8.0" width="566.0" height="124.0" rx="4" fill="#28333a" stroke="none" stroke-width="1"/>
+<path d="M8.0,68.0 V12.0 Q8.0,8.0 12.0,8.0 H570.0 Q574.0,8.0 574.0,12.0 V68.0 Z" fill="#2f4f52"/>
+<rect x="8.0" y="8.0" width="566.0" height="124.0" rx="4" fill="none" stroke="#4DD0C0" stroke-width="1.6"/>
+<text x="269.0" y="32.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«utility»</text>
+<text x="231.5" y="54.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">simulation_check</text>
+<line x1="8.0" y1="68.0" x2="574.0" y2="68.0" stroke="#4DD0C0" stroke-width="1"/>
+<text x="18.0" y="85.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ checkSimulation(simulation : Simulation[Any, Any],</text>
+<line x1="18.0" y1="88.0" x2="382.0" y2="88.0" stroke="#E8EAED" stroke-width="1"/>
+<text x="144.0" y="103.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">steps : int = 5,</text>
+<line x1="144.0" y1="106.0" x2="256.0" y2="106.0" stroke="#E8EAED" stroke-width="1"/>
+<text x="144.0" y="121.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">changes : Mapping[str, object] | None = None) : list[str]</text>
+<line x1="144.0" y1="124.0" x2="543.0" y2="124.0" stroke="#E8EAED" stroke-width="1"/>
 </svg>

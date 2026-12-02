@@ -1,16 +1,17 @@
 """Notion 2.3 : la fenêtre des balles et le programme, assemblés pas à pas puis lus dans l'exemple publié.
 
 La page assemble elle-même le moteur, la vue et le panneau de commande,
-fait compter les images de la vue par le panneau, puis règle le tic. Le code montré
+fait compter les images de la vue par le panneau, puis lit le tic que
+proposent les balles. Le code montré
 ensuite est le source réel de `q_bouncing_balls_window.py`
 (`QBouncingBallsWindow`) et de `__main__.py` (`main()`), dans l'exemple
-`edustem.pyside6.simulation.examples.bouncing_balls` : la fenêtre refait
+`edustem.pyside6.simulab.examples.bouncing_balls` : la fenêtre refait
 les mêmes lignes, dans le même ordre.
 
 Étapes couvertes : récapitulatif, moteur, vue et panneau ; le compte des
-images (`setView`) ; le tic (`setTickPeriod`, `periodForRate`) ; le
-constructeur de la fenêtre ; un réglage depuis l'interface
-(`setBallCount`, `modify(..., reset=True)`) ; `closeEvent()` ; la fenêtre
+images (`setView`) ; le tic proposé par la simulation (`config`) ; le
+constructeur de la fenêtre ; un paramètre changé depuis l'interface
+(`setBallCount`, `changeParameters`) ; `closeEvent()` ; la fenêtre
 minimale à recopier, et son essai dans sa propre fenêtre ; le fichier
 `__main__.py` ; le lancement hors du guide ; le bloc d'imports et les
 plans du projet. L'étape « À vous » refait le branchement sans l'une de ses lignes,
@@ -33,21 +34,24 @@ directement les attributs de la page, sans objet de contexte intermédiaire
 
 from __future__ import annotations
 
-from typing import Final, override
+from typing import override
 
 from PySide6.QtCore import Qt, QTimer, Slot
 from PySide6.QtGui import QCloseEvent
 from PySide6.QtWidgets import QHBoxLayout, QMainWindow, QVBoxLayout, QWidget
 
-from ...simulation.core.q_simulation_engine import QSimulationEngine, periodForRate
-from ...simulation.core.simulation_check import check_simulation
-from ...simulation.core.simulation_contract import Simulation
-from ...simulation.examples.bouncing_balls import __main__ as ballsMainModule
-from ...simulation.examples.bouncing_balls.__main__ import main
-from ...simulation.examples.bouncing_balls.bouncing_balls import BouncingBalls, BouncingBallsState
-from ...simulation.examples.bouncing_balls.q_bouncing_balls_view import QBouncingBallsView
-from ...simulation.examples.bouncing_balls.q_bouncing_balls_window import QBouncingBallsWindow
-from ...simulation.widgets.q_simulation_control_panel import QSimulationControlPanel
+from ...simulab.core.q_simulation_engine import QSimulationEngine
+from ...simulab.core.simulation_check import checkSimulation
+from ...simulab.core.simulation_contract import Simulation
+from ...simulab.examples.bouncing_balls import __main__ as ballsMainModule
+from ...simulab.examples.bouncing_balls.__main__ import main
+from ...simulab.examples.bouncing_balls.bouncing_balls import (
+    BouncingBalls, BouncingBallsParameters, BouncingBallsState,
+)
+from ...simulab.examples.bouncing_balls.q_bouncing_balls_view import QBouncingBallsView
+from ...simulab.examples.bouncing_balls.q_bouncing_balls_window import QBouncingBallsWindow
+from ...simulab.widgets.q_simulation_control_panel import QSimulationControlPanel
+from ...widgets.q_measure_label import QMeasureLabel
 from ..common.doc_urls import edustem_doc_url, edustem_page_url, qt_doc_url
 from ..common.q_control_panel import QControlPanel
 from ..common.q_readout_label import QReadoutLabel
@@ -86,32 +90,34 @@ _WiringTable = (
     "remplit</td></tr>"
     "<tr><td>Images non comptées</td><td><code>self.panel.setView(self.view)</code></td>"
     "<td>en marche, la barre de charge <b>Load</b> du panneau perd sa part <b>Drawing</b>, le "
-    "dessin : la charge de l'interface paraît bien plus faible qu'elle n'est</td></tr>"
-    "<tr><td>Tic non réglé</td><td><code>setTickPeriod(…)</code></td><td>la vitesse effective "
-    "s'écarte de ×1.00, et change d'un essai à l'autre ; la vitesse (<b>Speed</b>) est grisée, et "
-    "son infobulle dit « Ignored at the fastest tick »</td></tr>"
+    "dessin : il passe dans la part <b>Other</b>, le reste du travail de l'interface, et ne se "
+    "distingue plus</td></tr>"
+    "<tr><td>Tic au plus vite</td><td>le tic que proposent les balles : la page ajoute "
+    "<code>setTickPeriod(0)</code></td><td>la vitesse effective s'écarte de ×1.00, et change d'un "
+    "essai à l'autre ; la vitesse (<b>Speed</b>) est grisée, et son infobulle dit « Ignored at the "
+    "fastest tick »</td></tr>"
     "<tr><td>Panneau sans moteur</td><td><code>self.panel.setEngine(self.engine)</code></td><td>bandeau "
     "gris « No engine », commandes grisées : rien ne démarre le moteur, et la vue reste "
     "immobile</td></tr>"
-    "<tr><td>frozen_state() sans frozen_copy()</td><td>la copie figée : la simulation devient "
+    "<tr><td>frozenState() sans frozenCopy()</td><td>la copie figée : la simulation devient "
     "<code>LeakyBouncingBalls</code></td><td>tout semble marcher ; seule la lecture le dit, par "
-    "une phrase de <code>check_simulation()</code> pour chacun des deux tableaux</td></tr>"
+    "une phrase de <code>checkSimulation()</code> pour chacun des deux tableaux</td></tr>"
     "</table>"
 )
 
 
 class LeakyBouncingBalls(BouncingBalls):
-    """Fautive exprès : `frozen_state()` rend des copies inscriptibles.
+    """Fautive exprès : `frozenState()` rend des copies inscriptibles.
 
-    Les copies sont faites sans `frozen_copy()`.
+    Les copies sont faites sans `frozenCopy()`.
     """
 
     @override
-    def frozen_state(self) -> BouncingBallsState:
-        state = super().frozen_state()
+    def frozenState(self) -> BouncingBallsState:
+        state = super().frozenState()
         # la faute : copy() rend une copie que l'on peut encore modifier
         return BouncingBallsState(state.positions.copy(), state.velocities.copy(),
-                                  state.radius, state.box_size, state.gravity)
+                                  state.radius, state.boxSize, state.gravity)
 
 
 class QMinimalBallsWindow(QMainWindow):
@@ -119,10 +125,6 @@ class QMinimalBallsWindow(QMainWindow):
 
     Elle n'a ni menus ni barre d'état.
     """
-
-    # La fréquence du tic, en hertz, pour le temps réel :
-    # 125, soit 8 ms sans arrondi, comme l'exemple.
-    TickRate: Final[float] = 125.0
 
     def __init__(self, parent: QWidget | None = None) -> None:
         """Construit la fenêtre, son moteur, sa vue et son panneau, moteur à l'arrêt.
@@ -134,8 +136,10 @@ class QMinimalBallsWindow(QMainWindow):
         self.setWindowTitle("Des balles qui rebondissent")
 
         # 1. Le moteur : il reçoit la simulation, que plus personne n'appelle ensuite.
+        #    Il prend la configuration qu'elle propose : un tic en temps réel.
+        parameters = BouncingBallsParameters(count=200)
         self.__engine: QSimulationEngine[BouncingBalls] = QSimulationEngine(
-            BouncingBalls(200), self
+            BouncingBalls(parameters), self
         )
 
         # 2. La vue et le panneau, côte à côte dans le widget central.
@@ -153,9 +157,6 @@ class QMinimalBallsWindow(QMainWindow):
         self.__engine.snapshotReady.connect(self.__view.showSnapshot)
         self.__panel.setView(self.__view)
 
-        # 4. Le rythme : le tic en temps réel ; la livraison garde son défaut, 16 ms.
-        self.__engine.setTickPeriod(periodForRate(self.TickRate))
-
     @override
     def closeEvent(self, event: QCloseEvent) -> None:
         # Le moteur s'arrête avec la fenêtre.
@@ -167,13 +168,14 @@ class QMinimalBallsWindow(QMainWindow):
 _MinimalImportsBlock = (
     "<pre>"
     "from __future__ import annotations\n\n"
-    "from typing import Final, override\n\n"
+    "from typing import override\n\n"
     "from PySide6.QtGui import QCloseEvent\n"
     "from PySide6.QtWidgets import QHBoxLayout, QMainWindow, QWidget\n\n"
-    "from edustem.pyside6.simulation.core import QSimulationEngine, periodForRate\n"
-    "from edustem.pyside6.simulation.examples.bouncing_balls.bouncing_balls import BouncingBalls\n"
-    "from edustem.pyside6.simulation.examples.bouncing_balls.q_bouncing_balls_view import QBouncingBallsView\n"
-    "from edustem.pyside6.simulation.widgets import QSimulationControlPanel"
+    "from edustem.pyside6.simulab.core import QSimulationEngine\n"
+    "from edustem.pyside6.simulab.examples.bouncing_balls.bouncing_balls import (\n"
+    "    BouncingBalls, BouncingBallsParameters)\n"
+    "from edustem.pyside6.simulab.examples.bouncing_balls.q_bouncing_balls_view import QBouncingBallsView\n"
+    "from edustem.pyside6.simulab.widgets import QSimulationControlPanel"
     "</pre>"
 )
 
@@ -181,18 +183,20 @@ _MinimalImportsBlock = (
 _ImportsBlock = (
     "<pre>"
     "from __future__ import annotations\n\n"
+    "import math\n"
     "import sys\n"
-    "from dataclasses import dataclass\n"
-    "from typing import Any, Final, override\n\n"
+    "from dataclasses import dataclass, field\n"
+    "from typing import Any, ClassVar, Final, override\n\n"
     "import numpy as np\n"
-    "from PySide6.QtCore import QPointF, QRectF, QSize, Qt, Signal, Slot\n"
-    "from PySide6.QtGui import (QAction, QCloseEvent, QColor, QKeySequence, QPainter, QPalette, QPen,\n"
-    "                           QResizeEvent)\n"
-    "from PySide6.QtWidgets import (QApplication, QHBoxLayout, QInputDialog, QLabel, QMainWindow,\n"
-    "                               QMessageBox, QSizePolicy, QWidget)\n\n"
-    "from edustem.pyside6.simulation.core import (QSimulationEngine, Simulation, Snapshot, check_simulation,\n"
-    "                                             frozen_copy, periodForRate)\n"
-    "from edustem.pyside6.simulation.widgets import QSimulationControlPanel, QSimulationView"
+    "from PySide6.QtCore import QPointF, QRectF, QSize, Qt, QTimer, Signal, Slot\n"
+    "from PySide6.QtGui import (QAction, QCloseEvent, QColor, QHideEvent, QKeySequence, QPainter,\n"
+    "                           QPalette, QPen, QResizeEvent, QShowEvent)\n"
+    "from PySide6.QtWidgets import (QApplication, QHBoxLayout, QInputDialog, QMainWindow, QMessageBox,\n"
+    "                               QSizePolicy, QWidget)\n\n"
+    "from edustem.pyside6.simulab.core import (EngineConfig, QSimulationEngine, Simulation, Snapshot,\n"
+    "                                             checkSimulation, frozenCopy, needsReset, periodForRate)\n"
+    "from edustem.pyside6.simulab.widgets import QSimulationControlPanel, QSimulationView\n"
+    "from edustem.pyside6.widgets.q_measure_label import QMeasureLabel"
     "</pre>"
 )
 
@@ -225,20 +229,25 @@ class QTopicWindowTab(QWidget):
     """
 
     TabTitle = "La fenêtre et le programme"
-    TabToolTip = "QBouncingBallsWindow et main() : réunir moteur, vue et panneau, régler les rythmes, lancer"
+    TabToolTip = "QBouncingBallsWindow et main() : réunir moteur, vue et panneau, changer un paramètre, lancer"
     RecommendedPanelWidth = 720
     Objective = (
-        "Réunir le moteur, la vue et le panneau de commande dans une fenêtre, régler ses deux rythmes, "
-        "puis lancer l'application hors du guide."
+        "Réunir le moteur, la vue et le panneau de commande dans une fenêtre, changer un paramètre "
+        "depuis l'interface, puis lancer l'application hors du guide."
     )
     KeyConcepts = [
         "<b>Compte des images</b> : la vue annonce chaque image dessinée, et le panneau, à qui on "
         "la confie, en tire la charge du dessin.",
-        "<b>Tic</b> : le réveil régulier du moteur ; sa période donne le temps réel.",
+        "<b>Tic</b> : le réveil régulier du moteur ; sa période donne le temps réel. La simulation "
+        "le propose, et la fenêtre peut le fixer elle-même.",
         "<b>Livraison</b> : l'envoi des instantanés à l'interface ; sa période par défaut, 16 ms, "
         "suffit.",
-        "<b>Réglage depuis l'interface</b> : une modification de la simulation et la "
-        "réinitialisation du moteur, en une seule commande.",
+        "<b>Mesures sur un minuteur</b> : la barre d'état lit le dernier instantané cinq fois par "
+        "seconde, fenêtre visible, et l'écrit dans des étiquettes de taille fixe ; la vue seule "
+        "suit chaque "
+        "livraison.",
+        "<b>Paramètre changé depuis l'interface</b> : le moteur change les paramètres lui-même, "
+        "et réinitialise la simulation si le champ changé recrée l'état.",
         "<b>Fenêtre minimale</b> : le minimum à recopier, du moteur jusqu'à son arrêt.",
         "<b>Programme</b> : l'application Qt existe avant la fenêtre et son moteur.",
         "<b>Branchement cassé</b> : une ligne oubliée, au symptôme reconnaissable.",
@@ -246,9 +255,10 @@ class QTopicWindowTab(QWidget):
     KeyApis = [
         "QSimulationControlPanel.setView", "QSimulationControlPanel.countFrame",
         "QBouncingBallsView.pixelsPerMetreChanged",
-        "QSimulationEngine.setTickPeriod", "periodForRate",
-        "QBouncingBallsWindow", "QBouncingBallsWindow.setBallCount", "QSimulationEngine.modify",
-        "QBouncingBallsWindow.closeEvent", "QSimulationEngine.shutdown", "check_simulation",
+        "QSimulationEngine.config", "QSimulationEngine.setTickPeriod", "periodForRate", "QMeasureLabel",
+        "QBouncingBallsWindow", "QBouncingBallsWindow.setBallCount",
+        "QSimulationEngine.changeParameters",
+        "QBouncingBallsWindow.closeEvent", "QSimulationEngine.shutdown", "checkSimulation",
     ]
 
     def __init__(self, parent: QWidget | None = None) -> None:
@@ -264,8 +274,8 @@ class QTopicWindowTab(QWidget):
         self.wiringCombo = self.controls.addComboBox("Branchement", [
             ("Tout est branché", "complete"), ("Vue non branchée", "noView"),
             ("Branchement tardif", "late"), ("Images non comptées", "noFrames"),
-            ("Tic non réglé", "noTick"), ("Panneau sans moteur", "noPanel"),
-            ("frozen_state() sans frozen_copy()", "leaky"),
+            ("Tic au plus vite", "fastest"), ("Panneau sans moteur", "noPanel"),
+            ("frozenState() sans frozenCopy()", "leaky"),
         ])
 
         # Side by side, as in the window of the example: the view takes the free space.
@@ -313,8 +323,9 @@ class QTopicWindowTab(QWidget):
         self.panel = QSimulationControlPanel()
 
     def createEngine(self) -> None:
-        """Crée le moteur de deux cents balles (notion 1.2)."""
-        self.engine = QSimulationEngine(BouncingBalls(200), self)
+        """Crée le moteur de deux cents balles (notions 1.2 et 2.1)."""
+        parameters = BouncingBallsParameters(count=200)
+        self.engine = QSimulationEngine(BouncingBalls(parameters), self)
 
     def connectView(self) -> None:
         """Branche la vue sur la livraison (notion 2.2).
@@ -340,15 +351,17 @@ class QTopicWindowTab(QWidget):
         """Fait compter au panneau chaque image que la vue dessine."""
         self.panel.setView(self.view)
 
-    def paceTicks(self) -> None:
-        """Donne au tic la période de cent vingt tics par seconde.
-
-        Arrondie à 8 ms, cette période en donne environ 125.
-        """
-        self.engine.setTickPeriod(periodForRate(120.0))
+    def readTick(self) -> None:
+        """Écrit la période du tic et la vitesse que le moteur tient des balles."""
+        config = self.engine.config()
+        self.readout.setText(f"config.tickPeriod -> {config.tickPeriod}\n"
+                             f"config.speed -> {config.speed}")
 
     def _windowOnly(self) -> None:
         """Un plan et un constructeur : rien ne s'exécute."""
+
+    def _statusBarOnly(self) -> None:
+        """Un plan et quatre méthodes : rien ne s'exécute."""
 
     def _menusOnly(self) -> None:
         """Un plan et une méthode : rien ne s'exécute."""
@@ -406,12 +419,13 @@ class QTopicWindowTab(QWidget):
         oldView.deleteLater()
 
         # 2. La simulation, vérifiée avant d'être confiée au moteur.
+        parameters = BouncingBallsParameters(count=200)
         if wiring == "leaky":
-            simulation = LeakyBouncingBalls(200)
+            simulation = LeakyBouncingBalls(parameters)
         else:
-            simulation = BouncingBalls(200)
+            simulation = BouncingBalls(parameters)
         self.readout.setText(
-            f"check_simulation(simulation) -> {check_simulation(simulation)}"
+            f"checkSimulation(simulation) -> {checkSimulation(simulation)}"
         )
 
         # 3. Refaire, sans la ligne que le choix omet.
@@ -429,8 +443,10 @@ class QTopicWindowTab(QWidget):
             self.panel.setEngine(self.engine)
         if wiring != "noFrames":
             self.panel.setView(self.view)
-        if wiring != "noTick":
-            self.engine.setTickPeriod(periodForRate(120.0))
+        if wiring == "fastest":
+            # la faute : le tic que proposent les balles est remplacé
+            # par un pas par tic, au plus vite
+            self.engine.setTickPeriod(0)
 
     def _exploreWiring(self) -> None:
         """Connecte la liste, puis la révèle."""
@@ -481,18 +497,18 @@ class QTopicWindowTab(QWidget):
                     "<code>- view</code>, et en a <code>0..1</code>, aucune ou une."
                     + QStepWalkthrough.DiagramMarker +
                     "Le panneau tire des images deux mesures du fil de l'interface : les images "
-                    "dessinées par seconde, et la part de son temps passée à dessiner, qui s'ajoute "
-                    "à la charge de l'interface : la part <b>Drawing</b> de la barre de charge <b>Load</b> "
+                    "dessinées par seconde, et la part de son temps passée à dessiner : la part "
+                    "<b>Drawing</b> de la barre de charge <b>Load</b> "
                     "(bloc <code>Block.Loads</code>, "
-                    "notion 1.3). Sans ce branchement, le panneau ignore le dessin : il ne voit que "
-                    "le moteur."
+                    "notion 1.3). Sans ce branchement, le panneau ne distingue pas le dessin : il le "
+                    "compte avec le reste du travail de l'interface, dans la part <b>Other</b>."
                     "<br><br>Une vue qui ne dérive pas de <code>QSimulationView</code>, comme un "
                     "graphique d'une autre bibliothèque, se relie à la main : un signal de durée à "
                     "elle, connecté à <code>countFrame()</code>."
                     "<br><br><i>Essai</i> : Start, puis Pause. En marche, regardez la barre "
                     "<b>Load</b>, et survolez-la pour lire sa légende : sa part <b>Drawing</b> compte "
-                    "maintenant le temps passé à dessiner. Le moteur n'a pas encore de rythme : un pas par tic, au rythme "
-                    "de la machine (notion 1.2)."
+                    "maintenant le temps passé à dessiner, que la part <b>Other</b> comptait "
+                    "jusque-là."
                 ),
                 run=self.countFrames,
                 diagram=uml_diagram("panel-view"),
@@ -502,32 +518,33 @@ class QTopicWindowTab(QWidget):
                 ],
             ),
             QStepWalkthrough.Step(
-                title="Le temps réel : setTickPeriod() et periodForRate()",
+                title="Le temps réel : le tic que propose la simulation",
                 explanation=(
-                    "Le tic quitte son défaut, un pas par tic au plus vite. La fonction "
-                    "<code>periodForRate(hertz)</code>, du module du moteur, convertit une "
-                    "fréquence en période : <code>round(1000.0 / hertz)</code> millisecondes, 0 "
-                    "pour une fréquence nulle ou négative. Pour 120 tics par seconde, elle rend "
-                    "8 ms, l'arrondi de 8,33 : le tic bat en fait environ 125 fois par seconde. Le "
-                    "temps simulé reste juste : à chaque tic, le moteur calcule les pas dus au "
-                    "temps réel écoulé, et non un nombre fixe de pas."
-                    + QStepWalkthrough.DiagramMarker +
-                    "Le diagramme montre la fonction dans une boîte <code>«utility»</code>, au nom "
-                    "de son module, <code>q_simulation_engine</code> : la notation des fonctions d'un "
-                    "module (notion 1.1). "
-                    "Le temps réel écoulé est multiplié par la vitesse (notion 1.2) : les balles "
-                    "tombent maintenant comme dans la réalité. La vitesse (<b>Speed</b>) du "
-                    "panneau, grisée tant que le tic n'avait pas de période, devient active."
+                    "Le moteur bat déjà en temps réel : à sa construction, il a pris pour défaut la "
+                    "configuration que proposent les balles, par leur méthode "
+                    "<code>engineConfig()</code> (notion 2.1). La méthode <code>config()</code> du "
+                    "moteur (notion 1.2) le montre : un tic de 8 ms, la période de 125 Hz, et la "
+                    "vitesse ×1. À chaque tic, le moteur calcule les pas dus au temps réel écoulé, "
+                    "multiplié par la vitesse : les balles tombent comme dans la réalité. La vitesse "
+                    "(<b>Speed</b>) du panneau est active, puisque le tic a une période."
+                    "<br><br>Une application peut fixer le tic elle-même, par "
+                    "<code>setTickPeriod()</code> (notion 1.2), avec la fonction "
+                    "<code>periodForRate(hertz)</code> du module du contrat (notion 2.1). Elle rend "
+                    "<code>round(1000.0 / hertz)</code> millisecondes, 0 pour une fréquence nulle ou "
+                    "négative. L'arrondi compte : pour 120 tics par seconde, elle rend 8 ms, "
+                    "l'arrondi de 8,33, et le tic bat en fait environ 125 fois par seconde. Le temps "
+                    "simulé reste juste, car chaque tic calcule les pas dus au temps écoulé, et non "
+                    "un nombre fixe de pas. La fenêtre de l'exemple, elle, ne règle pas le tic : "
+                    "elle garde celui que proposent les balles, comme cette page."
                     "<br><br>La livraison, elle, garde sa période par défaut, 16 ms (notion 1.2) : "
                     "environ soixante instantanés par seconde, assez pour l'écran. La suivre à la "
                     "fréquence réelle de l'écran est un choix, que présente la notion 3.4."
                     "<br><br><i>Essai</i> : Start. Puis changez la vitesse dans le panneau."
                 ),
-                run=self.paceTicks,
-                diagram=uml_diagram("period-for-rate"),
+                run=self.readTick,
                 references=[
+                    ("QSimulationEngine.config", edustem_doc_url(QSimulationEngine, "config")),
                     ("QSimulationEngine.setTickPeriod", edustem_doc_url(QSimulationEngine, "setTickPeriod")),
-                    ("periodForRate", edustem_doc_url(QSimulationEngine, periodForRate)),
                 ],
             ),
             QStepWalkthrough.Step(
@@ -536,20 +553,16 @@ class QTopicWindowTab(QWidget):
                     "La classe <code>QBouncingBallsWindow</code>, du module "
                     "<code>q_bouncing_balls_window.py</code>, est la fenêtre de l'exemple : une "
                     "<code>QMainWindow</code>. La page ne la construit pas : on la lance hors du "
-                    "guide (étape « Lancer hors du guide »). Ses quatre constantes de classe sont "
-                    "des choix de l'application : le nombre de balles de départ, "
-                    "<code>InitialBallCount</code> (200), et maximal, <code>MaximumBallCount</code> "
-                    "(5000) ; la fréquence du tic, <code>TickRate</code> (125 Hz, soit 8 ms sans "
-                    "arrondi, la même période que <code>periodForRate(120.0)</code> dans cette "
-                    "page) ; "
-                    "la durée d'un "
-                    "message de la barre d'état, <code>MessageDuration</code> (3000 ms). Certaines "
-                    "fixent ensuite un réglage : <code>InitialBallCount</code> donne le nombre de "
-                    "balles de la simulation, <code>TickRate</code> la période du tic du moteur. Un "
-                    "tic fréquent calcule peu de pas à la fois : le calcul suit un rythme plus "
-                    "régulier. Comme dans la vue (notion 2.2), ces constantes suivent la norme "
+                    "guide (étape « Lancer hors du guide »). Ses constantes de classe : le nombre de "
+                    "balles de départ, <code>InitialBallCount</code> (200), un choix de "
+                    "l'application ; le nombre maximal, <code>MaximumBallCount</code>, qui reprend "
+                    "<code>BouncingBallsParameters.MaxCount</code>, 5000, la borne du champ "
+                    "<code>count</code> (notion 2.1) ; la durée d'un "
+                    "message de la barre d'état, <code>MessageDuration</code> (3000 ms) ; la "
+                    "période de lecture des mesures, <code>MeasurePeriod</code> (200 ms, étape "
+                    "suivante). Comme dans la vue (notion 2.2), ces constantes suivent la norme "
                     "de Qt."
-                    "<br><br>Son constructeur refait les gestes de cette page, en six sections "
+                    "<br><br>Son constructeur refait les gestes de cette page, en sections "
                     "numérotées :"
                     "<ul>"
                     "<li><b>1.</b> le moteur, sur une simulation qu'on n'appelle plus ensuite ; "
@@ -560,18 +573,18 @@ class QTopicWindowTab(QWidget):
                     "<code>QWidget</code> ordinaire porte le layout des deux. Le moteur est "
                     "passé au constructeur du panneau, la forme courte de "
                     "<code>setEngine()</code> (notion 1.3) ;</li>"
-                    "<li><b>3.</b> et <b>4.</b> les actions, les menus et la barre d'état, avec "
-                    "ses trois étiquettes permanentes (étape suivante) ;</li>"
-                    "<li><b>5.</b> les branchements : la vue, la barre d'état, les actions, le "
-                    "compte des images par <code>setView()</code>, et l'échelle de la vue vers la "
-                    "barre d'état ;</li>"
-                    "<li><b>6.</b> le rythme : le tic à <code>TickRate</code> ; la livraison garde "
-                    "son défaut.</li>"
+                    "<li><b>3.</b> et <b>4.</b> les actions, les menus et la barre d'état : ses trois "
+                    "étiquettes permanentes, des <code>QMeasureLabel</code> de taille fixe, et le "
+                    "minuteur qui lit les mesures (étape suivante) ;</li>"
+                    "<li><b>5.</b> les branchements : la vue, les actions, le compte des images par "
+                    "<code>setView()</code>, et l'échelle de la vue vers la barre d'état.</li>"
                     "</ul>"
+                    "Il ne règle pas le moteur : le moteur garde la configuration que proposent les "
+                    "balles, un tic de 8 ms, et la livraison son défaut (étape « Le temps réel »). "
                     "L'annotation de <code>self.__engine</code>, "
                     "<code>QSimulationEngine[BouncingBalls]</code>, donne le type de sa "
                     "simulation : le moteur est générique (notion 1.2). Un éditeur sait alors que "
-                    "la méthode <code>modify()</code> reçoit une fonction qui reçoit une "
+                    "la méthode <code>modify()</code> (notion 1.2) reçoit une fonction qui reçoit une "
                     "<code>BouncingBalls</code>, et signale un nom de méthode mal écrit."
                     "<br><br>"
                     "L'appel <code>self.tr(\"…\")</code> marque chaque texte d'interface comme "
@@ -580,52 +593,142 @@ class QTopicWindowTab(QWidget):
                     "Alt et cette lettre choisissent l'action au clavier, dans son menu."
                 ),
                 run=self._windowOnly,
-                codeSource=(Outline(Window, members=["InitialBallCount", "MaximumBallCount", "TickRate",
-                                                     "MessageDuration", "__init__"], complete=["__init__"]),),
+                codeSource=(Outline(Window, members=["InitialBallCount", "MaximumBallCount",
+                                                     "MessageDuration", "MeasurePeriod", "__init__"],
+                                    complete=["__init__"]),),
                 references=[("QBouncingBallsWindow", edustem_doc_url(Window))],
             ),
             QStepWalkthrough.Step(
-                title="Un réglage depuis l'interface : setBallCount()",
+                title="La barre d'état : des mesures lues sur un minuteur",
                 explanation=(
-                    "La nouveauté de cette étape est la méthode <code>setBallCount(count)</code> : changer "
-                    "un réglage de la simulation depuis l'interface. L'extrait montre aussi les "
-                    "accès de la fenêtre et sa barre d'état :"
+                    "La barre d'état garde trois étiquettes permanentes, ajoutées par sa méthode "
+                    "<code>addPermanentWidget()</code> (section 4 du constructeur) : le nombre de "
+                    "balles et l'énergie mécanique, lus dans le dernier instantané, puis l'échelle "
+                    "de la vue."
+                    "<br><br><b>Une étiquette de taille fixe.</b> Chaque étiquette est un "
+                    "<code>QMeasureLabel</code>, une classe d'edustem, la bibliothèque du moteur, "
+                    "rangée dans le module <code>edustem.pyside6.widgets.q_measure_label</code>. "
+                    "C'est un <code>QLabel</code> dont la taille est fixe dans les deux sens. Son "
+                    "constructeur reçoit un gabarit, le plus long texte attendu : ici "
+                    "<code>self.tr(\"Balls: {0}\").format(self.MaximumBallCount)</code>, soit "
+                    "« Balls: 5000 ». L'étiquette prend la taille qu'aurait un <code>QLabel</code> "
+                    "qui afficherait ce gabarit, mais reste vide jusqu'au premier texte qu'on lui "
+                    "donne. Sa méthode <code>setText(text)</code> change le "
+                    "texte, comme celle d'un <code>QLabel</code>, sans jamais changer sa taille ; un "
+                    "texte plus long que le gabarit est coupé par trois points. Un "
+                    "<code>QLabel</code> ordinaire, lui, prend la taille de son texte : chaque "
+                    "nouveau texte demande une nouvelle mise en page de la fenêtre. Répété à chaque "
+                    "instantané, ce travail coûte cher ; la notion 3.5 le mesure."
+                    "<br><br><b>Un minuteur.</b> Les mesures ne suivent pas la livraison. Le "
+                    "minuteur <code>self.__measureTimer</code>, un <code>QTimer</code> enfant de la "
+                    "fenêtre, émet son signal <code>timeout</code> toutes les "
+                    "<code>MeasurePeriod</code> millisecondes, cinq fois par seconde. Le slot "
+                    "<code>__showMeasures()</code>, sans argument, y est branché. Son corps fait "
+                    "quatre gestes :"
                     "<ul>"
-                    "<li><code>engine()</code>, <code>view()</code> et <code>panel()</code> "
-                    "rendent ses trois pièces, pour les tests et pour qui étend l'exemple ; "
-                    "<code>ballCount()</code> rend le nombre de balles demandé ;</li>"
-                    "<li><code>__showMeasures()</code>, branché sur la livraison, écrit dans les "
-                    "deux premières étiquettes de la barre d'état le nombre de balles et "
-                    "l'énergie mécanique de l'instantané (notion 2.1) ;</li>"
-                    "<li><code>__showScale(pixelsPerMetre)</code>, branché sur "
-                    "<code>pixelsPerMetreChanged</code> de la vue (notion 2.2), écrit l'échelle "
-                    "dans la troisième : « Scale: 92 px/m » à la taille préférée de la vue. C'est "
-                    "le slot <code>showScale()</code> de la notion 2.2, vers la barre d'état "
-                    "plutôt que vers la lecture. Le format <code>{0:.0f}</code> écrit le nombre "
-                    "sans décimale. L'échelle relie les mètres de la simulation à l'écran : la boîte "
-                    "mesure 5 m de côté, une balle 5 cm de rayon.</li>"
-                    "</ul>"
-                    "Les autres membres, non montrés, sont du Qt ordinaire : les menus "
+                    "<li><code>snapshot = self.__engine.lastSnapshot()</code>, le dernier instantané "
+                    "(notion 1.2) ; s'il vaut <code>None</code>, avant la première livraison, le slot "
+                    "s'arrête là ;</li>"
+                    "<li><code>state = snapshot.state</code>, son état figé. Le paramètre de type du "
+                    "moteur est la classe de la simulation, et non son état (étape précédente) : "
+                    "l'instantané ne garde donc pas le type de l'état. La méthode "
+                    "<code>lastSnapshot()</code> rend un instantané dont l'état est de type "
+                    "quelconque. L'appel <code>isinstance(state, BouncingBallsState)</code> arrête le slot si "
+                    "l'état n'est pas celui des balles. Ce moteur exécute une "
+                    "<code>BouncingBalls</code> : ce second <code>return</code> n'arrive jamais "
+                    "dans cette fenêtre. Le test sert au vérificateur de types (notion 1.1) : il lui "
+                    "dit que, dans les lignes suivantes, <code>state</code> est un "
+                    "<code>BouncingBallsState</code> ;</li>"
+                    "<li>le nombre de balles, <code>state.count</code>, écrit par <code>setText()</code> "
+                    "dans <code>self.__ballCountLabel</code>, au format "
+                    "<code>self.tr(\"Balls: {0}\")</code> ;</li>"
+                    "<li>l'énergie, <code>energy = state.mechanicalEnergy()</code> (notion 2.1), "
+                    "écrite de même dans <code>self.__energyLabel</code>, au format "
+                    "<code>self.tr(\"Energy: {0:.2f} J\")</code>. Elle est calculée ici, dans le fil "
+                    "de l'interface, et non dans <code>frozenState()</code>, qui reste une simple "
+                    "copie (notion 1.1) : le pas du moteur ne paie que la copie, et l'interface ne "
+                    "calcule l'énergie qu'à la cadence du minuteur, cinq fois par seconde.</li>"
+                    "</ul>La vue, elle, suit chaque "
+                    "instantané, puisqu'elle montre le mouvement. Une mesure n'a pas besoin de cette "
+                    "cadence : l'œil ne lit pas un nombre qui change soixante fois par seconde."
+                    "<br><br><b>Visible seulement.</b> Qt appelle <code>showEvent(event)</code> "
+                    "quand la fenêtre est montrée, et <code>hideEvent(event)</code> quand elle est "
+                    "cachée ; l'événement reçu est un <code>QShowEvent</code> ou un "
+                    "<code>QHideEvent</code>. Les deux redéfinitions démarrent et arrêtent le "
+                    "minuteur, par <code>start()</code> et <code>stop()</code> : comme "
+                    "<code>hideEvent()</code> l'arrête, une fenêtre cachée ne lit rien. Elles "
+                    "appellent aussi "
+                    "la méthode qu'elles redéfinissent, par <code>super()</code>. L'ordre est en "
+                    "miroir : <code>super()</code> puis <code>start()</code> dans "
+                    "<code>showEvent()</code>, <code>stop()</code> puis <code>super()</code> dans "
+                    "<code>hideEvent()</code>. C'est l'usage : ce qu'on ajoute vient après la base, "
+                    "et se défait avant elle. Ici, l'ordre ne change rien : <code>start()</code> ne "
+                    "lit rien tout de suite, la première lecture vient une période plus tard. "
+                    "Le minuteur ne suit pas la marche du moteur : "
+                    "moteur arrêté, un pas ou une réinitialisation livrent encore un instantané, que "
+                    "les étiquettes doivent montrer. Entre deux livraisons, le texte reste le même, "
+                    "et <code>setText()</code> d'un texte inchangé ne fait rien."
+                    "<br><br><b>L'échelle.</b> Elle n'a pas besoin du minuteur : elle ne change "
+                    "qu'avec la taille de la vue. Le slot <code>__showScale(pixelsPerMetre)</code>, "
+                    "branché sur <code>pixelsPerMetreChanged</code> de la vue (notion 2.2), l'écrit "
+                    "dans la troisième étiquette : « Scale: 92 px/m » à la taille préférée de la "
+                    "vue. C'est le slot <code>showScale()</code> de la notion 2.2, vers la barre "
+                    "d'état plutôt que vers la lecture. Le format <code>{0:.0f}</code> écrit le "
+                    "nombre sans décimale. L'échelle relie les mètres de la simulation à l'écran : "
+                    "la boîte mesure 5 m de côté, une balle 5 cm de rayon."
+                ),
+                run=self._statusBarOnly,
+                codeSource=(Outline(Window, members=["MeasurePeriod", "showEvent", "hideEvent", "__showMeasures",
+                                                     "__showScale"],
+                                    complete=["showEvent", "hideEvent", "__showMeasures", "__showScale"]),),
+                references=[
+                    ("QMeasureLabel", edustem_doc_url(QMeasureLabel)),
+                    ("QTimer", qt_doc_url("QtCore", "QTimer")),
+                    ("QWidget.showEvent", qt_doc_url("QtWidgets", "QWidget", "showEvent")),
+                ],
+            ),
+            QStepWalkthrough.Step(
+                title="Changer un paramètre : changeParameters()",
+                explanation=(
+                    "La nouveauté de cette étape est la méthode <code>changeParameters()</code> du moteur, que "
+                    "la méthode <code>setBallCount(count)</code> de la fenêtre appelle : changer "
+                    "un paramètre de la simulation depuis l'interface. L'extrait montre aussi les "
+                    "accès de la fenêtre : <code>engine()</code>, <code>view()</code> et "
+                    "<code>panel()</code> rendent ses trois pièces, pour les tests et pour qui "
+                    "étend l'exemple ; <code>ballCount()</code> rend le nombre de balles demandé."
+                    "<br><br>Les autres membres, non montrés, sont du Qt ordinaire : les menus "
                     "<i>File</i>, <i>Simulation</i> et <i>Help</i>, leurs raccourcis, les slots de "
                     "leurs commandes et les messages éphémères de la barre d'état. Chaque commande "
                     "passe par un slot de la fenêtre, et non directement au moteur comme en notion "
                     "1.2 : ce slot laisse aussi un message dans la barre d'état."
-                    "<br><br>La méthode <code>setBallCount()</code> change un réglage de la simulation comme "
-                    "le veut la notion 1.2 : par <code>modify()</code>, jamais directement. Elle "
-                    "borne d'abord la valeur, dans le fil de l'interface. Le plancher, 0, est "
-                    "imposé par la simulation : la méthode <code>set_count()</code> refuse un "
-                    "nombre négatif et lèverait <code>ValueError</code> dans le fil du moteur, loin "
-                    "de l'appel (notion 3.6). Le plafond, <code>MaximumBallCount</code>, est un "
-                    "choix de l'application, qui protège la machine d'un calcul trop lourd. "
-                    "Elle envoie ensuite <code>set_count()</code> au "
-                    "fil du moteur par <code>modify()</code> : la fonction capture la variable "
-                    "locale <code>count</code>, que rien ne réaffecte ensuite, et jamais un widget "
-                    "(notion 1.2). Avec <code>reset=True</code>, le moteur "
-                    "réinitialise aussi la simulation juste après la modification, dans la même "
-                    "commande : aucun pas ne s'insère entre les deux. L'horloge repart alors de "
-                    "zéro avec l'état recréé, et un moteur en marche s'arrête. La notion 3.3 "
-                    "détaille cette règle."
-                    + QStepWalkthrough.DiagramMarker +
+                    "<br><br>La simulation n'a aucune méthode pour changer ses paramètres : seul le "
+                    "moteur les change (notion 2.1). La méthode <code>setBallCount()</code> les lui "
+                    "demande par <code>changeParameters()</code>, une méthode du moteur qui reçoit un "
+                    "argument nommé par champ changé, ici <code>count=count</code>. Le moteur "
+                    "construit les nouveaux paramètres à partir des siens, les champs non nommés "
+                    "gardés, comme <code>replace()</code> (notion 1.2). La validation se fait "
+                    "pendant l'appel, dans le fil de l'interface : une valeur refusée par "
+                    "<code>__post_init__()</code> (notion 2.1) lève <code>ValueError</code> tout de "
+                    "suite, et rien ne change. Sinon, le moteur envoie les nouveaux paramètres à son "
+                    "fil, qui les applique entre deux tics."
+                    "<br><br>La méthode borne d'abord la valeur, dans le fil de l'interface, pour "
+                    "ne jamais provoquer ce refus : entre 0 et <code>MaximumBallCount</code>, qui "
+                    "reprend <code>BouncingBallsParameters.MaxCount</code>. C'est le domaine du champ "
+                    "<code>count</code> (notion 2.1)."
+                    "<br><br>Le champ <code>count</code> porte la métadonnée <code>reset</code> "
+                    "(notion 2.1) : le moteur réinitialise donc la simulation, horloge comprise. "
+                    "L'état est recréé avec le nouveau nombre de balles, et un moteur en marche "
+                    "s'arrête. Un champ en direct, lui, s'appliquerait au pas suivant, sans "
+                    "réinitialiser. La notion 3.3 détaille ces règles."
+                    "<br><br>Le message de la barre d'état dit ce qui s'est passé. La méthode garde "
+                    "les paramètres d'avant, <code>old</code>, et les compare aux nouveaux par "
+                    "<code>needsReset()</code>, une fonction du module du contrat (notion 2.1) : elle "
+                    "rend <code>True</code> si un champ marqué <code>reset</code> a changé. Si le "
+                    "nombre a changé et que le moteur n'est pas en Erreur "
+                    "(<code>RunState.Error</code>, notion 1.2), le message dit « Simulation "
+                    "restarted with … balls. ». Sinon, rien n'a été réinitialisé : le même nombre, "
+                    "ou un moteur en Erreur, qui retient les paramètres sans réinitialiser (notion "
+                    "3.6). Le message dit alors « Ball count set to …. »."
                     "<br><br>Le message se compose par <code>self.tr(\"… {0} …\").format(count)"
                     "</code>, et non par une f-string. Le texte à traduire garde sa marque "
                     "<code>{0}</code>, que <code>str.format()</code> remplace après la "
@@ -633,11 +736,14 @@ class QTopicWindowTab(QWidget):
                     "retrouverait plus le texte."
                 ),
                 run=self._menusOnly,
-                diagram=uml_diagram("engine-modify"),
-                codeSource=(Outline(Window, members=[
-                    "engine", "view", "panel", "ballCount", "setBallCount", "__showMeasures", "__showScale"],
-                    complete=["setBallCount", "__showScale"]),),
-                references=[("QBouncingBallsWindow.setBallCount", edustem_doc_url(Window, "setBallCount"))],
+                diagram=uml_diagram("engine-parameters"),
+                codeSource=(Outline(Window, members=["engine", "view", "panel", "ballCount", "setBallCount"],
+                                    complete=["setBallCount"]),),
+                references=[
+                    ("QBouncingBallsWindow.setBallCount", edustem_doc_url(Window, "setBallCount")),
+                    ("QSimulationEngine.changeParameters",
+                     edustem_doc_url(QSimulationEngine, "changeParameters")),
+                ],
             ),
             QStepWalkthrough.Step(
                 title="Fermer : closeEvent()",
@@ -665,10 +771,12 @@ class QTopicWindowTab(QWidget):
                     "La classe <code>QMinimalBallsWindow</code> est la fenêtre de l'exemple réduite "
                     "au minimum. Elle a été écrite pour ce guide, dans le module de cette notion, "
                     "pour être recopiée : ses commentaires sont en français. Elle garde ce que "
-                    "toute application sur le moteur devrait avoir, en quatre sections "
+                    "toute application sur le moteur devrait avoir, en trois sections "
                     "numérotées, puis l'arrêt :"
                     "<ul>"
-                    "<li><b>1.</b> le moteur, enfant Qt de la fenêtre ;</li>"
+                    "<li><b>1.</b> le moteur, enfant Qt de la fenêtre, sur deux cents balles. Il "
+                    "prend la configuration que proposent les balles : un tic en temps réel, et la "
+                    "livraison à son défaut. La fenêtre n'a donc rien à régler ;</li>"
                     "<li><b>2.</b> la vue et le panneau, côte à côte dans le widget central. La vue "
                     "prend toute la place que le panneau lui laisse : sa politique "
                     "<code>Expanding</code> (notion 2.2) et son étirement de 1, le second argument "
@@ -677,20 +785,20 @@ class QTopicWindowTab(QWidget):
                     "images de la vue, par <code>setView()</code>. La vue est branchée dans le "
                     "constructeur qui crée le moteur : selon la règle du branchement (notion 1.2), "
                     "elle n'a pas besoin de <code>lastSnapshot()</code> ;</li>"
-                    "<li><b>4.</b> le rythme : le tic, à la fréquence de la constante "
-                    "<code>TickRate</code>, 125 Hz et non 120 : la fréquence écrite est celle que "
-                    "le tic bat vraiment. Cette page garde <code>periodForRate(120.0)</code> pour "
-                    "montrer l'arrondi (étape « Le temps réel : setTickPeriod() et periodForRate() ») ; "
-                    "une application écrit la fréquence réelle. La "
-                    "livraison garde son défaut ;</li>"
                     "<li><code>closeEvent()</code>, qui arrête le moteur avec la fenêtre.</li>"
                     "</ul>"
                     "Ce que <code>QBouncingBallsWindow</code> ajoute, et que le moteur n'exige "
-                    "pas : trois autres constantes d'application ; les accès <code>engine()</code>, "
-                    "<code>view()</code>, <code>panel()</code> et <code>ballCount()</code> ; le "
-                    "réglage <code>setBallCount()</code> ; trois menus et leurs raccourcis ; la "
-                    "barre d'état, ses trois étiquettes et ses messages ; les textes traduisibles "
-                    "par <code>self.tr()</code>."
+                    "pas : quatre constantes d'application ; les "
+                    "accès <code>engine()</code>, <code>view()</code>, <code>panel()</code> et "
+                    "<code>ballCount()</code> ; le changement de paramètre "
+                    "<code>setBallCount()</code> ; trois menus et leurs raccourcis ; la "
+                    "barre d'état, ses trois étiquettes, le minuteur qui les lit, avec "
+                    "<code>showEvent()</code> et <code>hideEvent()</code>, et ses messages ; les "
+                    "textes traduisibles par <code>self.tr()</code>. Pour afficher une mesure dans "
+                    "votre fenêtre, ajoutez le patron de l'étape « La barre d'état : des mesures "
+                    "lues sur un minuteur » : un <code>QMeasureLabel</code>, un minuteur qui lit "
+                    "<code>lastSnapshot()</code>, <code>showEvent()</code> et "
+                    "<code>hideEvent()</code>."
                     "<br><br><b>Les imports</b> de la fenêtre minimale, dans un module de votre "
                     "projet qui se sert de la simulation et de la vue de l'exemple :" + _MinimalImportsBlock +
                     "Dans votre propre projet, la simulation et la vue sont vos modules : "
@@ -759,10 +867,10 @@ class QTopicWindowTab(QWidget):
                     "L'application de l'exemple ne s'en sert pas." +
                     "<br><br><b>Lancer l'exemple.</b> Depuis le dossier qui contient le dossier "
                     "<code>edustem</code>, la racine du projet fourni :<br><br>"
-                    "<code>python -m edustem.pyside6.simulation.examples.bouncing_balls</code>"
+                    "<code>python -m edustem.pyside6.simulab.examples.bouncing_balls</code>"
                     "<br><br>Ses tests se lancent depuis le même dossier :<br><br>"
                     "<code>python -m unittest discover -s "
-                    "edustem/pyside6/simulation/examples/bouncing_balls -p \"test_*.py\" "
+                    "edustem/pyside6/simulab/examples/bouncing_balls -p \"test_*.py\" "
                     "-t .</code>"
                     "<br><br><b>Lancer votre application.</b> Placez votre paquet à côté du "
                     "dossier <code>edustem</code>, par exemple <code>mes_balles</code>, avec un "
@@ -786,15 +894,19 @@ class QTopicWindowTab(QWidget):
                     "Une application sur le moteur, vue d'en haut : un bloc d'imports, quatre "
                     "classes et <code>main()</code>. Le code à recopier, lui, est celui de "
                     "l'étape « Le minimum à recopier » et de <code>__main__.py</code>."
-                    "<br><br><b>Le bloc d'imports.</b> La bibliothèque s'importe en deux lignes. "
-                    "Le paquet <code>edustem.pyside6.simulation.core</code> réexporte le contrat et le "
+                    "<br><br><b>Le bloc d'imports.</b> Le moteur et ses widgets s'importent en deux lignes. "
+                    "Le paquet <code>edustem.pyside6.simulab.core</code> réexporte le contrat et le "
                     "moteur : <code>Simulation</code>, <code>Snapshot</code>, "
-                    "<code>frozen_copy</code>, <code>check_simulation</code> (pour les tests), "
+                    "<code>frozenCopy</code>, <code>checkSimulation</code> (pour les tests), "
+                    "<code>EngineConfig</code>, <code>needsReset</code>, "
                     "<code>QSimulationEngine</code> et <code>periodForRate</code>. "
-                    "Le paquet <code>edustem.pyside6.simulation.widgets</code> réexporte les widgets : "
+                    "Le paquet <code>edustem.pyside6.simulab.widgets</code> réexporte les widgets : "
                     "<code>QSimulationControlPanel</code> et <code>QSimulationView</code>. Un "
                     "module qui réexporte des noms les importe de ses propres modules, pour qu'on "
-                    "les importe de lui.<br><br><b>Relatif ou absolu.</b> Entre les modules d'un même "
+                    "les importe de lui. Une troisième ligne importe l'étiquette de la barre "
+                    "d'état, <code>QMeasureLabel</code>, de son propre module : le paquet "
+                    "<code>edustem.pyside6.widgets</code> ne réexporte rien."
+                    "<br><br><b>Relatif ou absolu.</b> Entre les modules d'un même "
                     "paquet, l'exemple importe par un chemin relatif, comme <code>from "
                     ".q_bouncing_balls_view import …</code>. Un projet hors du paquet de la "
                     "bibliothèque écrit le chemin absolu, comme ici ; entre ses propres modules, "
@@ -803,11 +915,12 @@ class QTopicWindowTab(QWidget):
                     "<code>from __future__ import annotations</code> (étape « Le programme »). "
                     "Chaque module n'importe que ce qu'il emploie ; le bloc réunit ici les "
                     "besoins des quatre modules de l'exemple et de ses tests, comme "
-                    "<code>check_simulation</code> :" + _ImportsBlock +
+                    "<code>checkSimulation</code> :" + _ImportsBlock +
                     "<b>Les plans</b> des quatre classes de l'exemple rappellent ce que "
                     "chacune fournit, et ce que fait <code>main()</code>. Rien de nouveau dans le "
                     "plan de <code>BouncingBalls</code> : le contrat de la notion 1.1, "
-                    "implémenté, et un réglage de la simulation."
+                    "implémenté, avec ses paramètres, <code>BouncingBallsParameters</code>, et sa "
+                    "configuration proposée (notion 2.1)."
                 ),
                 run=self._projectOnly,
                 codeSource=(Outline(BouncingBallsState), Outline(BouncingBalls),
@@ -818,13 +931,13 @@ class QTopicWindowTab(QWidget):
                 ],
             ),
             QStepWalkthrough.Step(
-                title="À vous : des branchements cassés",
+                title="À vous : des branchements cassés, et un tic forcé",
                 explanation=(
                     "Une liste déroulante (<code>QComboBox</code>), « Branchement » "
                     "(<code>self.wiringCombo</code>), propose sept choix. Chaque choix porte un "
                     "nom court, que <code>currentData()</code> rend : <code>\"complete\"</code>, "
                     "<code>\"noView\"</code>, <code>\"late\"</code>, <code>\"noFrames\"</code>, "
-                    "<code>\"noTick\"</code>, <code>\"noPanel\"</code> et "
+                    "<code>\"fastest\"</code>, <code>\"noPanel\"</code> et "
                     "<code>\"leaky\"</code>. Le premier est le choix de départ, et le "
                     "branchement que la page vient de faire."
                     "<br><br>À chaque choix, la liste émet <code>currentIndexChanged(index)</code> "
@@ -836,11 +949,13 @@ class QTopicWindowTab(QWidget):
                     "<ul>"
                     "<li><b>1.</b> il défait le branchement précédent ;</li>"
                     "<li><b>2.</b> il vérifie la simulation, et écrit le résultat dans la "
-                    "lecture. La fonction <code>check_simulation()</code> finit par un <code>reset()</code> : "
+                    "lecture. La fonction <code>checkSimulation()</code> finit par un <code>reset()</code> : "
                     "la même instance passe ensuite au moteur, à son état initial. Le moteur ne "
                     "la réinitialise pas à sa construction (notion 1.1) ;</li>"
                     "<li><b>3.</b> il refait le branchement de cette page avec un moteur neuf, "
-                    "sans la ligne que le choix omet.</li>"
+                    "sans la ligne que le choix omet. Le choix « Tic au plus vite » ajoute au "
+                    "contraire une ligne : <code>setTickPeriod(0)</code> remplace le tic que "
+                    "proposent les balles par un pas par tic, au plus vite (notion 1.2).</li>"
                     "</ul>"
                     "Ce que chaque choix retire, et le symptôme à guetter :<br>" + _WiringTable +
                     "<br><br>Dans une vraie application, le branchement tardif vient d'un branchement "
@@ -850,13 +965,13 @@ class QTopicWindowTab(QWidget):
                     "<br><br>Le dernier choix n'est pas un branchement : il compare une faute de "
                     "branchement à une faute du contrat. La classe <code>LeakyBouncingBalls</code> "
                     "est fautive exprès : elle hérite de <code>BouncingBalls</code> et redéfinit "
-                    "<code>frozen_state()</code>, qui copie les tableaux par la méthode "
-                    "<code>copy()</code> de numpy, sans <code>frozen_copy()</code>. Sa copie est "
+                    "<code>frozenState()</code>, qui copie les tableaux par la méthode "
+                    "<code>copy()</code> de numpy, sans <code>frozenCopy()</code>. Sa copie est "
                     "encore modifiable."
                     "<br><br>Pour chaque choix, regardez la vue, le moteur arrêté, puis démarrez le "
                     "moteur par le panneau (<b>Start</b>), et retrouvez le symptôme. Le dernier "
                     "ne se voit pas à l'écran : c'est la raison d'appeler "
-                    "<code>check_simulation()</code> avant de confier une simulation au moteur. "
+                    "<code>checkSimulation()</code> avant de confier une simulation au moteur. "
                     "Puis revenez à « Tout est branché »."
                     "<br><br><i>Pour l'exemple</i> : la mise en scène de cette page, et non du "
                     "paquet des balles. Le point 1 débranche le panneau du moteur et de la vue, "
@@ -878,7 +993,7 @@ class QTopicWindowTab(QWidget):
                 run=self._exploreWiring,
                 codeSource=(self.connectControls, self.applyWiring, LeakyBouncingBalls),
                 references=[
-                    ("check_simulation", edustem_doc_url(Simulation, check_simulation)),
+                    ("checkSimulation", edustem_doc_url(Simulation, checkSimulation)),
                     ("QTimer.singleShot", qt_doc_url("QtCore", "QTimer", "singleShot")),
                 ],
             ),

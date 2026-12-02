@@ -1,5 +1,5 @@
 Classe QSimulationPanel
 =======================
 
-.. qtclass:: edustem.pyside6.simulation.widgets.q_simulation_panel.QSimulationPanel
-   :related: edustem.pyside6.simulation.widgets.panel_check.check_panel
+.. qtclass:: edustem.pyside6.simulab.widgets.q_simulation_panel.QSimulationPanel
+   :related: edustem.pyside6.simulab.widgets.panel_check.checkPanel, edustem.pyside6.simulab.widgets.panel_check.checkPanelCost, edustem.pyside6.simulab.widgets.panel_tool_tip.panelToolTip, edustem.pyside6.simulab.widgets.panel_tool_tip.toolTipBounds

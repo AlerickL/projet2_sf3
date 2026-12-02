@@ -4,6 +4,10 @@ Ce fichier présente votre projet. Remplacez chaque section par votre contenu, p
 
 L'énoncé du projet commence ici : [420-SF3 Projet 2](doc/in/420-SF3%20Projet%202.md).
 
+La page interactive Simulab documente la prise en main et le comportement du moteur de simulation. Elle est dans le kit : ouvrez [`explainer.html`](../../edustem/pyside6/simulab/explainer/explainer.html#accueil) dans un navigateur (dossier `edustem/pyside6/simulab/explainer`). Sa version la plus récente est [en ligne](https://claude.ai/artifact/BdHkwZQNE3c3PTN6W8zshL#accueil).
+
+Les changements de Simulab depuis le kit du 2026-11-27 sont dans [la liste des changements](doc/in/changements_simulab.md).
+
 ## Présentation
 
 *Décrivez votre simulation en quelques phrases : le phénomène simulé, ce que l'utilisateur peut régler et observer.*
@@ -13,9 +17,9 @@ L'énoncé du projet commence ici : [420-SF3 Projet 2](doc/in/420-SF3%20Projet%2
 *Listez les technologies utilisées, avec leur version.*
 
 - `Python`
+- `NumPy`
 - `PySide6`
 - `PyQtGraph`
-- `NumPy`
 
 ## Lancement
 

@@ -6,13 +6,13 @@
 
 <img src="images/q_simulation_view.png" width="184" alt="QSimulationView">
 
-La base abstraite d'une vue de simulation. Elle reçoit les instantanés du moteur, garde le dernier et demande son dessin. Elle mesure aussi chaque dessin, pour le panneau de commande. Une classe dérivée ne redéfinit qu'une méthode, `paintState`, qui dessine l'état avec un `QPainter` déjà ouvert. Elle reçoit l'état figé : la classe de données immuable que rend la méthode `frozen_state()` de la simulation. L'image montre une vue dérivée qui dessine une horloge.
+La base abstraite d'une vue de simulation. Elle reçoit les instantanés du moteur, garde le dernier et demande son dessin. Elle mesure aussi chaque dessin, pour le panneau de commande. Une classe dérivée ne redéfinit qu'une méthode, `paintState`, qui dessine l'état avec un `QPainter` déjà ouvert. Elle reçoit l'état figé : la classe de données immuable que rend la méthode `frozenState()` de la simulation. L'image montre une vue dérivée qui dessine une horloge.
 
 ## Éléments importants
 
 | Élément | Détail |
 | :--- | :--- |
-| Importation | `from edustem.pyside6.simulation.widgets.q_simulation_view import QSimulationView` |
+| Importation | `from edustem.pyside6.simulab.widgets.q_simulation_view import QSimulationView` |
 | Construction | `super().__init__(StateType, parent)`, dans le constructeur de la classe dérivée : le type de l'état, que la vue vérifie à chaque instantané. Une seule forme, car le type est obligatoire. |
 | À redéfinir | `paintState(painter, state)`, la seule méthode abstraite ; `paintEvent` ne se redéfinit pas. |
 | Instantanés | `showSnapshot(snapshot)`, le slot à relier à `QSimulationEngine.snapshotReady` ; `snapshot()` rend le dernier. Un instantané dont l'état n'est pas du type de la vue est ignoré. |
@@ -32,9 +32,10 @@ class QHandView(QSimulationView[HandState]):
 
     @override
     def paintState(self, painter: QPainter, state: HandState) -> None:
-        painter.translate(self.width() / 2.0, self.height() / 2.0)
+        # A dial of radius 1 in a box of 2.5; y points down, as in Qt.
+        self._fitInView(painter, QRectF(-1.25, -1.25, 2.5, 2.5), yUp=False)
         painter.rotate(state.angle)
-        painter.drawLine(QLineF(0.0, 0.0, 0.0, -self.height() / 3.0))
+        painter.drawLine(QLineF(0.0, 0.0, 0.0, -1.0))
 ```
 
 ## Interface publique

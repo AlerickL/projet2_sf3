@@ -1,4 +1,4 @@
 Fenêtre du trafic
 =================
 
-.. qtmodule:: edustem.pyside6.simulation.examples.traffic.q_traffic_window
+.. qtmodule:: edustem.pyside6.simulab.examples.traffic.q_traffic_window

@@ -1,7 +1,7 @@
 Exemple : le trafic sur une route circulaire
 ============================================
 
-.. qtmodule:: edustem.pyside6.simulation.examples.traffic
+.. qtmodule:: edustem.pyside6.simulab.examples.traffic
 
 Modules de l'exemple
 --------------------

@@ -7,13 +7,13 @@ Les widgets suivants sont offerts par la bibliothèque `edustem`. Chacun se trou
 | Widgets | Dossier | Démonstrations |
 | :--- | :--- | :--- |
 | D'usage général | `edustem/pyside6/widgets/` | `edustem/pyside6/widgets/demo/` |
-| Du moteur de simulation : `QSimulabWindow`, `QSimulationControlPanel`, `QSimulationPanel`, `QSimulationView` | `edustem/pyside6/simulation/widgets/` | `edustem/pyside6/simulation/widgets/demo/` |
+| Du moteur de simulation : `QSimulabWindow`, `QSimulationControlPanel`, `QSimulationPanel`, `QSimulationView` | `edustem/pyside6/simulab/widgets/` | `edustem/pyside6/simulab/widgets/demo/` |
 
 Une démonstration porte le nom du module qu'elle montre, précédé de `demo_`. Tous les widgets en ont une, sauf `QPythonCodeView` et `QSimulationPanel`, une base abstraite, que montre la démonstration de Simulab. On la lance depuis le dossier `sf3` :
 
 ```
 python -m edustem.pyside6.widgets.demo.demo_q_real_slider
-python -m edustem.pyside6.simulation.widgets.demo.demo_q_simulation_control_panel
+python -m edustem.pyside6.simulab.widgets.demo.demo_q_simulation_control_panel
 ```
 
 ## Fiches
@@ -27,6 +27,7 @@ Une fiche par widget : une capture, une phrase sur son rôle, un tableau des él
 | [`QDomainExplorerBox`](q_domain_explorer_box.md) | Un axe à repères encadré de boutons, qui parcourt le domaine d'un autre widget : repère, valeur par défaut, hasard, balayage |
 | [`QImageLabel`](q_image_label.md) | Une image qui suit la taille de son rectangle sans se déformer, nette sur tout écran |
 | [`QLatexLabel`](q_latex_label.md) | Une formule LaTeX rendue par MathJax, hors ligne, qui s'exporte en SVG ou en MathML |
+| [`QMeasureLabel`](q_measure_label.md) | Une mesure qui change souvent, dans un label de taille fixe réglée par un gabarit : changer le texte ne relance pas la mise en page |
 | [`QPythonCodeView`](q_python_code_view.md) | Du code Python en lecture seule, coloré et numéroté |
 | [`QRangeSlider`, `QRealRangeSlider`](q_range_slider.md) | Un curseur à deux poignées qui choisit un intervalle, entier ou réel, à l'intérieur de limites |
 | [`QRangeSliderSpinBox`, `QRealRangeSliderSpinBox`](q_range_slider_spin_box.md) | Un curseur à deux poignées et une boîte à intervalle liés, qui portent un seul intervalle |

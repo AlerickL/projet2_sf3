@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="473" height="544" viewBox="0 0 473 544">
+<title>UML : engine-finish</title>
+<desc>[Diagramme UML : engine-finish]
+QSimulationEngine[Sim : Simulation[Any, Any]]
+  -- signals --
+  + snapshotReady : Signal(Snapshot)
+  + simulationReset : Signal()
+  + simulationFinished : Signal()
+  ...
+  -- construction and running state --
+  + lastSnapshot() : Snapshot[Any] | None {query}
+  + isFinished() : bool {query}
+  ...
+«dataclass» Snapshot[S, P = None] {frozen=True}
+  + time : float {readOnly}
+  ...
+  + state : S {readOnly}
+  ...
+  + finished : bool = False {readOnly}
+  ...
+QSimulationEngine est associée à Snapshot (delivers ; multiplicité 0..1 du côté de Snapshot ; rôle - lastSnapshot)</desc>
+<rect x="0" y="0" width="473" height="544" fill="#FFFFFF"/>
+<polyline points="236.4,248.0 236.4,338.0" fill="none" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="236.4" y1="338.0" x2="240.9" y2="329.0" stroke="#5C636E" stroke-width="1.3"/>
+<line x1="236.4" y1="338.0" x2="231.9" y2="329.0" stroke="#5C636E" stroke-width="1.3"/>
+<text x="242.4" y="297.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">delivers</text>
+<text x="211.4" y="323.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 13px;">0..1</text>
+<text x="241.4" y="323.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px;">- lastSnapshot</text>
+<rect x="8.0" y="22.0" width="456.8" height="226.0" rx="4" fill="#fcf3f7" stroke="none" stroke-width="1"/>
+<path d="M8.0,62.0 V26.0 Q8.0,22.0 12.0,22.0 H460.8 Q464.8,22.0 464.8,26.0 V62.0 Z" fill="#f2ccdb"/>
+<rect x="8.0" y="22.0" width="456.8" height="226.0" rx="4" fill="none" stroke="#C2185B" stroke-width="1.6"/>
+<text x="169.9" y="48.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QSimulationEngine</text>
+<line x1="8.0" y1="62.0" x2="464.8" y2="62.0" stroke="#C2185B" stroke-width="1"/>
+<text x="217.9" y="81.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">signals</text>
+<text x="18.0" y="99.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ snapshotReady : Signal(Snapshot)</text>
+<text x="18.0" y="117.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ simulationReset : Signal()</text>
+<text x="18.0" y="135.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ simulationFinished : Signal()</text>
+<text x="18.0" y="153.0" fill="#5C636E" style="font-family: Consolas; font-size: 13px;">...</text>
+<line x1="8.0" y1="164.0" x2="464.8" y2="164.0" stroke="#C2185B" stroke-width="1"/>
+<text x="151.4" y="183.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">construction and running state</text>
+<text x="18.0" y="201.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ lastSnapshot() : Snapshot[Any] | None {query}</text>
+<text x="18.0" y="219.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ isFinished() : bool {query}</text>
+<text x="18.0" y="237.0" fill="#5C636E" style="font-family: Consolas; font-size: 13px;">...</text>
+<rect x="259.5" y="10.0" width="199.3" height="20.0" rx="0" fill="#FFFFFF" stroke="#C2185B" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="264.5" y="24.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">Sim : Simulation[Any, Any]</text>
+<rect x="75.3" y="338.0" width="322.1" height="198.0" rx="4" fill="#fbf8f2" stroke="none" stroke-width="1"/>
+<path d="M75.3,418.0 V342.0 Q75.3,338.0 79.3,338.0 H393.5 Q397.5,338.0 397.5,342.0 V418.0 Z" fill="#eedec7"/>
+<rect x="75.3" y="338.0" width="322.1" height="198.0" rx="4" fill="none" stroke="#B26A00" stroke-width="1.6"/>
+<text x="203.9" y="362.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">«dataclass»</text>
+<text x="203.9" y="384.0" fill="#1E2228" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">Snapshot</text>
+<text x="197.9" y="405.0" fill="#5C636E" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">{frozen=True}</text>
+<line x1="75.3" y1="418.0" x2="397.5" y2="418.0" stroke="#B26A00" stroke-width="1"/>
+<text x="85.3" y="435.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ time : float {readOnly}</text>
+<text x="85.3" y="453.0" fill="#5C636E" style="font-family: Consolas; font-size: 13px;">...</text>
+<text x="85.3" y="471.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ state : S {readOnly}</text>
+<text x="85.3" y="489.0" fill="#5C636E" style="font-family: Consolas; font-size: 13px;">...</text>
+<text x="85.3" y="507.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">+ finished : bool = False {readOnly}</text>
+<text x="85.3" y="525.0" fill="#5C636E" style="font-family: Consolas; font-size: 13px;">...</text>
+<rect x="301.4" y="326.0" width="90.1" height="20.0" rx="0" fill="#FFFFFF" stroke="#B26A00" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="306.4" y="340.0" fill="#1E2228" style="font-family: Consolas; font-size: 13px;">S, P = None</text>
+</svg>

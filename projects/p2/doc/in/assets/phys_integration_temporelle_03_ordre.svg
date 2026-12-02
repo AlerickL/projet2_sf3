@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 728 435" width="728" height="435">
+<defs></defs>
+<rect width="728" height="435" fill="#ffffff"/>
+<rect x="22.0" y="34.0" width="19.0" height="19.0" rx="5.0" fill="#0f172a"/>
+<text x="31.5" y="47.5" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">a</text>
+<text x="49.0" y="48.0" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0f172a" text-anchor="start">Intégration numérique</text>
+<text x="22.0" y="69.0" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#64748b" text-anchor="start">erreur sur l'aire, selon le pas h</text>
+<rect x="22.0" y="80.0" width="330.0" height="300.0" rx="10.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.00"/>
+<line x1="68.0" y1="316.9" x2="240.0" y2="316.9" stroke="#e2e8f0" stroke-width="1.00" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="61.0" y="320.4" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="end">10⁻¹²</text>
+<line x1="68.0" y1="265.4" x2="240.0" y2="265.4" stroke="#e2e8f0" stroke-width="1.00" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="61.0" y="268.9" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="end">10⁻⁹</text>
+<line x1="68.0" y1="214.0" x2="240.0" y2="214.0" stroke="#e2e8f0" stroke-width="1.00" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="61.0" y="217.5" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="end">10⁻⁶</text>
+<line x1="68.0" y1="162.6" x2="240.0" y2="162.6" stroke="#e2e8f0" stroke-width="1.00" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="61.0" y="166.1" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="end">10⁻³</text>
+<line x1="68.0" y1="111.1" x2="240.0" y2="111.1" stroke="#e2e8f0" stroke-width="1.00" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="61.0" y="114.6" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="end">1</text>
+<line x1="68.0" y1="334.0" x2="68.0" y2="338.0" stroke="#0f172a" stroke-width="1.00" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="68.0" y="351.0" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="middle">10⁻³</text>
+<line x1="125.3" y1="334.0" x2="125.3" y2="338.0" stroke="#0f172a" stroke-width="1.00" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="125.3" y="351.0" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="middle">0,01</text>
+<line x1="182.7" y1="334.0" x2="182.7" y2="338.0" stroke="#0f172a" stroke-width="1.00" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="182.7" y="351.0" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="middle">0,1</text>
+<line x1="240.0" y1="334.0" x2="240.0" y2="338.0" stroke="#0f172a" stroke-width="1.00" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="240.0" y="351.0" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="middle">1</text>
+<polyline points="222.7,119.3 205.5,124.2 188.2,129.3 171.0,134.4 153.7,139.5 136.4,144.7 119.2,149.8 101.9,155.0" fill="none" stroke="#e11d48" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.85"/>
+<circle cx="222.7" cy="119.3" r="4.20" fill="#ffffff"/>
+<circle cx="222.7" cy="119.3" r="3.00" fill="#e11d48"/>
+<circle cx="205.5" cy="124.2" r="4.20" fill="#ffffff"/>
+<circle cx="205.5" cy="124.2" r="3.00" fill="#e11d48"/>
+<circle cx="188.2" cy="129.3" r="4.20" fill="#ffffff"/>
+<circle cx="188.2" cy="129.3" r="3.00" fill="#e11d48"/>
+<circle cx="171.0" cy="134.4" r="4.20" fill="#ffffff"/>
+<circle cx="171.0" cy="134.4" r="3.00" fill="#e11d48"/>
+<circle cx="153.7" cy="139.5" r="4.20" fill="#ffffff"/>
+<circle cx="153.7" cy="139.5" r="3.00" fill="#e11d48"/>
+<circle cx="136.4" cy="144.7" r="4.20" fill="#ffffff"/>
+<circle cx="136.4" cy="144.7" r="3.00" fill="#e11d48"/>
+<circle cx="119.2" cy="149.8" r="4.20" fill="#ffffff"/>
+<circle cx="119.2" cy="149.8" r="3.00" fill="#e11d48"/>
+<circle cx="101.9" cy="155.0" r="4.20" fill="#ffffff"/>
+<circle cx="101.9" cy="155.0" r="3.00" fill="#e11d48"/>
+<polyline points="222.7,140.6 205.5,151.0 188.2,161.3 171.0,171.6 153.7,182.0 136.4,192.3 119.2,202.6 101.9,212.9" fill="none" stroke="#334155" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.85"/>
+<circle cx="222.7" cy="140.6" r="4.20" fill="#ffffff"/>
+<circle cx="222.7" cy="140.6" r="3.00" fill="#334155"/>
+<circle cx="205.5" cy="151.0" r="4.20" fill="#ffffff"/>
+<circle cx="205.5" cy="151.0" r="3.00" fill="#334155"/>
+<circle cx="188.2" cy="161.3" r="4.20" fill="#ffffff"/>
+<circle cx="188.2" cy="161.3" r="3.00" fill="#334155"/>
+<circle cx="171.0" cy="171.6" r="4.20" fill="#ffffff"/>
+<circle cx="171.0" cy="171.6" r="3.00" fill="#334155"/>
+<circle cx="153.7" cy="182.0" r="4.20" fill="#ffffff"/>
+<circle cx="153.7" cy="182.0" r="3.00" fill="#334155"/>
+<circle cx="136.4" cy="192.3" r="4.20" fill="#ffffff"/>
+<circle cx="136.4" cy="192.3" r="3.00" fill="#334155"/>
+<circle cx="119.2" cy="202.6" r="4.20" fill="#ffffff"/>
+<circle cx="119.2" cy="202.6" r="3.00" fill="#334155"/>
+<circle cx="101.9" cy="212.9" r="4.20" fill="#ffffff"/>
+<circle cx="101.9" cy="212.9" r="3.00" fill="#334155"/>
+<polyline points="222.7,170.9 205.5,191.7 188.2,212.4 171.0,233.1 153.7,253.7 136.4,274.4 119.2,295.0 101.9,315.6" fill="none" stroke="#0d9488" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.85"/>
+<circle cx="222.7" cy="170.9" r="4.20" fill="#ffffff"/>
+<circle cx="222.7" cy="170.9" r="3.00" fill="#0d9488"/>
+<circle cx="205.5" cy="191.7" r="4.20" fill="#ffffff"/>
+<circle cx="205.5" cy="191.7" r="3.00" fill="#0d9488"/>
+<circle cx="188.2" cy="212.4" r="4.20" fill="#ffffff"/>
+<circle cx="188.2" cy="212.4" r="3.00" fill="#0d9488"/>
+<circle cx="171.0" cy="233.1" r="4.20" fill="#ffffff"/>
+<circle cx="171.0" cy="233.1" r="3.00" fill="#0d9488"/>
+<circle cx="153.7" cy="253.7" r="4.20" fill="#ffffff"/>
+<circle cx="153.7" cy="253.7" r="3.00" fill="#0d9488"/>
+<circle cx="136.4" cy="274.4" r="4.20" fill="#ffffff"/>
+<circle cx="136.4" cy="274.4" r="3.00" fill="#0d9488"/>
+<circle cx="119.2" cy="295.0" r="4.20" fill="#ffffff"/>
+<circle cx="119.2" cy="295.0" r="3.00" fill="#0d9488"/>
+<circle cx="101.9" cy="315.6" r="4.20" fill="#ffffff"/>
+<circle cx="101.9" cy="315.6" r="3.00" fill="#0d9488"/>
+<text x="250.0" y="119.3" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#e11d48" text-anchor="start">rectangle à gauche</text>
+<text x="250.0" y="132.3" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">pente 1,00</text>
+<text x="250.0" y="149.3" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#334155" text-anchor="start">trapèze</text>
+<text x="250.0" y="162.3" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">pente 2,00</text>
+<text x="250.0" y="179.3" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#0d9488" text-anchor="start">Simpson</text>
+<text x="250.0" y="192.3" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">pente 4,00</text>
+<line x1="68.0" y1="334.0" x2="240.0" y2="334.0" stroke="#0f172a" stroke-width="1.20" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="68.0" y1="334.0" x2="68.0" y2="94.0" stroke="#0f172a" stroke-width="1.20" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="154.0" y="368.0" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="middle">pas h</text>
+<rect x="22.0" y="80.0" width="330.0" height="300.0" rx="10.0" fill="none" stroke="#e2e8f0" stroke-width="1.00"/>
+<rect x="376.0" y="34.0" width="19.0" height="19.0" rx="5.0" fill="#0f172a"/>
+<text x="385.5" y="47.5" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">b</text>
+<text x="403.0" y="48.0" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="600" fill="#0f172a" text-anchor="start">Intégration temporelle</text>
+<text x="376.0" y="69.0" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#64748b" text-anchor="start">erreur sur l'état, selon le pas Δt</text>
+<rect x="376.0" y="80.0" width="330.0" height="300.0" rx="10.0" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.00"/>
+<line x1="422.0" y1="316.9" x2="594.0" y2="316.9" stroke="#e2e8f0" stroke-width="1.00" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="415.0" y="320.4" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="end">10⁻¹²</text>
+<line x1="422.0" y1="265.4" x2="594.0" y2="265.4" stroke="#e2e8f0" stroke-width="1.00" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="415.0" y="268.9" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="end">10⁻⁹</text>
+<line x1="422.0" y1="214.0" x2="594.0" y2="214.0" stroke="#e2e8f0" stroke-width="1.00" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="415.0" y="217.5" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="end">10⁻⁶</text>
+<line x1="422.0" y1="162.6" x2="594.0" y2="162.6" stroke="#e2e8f0" stroke-width="1.00" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="415.0" y="166.1" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="end">10⁻³</text>
+<line x1="422.0" y1="111.1" x2="594.0" y2="111.1" stroke="#e2e8f0" stroke-width="1.00" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="415.0" y="114.6" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="end">1</text>
+<line x1="422.0" y1="334.0" x2="422.0" y2="338.0" stroke="#0f172a" stroke-width="1.00" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="422.0" y="351.0" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="middle">10⁻³</text>
+<line x1="479.3" y1="334.0" x2="479.3" y2="338.0" stroke="#0f172a" stroke-width="1.00" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="479.3" y="351.0" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="middle">0,01</text>
+<line x1="536.7" y1="334.0" x2="536.7" y2="338.0" stroke="#0f172a" stroke-width="1.00" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="536.7" y="351.0" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="middle">0,1</text>
+<line x1="594.0" y1="334.0" x2="594.0" y2="338.0" stroke="#0f172a" stroke-width="1.00" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="594.0" y="351.0" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="middle">1</text>
+<polyline points="582.4,99.9 565.2,107.7 547.9,114.6 530.7,120.6 513.4,126.3 496.1,131.7 478.9,136.9 461.6,142.1 444.4,147.3" fill="none" stroke="#e11d48" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.85"/>
+<circle cx="582.4" cy="99.9" r="4.20" fill="#ffffff"/>
+<circle cx="582.4" cy="99.9" r="3.00" fill="#e11d48"/>
+<circle cx="565.2" cy="107.7" r="4.20" fill="#ffffff"/>
+<circle cx="565.2" cy="107.7" r="3.00" fill="#e11d48"/>
+<circle cx="547.9" cy="114.6" r="4.20" fill="#ffffff"/>
+<circle cx="547.9" cy="114.6" r="3.00" fill="#e11d48"/>
+<circle cx="530.7" cy="120.6" r="4.20" fill="#ffffff"/>
+<circle cx="530.7" cy="120.6" r="3.00" fill="#e11d48"/>
+<circle cx="513.4" cy="126.3" r="4.20" fill="#ffffff"/>
+<circle cx="513.4" cy="126.3" r="3.00" fill="#e11d48"/>
+<circle cx="496.1" cy="131.7" r="4.20" fill="#ffffff"/>
+<circle cx="496.1" cy="131.7" r="3.00" fill="#e11d48"/>
+<circle cx="478.9" cy="136.9" r="4.20" fill="#ffffff"/>
+<circle cx="478.9" cy="136.9" r="3.00" fill="#e11d48"/>
+<circle cx="461.6" cy="142.1" r="4.20" fill="#ffffff"/>
+<circle cx="461.6" cy="142.1" r="3.00" fill="#e11d48"/>
+<circle cx="444.4" cy="147.3" r="4.20" fill="#ffffff"/>
+<circle cx="444.4" cy="147.3" r="3.00" fill="#e11d48"/>
+<polyline points="582.4,117.9 565.2,123.9 547.9,129.6 530.7,135.0 513.4,140.3 496.1,145.5 478.9,150.7 461.6,155.9 444.4,161.0" fill="none" stroke="#0284c7" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.85"/>
+<circle cx="582.4" cy="117.9" r="4.20" fill="#ffffff"/>
+<circle cx="582.4" cy="117.9" r="3.00" fill="#0284c7"/>
+<circle cx="565.2" cy="123.9" r="4.20" fill="#ffffff"/>
+<circle cx="565.2" cy="123.9" r="3.00" fill="#0284c7"/>
+<circle cx="547.9" cy="129.6" r="4.20" fill="#ffffff"/>
+<circle cx="547.9" cy="129.6" r="3.00" fill="#0284c7"/>
+<circle cx="530.7" cy="135.0" r="4.20" fill="#ffffff"/>
+<circle cx="530.7" cy="135.0" r="3.00" fill="#0284c7"/>
+<circle cx="513.4" cy="140.3" r="4.20" fill="#ffffff"/>
+<circle cx="513.4" cy="140.3" r="3.00" fill="#0284c7"/>
+<circle cx="496.1" cy="145.5" r="4.20" fill="#ffffff"/>
+<circle cx="496.1" cy="145.5" r="3.00" fill="#0284c7"/>
+<circle cx="478.9" cy="150.7" r="4.20" fill="#ffffff"/>
+<circle cx="478.9" cy="150.7" r="3.00" fill="#0284c7"/>
+<circle cx="461.6" cy="155.9" r="4.20" fill="#ffffff"/>
+<circle cx="461.6" cy="155.9" r="3.00" fill="#0284c7"/>
+<circle cx="444.4" cy="161.0" r="4.20" fill="#ffffff"/>
+<circle cx="444.4" cy="161.0" r="3.00" fill="#0284c7"/>
+<polyline points="582.4,127.0 565.2,137.4 547.9,147.7 530.7,158.0 513.4,168.3 496.1,178.7 478.9,189.0 461.6,199.3 444.4,209.6" fill="none" stroke="#334155" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.85"/>
+<circle cx="582.4" cy="127.0" r="4.20" fill="#ffffff"/>
+<circle cx="582.4" cy="127.0" r="3.00" fill="#334155"/>
+<circle cx="565.2" cy="137.4" r="4.20" fill="#ffffff"/>
+<circle cx="565.2" cy="137.4" r="3.00" fill="#334155"/>
+<circle cx="547.9" cy="147.7" r="4.20" fill="#ffffff"/>
+<circle cx="547.9" cy="147.7" r="3.00" fill="#334155"/>
+<circle cx="530.7" cy="158.0" r="4.20" fill="#ffffff"/>
+<circle cx="530.7" cy="158.0" r="3.00" fill="#334155"/>
+<circle cx="513.4" cy="168.3" r="4.20" fill="#ffffff"/>
+<circle cx="513.4" cy="168.3" r="3.00" fill="#334155"/>
+<circle cx="496.1" cy="178.7" r="4.20" fill="#ffffff"/>
+<circle cx="496.1" cy="178.7" r="3.00" fill="#334155"/>
+<circle cx="478.9" cy="189.0" r="4.20" fill="#ffffff"/>
+<circle cx="478.9" cy="189.0" r="3.00" fill="#334155"/>
+<circle cx="461.6" cy="199.3" r="4.20" fill="#ffffff"/>
+<circle cx="461.6" cy="199.3" r="3.00" fill="#334155"/>
+<circle cx="444.4" cy="209.6" r="4.20" fill="#ffffff"/>
+<circle cx="444.4" cy="209.6" r="3.00" fill="#334155"/>
+<polyline points="582.4,147.0 565.2,167.6 547.9,188.2 530.7,208.9 513.4,229.5 496.1,250.2 478.9,270.8 461.6,291.4 444.4,312.1" fill="none" stroke="#0d9488" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.85"/>
+<circle cx="582.4" cy="147.0" r="4.20" fill="#ffffff"/>
+<circle cx="582.4" cy="147.0" r="3.00" fill="#0d9488"/>
+<circle cx="565.2" cy="167.6" r="4.20" fill="#ffffff"/>
+<circle cx="565.2" cy="167.6" r="3.00" fill="#0d9488"/>
+<circle cx="547.9" cy="188.2" r="4.20" fill="#ffffff"/>
+<circle cx="547.9" cy="188.2" r="3.00" fill="#0d9488"/>
+<circle cx="530.7" cy="208.9" r="4.20" fill="#ffffff"/>
+<circle cx="530.7" cy="208.9" r="3.00" fill="#0d9488"/>
+<circle cx="513.4" cy="229.5" r="4.20" fill="#ffffff"/>
+<circle cx="513.4" cy="229.5" r="3.00" fill="#0d9488"/>
+<circle cx="496.1" cy="250.2" r="4.20" fill="#ffffff"/>
+<circle cx="496.1" cy="250.2" r="3.00" fill="#0d9488"/>
+<circle cx="478.9" cy="270.8" r="4.20" fill="#ffffff"/>
+<circle cx="478.9" cy="270.8" r="3.00" fill="#0d9488"/>
+<circle cx="461.6" cy="291.4" r="4.20" fill="#ffffff"/>
+<circle cx="461.6" cy="291.4" r="3.00" fill="#0d9488"/>
+<circle cx="444.4" cy="312.1" r="4.20" fill="#ffffff"/>
+<circle cx="444.4" cy="312.1" r="3.00" fill="#0d9488"/>
+<text x="604.0" y="104.0" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#e11d48" text-anchor="start">Euler explicite</text>
+<text x="604.0" y="117.0" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">pente 1,05</text>
+<text x="604.0" y="134.0" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#0284c7" text-anchor="start">Euler semi-implicite</text>
+<text x="604.0" y="147.0" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">pente 1,01</text>
+<text x="604.0" y="164.0" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#334155" text-anchor="start">Verlet-vitesse</text>
+<text x="604.0" y="177.0" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">pente 2,00</text>
+<text x="604.0" y="194.0" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#0d9488" text-anchor="start">Runge-Kutta 4</text>
+<text x="604.0" y="207.0" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748b" text-anchor="start">pente 4,00</text>
+<line x1="422.0" y1="334.0" x2="594.0" y2="334.0" stroke="#0f172a" stroke-width="1.20" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="422.0" y1="334.0" x2="422.0" y2="94.0" stroke="#0f172a" stroke-width="1.20" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="508.0" y="368.0" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="middle">pas Δt</text>
+<rect x="376.0" y="80.0" width="330.0" height="300.0" rx="10.0" fill="none" stroke="#e2e8f0" stroke-width="1.00"/>
+<text x="364.0" y="404.0" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#64748b" text-anchor="middle">a) intégrale de cos t sur [0, 2], h = 2/4 à 2/512 ; b) oscillateur, ω = 1, plus grand écart sur (x, v) pendant une période, Δt = T/10 à T/2 560</text>
+<text x="364.0" y="421.0" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="400" fill="#64748b" text-anchor="middle">deux échelles logarithmiques identiques ; pente ajustée sur les pas fins (h ≤ 1/8, Δt ≤ T/40)</text>
+</svg>

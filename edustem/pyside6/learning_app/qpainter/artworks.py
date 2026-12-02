@@ -1,4 +1,4 @@
-"""Les œuvres de l'application qpainter : treize petits programmes de dessin.
+"""Les œuvres de l'application qpainter : quinze petits programmes de dessin.
 
 Chaque œuvre est un programme de l'atelier (notion 5.2) : un texte Python
 exécuté par `runDrawingProgram`, avec un peintre actif sur une image blanche
@@ -407,6 +407,81 @@ for row in range(9):
             painter.drawArc(QRectF(x + half, y - half, size, size), 180 * 16, 90 * 16)
             painter.drawArc(QRectF(x - half, y + half, size, size), 0, 90 * 16)
 ''', illustrates=False),
+    Artwork("Constellation", 6, '''\
+# Constellation : quatre mille étoiles d'un seul appel, drawPoints(),
+# et des constellations tracées au stylo cosmétique (épaisseur 0).
+# Le bilan, sous le canevas, montre le peu de temps passé à dessiner.
+night = QLinearGradient(QPointF(0, 0), QPointF(480, 360))
+night.setColorAt(0, QColor(8, 14, 36))
+night.setColorAt(1, QColor(34, 22, 64))
+painter.fillRect(0, 0, 480, 360, night)
+generator = random.Random(11)
+
+# Le ciel : des étoiles faibles, puis une bande plus dense, la Voie lactée.
+faint = [QPointF(generator.uniform(0, 480), generator.uniform(0, 360)) for _ in range(2500)]
+painter.setPen(QPen(QColor(150, 160, 200), 0))
+painter.drawPoints(faint)
+band = []
+for _ in range(1500):
+    x = generator.uniform(0, 480)
+    band.append(QPointF(x, 300 - 0.5 * x + generator.gauss(0, 28)))
+painter.setPen(QPen(QColor(230, 225, 255), 0))
+painter.drawPoints(band)
+
+# Les constellations : six étoiles brillantes reliées de gauche à droite.
+painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+for group in range(9):
+    centerX = generator.uniform(50, 430)
+    centerY = generator.uniform(40, 320)
+    stars = [QPointF(centerX + generator.uniform(-50, 50), centerY + generator.uniform(-35, 35))
+             for _ in range(6)]
+    stars.sort(key=lambda star: star.x())
+    painter.setPen(QPen(QColor(120, 170, 255, 170), 0))
+    painter.drawPolyline(stars)
+    painter.setPen(Qt.PenStyle.NoPen)
+    painter.setBrush(QColor(255, 244, 214))
+    for star in stars:
+        painter.drawEllipse(star, 2.2, 2.2)
+'''),
+    Artwork("Kaléidoscope", 6, '''\
+# Kaléidoscope : un secteur de 30 degrés, dessiné une seule fois dans une
+# petite image, puis posé douze fois, tourné et retourné en miroir.
+# C'est l'idée d'une couche dessinée une fois, puis réutilisée.
+# Le bilan ne compte que les appels de painter : le secteur, dessiné par un
+# second peintre, tilePainter, entre dans le temps de calcul, pas dans le dessin.
+tile =QImage(230, 230, QImage.Format.Format_ARGB32_Premultiplied)
+tile.fill(Qt.GlobalColor.transparent)
+generator = random.Random(5)
+with QPainter(tile) as tilePainter:
+    tilePainter.setRenderHint(QPainter.RenderHint.Antialiasing)
+    wedge = QPainterPath()
+    wedge.moveTo(0, 0)
+    wedge.arcTo(QRectF(-220, -220, 440, 440), 0, -30)
+    wedge.closeSubpath()
+    tilePainter.setClipPath(wedge)
+    glow = QRadialGradient(QPointF(0, 0), 220)
+    glow.setColorAt(0, QColor(255, 240, 200))
+    glow.setColorAt(0.5, QColor(230, 90, 120))
+    glow.setColorAt(1, QColor(40, 20, 90))
+    tilePainter.fillRect(QRectF(0, 0, 230, 230), glow)
+    for index in range(26):
+        center = QPointF(generator.uniform(20, 215), generator.uniform(0, 120))
+        radius = generator.uniform(4, 22)
+        color = QColor.fromHsv(generator.randrange(160, 320), 170, 255, 150)
+        tilePainter.setPen(QPen(QColor(255, 255, 255, 120), 0))
+        tilePainter.setBrush(color)
+        tilePainter.drawEllipse(center, radius, radius)
+
+painter.fillRect(0, 0, 480, 360, QColor(20, 12, 40))
+painter.translate(240, 180)
+for turn in range(6):
+    painter.save()
+    painter.rotate(60 * turn)
+    painter.drawImage(0, 0, tile)
+    painter.scale(1, -1)
+    painter.drawImage(0, 0, tile)
+    painter.restore()
+''', synthesis=True),
     Artwork("Rubans de lumière", None, '''\
 # Rubans de lumière : une tresse désordonnée de cinquante-six faisceaux.
 # La plupart des rubans forment une tresse : ils se

@@ -5,7 +5,7 @@ celle du trafic, suit l'annonce de l'arrêt dans un journal, arrête le
 moteur pour de bon, puis le remplace par un moteur sans fil. Le code du
 sujet est le source réel de `q_traffic_window.py` (`closeEvent()`) et de
 `__main__.py` (`main()`), dans l'exemple
-`edustem.pyside6.simulation.examples.traffic`.
+`edustem.pyside6.simulab.examples.traffic`.
 
 Étapes couvertes : récapitulatif, l'application du trafic ;
 `shutDownChanged` ; `shutdown()` et `isShutDown()` ; les commandes après
@@ -31,13 +31,13 @@ from __future__ import annotations
 from PySide6.QtCore import Slot
 from PySide6.QtWidgets import QHBoxLayout, QTextEdit, QVBoxLayout, QWidget
 
-from ...simulation.core.q_simulation_engine import QSimulationEngine, periodForRate
-from ...simulation.core.simulation_contract import Simulation
-from ...simulation.examples.traffic.__main__ import main
-from ...simulation.examples.traffic.q_traffic_view import QTrafficView
-from ...simulation.examples.traffic.q_traffic_window import QTrafficWindow
-from ...simulation.examples.traffic.traffic import Traffic, TrafficState
-from ...simulation.widgets.q_simulation_control_panel import QSimulationControlPanel
+from ...simulab.core.q_simulation_engine import QSimulationEngine
+from ...simulab.core.simulation_contract import Simulation
+from ...simulab.examples.traffic.__main__ import main
+from ...simulab.examples.traffic.q_traffic_view import QTrafficView
+from ...simulab.examples.traffic.q_traffic_window import QTrafficWindow
+from ...simulab.examples.traffic.traffic import Traffic, TrafficParameters, TrafficState
+from ...simulab.widgets.q_simulation_control_panel import QSimulationControlPanel
 from ..common.doc_urls import edustem_doc_url, edustem_page_url, qt_doc_url
 from ..common.q_step_walkthrough import QStepWalkthrough, createSplitterLayout
 from .q_engine_guard import pauseEnginesWhileHidden, shutDownEngines
@@ -62,18 +62,20 @@ _FailuresTable = (
     "<code>QSimulationView</code>.</td><td>Un signal de durée à la vue, relié à "
     "<code>panel.countFrame</code>.</td><td>2.3</td></tr>"
     "<tr><td>Le temps simulé ne suit pas la montre ; la vitesse est grisée, « Ignored at the "
-    "fastest tick ».</td><td>Le tic garde son défaut, la période 0.</td><td><code>setTickPeriod(…)"
-    "</code></td><td>1.2, 2.3</td></tr>"
+    "fastest tick ».</td><td>La simulation ne propose pas de tic, et le tic garde le défaut "
+    "absolu, la période 0.</td><td>Redéfinir <code>engineConfig()</code> dans la simulation, ou "
+    "<code>setTickPeriod(…)</code></td><td>1.2, 2.1</td></tr>"
     "<tr><td>Panneau gris, « No engine ».</td><td>Le panneau n'a pas de moteur.</td>"
     "<td><code>QSimulationControlPanel(engine)</code> ou <code>setEngine(engine)</code></td>"
     "<td>1.3</td></tr>"
-    "<tr><td><code>check_simulation()</code> signale un tableau inscriptible.</td>"
-    "<td><code>frozen_state()</code> copie sans <code>frozen_copy()</code>.</td><td><code>frozen_copy()"
+    "<tr><td><code>checkSimulation()</code> signale un tableau inscriptible.</td>"
+    "<td><code>frozenState()</code> copie sans <code>frozenCopy()</code>.</td><td><code>frozenCopy()"
     "</code> pour chaque tableau.</td><td>1.1, 2.3</td></tr>"
     "<tr><td><code>reset()</code> ne rejoue pas la même trajectoire.</td><td>Le générateur est créé "
     "une seule fois.</td><td><code>np.random.default_rng(seed)</code> dans <code>reset()</code>."
     "</td><td>3.2</td></tr>"
-    "<tr><td>Une modification applique une autre valeur que prévu.</td><td>La fonction capture une "
+    "<tr><td>Une action envoyée par <code>modify()</code> applique une autre valeur que "
+    "prévu.</td><td>La fonction capture une "
     "variable locale réaffectée ensuite, par exemple dans une boucle.</td><td>Une fonction par "
     "valeur : la variable locale d'un slot, ou un paramètre.</td><td>3.3</td></tr>"
     "<tr><td>Une modification applique la dernière valeur demandée, pas celle du clic.</td><td>La "
@@ -83,8 +85,16 @@ _FailuresTable = (
     "passée à <code>modify()</code> lit un widget, depuis le fil du moteur.</td><td>Lire le widget "
     "dans le slot, et ne passer que sa valeur.</td><td>3.3</td></tr>"
     "<tr><td>Le temps et le nombre de pas ne repartent pas de zéro après un changement du nombre de "
-    "voitures.</td><td><code>set_count()</code> envoyé par <code>modify()</code> sans "
-    "<code>reset=True</code>.</td><td><code>modify(…, reset=True)</code></td><td>3.3</td></tr>"
+    "voitures.</td><td>Le champ <code>count</code> n'a pas la métadonnée <code>reset</code>.</td>"
+    "<td><code>field(default=…, metadata={\"reset\": True})</code></td><td>2.1, 3.3</td></tr>"
+    "<tr><td>Un paramètre changé ne change rien à l'écran, ou seulement après "
+    "<b>Reset</b>.</td><td>La simulation garde une copie du paramètre, au lieu de relire "
+    "<code>self.parameters()</code> ; <code>checkSimulation()</code> avec <code>changes</code> le "
+    "signale.</td><td>Relire <code>self.parameters()</code> là où le paramètre sert.</td><td>2.1, "
+    "3.2</td></tr>"
+    "<tr><td><code>ValueError</code> à l'appel de <code>changeParameters()</code>.</td><td>Une valeur "
+    "hors du domaine du champ, ou un nom de champ mal écrit.</td><td>Borner la valeur dans le slot, "
+    "ou attraper l'exception et le dire à l'utilisateur.</td><td>3.3</td></tr>"
     "<tr><td>En flux synchrone, la simulation ralentit.</td><td>Un slot de "
     "<code>snapshotReady</code> lent : le pas suivant attend l'accusé de réception.</td><td>Alléger "
     "le slot, ou choisir un autre flux.</td><td>3.4</td></tr>"
@@ -105,18 +115,19 @@ _FailuresTable = (
     "<tr><td>Une trace dans la console ; un geste de l'interface reste sans effet, et le moteur "
     "continue.</td><td>Une exception levée dans un slot de l'interface, que personne "
     "n'attrape.</td><td>Valider avant d'agir, ou un <code>try</code> ciblé.</td><td>3.6</td></tr>"
-    "<tr><td>Bandeau « Error » après un réglage.</td><td>Une valeur invalide envoyée par "
+    "<tr><td>Bandeau « Error » après une action.</td><td>Une valeur invalide envoyée par "
     "<code>modify()</code>.</td><td>Valider la valeur dans le slot, avant <code>modify()</code> ; "
-    "<code>reset()</code> pour sortir de l'erreur.</td><td>3.3, 3.6</td></tr>"
+    "<code>reset()</code> pour sortir de l'erreur.</td><td>3.6</td></tr>"
     "<tr><td>Bandeau « Error » après <b>Reset</b>, à chaque <b>Start</b>.</td><td>Une exception dans "
     "<code>step()</code>.</td><td>Lire la trace, corriger la ligne qu'elle désigne, puis "
     "<code>reset()</code>.</td><td>3.6</td></tr>"
     "<tr><td>Bandeau « Error » : une modification envoyée avec <code>reset=True</code> reste sans "
     "effet.</td><td>En Erreur, <code>modify()</code> est ignorée en entier, réinitialisation "
     "comprise.</td><td><code>reset()</code> d'abord.</td><td>3.6</td></tr>"
-    "<tr><td><code>reset()</code> ne sort plus de l'erreur.</td><td>Un réglage rangé sans "
-    "vérification, que <code>reset()</code> applique.</td><td>Valider avant de ranger ; en attendant, "
-    "un moteur neuf sur une simulation neuve.</td><td>3.6</td></tr>"
+    "<tr><td><code>reset()</code> ne sort plus de l'erreur.</td><td>Un paramètre que "
+    "<code>reset()</code> ne supporte pas, accepté par la validation des paramètres.</td><td>Déclarer "
+    "la limite dans <code>__post_init__()</code> ; en attendant, <b>Restore defaults</b>, "
+    "<code>restoreDefaults()</code>.</td><td>3.6</td></tr>"
     "<tr><td>Bandeau gris « Shut down » ; plus rien ne répond.</td><td>Le moteur est arrêté pour "
     "de bon.</td><td>Un moteur neuf.</td><td>3.7</td></tr>"
     "<tr><td>La fermeture se bloque, avec un avertissement à chaque seconde.</td><td>Un "
@@ -133,17 +144,18 @@ _ImportsBlock = (
     "import math\n"
     "import sys\n"
     "import unittest\n"
-    "from dataclasses import dataclass\n"
-    "from typing import Any, override\n\n"
+    "from dataclasses import dataclass, field\n"
+    "from typing import ClassVar, Final, override\n\n"
     "import numpy as np\n"
-    "from PySide6.QtCore import QRectF, QSize, Qt, Slot\n"
-    "from PySide6.QtGui import (QAction, QCloseEvent, QColor, QImage, QKeySequence, QPainter, QPalette,\n"
-    "                           QPen)\n"
-    "from PySide6.QtWidgets import (QApplication, QHBoxLayout, QInputDialog, QLabel, QMainWindow,\n"
-    "                               QMessageBox, QSizePolicy, QWidget)\n\n"
-    "from edustem.pyside6.simulation.core import (QSimulationEngine, Simulation, Snapshot, check_simulation,\n"
-    "                                             frozen_copy, periodForRate)\n"
-    "from edustem.pyside6.simulation.widgets import QSimulationControlPanel, QSimulationView"
+    "from PySide6.QtCore import QRectF, QSize, Qt, QTimer, Slot\n"
+    "from PySide6.QtGui import (QAction, QCloseEvent, QColor, QHideEvent, QImage, QKeySequence, QPainter,\n"
+    "                           QPalette, QPen, QShowEvent)\n"
+    "from PySide6.QtWidgets import (QApplication, QHBoxLayout, QInputDialog, QMainWindow, QMessageBox,\n"
+    "                               QSizePolicy, QWidget)\n\n"
+    "from edustem.pyside6.simulab.core import (EngineConfig, QSimulationEngine, Simulation, Snapshot,\n"
+    "                                             checkSimulation, frozenCopy, needsReset, periodForRate)\n"
+    "from edustem.pyside6.simulab.widgets import QSimulationControlPanel, QSimulationView\n"
+    "from edustem.pyside6.widgets.q_measure_label import QMeasureLabel"
     "</pre>"
 )
 
@@ -247,13 +259,12 @@ class QTopicDeliveryTab(QWidget):
     def setUpTraffic(self) -> None:
         """Crée le moteur du trafic, puis branche la vue et le panneau.
 
-        Fait ensuite compter les images, puis règle le tic.
+        Fait ensuite compter les images. Le tic est celui que propose le trafic.
         """
         self.engine = QSimulationEngine(Traffic(), self)
         self.engine.snapshotReady.connect(self.view.showSnapshot)
         self.panel.setEngine(self.engine)
         self.panel.setView(self.view)
-        self.engine.setTickPeriod(periodForRate(60.0))
 
     def connectShutDown(self) -> None:
         """Branche le journal sur l'annonce de l'arrêt du moteur.
@@ -294,14 +305,13 @@ class QTopicDeliveryTab(QWidget):
     def createUnthreadedEngine(self) -> None:
         """Remplace le moteur arrêté par un moteur sans fil.
 
-        Le moteur neuf est branché et réglé comme au récapitulatif.
+        Le moteur neuf est branché comme au récapitulatif.
         """
         # Le moteur arrêté ne sert plus : il est détruit, comme en notion 3.5.
         self.engine.deleteLater()
         self.engine = QSimulationEngine(Traffic(), self, threaded=False)
         self.engine.snapshotReady.connect(self.view.showSnapshot)
         self.panel.setEngine(self.engine)
-        self.engine.setTickPeriod(periodForRate(60.0))
         self.journal.append(f"self.engine.isThreaded() -> {self.engine.isThreaded()}")
 
     def _failuresOnly(self) -> None:
@@ -328,7 +338,7 @@ class QTopicDeliveryTab(QWidget):
                     "<li>la vue branchée sur la livraison dans la méthode qui construit le moteur "
                     "(règle du branchement, notion 2.2), le panneau branché sur le moteur, et le "
                     "compte des images par <code>setView()</code> (notion 2.3) ;</li>"
-                    "<li>le tic à 60 Hz, un pas par seconde à ×1 ; la livraison garde son défaut, "
+                    "<li>le tic que propose le trafic, 60 Hz, un pas par seconde à ×1 ; la livraison garde son défaut, "
                     "16 ms (notion 1.2).</li>"
                     "</ul>"
                     "Le moteur est arrêté."
@@ -444,8 +454,8 @@ class QTopicDeliveryTab(QWidget):
                     "notion 3.5, puis remplacé par un moteur neuf, construit avec "
                     "<code>threaded=False</code> : le <b>mode sans fil</b>. La simulation reste "
                     "dans le fil de l'interface. Le comportement est le même : mêmes commandes, "
-                    "mêmes signaux, mêmes rythmes. Comme avec un fil, aucune livraison n'arrive "
-                    "pendant l'appel d'une commande ou d'un réglage : elle attend le tour suivant de "
+                    "mêmes signaux, mêmes cadences. Comme avec un fil, aucune livraison n'arrive "
+                    "pendant l'appel d'une commande ou d'un mutateur : elle attend le tour suivant de "
                     "la boucle d'événements. Ce qui change : avec la plupart des débogueurs, un "
                     "point d'arrêt posé dans <code>step()</code> n'arrête le programme que si "
                     "<code>step()</code> s'exécute dans le fil de l'interface, celui que le "
@@ -453,8 +463,8 @@ class QTopicDeliveryTab(QWidget):
                     "<code>isThreaded()</code> rend <code>False</code>. La fenêtre de l'exemple "
                     "offre ce mode par son paramètre <code>threaded</code> : "
                     "<code>QTrafficWindow(threaded=False)</code>."
-                    "<br><br>La barre <b>Load</b> garde ses quatre parts, mais un seul fil fait "
-                    "tout : calcul, copie, slots et dessin. Son total est donc la charge de ce seul "
+                    "<br><br>La barre <b>Load</b> garde ses cinq parts, mais un seul fil fait "
+                    "tout : calcul, copie, slots, dessin et le reste. Son total est donc la charge de ce seul "
                     "fil : aucune attente du verrou entre deux fils ne s'y ajoute. Son infobulle le "
                     "rappelle : le moteur n'a pas de fil propre, et calcule dans le fil de "
                     "l'interface, entre les slots et le dessin. Le prix : un pas long gèle l'interface "
@@ -462,7 +472,7 @@ class QTopicDeliveryTab(QWidget):
                     "les pas dans le même fil. On s'en sert "
                     "pour déboguer et pour tester (notion 3.2), jamais pour distribuer."
                     "<br><br><i>Essai</i> : <b>Start</b>, puis ×10 dans le panneau. Survolez la "
-                    "barre : son infobulle détaille les quatre parts."
+                    "barre : son infobulle détaille les cinq parts."
                 ),
                 run=self.createUnthreadedEngine,
                 references=[("QSimulationEngine.isThreaded", edustem_doc_url(Engine, "isThreaded"))],
@@ -481,14 +491,15 @@ class QTopicDeliveryTab(QWidget):
                 title="Le projet entier : imports et plans",
                 explanation=(
                     "L'application du trafic, réunie en un seul code : un bloc d'imports, les "
-                    "plans de quatre classes et <code>main()</code>. Elle suit le patron de celle "
+                    "plans de cinq classes et <code>main()</code>. Elle suit le patron de celle "
                     "des balles (notion 2.3), et y ajoute ce qu'une application qu'on distribue "
                     "demande."
                     "<br><br><b>Le bloc d'imports.</b> La bibliothèque s'importe comme au "
                     "chapitre 2, par les réexports de ses deux paquets, "
-                    "<code>edustem.pyside6.simulation.core</code> et "
-                    "<code>edustem.pyside6.simulation.widgets</code> (notion 2.3). S'y ajoutent, "
-                    "pour le trafic, <code>math</code> et <code>QImage</code>, et "
+                    "<code>edustem.pyside6.simulab.core</code> et "
+                    "<code>edustem.pyside6.simulab.widgets</code>, puis <code>QMeasureLabel</code> "
+                    "de son propre module (notion 2.3). S'y ajoutent, "
+                    "pour le trafic, <code>QImage</code>, et "
                     "<code>unittest</code> pour ses tests (notion 3.2). Les lignes vont en tête "
                     "du fichier, après sa docstring et <code>from __future__ import "
                     "annotations</code>. Chaque module n'importe que ce qu'il emploie. Le bloc "
@@ -498,22 +509,29 @@ class QTopicDeliveryTab(QWidget):
                     + _ImportsBlock +
                     "<b>Les plans</b>, module par module :"
                     "<ul>"
-                    "<li>dans <code>traffic.py</code>, la classe <code>TrafficState</code>, l'état "
-                    "figé et son historique circulaire, et la classe <code>Traffic</code>, rien de "
-                    "nouveau : le contrat de la notion 1.1, implémenté, avec ses réglages et "
-                    "<code>next_speeds()</code> ;</li>"
+                    "<li>dans <code>traffic.py</code>, la classe <code>TrafficParameters</code>, les "
+                    "paramètres, la classe <code>TrafficState</code>, l'état figé et son historique "
+                    "circulaire, et la classe <code>Traffic</code>, rien de nouveau : le contrat de "
+                    "la notion 1.1, implémenté, avec sa configuration proposée et "
+                    "<code>nextSpeeds()</code> ;</li>"
                     "<li>dans <code>q_traffic_view.py</code>, la classe <code>QTrafficView</code>, "
                     "la vue ;</li>"
                     "<li>dans <code>q_traffic_window.py</code>, la classe "
-                    "<code>QTrafficWindow</code>, la fenêtre et ses réglages validés ;</li>"
+                    "<code>QTrafficWindow</code>, la fenêtre, qui borne chaque paramètre avant de "
+                    "le demander au moteur. Sa barre "
+                    "d'état suit la recette de celle des balles (notion 2.3) : trois "
+                    "<code>QMeasureLabel</code>, lus par <code>__showMeasures()</code> sur un "
+                    "minuteur, toutes les <code>MeasurePeriod</code> millisecondes, que "
+                    "<code>showEvent()</code> démarre et <code>hideEvent()</code> arrête ;</li>"
                     "<li>dans <code>__main__.py</code>, la fonction <code>main()</code>.</li>"
                     "</ul>"
                     "L'exemple se lance par "
-                    "<code>python -m edustem.pyside6.simulation.examples.traffic</code>, depuis le "
+                    "<code>python -m edustem.pyside6.simulab.examples.traffic</code>, depuis le "
                     "dossier qui contient le paquet <code>edustem</code>."
                 ),
                 run=self._projectOnly,
-                codeSource=(Outline(TrafficState), Outline(Traffic), Outline(QTrafficView), Outline(QTrafficWindow),
+                codeSource=(Outline(TrafficParameters), Outline(TrafficState), Outline(Traffic),
+                            Outline(QTrafficView), Outline(QTrafficWindow),
                             main),
                 references=[
                     ("Simulation", edustem_doc_url(Simulation)),

@@ -1,20 +1,22 @@
 """Notion 3.6 : les erreurs de la simulation, de l'exception au panneau, et la seule façon d'en sortir.
 
-La page assemble l'application du trafic comme la fenêtre des balles et
-celle du trafic, puis provoque des erreurs : une valeur qui n'est pas une
-fonction, une modification invalide, un réglage rangé sans vérification,
-un pas qui lève. Le journal suit les signaux d'erreur et d'état de marche ; le
-panneau montre la trace.
+La page assemble l'application du trafic à coup de frein (notion 3.3) comme
+la fenêtre des balles et celle du trafic, puis provoque des erreurs : une
+valeur qui n'est pas une fonction, une modification invalide, un paramètre
+que la réinitialisation ne supporte pas, un pas qui lève. Le journal suit
+les signaux d'erreur et d'état de marche ; le panneau montre la trace.
 
 Étapes couvertes : récapitulatif, l'application du trafic ; écouter
 `errorOccurred` et relire `errorMessage()` ; `TypeError` immédiat de
 `modify()` ; une `ValueError` dans une modification ; les commandes ignorées
-en Erreur, `modify(…, reset=True)` comprise ; sortir par `reset()` ; un
-réglage stocké invalide qui fait échouer la réinitialisation ; une erreur dans `step()` et sa trace. L'étape « À vous »
+en Erreur, `modify(…, reset=True)` comprise, et les paramètres retenus ;
+sortir par `reset()` ; un paramètre que `reset()` refuse, et la sortie par
+`restoreDefaults()` ; une erreur dans `step()` et sa trace. L'étape « À vous »
 fait provoquer une erreur pendant la marche, puis réinitialiser.
 
 Code propre à la notion, au niveau du module : `FragileTraffic` et
-`BrokenTraffic`, deux simulations fautives exprès.
+`BrokenTraffic`, deux simulations fautives exprès. `BrakingTraffic` vient de
+la notion 3.3.
 
 Plomberie, jamais montrée : `pauseEnginesWhileHidden` met le moteur en
 pause quand la page est cachée ; `_resetState` débranche le panneau, remet
@@ -35,15 +37,16 @@ import numpy as np
 from PySide6.QtCore import Slot
 from PySide6.QtWidgets import QHBoxLayout, QTextEdit, QVBoxLayout, QWidget
 
-from ...simulation.core.q_simulation_engine import QSimulationEngine, periodForRate
-from ...simulation.examples.traffic.q_traffic_view import QTrafficView
-from ...simulation.examples.traffic.q_traffic_window import QTrafficWindow
-from ...simulation.examples.traffic.traffic import Traffic
-from ...simulation.widgets.q_simulation_control_panel import QSimulationControlPanel
+from ...simulab.core.q_simulation_engine import QSimulationEngine
+from ...simulab.examples.traffic.q_traffic_view import QTrafficView
+from ...simulab.examples.traffic.q_traffic_window import QTrafficWindow
+from ...simulab.examples.traffic.traffic import Traffic
+from ...simulab.widgets.q_simulation_control_panel import QSimulationControlPanel
 from ..common.doc_urls import edustem_doc_url
 from ..common.q_control_panel import QControlPanel
 from ..common.q_step_walkthrough import QStepWalkthrough, createSplitterLayout
 from .q_engine_guard import pauseEnginesWhileHidden, shutDownEngines
+from .topic_3_3_modify import BrakingTraffic
 from .uml_diagrams import uml_diagram
 
 # The commands in each run state of the engine: from the docstring of QSimulationEngine,
@@ -51,57 +54,57 @@ from .uml_diagrams import uml_diagram
 # and from those of togglePause() and shutdown().
 _CommandsTable = (
     "<table border='1' cellspacing='0' cellpadding='3'>"
-    "<tr><th>Commande</th><th>Arrêté</th><th>En marche</th><th>Erreur</th></tr>"
-    "<tr><td><code>start()</code></td><td>passe En marche</td><td>ignorée</td><td>ignorée</td></tr>"
-    "<tr><td><code>pause()</code></td><td>ignorée</td><td>passe Arrêté</td><td>ignorée</td></tr>"
-    "<tr><td><code>togglePause()</code></td><td>passe En marche</td><td>passe Arrêté</td>"
+    "<tr><th>Commande</th><th>Arrêté</th><th>Arrêté, simulation finie</th><th>En marche</th>"
+    "<th>Erreur</th></tr>"
+    "<tr><td><code>start()</code></td><td>passe En marche</td><td>ignorée</td><td>ignorée</td>"
     "<td>ignorée</td></tr>"
-    "<tr><td><code>stepOnce()</code></td><td>un pas</td><td>ignorée</td><td>ignorée</td></tr>"
-    "<tr><td><code>modify()</code></td><td>appliquée</td><td>appliquée entre deux tics</td>"
+    "<tr><td><code>pause()</code></td><td>ignorée</td><td>ignorée</td><td>passe Arrêté</td>"
     "<td>ignorée</td></tr>"
-    "<tr><td><code>modify(…, reset=True)</code></td><td>appliquée, réinitialise</td><td>appliquée "
-    "entre deux tics, réinitialise, passe Arrêté</td><td>ignorée, sans réinitialisation</td></tr>"
-    "<tr><td><code>reset()</code></td><td>réinitialise</td><td>passe Arrêté, réinitialise</td>"
-    "<td>passe Arrêté si la réinitialisation réussit</td></tr>"
-    "<tr><td><code>shutdown()</code></td><td>arrête pour de bon</td><td>passe Arrêté, arrête pour "
-    "de bon</td><td>passe Arrêté, arrête pour de bon</td></tr>"
+    "<tr><td><code>togglePause()</code></td><td>passe En marche</td><td>ignorée</td><td>passe Arrêté</td>"
+    "<td>ignorée</td></tr>"
+    "<tr><td><code>stepOnce()</code></td><td>un pas</td><td>ignorée</td><td>ignorée</td><td>ignorée</td></tr>"
+    "<tr><td><code>modify()</code></td><td>appliquée</td><td>appliquée</td><td>appliquée entre deux tics</td>"
+    "<td>ignorée</td></tr>"
+    "<tr><td><code>modify(…, reset=True)</code></td><td>appliquée, réinitialise</td><td>appliquée, "
+    "réinitialise ; la simulation n'est plus finie</td><td>appliquée entre deux tics, réinitialise, passe "
+    "Arrêté</td><td>ignorée, sans réinitialisation</td></tr>"
+    "<tr><td><code>changeParameters()</code>, <code>setParameters()</code></td><td>appliqués ; un champ "
+    "<code>reset</code> réinitialise</td><td>appliqués ; la simulation reste finie, sauf si un champ "
+    "<code>reset</code> réinitialise</td><td>appliqués entre deux tics ; un champ <code>reset</code> "
+    "réinitialise et passe Arrêté</td><td>retenus seulement, pour la prochaine "
+    "réinitialisation</td></tr>"
+    "<tr><td><code>reset()</code></td><td>réinitialise</td><td>réinitialise ; la simulation n'est plus "
+    "finie</td><td>passe Arrêté, réinitialise</td><td>passe Arrêté si la réinitialisation réussit</td></tr>"
+    "<tr><td><code>shutdown()</code></td><td>arrête pour de bon</td><td>arrête pour de bon</td><td>passe "
+    "Arrêté, arrête pour de bon</td><td>passe Arrêté, arrête pour de bon</td></tr>"
     "</table>"
 )
 
 
 class FragileTraffic(Traffic):
-    """Fautive exprès : request_max_speed() ne vérifie pas la vitesse maximale.
+    """Fautive exprès : reset() refuse plus de 300 voitures.
 
-    La méthode la range telle quelle, et reset() l'applique.
+    Pourtant, TrafficParameters accepte jusqu'au nombre de cases, 400 par défaut.
     """
-
-    def __init__(self) -> None:
-        """Construit le trafic par défaut.
-
-        La vitesse demandée est rangée avant le premier reset().
-        """
-        self.__requested_max_speed: int = 5
-        super().__init__()
-
-    def request_max_speed(self, max_speed: int) -> None:
-        """Range la vitesse maximale demandée, sans la vérifier : la faute."""
-        self.__requested_max_speed = max_speed
 
     @override
     def reset(self) -> None:
-        """Applique la vitesse maximale rangée, puis recrée l'état comme Traffic."""
-        self.set_max_speed(self.__requested_max_speed)
+        """Refuse plus de 300 voitures, puis recrée l'état comme Traffic."""
+        count = self.parameters().count
+        if count > 300:
+            # la faute : une limite que TrafficParameters ne vérifie pas
+            raise ValueError(f"FragileTraffic supports at most 300 cars, got {count}")
         super().reset()
 
 
 class BrokenTraffic(Traffic):
-    """Fautive exprès : next_speeds() lit les cases libres par une tranche décalée.
+    """Fautive exprès : nextSpeeds() lit les cases libres par une tranche décalée.
 
     Chaque voiture est comparée aux cases libres d'une autre.
     """
 
     @override
-    def next_speeds(self, speeds: np.ndarray, gaps: np.ndarray, dawdle: np.ndarray) -> np.ndarray:
+    def nextSpeeds(self, speeds: np.ndarray, gaps: np.ndarray, dawdle: np.ndarray) -> np.ndarray:
         """Rend les vitesses du pas suivant, avec une faute à la règle 2.
 
         Applique les règles 1 à 3. Reçoit trois tableaux de forme (n,) : les
@@ -109,7 +112,7 @@ class BrokenTraffic(Traffic):
         `gaps[1:]` a la forme (n - 1,) : la règle 2 lève une `ValueError`, et
         rien n'est rendu.
         """
-        speeds = np.minimum(speeds + 1, self.max_speed)
+        speeds = np.minimum(speeds + 1, self.parameters().maxSpeed)
         # la faute : gaps[1:] a une voiture de moins que speeds
         speeds = np.minimum(speeds, gaps[1:])
         slowed = dawdle & (speeds > 0)
@@ -155,7 +158,9 @@ class QTopicErrorsTab(QWidget):
         "Le message, la trace de l'exception, arrive avant l'annonce de l'état.",
         "En Erreur, le moteur ignore toutes les commandes sauf la réinitialisation et l'arrêt définitif. "
         "La réinitialisation efface aussi l'état de la simulation.",
-        "Une valeur invalide se refuse avant d'être rangée, sinon la réinitialisation elle-même échoue.",
+        "En Erreur, de nouveaux paramètres sont retenus pour la prochaine réinitialisation.",
+        "Un paramètre que la réinitialisation ne supporte pas la fait échouer à chaque fois : sa limite "
+        "se déclare dans les paramètres, et le retour aux défauts en sort.",
         "Une trace se lit de bas en haut : l'exception, puis la ligne fautive, puis le chemin pour y "
         "arriver.",
         "Une erreur du fil de l'interface lève aussitôt une exception, sans passer par l'état de "
@@ -168,7 +173,7 @@ class QTopicErrorsTab(QWidget):
         "QSimulationEngine.errorOccurred", "QSimulationEngine.errorMessage", "QSimulationEngine.RunState",
         "QSimulationEngine.reset", "QSimulationEngine.modify", "QSimulationControlPanel.Block",
         "QSimulationControlPanel.setVisibleBlocks", "QSimulationControlPanel.visibleBlocks",
-        "Traffic.set_slowdown", "Traffic.set_max_speed",
+        "QSimulationEngine.changeParameters", "QSimulationEngine.restoreDefaults",
     ]
 
     def __init__(self, parent: QWidget | None = None) -> None:
@@ -184,9 +189,9 @@ class QTopicErrorsTab(QWidget):
         self.controls = QControlPanel()
         self.sourceCombo = self.controls.addComboBox("Erreur", [
             ("Une modification invalide", "modify"), ("Une erreur dans step()", "step"),
-            ("Un réglage rangé sans vérification", "stored"),
+            ("Un paramètre que reset() refuse", "reset"),
         ])
-        self.validateCheck = self.controls.addCheckBox("Valider avant modify()")
+        self.validateCheck = self.controls.addCheckBox("Valider avant d'envoyer")
         self.breakButton = self.controls.addButton("Provoquer")
 
         # Side by side, as in the window of the example: the view takes the free space.
@@ -234,15 +239,14 @@ class QTopicErrorsTab(QWidget):
         self.panel = QSimulationControlPanel()
 
     def setUpTraffic(self) -> None:
-        """Crée le moteur du trafic, puis branche la vue et le panneau.
+        """Crée le moteur du trafic à coup de frein, puis branche la vue et le panneau.
 
-        Fait ensuite compter les images, puis règle le tic.
+        Fait ensuite compter les images. Le tic est celui que propose le trafic.
         """
-        self.engine = QSimulationEngine(Traffic(), self)
+        self.engine = QSimulationEngine(BrakingTraffic(), self)
         self.engine.snapshotReady.connect(self.view.showSnapshot)
         self.panel.setEngine(self.engine)
         self.panel.setView(self.view)
-        self.engine.setTickPeriod(periodForRate(60.0))
 
     def connectErrors(self) -> None:
         """Branche le journal sur les erreurs du moteur.
@@ -283,20 +287,21 @@ class QTopicErrorsTab(QWidget):
         except TypeError as error:
             self.journal.append(f"TypeError : {error}")
 
-    def requestInvalidSlowdown(self) -> None:
-        """Envoie au fil du moteur une probabilité de ralentir invalide.
+    def requestInvalidBrake(self) -> None:
+        """Envoie au fil du moteur un coup de frein invalide.
 
-        Elle n'est pas validée avant l'envoi.
+        Le numéro de la voiture n'est pas validé avant l'envoi.
         """
-        self.engine.modify(lambda traffic: traffic.set_slowdown(1.5))
+        self.engine.modify(lambda traffic: traffic.brake(-1))
 
     def tryCommands(self) -> None:
-        """Envoie cinq commandes au moteur en Erreur."""
+        """Envoie cinq commandes au moteur en Erreur, puis un paramètre."""
         self.engine.start()
         self.engine.pause()
         self.engine.stepOnce()
-        self.engine.modify(lambda traffic: traffic.set_slowdown(0.5))
-        self.engine.modify(lambda traffic: traffic.set_slowdown(0.5), reset=True)
+        self.engine.modify(lambda traffic: traffic.brake(3))
+        self.engine.modify(lambda traffic: traffic.brake(3), reset=True)
+        self.engine.changeParameters(slowdown=0.5)
 
     def recover(self) -> None:
         """Réinitialise le moteur.
@@ -317,15 +322,15 @@ class QTopicErrorsTab(QWidget):
         self.engine.snapshotReady.connect(self.view.showSnapshot)
         self.connectErrors()
         self.panel.setEngine(self.engine)
-        self.engine.setTickPeriod(periodForRate(60.0))
 
     def breakResetForGood(self) -> None:
-        """Range une vitesse maximale invalide sans la vérifier.
-
-        Demande ensuite la réinitialisation qui l'applique.
-        """
+        """Demande 400 voitures à FragileTraffic : sa réinitialisation les refuse."""
         self.useSimulation(FragileTraffic())
-        self.engine.modify(lambda traffic: traffic.request_max_speed(0), reset=True)
+        self.engine.changeParameters(count=400)
+
+    def restoreFragileDefaults(self) -> None:
+        """Rend au moteur sa configuration et ses paramètres par défaut."""
+        self.engine.restoreDefaults()
 
     def breakStep(self) -> None:
         """Montre la trace dans le panneau, puis démarre une simulation fautive.
@@ -345,22 +350,20 @@ class QTopicErrorsTab(QWidget):
     def breakSimulation(self) -> None:
         """Refait un moteur neuf, puis provoque l'erreur choisie.
 
-        Valide ou non la vitesse 0, selon la case à cocher.
+        Valide ou non les valeurs envoyées, selon la case à cocher.
         """
         source = self.sourceCombo.currentData()
-        maxSpeed = 0
+        car, count = -1, 400
         if self.validateCheck.isChecked():
-            # le geste de la notion 3.3 : borner la valeur dans le fil de l'interface
-            maxSpeed = max(1, min(maxSpeed, Traffic.SPEED_LIMIT))
+            # borner les valeurs dans le fil de l'interface, avant de les envoyer
+            car, count = max(0, car), min(count, 300)
         if source == "modify":
-            self.useSimulation(Traffic())
+            self.useSimulation(BrakingTraffic())
             self.engine.start()
-            self.engine.modify(lambda traffic: traffic.set_max_speed(maxSpeed))
-        elif source == "stored":
+            self.engine.modify(lambda traffic: traffic.brake(car))
+        elif source == "reset":
             self.useSimulation(FragileTraffic())
-            self.engine.modify(
-                lambda traffic: traffic.request_max_speed(maxSpeed), reset=True
-            )
+            self.engine.changeParameters(count=count)
         else:
             self.useSimulation(BrokenTraffic())
             self.engine.start()
@@ -383,13 +386,13 @@ class QTopicErrorsTab(QWidget):
                     "<ul>"
                     "<li>La vue de l'exemple, créée avec la page par <code>createView()</code>, et le "
                     "panneau de commande, par <code>createPanel()</code>, sans moteur ;</li>"
-                    "<li>le moteur, sur la route par défaut de <code>Traffic()</code> : 400 cases, "
-                    "80 voitures ;</li>"
+                    "<li>le moteur, sur <code>BrakingTraffic</code>, le trafic à coup de frein de la "
+                    "notion 3.3, avec les paramètres par défaut : 400 cases, 80 voitures ;</li>"
                     "<li>la vue branchée sur la livraison dans la méthode qui construit le moteur "
                     "(règle du branchement, notion 2.2), le panneau branché sur le moteur, et le "
                     "compte des images par <code>setView()</code> (notion 2.3) ;</li>"
-                    "<li>le tic à 60 Hz, un pas par seconde à ×1 ; la livraison garde son défaut, "
-                    "16 ms (notion 1.2).</li>"
+                    "<li>le tic que propose le trafic, 60 Hz, un pas par seconde à ×1 ; la livraison "
+                    "garde son défaut, 16 ms (notion 1.2).</li>"
                     "</ul>"
                     "Le moteur est arrêté."
                 ),
@@ -455,9 +458,9 @@ class QTopicErrorsTab(QWidget):
             QStepWalkthrough.Step(
                 title="Une ValueError dans une modification",
                 explanation=(
-                    "La modification passe une probabilité de ralentir de 1,5, sans validation dans "
-                    "l'interface. La méthode <code>set_slowdown()</code> la refuse par "
-                    "<code>ValueError</code> (notion 3.1). L'exception est levée dans le fil du "
+                    "La modification fait freiner la voiture -1, sans validation dans "
+                    "l'interface. La méthode <code>brake()</code> la refuse par "
+                    "<code>ValueError</code> (notion 3.3). L'exception est levée dans le fil du "
                     "moteur : le journal reçoit <code>errorOccurred</code>, puis "
                     "<code>runStateChanged</code> avec <code>RunState.Error</code>. Le bandeau du panneau "
                     "passe à <b>Error</b>, et la dernière ligne de la trace s'affiche dessous ; son "
@@ -466,13 +469,14 @@ class QTopicErrorsTab(QWidget):
                     "moment de l'exception : un fichier, une ligne et le nom de la fonction. La "
                     "trace complète a ici deux cadres. Le premier est la fonction passée à "
                     "<code>modify()</code>, la <code>lambda</code> de cette page. Le second est "
-                    "<code>set_slowdown()</code>, dans <code>traffic.py</code>, à la ligne du "
-                    "<code>raise</code>. D'où la règle de la notion 3.3 : valider la valeur dans le "
-                    "fil de l'interface, avant <code>modify()</code>, comme le fait "
-                    "<code>setSlowdown()</code> de la fenêtre."
+                    "<code>brake()</code>, dans le module de la notion 3.3, à la ligne du "
+                    "<code>raise</code>. D'où la règle : valider la valeur dans le fil de "
+                    "l'interface, avant <code>modify()</code>. Un paramètre, lui, n'a pas ce "
+                    "risque : <code>changeParameters()</code> le valide pendant l'appel, dans le "
+                    "fil de l'interface (notion 3.3)."
                 ),
-                run=self.requestInvalidSlowdown,
-                references=[("Traffic.set_slowdown", edustem_doc_url(Traffic, "set_slowdown"))],
+                run=self.requestInvalidBrake,
+                references=[("QSimulationEngine.modify", edustem_doc_url(Engine, "modify"))],
             ),
             QStepWalkthrough.Step(
                 title="Ce qui est ignoré en Erreur",
@@ -480,12 +484,22 @@ class QTopicErrorsTab(QWidget):
                     "En Erreur, le moteur ignore <code>start()</code>, <code>pause()</code>, "
                     "<code>stepOnce()</code> et <code>modify()</code>. Il ignore aussi une "
                     "modification envoyée avec <code>reset=True</code>, en entier : ni la "
-                    "modification ni la réinitialisation n'ont lieu. Aucune ligne ne s'ajoute au "
+                    "modification ni la réinitialisation n'ont lieu. Hors d'Erreur, la "
+                    "réinitialisation effacerait d'ailleurs ce coup de frein : la commande ne sert "
+                    "ici qu'à montrer qu'elle est ignorée. Aucune ligne ne s'ajoute au "
                     "journal, et le bandeau reste à <b>Error</b>. Le panneau grise <b>Start</b> et "
                     "<b>Step</b>, et leur infobulle dit « Reset to restart ». Deux commandes "
                     "agissent encore : la réinitialisation, à l'étape suivante, et l'arrêt "
-                    "définitif, <code>shutdown()</code> (notion 3.7). L'effet de chaque commande "
-                    "selon l'état de marche, tiré de la documentation du moteur :<br>"
+                    "définitif, <code>shutdown()</code> (notion 3.7)."
+                    "<br><br>Les paramètres, eux, sont retenus : la probabilité 0,5 envoyée par "
+                    "<code>changeParameters()</code> est gardée, sans réinitialisation ni "
+                    "publication. Le prochain <code>reset()</code> part de ces paramètres. Retenir un "
+                    "objet figé ne touche pas l'état cassé de la simulation."
+                    "<br><br>Une simulation arrivée à sa fin (notion 1.2) donne le même grisé et la "
+                    "même infobulle : elle aussi ne sort de sa fin que par une réinitialisation. Son "
+                    "moteur reste pourtant à l'état de marche Arrêté, et accepte <code>modify()</code>. "
+                    "L'effet de chaque commande selon l'état de marche, tiré de la documentation du "
+                    "moteur, avec une colonne pour la fin :<br>"
                     + _CommandsTable
                 ),
                 run=self.tryCommands,
@@ -500,9 +514,10 @@ class QTopicErrorsTab(QWidget):
                     "<code>runStateChanged</code> avec <code>RunState.Stopped</code>, et "
                     "<code>errorMessage()</code> rend une chaîne vide, comme avant toute erreur."
                     "<br><br>Le prix : l'état de la simulation est effacé, et le trafic repart du "
-                    "début, à 0 s. Les réglages, eux, restent (notion 3.1) : la probabilité de "
-                    "ralentir vaut toujours 0,25. La valeur invalide n'a jamais été rangée, et les "
-                    "deux modifications envoyées en Erreur ont été ignorées."
+                    "début, à 0 s. Les paramètres, eux, restent (notion 3.1) : la probabilité de "
+                    "ralentir vaut 0,5, celle retenue en Erreur. Le coup de frein invalide n'a "
+                    "jamais été rangé, et les deux modifications envoyées en Erreur ont été "
+                    "ignorées."
                     "<br><br>La règle de <code>reset()</code> : si la réinitialisation de la "
                     "simulation lève à son tour, le moteur passe ou reste en Erreur, avec la "
                     "nouvelle trace. D'où une règle pour toute simulation : son <code>reset()</code> "
@@ -512,45 +527,63 @@ class QTopicErrorsTab(QWidget):
                 references=[("QSimulationEngine.reset", edustem_doc_url(Engine, "reset"))],
             ),
             QStepWalkthrough.Step(
-                title="Un réglage stocké invalide : reset() échoue",
+                title="Un paramètre que reset() refuse",
                 explanation=(
-                    "La classe <code>FragileTraffic</code> est fautive exprès. Sa méthode "
-                    "<code>request_max_speed()</code> range une vitesse maximale dans son attribut "
-                    "privé, sans la vérifier. Sa redéfinition de <code>reset()</code> l'applique "
-                    "par <code>set_max_speed()</code>, qui vérifie, puis recrée l'état par "
-                    "<code>super().reset()</code>. Le constructeur range la vitesse 5 avant d'appeler "
-                    "celui de <code>Traffic</code>, qui appelle déjà <code>reset()</code>."
+                    "La classe <code>FragileTraffic</code> est fautive exprès. Sa redéfinition de "
+                    "<code>reset()</code> refuse plus de 300 voitures, par <code>ValueError</code>, "
+                    "puis recrée l'état par <code>super().reset()</code>. Les paramètres, eux, "
+                    "acceptent jusqu'à 400 voitures, le nombre de cases : la limite de "
+                    "<code>reset()</code> leur échappe."
                     "<br><br>La méthode <code>useSimulation(simulation)</code> remplace le moteur. "
                     "Changer de simulation demande un moteur neuf : elle arrête l'ancien par "
                     "<code>shutdown()</code>, déjà vu à la fermeture de la fenêtre (notion 2.3, "
                     "détails en 3.7), puis le détruit par <code>deleteLater()</code>, comme "
                     "<code>applyWiring()</code> en 2.3 : un projet qui change de moteur fait de même. "
-                    "Elle vide le journal, puis refait les branchements et les rythmes du "
-                    "récapitulatif, et ceux des erreurs."
-                    "<br><br>La classe <code>FragileTraffic</code> n'applique la vitesse rangée que "
-                    "dans <code>reset()</code> : la modification est donc envoyée avec "
-                    "<code>reset=True</code>. La modification passe : la vitesse 0 est rangée, sans "
-                    "erreur. La réinitialisation qui la suit lève, dans "
-                    "<code>set_max_speed()</code> : le moteur passe en Erreur. Chaque "
-                    "réinitialisation lèvera de même. Une modification qui rangerait une vitesse "
-                    "valide est ignorée en Erreur, même avec <code>reset=True</code> : ignorée en "
-                    "entier, réinitialisation comprise (étape « Ce qui est ignoré en Erreur »). "
-                    "Seul un moteur neuf, sur une simulation neuve, en sort : l'ancienne simulation "
-                    "garde sa vitesse invalide, et la relit à chaque réinitialisation. La leçon : "
-                    "valider avant de ranger, jamais au moment d'appliquer."
+                    "Elle vide le journal, puis refait les branchements du récapitulatif, et ceux "
+                    "des erreurs. Le moteur neuf prend le tic que propose le trafic."
+                    "<br><br>Le code demande 400 voitures. Les paramètres les acceptent : "
+                    "<code>changeParameters()</code> ne lève rien. Le champ <code>count</code> "
+                    "recrée l'état (notion 3.3) : le moteur retient les paramètres, puis "
+                    "réinitialise, et <code>reset()</code> lève. Le moteur passe en Erreur. Chaque "
+                    "réinitialisation lèvera de même, puisque les paramètres restent 400 voitures."
+                    "<br><br>Deux sorties, puisque les paramètres sont retenus en Erreur (étape « Ce "
+                    "qui est ignoré en Erreur ») : demander un nombre que <code>reset()</code> "
+                    "supporte, <code>changeParameters(count=80)</code>, puis <code>reset()</code> ; "
+                    "ou revenir aux défauts, par <code>restoreDefaults()</code> : la configuration "
+                    "par défaut, les paramètres par défaut, puis <code>reset()</code> (notion 3.3). "
+                    "L'étape suivante le fait. La leçon : <code>reset()</code> ne doit jamais lever, "
+                    "et toute limite d'un paramètre se déclare dans la validation des paramètres, "
+                    "<code>__post_init__()</code> (notion 2.1)."
                     "<br><br><i>Essai</i> : <b>Reset</b> dans le panneau. Une nouvelle trace "
                     "arrive, et l'état de marche reste Erreur : le journal reçoit "
                     "<code>errorOccurred</code>, sans <code>runStateChanged</code>."
                 ),
                 run=self.breakResetForGood,
                 codeSource=(FragileTraffic, self.useSimulation, self.breakResetForGood),
-                references=[("Traffic.set_max_speed", edustem_doc_url(Traffic, "set_max_speed"))],
+                references=[
+                    ("QSimulationEngine.changeParameters", edustem_doc_url(Engine, "changeParameters")),
+                ],
+            ),
+            QStepWalkthrough.Step(
+                title="Revenir aux défauts : restoreDefaults()",
+                explanation=(
+                    "Le slot <code>restoreDefaults()</code> du moteur (notion 3.3) rend la "
+                    "configuration par défaut, puis les paramètres par défaut, 80 voitures, "
+                    "retenus en Erreur, puis appelle <code>reset()</code>. Cette fois, "
+                    "<code>reset()</code> réussit : le moteur passe à Arrêté, et le journal reçoit "
+                    "<code>runStateChanged</code> avec <code>RunState.Stopped</code>."
+                    "<br><br>C'est la commande <b>Restore defaults</b> du menu de <b>Reset</b>, "
+                    "dans le panneau (notion 1.3) : elle reste active en Erreur, puisqu'elle finit "
+                    "par la seule commande qui en sort."
+                ),
+                run=self.restoreFragileDefaults,
+                references=[("QSimulationEngine.restoreDefaults", edustem_doc_url(Engine, "restoreDefaults"))],
             ),
             QStepWalkthrough.Step(
                 title="Une erreur dans step() : lire la trace",
                 explanation=(
                     "La classe <code>BrokenTraffic</code> est fautive exprès. Elle redéfinit "
-                    "<code>next_speeds()</code> (notion 3.1) avec une tranche décalée : "
+                    "<code>nextSpeeds()</code> (notion 3.1) avec une tranche décalée : "
                     "le tableau <code>gaps[1:]</code> a une voiture de moins que <code>speeds</code>. "
                     "numpy ne "
                     "peut pas les comparer élément par élément, et lève <code>ValueError</code>."
@@ -565,10 +598,10 @@ class QTopicErrorsTab(QWidget):
                     "broadcast together with shapes (80,) (79,)</code>. Les deux formes trahissent "
                     "la tranche décalée.</li>"
                     "<li>Le cadre juste au-dessus dit où : le fichier de cette notion, la ligne de "
-                    "<code>np.minimum(speeds, gaps[1:])</code>, dans <code>next_speeds</code>. "
+                    "<code>np.minimum(speeds, gaps[1:])</code>, dans <code>nextSpeeds</code>. "
                     "C'est la ligne à corriger.</li>"
                     "<li>Le cadre du haut dit d'où l'on vient : <code>step()</code>, dans "
-                    "<code>traffic.py</code>, à la ligne qui appelle <code>next_speeds()</code>.</li>"
+                    "<code>traffic.py</code>, à la ligne qui appelle <code>nextSpeeds()</code>.</li>"
                     "</ul>"
                     "La trace commence au code de la simulation : le moteur retire ses propres "
                     "cadres, qui n'aideraient pas à corriger. Sous une ligne, des <code>~</code> et "
@@ -590,44 +623,47 @@ class QTopicErrorsTab(QWidget):
                     "(<code>self.sourceCombo</code>), dont <code>currentData()</code> rend la "
                     "source de l'erreur : <code>\"modify\"</code> (une modification invalide, "
                     "le choix de départ), <code>\"step\"</code> (une erreur dans "
-                    "<code>step()</code>, <code>BrokenTraffic</code>) ou <code>\"stored\"</code> "
-                    "(un réglage rangé sans vérification, <code>FragileTraffic</code>) ;</li>"
-                    "<li>une case à cocher (<code>QCheckBox</code>), « Valider avant modify() » "
+                    "<code>step()</code>, <code>BrokenTraffic</code>) ou <code>\"reset\"</code> "
+                    "(un paramètre que <code>reset()</code> refuse, <code>FragileTraffic</code>) ;</li>"
+                    "<li>une case à cocher (<code>QCheckBox</code>), « Valider avant d'envoyer » "
                     "(<code>self.validateCheck</code>), décochée au départ ; "
                     "la méthode <code>isChecked()</code> rend son état ;</li>"
                     "<li>un bouton (<code>QPushButton</code>), « Provoquer » "
                     "(<code>self.breakButton</code>), relié au slot "
                     "<code>breakSimulation()</code>.</li>"
                     "</ul>"
-                    "Le slot lit la liste et la case au moment du clic. Il part d'une vitesse "
-                    "maximale de 0. Case cochée, il borne d'abord cette vitesse entre 1 et "
-                    "<code>Traffic.SPEED_LIMIT</code> : le geste de la notion 3.3. Puis, selon la "
-                    "source, il refait un moteur neuf par <code>useSimulation()</code> :"
+                    "Le slot lit la liste et la case au moment du clic. Il part de la voiture -1 et "
+                    "de 400 voitures. Case cochée, il borne d'abord ces valeurs : la voiture à 0 au "
+                    "moins, le nombre à 300 au plus, la limite de <code>FragileTraffic</code>. Puis, "
+                    "selon la source, il refait un moteur neuf par <code>useSimulation()</code> :"
                     "<ul>"
-                    "<li><code>\"modify\"</code> : sur un <code>Traffic</code>, démarre le moteur, "
-                    "puis envoie <code>set_max_speed(maxSpeed)</code> par <code>modify()</code> ;</li>"
-                    "<li><code>\"stored\"</code> : sur un <code>FragileTraffic</code>, range la "
-                    "vitesse par <code>request_max_speed(maxSpeed)</code>, dans une modification "
-                    "envoyée avec <code>reset=True</code> ;</li>"
+                    "<li><code>\"modify\"</code> : sur une <code>BrakingTraffic</code>, démarre le "
+                    "moteur, puis envoie <code>brake(car)</code> par <code>modify()</code> ;</li>"
+                    "<li><code>\"reset\"</code> : sur un <code>FragileTraffic</code>, demande le "
+                    "nombre de voitures par <code>changeParameters()</code> ;</li>"
                     "<li><code>\"step\"</code> : sur un <code>BrokenTraffic</code>, démarre le "
-                    "moteur. La vitesse n'y sert pas.</li>"
+                    "moteur. Les valeurs n'y servent pas.</li>"
                     "</ul>"
                     "Pour chaque source, cliquez sur <b>Provoquer</b>, lisez la trace "
                     "dans le panneau et le journal, puis réparez :"
                     "<ul>"
                     "<li>une modification invalide : <b>Reset</b> sort de l'erreur, mais la vraie "
                     "réparation est la validation. Cochez la case, et provoquez de nouveau : plus "
-                    "d'erreur, les voitures roulent à une case par seconde ;</li>"
+                    "d'erreur, la voiture 0 freine net, et un bouchon naît derrière elle ;</li>"
                     "<li>une erreur dans <code>step()</code> : <b>Reset</b>, puis <b>Start</b>, "
                     "et l'erreur revient au premier pas. La case n'y peut rien : seule la "
                     "correction de la ligne que la trace désigne répare ;</li>"
-                    "<li>un réglage rangé sans vérification : <b>Reset</b> échoue de nouveau. "
-                    "Case cochée, la valeur est bornée avant d'être rangée : la réinitialisation "
-                    "réussit.</li>"
+                    "<li>un paramètre que <code>reset()</code> refuse : <b>Reset</b> échoue de "
+                    "nouveau ; <b>Restore defaults</b>, dans le menu de <b>Reset</b>, en sort. Case "
+                    "cochée, le nombre est borné à 300 avant d'être envoyé, et la réinitialisation "
+                    "réussit : la case contourne la faute, sans la réparer. La réparation est de "
+                    "déclarer la limite dans la validation des paramètres, "
+                    "<code>__post_init__()</code>, qui refuserait alors 400 voitures dès "
+                    "<code>changeParameters()</code>.</li>"
                     "</ul>"
                 ),
                 run=self._exploreErrors,
                 codeSource=(self.connectControls, self.breakSimulation),
-                references=[("QTrafficWindow.setMaxSpeed", edustem_doc_url(QTrafficWindow, "setMaxSpeed"))],
+                references=[("QSimulationEngine.restoreDefaults", edustem_doc_url(Engine, "restoreDefaults"))],
             ),
         ]

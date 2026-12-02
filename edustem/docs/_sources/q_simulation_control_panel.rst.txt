@@ -1,7 +1,7 @@
 Panneau de commande de la simulation
 ====================================
 
-.. qtmodule:: edustem.pyside6.simulation.widgets.q_simulation_control_panel
+.. qtmodule:: edustem.pyside6.simulab.widgets.q_simulation_control_panel
 
 Diagramme de classes
 --------------------

@@ -4,7 +4,7 @@ import sys
 
 from PySide6.QtWidgets import QApplication, QWidget
 
-from edustem.pyside6.simulation.examples.clock_hand.q_clock_hand_window import QClockHandWindow
+from edustem.pyside6.simulab.examples.clock_hand.q_clock_hand_window import QClockHandWindow
 
 
 def build() -> QWidget:

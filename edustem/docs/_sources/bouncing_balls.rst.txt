@@ -1,4 +1,4 @@
 Simulation des balles
 =====================
 
-.. qtmodule:: edustem.pyside6.simulation.examples.bouncing_balls.bouncing_balls
+.. qtmodule:: edustem.pyside6.simulab.examples.bouncing_balls.bouncing_balls

@@ -21,8 +21,8 @@ from edustem.pyside6.uml.gui import (
 from . import edustem_frames
 
 BASE = UmlClass("QAbstractRangeSpinBox", "widget", abstract=True, template="T : (int, float)", compartments=(
-    ("alias", ("{static} + CollisionMode : type[CollisionMode] = QAbstractRangeSlider.CollisionMode {readOnly}",)),
-    ("signaux", (
+    ("aliases", ("{static} + CollisionMode : type[CollisionMode] = QAbstractRangeSlider.CollisionMode {readOnly}",)),
+    ("signals", (
         "+ textChanged : Signal(str)",
         "{abstract} + lowerValueChanged : Signal(T)",
         "{abstract} + upperValueChanged : Signal(T)",
@@ -30,7 +30,7 @@ BASE = UmlClass("QAbstractRangeSpinBox", "widget", abstract=True, template="T : 
         "{abstract} + limitsChanged : Signal(T, T)",
     )),
     ("construction", ("+ __init__(parent : QWidget | None = None)",)),
-    ("limites", (
+    ("limits", (
         "+ minimum() : T {query}",
         "+ setMinimum(minimum : T)",
         "+ maximum() : T {query}",
@@ -38,7 +38,7 @@ BASE = UmlClass("QAbstractRangeSpinBox", "widget", abstract=True, template="T : 
         "+ limits() : tuple[T, T] {query}",
         "+ setLimits(minimum : T, maximum : T)",
     )),
-    ("intervalle choisi", (
+    ("selected range", (
         "+ lowerValue() : T {query}",
         "+ setLowerValue(lower : T)",
         "+ upperValue() : T {query}",
@@ -46,7 +46,7 @@ BASE = UmlClass("QAbstractRangeSpinBox", "widget", abstract=True, template="T : 
         "+ range() : tuple[T, T] {query}",
         "+ setRange(lower : T, upper : T)",
     )),
-    ("tout l'intervalle", (
+    ("whole range", (
         "+ length() : T {query}",
         "+ setLength(length : T)",
         "+ widenBy(steps : int)",
@@ -56,18 +56,18 @@ BASE = UmlClass("QAbstractRangeSpinBox", "widget", abstract=True, template="T : 
         "+ moveUpperValue(upper : T)",
         "+ shiftBy(steps : int)",
     )),
-    ("pas", (
+    ("steps", (
         "+ resolution() : T {query}",
         "+ singleStep() : T {query}",
         "+ setSingleStep(step : T)",
     )),
-    ("rencontre des bornes", (
+    ("bound collisions", (
         "+ overlapAllowed() : bool {query}",
         "+ setOverlapAllowed(allowed : bool)",
         "+ collisionMode() : CollisionMode {query}",
         "+ setCollisionMode(mode : CollisionMode)",
     )),
-    ("champ", (
+    ("field", (
         "+ prefix() : str {query}",
         "+ setPrefix(prefix : str)",
         "+ suffix() : str {query}",
@@ -80,7 +80,7 @@ BASE = UmlClass("QAbstractRangeSpinBox", "widget", abstract=True, template="T : 
         "{abstract} + textFromValue(value : T) : str {query}",
         "{abstract} + valueFromText(text : str) : T | None {query}",
     )),
-    ("saisie et piste", (
+    ("entry and track", (
         "+ isFreeEntryEnabled() : bool {query}",
         "+ setFreeEntryEnabled(enabled : bool)",
         "+ currentSection() : Section {query}",
@@ -93,7 +93,7 @@ BASE = UmlClass("QAbstractRangeSpinBox", "widget", abstract=True, template="T : 
 SECTION = enumeration_class("Section", ("Lower = 0", "Upper = 1"), "widget")
 
 RANGE_SPIN_BOX = UmlClass("QRangeSpinBox", "widget", compartments=(
-    ("signaux", (
+    ("signals", (
         "+ lowerValueChanged : Signal(int)",
         "+ upperValueChanged : Signal(int)",
         "+ rangeChanged : Signal(int, int)",
@@ -102,7 +102,7 @@ RANGE_SPIN_BOX = UmlClass("QRangeSpinBox", "widget", compartments=(
 ))
 
 REAL_RANGE_SPIN_BOX = UmlClass("QRealRangeSpinBox", "widget", compartments=(
-    ("signaux", (
+    ("signals", (
         "+ lowerValueChanged : Signal(float)",
         "+ upperValueChanged : Signal(float)",
         "+ rangeChanged : Signal(float, float)",
@@ -110,9 +110,9 @@ REAL_RANGE_SPIN_BOX = UmlClass("QRealRangeSpinBox", "widget", compartments=(
         "+ decimalsChanged : Signal(int)",
     )),
     ("construction", ("+ __init__(parent : QWidget | None = None)",)),
-    ("décimales", (
+    ("decimals", (
         "+ decimals() : int {query}",
-        "+ setDecimals(digits : int)",
+        "+ setDecimals(decimals : int)",
     )),
 ))
 
@@ -120,7 +120,7 @@ INTERVAL_FORMAT = UmlClass("QIntervalFormat", "support", compartments=(
     ("construction", (
         '+ __init__(openingDelimiter : str = "[", closingDelimiter : str = "]", separator : str | None = None)',
     )),
-    ("délimiteurs et séparateur", (
+    ("delimiters and separator", (
         "+ openingDelimiter() : str {query}",
         "+ setOpeningDelimiter(delimiter : str)",
         "+ closingDelimiter() : str {query}",
@@ -132,7 +132,7 @@ INTERVAL_FORMAT = UmlClass("QIntervalFormat", "support", compartments=(
         "+ separatorFor(locale : QLocale) : str {query}",
         "+ isValidFor(locale : QLocale) : bool {query}",
     )),
-    ("écrire et lire", (
+    ("writing and reading", (
         "+ toString(lowerText : str, upperText : str, locale : QLocale) : str {query}",
         "+ structuredParts(text : str, locale : QLocale) : Parts | None {query}",
         "+ freeParts(text : str, locale : QLocale) : Parts | None {query}",

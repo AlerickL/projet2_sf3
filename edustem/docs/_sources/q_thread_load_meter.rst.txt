@@ -1,0 +1,4 @@
+Charge du fil de l'interface
+============================
+
+.. qtmodule:: edustem.pyside6.simulab.core.q_thread_load_meter

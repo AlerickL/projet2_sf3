@@ -31,6 +31,7 @@ import sys
 
 from PySide6.QtGui import QGuiApplication, QImage, QImageWriter
 
+from ...gui.offscreen_font import use_windows_font
 from .artworks import Artworks, ImagesFolder, ManifestPath, Artwork, artworkFingerprint, renderArtwork
 
 # The command that brings the images and their manifest up to date, as the tests quote it.
@@ -84,6 +85,7 @@ def main(arguments: list[str] | None = None) -> int:
     _app = QGuiApplication.instance() or QGuiApplication(sys.argv[:1])
     if QGuiApplication.platformName() == "offscreen" and not os.environ.get("QT_QPA_FONTDIR"):
         parser.error("the offscreen platform needs QT_QPA_FONTDIR, or text is drawn as boxes")
+    use_windows_font()  # the offscreen platform has no system font of its own
     render_artwork_images(everything=options.all)
     return 0
 

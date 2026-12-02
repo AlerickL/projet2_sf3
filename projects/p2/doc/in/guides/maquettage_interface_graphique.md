@@ -21,7 +21,7 @@ Le maquettage repose sur deux niveaux complémentaires :
 
 | Niveau | Description | Objectif |
 | :--- | :--- | :--- |
-| **La&nbsp;vue&nbsp;d'ensemble** <br> ou maquette de structure | Elle montre une fenêtre entière. Chaque zone est une simple boîte nommée par son intention : réglages de la simulation, vue de la simulation, graphique de l'énergie. Les détails de chaque composant sont absents. | Mode exploration, on décide du contenu, des regroupements et de la hiérarchie. On facilite une vue d'ensemble sans surcharge visuelle. |
+| **La&nbsp;vue&nbsp;d'ensemble** <br> ou maquette de structure | Elle montre le panneau entier. Chaque zone est une simple boîte nommée par son intention : réglages de la simulation, vue de la simulation, graphique de l'énergie. Les détails de chaque composant sont absents. | Mode exploration, on décide du contenu, des regroupements et de la hiérarchie. On facilite une vue d'ensemble sans surcharge visuelle. |
 | **La&nbsp;vue&nbsp;de&nbsp;détail** <br> ou maquette de composant | Elle isole un composant (une sous-partie) et le montre en détail hors de son contexte. On y présente ses états (actif, inactif, erreur), ses cas limites et parfois deux ou trois variantes à comparer. | Mode précision, on règle la forme d'un composant nouveau ou difficile. Ces dessins sont séparés de la vue d'ensemble et permettent de se concentrer sur les détails. |
 
 ### Ce qui mérite une vue de détail

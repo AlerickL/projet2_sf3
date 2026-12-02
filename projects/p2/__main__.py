@@ -10,10 +10,10 @@ ou ::
 
 Simulab vient d'edustem : sa fenêtre, `QSimulabWindow`, la base des panneaux,
 `QSimulationPanel`, et ses deux panneaux minimaux, rangés à côté de leur
-exemple (``edustem.pyside6.simulation.examples``) : les balles et le trafic.
-Le projet fournit un exemple complet, le pendule à N nœuds, rangé dans
-``model/chain_pendulum/`` et ``gui/chain_pendulum/``. L'équipe ajoute son
-propre panneau, rangé dans ``gui/<nom>/``.
+exemple (``edustem.pyside6.simulab.examples``) : les balles et le trafic.
+Le projet fournit un exemple complet, le pendule à un ou deux nœuds, rangé
+dans ``model/pendulum/`` et ``gui/pendulum/``. L'équipe ajoute son propre
+panneau, rangé dans ``gui/<nom>/``.
 
 Ce fichier est la seule liste des panneaux. L'équipe y ajoute une ligne,
 ``window.addSimulationPanel(...)``, pour son panneau, et l'importation de sa
@@ -23,10 +23,10 @@ Il fixe aussi la langue de l'interface. `LANGUAGES` associe un code à
 chaque langue offerte : ``"fr"``, le français, et ``"en"``, l'anglais, qui
 garde les textes du code. `START_LANGUAGE` choisit la langue du démarrage :
 ``"fr"`` par défaut.
-`install_translations` d'edustem charge les traductions de Qt, d'edustem et
+`installTranslations` d'edustem charge les traductions de Qt, d'edustem et
 de Simulab. Un panneau qui écrit ses textes en anglais, par ``tr()``, range
-sa traduction dans son dossier et la passe aussi à `install_translations` :
-`CHAIN_PENDULUM_TRANSLATION` pour le pendule.
+sa traduction dans le sous-dossier ``translations/`` de son dossier et la passe aussi à `installTranslations` :
+`PendulumTranslation` pour le pendule.
 """
 
 from __future__ import annotations
@@ -36,13 +36,13 @@ import sys
 from PySide6.QtCore import QLocale
 from PySide6.QtWidgets import QApplication
 
-from edustem.pyside6.simulation.core.simulation_translation import install_translations
-from edustem.pyside6.simulation.examples.bouncing_balls.q_bouncing_balls_panel import QBouncingBallsPanel
-from edustem.pyside6.simulation.examples.traffic.q_traffic_panel import QTrafficPanel
-from edustem.pyside6.simulation.widgets import QSimulabWindow
+from edustem.pyside6.simulab.core.simulab_translation import installTranslations
+from edustem.pyside6.simulab.examples.bouncing_balls.q_bouncing_balls_panel import QBouncingBallsPanel
+from edustem.pyside6.simulab.examples.traffic.q_traffic_panel import QTrafficPanel
+from edustem.pyside6.simulab.widgets import QSimulabWindow
 
-from .gui.chain_pendulum.chain_pendulum_translation import CHAIN_PENDULUM_TRANSLATION
-from .gui.chain_pendulum.q_chain_pendulum_panel import QChainPendulumPanel
+from .gui.pendulum.translations.pendulum_translation import PendulumTranslation
+from .gui.pendulum.q_pendulum_panel import QPendulumPanel
 # from .gui.my_simulation.q_my_simulation_panel import QMySimulationPanel
 
 LANGUAGES: dict[str, QLocale] = {
@@ -61,13 +61,13 @@ def main() -> int:
     app = QApplication(sys.argv)
     # Before the window: each widget reads its translated texts when it is built.
     # Each panel translated by tr() adds its translation file, after the pendulum's.
-    install_translations(LANGUAGES[START_LANGUAGE], app, CHAIN_PENDULUM_TRANSLATION)
+    installTranslations(LANGUAGES[START_LANGUAGE], app, PendulumTranslation)
     window = QSimulabWindow()
 
     # One line per simulation panel, in the order of the tabs.
     window.addSimulationPanel(QBouncingBallsPanel())
     window.addSimulationPanel(QTrafficPanel())
-    window.addSimulationPanel(QChainPendulumPanel())
+    window.addSimulationPanel(QPendulumPanel())
     # window.addSimulationPanel(QMySimulationPanel())
 
     # The configuration of the last session: the window, the control and the simulation shown.

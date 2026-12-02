@@ -323,10 +323,11 @@ class QAbstractRangeSlider[T: (int, float)](QAbstractWidget):
             """Signal(T, T), déclaré par chaque classe concrète."""
 
     @overload
-    def __init__(self, parent: QWidget | None = None) -> None: ...
+    def __init__(self, parent: QWidget | None = None, /) -> None: ...
 
     @overload
-    def __init__(self, orientation: Qt.Orientation, parent: QWidget | None = None) -> None: ...
+    def __init__(self, orientation: Qt.Orientation = Qt.Orientation.Horizontal,
+                 parent: QWidget | None = None) -> None: ...
 
     def __init__(self, orientation: Qt.Orientation | QWidget | None = Qt.Orientation.Horizontal,
                  parent: QWidget | None = None) -> None:
@@ -1788,10 +1789,11 @@ class QRealRangeSlider(QAbstractRangeSlider[float]):
     """
 
     @overload
-    def __init__(self, parent: QWidget | None = None) -> None: ...
+    def __init__(self, parent: QWidget | None = None, /) -> None: ...
 
     @overload
-    def __init__(self, orientation: Qt.Orientation, parent: QWidget | None = None) -> None: ...
+    def __init__(self, orientation: Qt.Orientation = Qt.Orientation.Horizontal,
+                 parent: QWidget | None = None) -> None: ...
 
     def __init__(self, orientation: Qt.Orientation | QWidget | None = Qt.Orientation.Horizontal,
                  parent: QWidget | None = None) -> None:
@@ -1826,35 +1828,35 @@ class QRealRangeSlider(QAbstractRangeSlider[float]):
         return self.__decimals
 
     @Slot(int)
-    def setDecimals(self, digits: int) -> None:
+    def setDecimals(self, decimals: int) -> None:
         """Fixe le nombre de décimales, et exprime de nouveau les limites, les bornes et les pas.
 
         Émet `decimalsChanged`, puis `limitsChanged` et les signaux des bornes si l'arrondi
         les a changés.
 
         Args:
-            digits: Le nouveau nombre de décimales, de ``0`` à ``15``.
+            decimals: Le nouveau nombre de décimales, de ``0`` à ``15``.
 
         Raises:
-            TypeError: Si *digits* n'est pas un ``int``.
-            ValueError: Si *digits* n'est pas dans ``[0, 15]``, ou si les limites compteraient
+            TypeError: Si *decimals* n'est pas un ``int``.
+            ValueError: Si *decimals* n'est pas dans ``[0, 15]``, ou si les limites compteraient
                 trop de pas. Le curseur reste alors inchangé.
         """
-        if isinstance(digits, bool) or not isinstance(digits, int): # pyright: ignore[reportUnnecessaryIsInstance]
-            raise TypeError(f"decimals must be an int, got {type(digits).__name__}.")
-        if not 0 <= digits <= self._MaxDecimals:
+        if isinstance(decimals, bool) or not isinstance(decimals, int): # pyright: ignore[reportUnnecessaryIsInstance]
+            raise TypeError(f"decimals must be an int, got {type(decimals).__name__}.")
+        if not 0 <= decimals <= self._MaxDecimals:
             raise ValueError(f"decimals must be between 0 and {self._MaxDecimals}.")
-        if digits == self.__decimals:
+        if decimals == self.__decimals:
             return
         old = self.__decimals
 
         def change() -> None:
-            self.__decimals = digits
+            self.__decimals = decimals
 
         def revert() -> None:
             self.__decimals = old
 
-        self._rebase(change, revert, lambda: self.decimalsChanged.emit(digits))
+        self._rebase(change, revert, lambda: self.decimalsChanged.emit(decimals))
 
     @override
     def textFromValue(self, value: float) -> str:

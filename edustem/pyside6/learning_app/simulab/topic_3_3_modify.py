@@ -1,19 +1,24 @@
-"""Notion 3.3 : modifier la simulation du trafic pendant la marche, par modify().
+"""Notion 3.3 : changer les paramètres du trafic pendant la marche, puis ce qui reste à modify().
 
-La page assemble l'application du trafic (notion 3.1), puis transmet des
-réglages de la simulation au fil du moteur par `modify()` : en marche, avec
-une valeur capturée au bon moment, validée dans le fil de l'interface, et
-avec `reset=True` quand le réglage recrée l'état. Le code de l'exemple
-montré est celui des slots de réglage de `QTrafficWindow`.
+La page assemble l'application du trafic (notion 3.1), puis change ses
+paramètres par le moteur : un champ en direct par `changeParameters()`,
+la lecture des paramètres demandés, une valeur refusée pendant l'appel, un
+champ qui recrée l'état (métadonnée `reset`), des paramètres entiers par
+`setParameters()`. Elle finit par ce qui reste à `modify()` : une action,
+qui n'est pas un paramètre, et le piège de la capture d'une variable. Le
+code de l'exemple montré est celui des slots de `QTrafficWindow`.
 
-Étapes couvertes : récapitulatif, l'application du trafic ; une
-modification en marche ; le piège de la capture d'une variable ; son
-remède, une valeur par appel ; valider avant `modify()` ; `set_count()`
-par `modify(…, reset=True)`. L'étape « À vous » relie trois contrôles à
-ces réglages.
+Étapes couvertes : récapitulatif, l'application du trafic ; un paramètre en
+direct ; les paramètres demandés (`parameters()`, `defaultParameters()`,
+`parametersChanged`) ; une valeur refusée ; un paramètre qui recrée l'état ;
+des paramètres entiers (`setParameters()`, `restoreDefaultParameters()`,
+`restoreDefaults()`) ; une action par `modify()` ; le piège de la capture
+d'une variable ; son remède, une valeur par appel. L'étape « À vous »
+relie trois contrôles aux paramètres.
 
-Code propre à la notion, au niveau du module : `slowdown_modification()`,
-une fonction qui rend une modification.
+Code propre à la notion, au niveau du module : `BrakingTraffic`, le trafic
+avec une action, et `brakeModification()`, une fonction qui rend une
+modification.
 
 Plomberie, jamais montrée : `pauseEnginesWhileHidden` met le moteur en
 pause quand la page est cachée ; `_resetState` débranche le panneau, arrête
@@ -27,17 +32,18 @@ directement les attributs de la page, sans objet de contexte intermédiaire
 
 from __future__ import annotations
 
-import math
 from collections.abc import Callable
+from typing import override
 
+import numpy as np
 from PySide6.QtCore import Slot
 from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
 
-from ...simulation.core.q_simulation_engine import QSimulationEngine, periodForRate
-from ...simulation.examples.traffic.q_traffic_view import QTrafficView
-from ...simulation.examples.traffic.q_traffic_window import QTrafficWindow
-from ...simulation.examples.traffic.traffic import Traffic
-from ...simulation.widgets.q_simulation_control_panel import QSimulationControlPanel
+from ...simulab.core.q_simulation_engine import QSimulationEngine
+from ...simulab.examples.traffic.q_traffic_view import QTrafficView
+from ...simulab.examples.traffic.q_traffic_window import QTrafficWindow
+from ...simulab.examples.traffic.traffic import Traffic
+from ...simulab.widgets.q_simulation_control_panel import QSimulationControlPanel
 from ..common.doc_urls import edustem_doc_url
 from ..common.q_control_panel import QControlPanel
 from ..common.q_readout_label import QReadoutLabel
@@ -48,30 +54,58 @@ from .uml_diagrams import uml_diagram
 # Python's documentation: when a lambda reads the variables it uses (late binding).
 _LateBindingUrl = "https://docs.python.org/3/faq/programming.html#why-do-lambdas-defined-in-a-loop-with-different-values-all-return-the-same-result"
 
-# The effect of modify() in each run state of the engine, from the docstring of QSimulationEngine.
-_ModifyTable = (
+# What the engine does with new parameters, in each run state, from the docstring of QSimulationEngine.
+_ParametersTable = (
     "<table border='1' cellspacing='0' cellpadding='3'>"
-    "<tr><th>État de marche du moteur</th><th>Effet de <code>modify()</code></th></tr>"
-    "<tr><td>Arrêté (<code>RunState.Stopped</code>)</td><td>la fonction s'exécute, puis un instantané "
-    "est publié ; il est livré au tour suivant de la boucle d'événements, jamais pendant l'appel de "
-    "<code>modify()</code></td></tr>"
-    "<tr><td>En marche (<code>RunState.Running</code>)</td><td>la fonction s'exécute entre deux tics, "
-    "jamais au milieu d'un pas ; l'instantané suivant en montre l'effet</td></tr>"
-    "<tr><td>Erreur (<code>RunState.Error</code>)</td><td>ignorée (notion 3.6)</td></tr>"
+    "<tr><th>État de marche du moteur</th><th>Seuls des champs en direct changent</th>"
+    "<th>Un champ <code>reset</code> change</th></tr>"
+    "<tr><td>Arrêté</td><td>il les retient, puis publie un instantané</td><td>il les retient, "
+    "puis réinitialise : il publie l'état initial et émet <code>simulationReset</code></td></tr>"
+    "<tr><td>En marche</td><td>il les retient ; ils agissent au pas suivant</td><td>il les "
+    "retient, puis réinitialise : le moteur passe à l'arrêt</td></tr>"
+    "<tr><td>Erreur</td><td colspan='2'>il les retient seulement : le prochain "
+    "<code>reset()</code> part de ces paramètres (notion 3.6)</td></tr>"
     "</table>"
 )
 
 
-def slowdown_modification(slowdown: float) -> Callable[[Traffic], None]:
-    """Rend une modification qui applique la probabilité *slowdown*.
+class BrakingTraffic(Traffic):
+    """Le trafic, et une action : un coup de frein qui arrête net une voiture."""
+
+    def brake(self, car: int) -> None:
+        """Fait freiner la voiture *car* au prochain pas : sa vitesse tombe à 0."""
+        if car < 0:
+            raise ValueError(f"car must be non-negative, got {car}")
+        self.__braking = car
+
+    def brakingCar(self) -> int:
+        """Rend la voiture qui freinera au prochain pas, ou -1."""
+        return self.__braking
+
+    @override
+    def reset(self) -> None:
+        super().reset()
+        self.__braking = -1  # un coup de frein en attente fait partie de l'état
+
+    @override
+    def nextSpeeds(self, speeds: np.ndarray, gaps: np.ndarray, dawdle: np.ndarray) -> np.ndarray:
+        speeds = super().nextSpeeds(speeds, gaps, dawdle)
+        if 0 <= self.__braking < len(speeds):
+            speeds[self.__braking] = 0
+        self.__braking = -1
+        return speeds
+
+
+def brakeModification(car: int) -> Callable[[BrakingTraffic], None]:
+    """Rend une modification qui fait freiner la voiture *car*.
 
     La valeur est capturée à cet appel.
     """
-    return lambda traffic: traffic.set_slowdown(slowdown)
+    return lambda traffic: traffic.brake(car)
 
 
 class QTopicModifyTab(QWidget):
-    """Onglet de la notion 3.3 : modifier la simulation du trafic pendant la marche.
+    """Onglet de la notion 3.3 : changer les paramètres du trafic pendant la marche.
 
     Attributs de classe:
         TabTitle: Titre compact affiché dans l'arbre de navigation.
@@ -84,8 +118,8 @@ class QTopicModifyTab(QWidget):
     Attributs d'instance:
         engine: Le moteur du trafic, créé par le récapitulatif, ou None
             avant lui.
-        requestedSlowdown: La probabilité que l'interface garde, dans les
-            étapes du piège et du remède, ou None avant elles.
+        requestedCar: La voiture que l'interface garde, dans les étapes du
+            piège et du remède, ou None avant elles.
         view: La vue du trafic, créée par `createView` ; remplacée par une
             vue neuve à chaque rejeu.
         panel: Le panneau de commande, créé une seule fois par
@@ -97,51 +131,56 @@ class QTopicModifyTab(QWidget):
         walkthrough: Le panneau d'étapes.
     """
 
-    TabTitle = "Modifier pendant la marche : modify()"
-    TabToolTip = "modify() : une valeur capturée, validée dans le fil de l'interface, et reset=True si l'état est recréé"
+    TabTitle = "Changer un paramètre en marche"
+    TabToolTip = "changeParameters(), la métadonnée reset, setParameters(), et ce qui reste à modify()"
     RecommendedPanelWidth = 720
     Objective = (
-        "Transmettre les gestes de l'utilisateur à la simulation par une modification, avec des "
-        "valeurs validées et capturées dans le fil de l'interface, et réinitialiser le moteur dans la "
-        "même commande quand un réglage recrée l'état."
+        "Changer les paramètres de la simulation depuis l'interface, par le moteur : un champ en "
+        "direct, une valeur refusée, un champ qui recrée l'état, des paramètres entiers ; puis "
+        "réserver la modification aux actions qui ne sont pas des paramètres."
     )
     KeyConcepts = [
-        "Une modification est une fonction, exécutée par le fil du moteur entre deux tics, jamais au "
-        "milieu d'un pas.",
+        "Seul le moteur change les paramètres : il les valide pendant l'appel, dans le fil de "
+        "l'interface, puis les applique entre deux tics, dans son fil.",
+        "Un champ en direct agit au pas suivant ; un champ marqué reset fait réinitialiser la "
+        "simulation.",
+        "Les paramètres demandés se lisent aussitôt ; les paramètres appliqués arrivent avec "
+        "l'instantané.",
+        "Une valeur refusée lève une exception pendant l'appel, sans rien changer.",
+        "Une action ponctuelle, sans trace dans les paramètres, reste une modification : une "
+        "fonction exécutée par le fil du moteur.",
         "Une fonction lit ses variables quand elle s'exécute : elle doit capturer une valeur, jamais "
         "une variable réaffectée après sa création, ni un attribut, ni un widget.",
-        "Une fonction neuve par appel, ou une variable locale du slot, capture la bonne valeur.",
-        "L'interface valide la valeur avant de l'envoyer : une exception dans le fil du moteur "
-        "mènerait à l'état Erreur.",
-        "Un réglage qui recrée l'état demande reset=True : le moteur se réinitialise juste après la "
-        "modification, sans aucun pas entre les deux.",
     ]
     KeyApis = [
-        "QSimulationEngine.modify", "QSimulationEngine.reset", "Traffic.set_slowdown",
-        "Traffic.set_max_speed", "Traffic.set_count", "QTrafficWindow", "QTrafficWindow.setMaxSpeed",
-        "QTrafficWindow.setSlowdown", "QTrafficWindow.setCarCount",
+        "QSimulationEngine.changeParameters", "QSimulationEngine.parameters",
+        "QSimulationEngine.defaultParameters", "QSimulationEngine.parametersChanged",
+        "QSimulationEngine.setParameters", "QSimulationEngine.restoreDefaultParameters",
+        "QSimulationEngine.restoreDefaults", "QSimulationEngine.modify", "QTrafficWindow",
+        "QTrafficWindow.setMaxSpeed", "QTrafficWindow.setSlowdown", "QTrafficWindow.setCarCount",
     ]
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
-        self.engine: QSimulationEngine[Traffic] | None = None
-        self.requestedSlowdown: float | None = None
+        self.engine: QSimulationEngine[BrakingTraffic] | None = None
+        self.requestedCar: int | None = None
 
         self.createView()
         self.createPanel()
         self.readout = QReadoutLabel()
         # The controls of the « À vous » step: created once, hidden, connected by connectControls().
-        # Their start values are those the earlier steps leave: probability 1, maximum speed 5, 40 cars.
+        # Their start values are the default parameters, which the step before them restores.
         self.controls = QControlPanel()
         # Short captions, so that the sliders keep their width; the detail is in each tooltip.
         self.slowdownSlider = self.controls.addSlider(
-            "Ralentir", 0, 100, 100, suffix=" %",
+            "Ralentir", 0, 100, 25, suffix=" %",
             toolTip="La probabilité qu'une voiture ralentisse d'une case par pas, à chaque pas (règle 3)")
         self.maxSpeedSlider = self.controls.addSlider(
             "Vitesse max.", 1, 9, 5, toolTip="La vitesse maximale, en cases par pas, de 1 à 9")
         self.carCountCombo = self.controls.addComboBox(
-            "Voitures", [(str(count), count) for count in (20, 40, 80, 160, 240, 320, 400)], currentIndex=1,
+            "Voitures", [(str(count), count) for count in (20, 40, 80, 160, 240, 320, 400)], currentIndex=2,
             toolTip="Le nombre de voitures ; le changer recrée l'état de la route et arrête le moteur")
+        self.brakeButton = self.controls.addButton("Freiner la voiture 0")
 
         # The view on top, over the whole width: the diagram needs it. Below, the panel, then the
         # readout and the controls.
@@ -172,7 +211,7 @@ class QTopicModifyTab(QWidget):
         self.panel.setView(None)
         shutDownEngines(self)
         self.engine = None
-        self.requestedSlowdown = None
+        self.requestedCar = None
         oldView = self.view
         self.createView()
         self.contentLayout.replaceWidget(oldView, self.view)
@@ -191,112 +230,111 @@ class QTopicModifyTab(QWidget):
         self.panel = QSimulationControlPanel()
 
     def setUpTraffic(self) -> None:
-        """Crée le moteur du trafic, puis branche la vue et le panneau.
+        """Crée le moteur du trafic à coup de frein, puis branche la vue et le panneau.
 
-        Fait ensuite compter les images, puis règle le tic.
+        Fait ensuite compter les images. Le tic est celui que propose le trafic.
         """
-        self.engine = QSimulationEngine(Traffic(), self)
+        self.engine = QSimulationEngine(BrakingTraffic(), self)
         self.engine.snapshotReady.connect(self.view.showSnapshot)
         self.panel.setEngine(self.engine)
         self.panel.setView(self.view)
-        self.engine.setTickPeriod(periodForRate(60.0))
 
     def raiseSlowdown(self) -> None:
-        """Démarre le moteur, puis double la probabilité de ralentir.
-
-        Le changement passe par une modification.
-        """
+        """Démarre le moteur, puis double la probabilité de ralentir, en direct."""
         self.engine.start()
-        slowdown = 0.5
-        self.engine.modify(lambda traffic: traffic.set_slowdown(slowdown))
+        self.engine.changeParameters(slowdown=0.5)
+
+    def readParameters(self) -> None:
+        """Écrit les paramètres demandés au moteur, puis ses paramètres par défaut."""
+        requested, default = self.engine.parameters(), self.engine.defaultParameters()
+        self.readout.setText(f"self.engine.parameters() -> {requested}\n"
+                             f"self.engine.defaultParameters() -> {default}")
+
+    @Slot(float)
+    def requestSlowdown(self, probability: float) -> None:
+        """Demande la probabilité au moteur, ou écrit pourquoi il la refuse."""
+        try:
+            self.engine.changeParameters(slowdown=probability)
+        except ValueError as error:
+            self.readout.setText(f"refusée -> {error}")
+            return
+        self.readout.setText(f"slowdown -> {self.engine.parameters().slowdown}")
+
+    def refuseSlowdown(self) -> None:
+        """Demande une probabilité hors de l'intervalle permis."""
+        self.requestSlowdown(1.5)
+
+    @Slot(int)
+    def requestCarCount(self, count: int) -> None:
+        """Demande le nombre de voitures au moteur : l'état est recréé."""
+        self.engine.changeParameters(count=count)
+        self.readout.setText(f"count -> {self.engine.parameters().count}")
+
+    def rebuildTraffic(self) -> None:
+        """Passe à quarante voitures : l'horloge du moteur repart de zéro."""
+        self.requestCarCount(40)
+
+    def restoreTrafficDefaults(self) -> None:
+        """Rend au moteur les paramètres par défaut du trafic, en un seul appel."""
+        self.engine.setParameters(self.engine.defaultParameters())
+        self.readout.setText(f"self.engine.parameters() -> {self.engine.parameters()}")
+
+    def _actionOnly(self) -> None:
+        """Une classe : rien ne s'exécute."""
 
     def captureTooLate(self) -> None:
         """Crée des modifications qui lisent une variable, puis un attribut.
 
         La variable et l'attribut changent avant l'exécution des modifications.
         """
-        traffic = Traffic()
+        traffic = BrakingTraffic()
         # 1. Une variable de boucle, réaffectée après la création de chaque fonction.
         modifications = []
-        for slowdown in (0.1, 0.2, 0.3):
-            modifications.append(lambda simulation: simulation.set_slowdown(slowdown))
+        for car in (3, 7, 11):
+            modifications.append(lambda simulation: simulation.brake(car))
         applied = []
         for modification in modifications:
             modification(traffic)
-            applied.append(traffic.slowdown)
+            applied.append(traffic.brakingCar())
         # 2. Un attribut, que l'interface change avant que la fonction ne s'exécute.
-        self.requestedSlowdown = 0.5
-        fromAttribute = (
-            lambda simulation: simulation.set_slowdown(self.requestedSlowdown)
-        )
-        self.requestedSlowdown = 0.9
+        self.requestedCar = 5
+        fromAttribute = lambda simulation: simulation.brake(self.requestedCar)
+        self.requestedCar = 9
         fromAttribute(traffic)
         self.readout.setText(f"applied -> {applied}\n"
-                             f"traffic.slowdown -> {traffic.slowdown}")
+                             f"traffic.brakingCar() -> {traffic.brakingCar()}")
 
     def captureEachValue(self) -> None:
         """Refait les deux cas du piège.
 
         D'abord une fonction neuve par valeur, puis une copie locale de l'attribut.
         """
-        traffic = Traffic()
-        # 1. Une fonction neuve par appel de slowdown_modification(),
+        traffic = BrakingTraffic()
+        # 1. Une fonction neuve par appel de brakeModification(),
         #    chacune avec sa valeur.
         modifications = []
-        for slowdown in (0.1, 0.2, 0.3):
-            modifications.append(slowdown_modification(slowdown))
+        for car in (3, 7, 11):
+            modifications.append(brakeModification(car))
         applied = []
         for modification in modifications:
             modification(traffic)
-            applied.append(traffic.slowdown)
+            applied.append(traffic.brakingCar())
         # 2. L'attribut copié dans une variable locale, lue dans ce fil,
         #    puis jamais réaffectée.
-        self.requestedSlowdown = 0.5
-        requested = self.requestedSlowdown
-        fromLocal = lambda simulation: simulation.set_slowdown(requested)
-        self.requestedSlowdown = 0.9
+        self.requestedCar = 5
+        requested = self.requestedCar
+        fromLocal = lambda simulation: simulation.brake(requested)
+        self.requestedCar = 9
         fromLocal(traffic)
         self.readout.setText(f"applied -> {applied}\n"
-                             f"traffic.slowdown -> {traffic.slowdown}")
-
-    @Slot(float)
-    def requestSlowdown(self, probability: float) -> None:
-        """Borne la probabilité de ralentir dans le fil de l'interface.
-
-        L'envoie ensuite au fil du moteur.
-        """
-        if not math.isfinite(probability):
-            probability = 0.0
-        probability = max(0.0, min(probability, 1.0))
-        self.engine.modify(lambda traffic: traffic.set_slowdown(probability))
-        self.readout.setText(f"probability -> {probability}")
-
-    def validateBeforeModify(self) -> None:
-        """Demande une probabilité hors de l'intervalle permis."""
-        self.requestSlowdown(1.5)
-
-    @Slot(int)
-    def requestCarCount(self, count: int) -> None:
-        """Borne le nombre de voitures, puis l'envoie au fil du moteur.
-
-        Le moteur se réinitialise juste après.
-        """
-        count = max(0, min(count, 400))  # 400 : la longueur de la route de Traffic()
-        self.engine.modify(lambda traffic: traffic.set_count(count), reset=True)
-        self.readout.setText(f"count -> {count}")
-
-    def rebuildTraffic(self) -> None:
-        """Passe à quarante voitures : l'état est recréé.
-
-        L'horloge du moteur repart de zéro.
-        """
-        self.requestCarCount(40)
+                             f"traffic.brakingCar() -> {traffic.brakingCar()}")
 
     def connectControls(self) -> None:
-        """Relie les trois contrôles aux slots des réglages."""
+        """Relie trois contrôles aux paramètres, et le bouton à l'action."""
         self.slowdownSlider.valueChanged.connect(self.applySlowdownPercent)
         self.maxSpeedSlider.valueChanged.connect(self.requestMaxSpeed)
         self.carCountCombo.currentIndexChanged.connect(self.applyCarCount)
+        self.brakeButton.clicked.connect(self.brakeFirstCar)
 
     @Slot(int)
     def applySlowdownPercent(self, percent: int) -> None:
@@ -305,27 +343,30 @@ class QTopicModifyTab(QWidget):
 
     @Slot(int)
     def requestMaxSpeed(self, speed: int) -> None:
-        """Borne la vitesse maximale, puis l'envoie au fil du moteur.
-
-        Le moteur ne se réinitialise pas.
-        """
-        speed = max(1, min(speed, Traffic.SPEED_LIMIT))
-        self.engine.modify(lambda traffic: traffic.set_max_speed(speed))
-        self.readout.setText(f"speed -> {speed}")
+        """Demande la vitesse maximale au moteur, un champ en direct."""
+        self.engine.changeParameters(maxSpeed=speed)
+        self.readout.setText(f"maxSpeed -> {self.engine.parameters().maxSpeed}")
 
     @Slot()
     def applyCarCount(self) -> None:
         """Demande le nombre de voitures choisi dans la liste."""
         self.requestCarCount(self.carCountCombo.currentData())
 
-    def _exploreSettings(self) -> None:
-        """Connecte les trois contrôles, puis les révèle."""
+    @Slot()
+    def brakeFirstCar(self) -> None:
+        """Fait freiner la voiture 0 par une modification : une action."""
+        self.engine.modify(brakeModification(0))
+        self.readout.setText("brake -> 0")
+
+    def _exploreParameters(self) -> None:
+        """Connecte les quatre contrôles, puis les révèle."""
         self.connectControls()
         self.controls.reveal()
 
     def _buildSteps(self) -> list[QStepWalkthrough.Step]:
         """Construit la séquence d'étapes de la notion, dans l'ordre."""
         Window = QTrafficWindow
+        Engine = QSimulationEngine
         return [
             QStepWalkthrough.Step(
                 title="Récapitulatif : l'application du trafic",
@@ -334,41 +375,194 @@ class QTopicModifyTab(QWidget):
                     "<ul>"
                     "<li>La vue, créée avec la page par <code>createView()</code>, et le panneau "
                     "de commande, par <code>createPanel()</code>, sans moteur ;</li>"
-                    "<li><code>setUpTraffic()</code> : le moteur, la vue branchée dans la même "
-                    "méthode, le panneau, <code>setView()</code> pour compter les images, puis le "
-                    "tic à 60 Hz ; la livraison "
-                    "garde son défaut, 16 ms (notion 1.2).</li>"
+                    "<li><code>setUpTraffic()</code> : le moteur, au tic que propose le trafic, la "
+                    "vue branchée dans la même méthode, le panneau, et <code>setView()</code> pour "
+                    "compter les images ; la livraison garde son défaut, 16 ms (notion 1.2).</li>"
                     "</ul>"
-                    "Le moteur est arrêté."
+                    "Le moteur exécute une <code>BrakingTraffic</code> : le trafic de la notion 3.1, "
+                    "avec une action de plus, un coup de frein, présentée à l'étape « Ce qui reste à "
+                    "modify() ». Jusque-là, elle se comporte exactement comme <code>Traffic</code>. "
+                    "Le moteur est arrêté. Ce guide, l'application que vous lisez, met le moteur en "
+                    "pause quand on quitte cette notion, et le relance au retour s'il tournait."
                 ),
                 run=self.setUpTraffic,
                 codeSource=(self.createView, self.createPanel, self.setUpTraffic),
                 references=[("QTrafficWindow", edustem_doc_url(Window))],
             ),
             QStepWalkthrough.Step(
-                title="Une modification en marche : la probabilité de ralentir",
+                title="Un paramètre en direct : changeParameters()",
                 explanation=(
                     "L'interface n'appelle jamais la simulation : le moteur la possède, et seul son "
-                    "fil la touche (notion 1.2). Pour la changer, "
-                    "<code>modify(modification)</code> transmet une fonction au fil du moteur. "
-                    "Cette fonction reçoit la simulation, ici nommée <code>traffic</code> : la "
-                    "<code>Traffic</code> du moteur. L'effet de <code>modify()</code> dépend de "
-                    "l'état de marche du moteur, comme le dit la documentation de la classe :<br>"
-                    + _ModifyTable +
+                    "fil la touche (notion 1.2). La simulation n'a d'ailleurs aucune méthode pour "
+                    "changer ses paramètres : seul le moteur les change (notion 2.1). La méthode "
+                    "<code>changeParameters()</code> du moteur, présentée avec la fenêtre des balles "
+                    "(notion 2.3), reçoit un argument nommé par champ changé. Elle construit les "
+                    "nouveaux paramètres à partir des paramètres demandés jusque-là, les valide "
+                    "pendant l'appel, dans le fil de l'interface, puis les envoie au fil du moteur. "
+                    "Celui-ci les applique entre deux tics, jamais au milieu d'un pas. Ce qu'il fait "
+                    "ensuite dépend de son état de marche et des champs changés :<br>"
+                    + _ParametersTable +
                     "<br><br>Le code démarre le moteur (notion 1.2), puis double la probabilité de "
-                    "ralentir, de 0,25 à 0,5. La modification s'exécute entre deux tics, donc "
-                    "jamais au milieu d'un pas, et <code>set_slowdown()</code> agit au pas suivant "
-                    "(notion 3.1). Plus de "
-                    "ralentissements font plus de bouchons. Mesuré sur la machine de mise au point, "
-                    "après cent pas : 23 voitures arrêtées au lieu de 11, et une vitesse moyenne de 46 km/h au lieu de 78."
+                    "ralentir, de 0,25 à 0,5. Le champ <code>slowdown</code> est en direct (notion "
+                    "3.1) : il agit au pas suivant, et le temps continue. Plus de ralentissements "
+                    "font plus de bouchons. Mesuré sur la machine de mise au point, après cent pas : "
+                    "23 voitures arrêtées au lieu de 11, et une vitesse moyenne de 46 km/h au lieu "
+                    "de 78."
+                    "<br><br>La méthode <code>setMaxSpeed()</code> de la fenêtre de l'exemple, "
+                    "<code>QTrafficWindow</code>, change de même un autre champ en direct, la "
+                    "vitesse maximale. Cette fenêtre, du module <code>q_traffic_window.py</code>, "
+                    "est construite comme <code>QBouncingBallsWindow</code> (notion 2.3). Elle borne "
+                    "d'abord la vitesse entre 1 et <code>TrafficParameters.SpeedLimit</code> (notion "
+                    "3.1), puis écrit un message dans sa barre d'état, en km/h : 1 case par seconde "
+                    "vaut 7,5 × 3,6 = 27 km/h. Sa docstring compte la vitesse en cases par seconde, "
+                    "et la simulation en cases par pas : c'est la même chose, puisque "
+                    "<code>dt</code> vaut 1 s."
                     "<br><br><i>Essai</i> : passez à ×10 dans le panneau, et suivez les bandes "
                     "rouges du diagramme."
                 ),
                 run=self.raiseSlowdown,
+                diagram=uml_diagram("engine-parameters"),
+                codeSource=(self.raiseSlowdown, Window.setMaxSpeed),
                 references=[
-                    ("QSimulationEngine.modify", edustem_doc_url(QSimulationEngine, "modify")),
-                    ("Traffic.set_slowdown", edustem_doc_url(Traffic, "set_slowdown")),
+                    ("QSimulationEngine.changeParameters", edustem_doc_url(Engine, "changeParameters")),
+                    ("QTrafficWindow.setMaxSpeed", edustem_doc_url(Window, "setMaxSpeed")),
                 ],
+            ),
+            QStepWalkthrough.Step(
+                title="Les paramètres demandés : parameters()",
+                explanation=(
+                    "La méthode <code>parameters()</code> du moteur rend les paramètres "
+                    "<b>demandés</b>, un <code>TrafficParameters</code> : ils sont à jour dès le "
+                    "retour de <code>changeParameters()</code>, comme <code>config()</code> pour la "
+                    "configuration (notion 1.2). La lecture montre la probabilité 0,5 de l'étape "
+                    "précédente. La méthode <code>defaultParameters()</code> rend les paramètres "
+                    "par défaut du moteur : ceux de la simulation reçue à sa construction. Ils ne "
+                    "changent jamais."
+                    "<br><br>Les paramètres demandés ne sont pas encore forcément appliqués : le "
+                    "fil du moteur les reçoit entre deux tics. Les paramètres <b>appliqués</b> "
+                    "arrivent avec l'instantané, dans son champ <code>parameters</code> : ceux avec "
+                    "lesquels se calcule le pas suivant. Une vue qui dessine selon un paramètre le "
+                    "lit donc dans <code>snapshot.parameters</code>."
+                    "<br><br>Le moteur émet aussi le signal <code>parametersChanged(parameters)</code> "
+                    "à chaque changement des paramètres demandés, dans le fil de l'interface. Un "
+                    "widget qui montre un paramètre s'y branche pour suivre les changements faits "
+                    "ailleurs. Les panneaux de Simulab s'en servent (chapitre 4)."
+                ),
+                run=self.readParameters,
+                diagram=uml_diagram("engine-parameters"),
+                references=[
+                    ("QSimulationEngine.parameters", edustem_doc_url(Engine, "parameters")),
+                    ("QSimulationEngine.parametersChanged", edustem_doc_url(Engine, "parametersChanged")),
+                ],
+            ),
+            QStepWalkthrough.Step(
+                title="Une valeur refusée : ValueError pendant l'appel",
+                explanation=(
+                    "Une probabilité de 1,5 est hors du domaine du champ : "
+                    "<code>__post_init__()</code> la refuse (notion 3.1). La méthode "
+                    "<code>changeParameters()</code> lève alors <code>ValueError</code> pendant "
+                    "l'appel, dans le fil de l'interface, et rien ne change : ni les paramètres "
+                    "demandés, ni la simulation. Le message commence par le nom du champ. Un nom de "
+                    "champ mal écrit est refusé de même : le moteur ne connaît pas le type des "
+                    "paramètres, et un vérificateur de types ne voit pas la faute."
+                    "<br><br>Deux voies. Le slot <code>requestSlowdown()</code> de la page attrape "
+                    "l'exception, par <code>try</code> et <code>except</code>, et écrit le refus "
+                    "dans la lecture : l'utilisateur sait pourquoi rien n'a changé. La méthode "
+                    "<code>setSlowdown()</code> de la fenêtre de l'exemple prend l'autre voie : "
+                    "elle borne la valeur avant de l'envoyer. Une valeur infinie ou NaN vaut 0, car "
+                    "<code>math.isfinite()</code> rend faux pour elles ; puis la valeur est ramenée "
+                    "entre 0 et 1. Son commentaire en donne la raison. Dans les deux cas, la "
+                    "simulation ne reçoit jamais de valeur invalide."
+                    "<br><br>La probabilité reste donc 0,5."
+                ),
+                run=self.refuseSlowdown,
+                codeSource=(self.requestSlowdown, self.refuseSlowdown, Window.setSlowdown),
+                references=[("QTrafficWindow.setSlowdown", edustem_doc_url(Window, "setSlowdown"))],
+            ),
+            QStepWalkthrough.Step(
+                title="Un paramètre qui recrée l'état : la métadonnée reset",
+                explanation=(
+                    "Le champ <code>count</code> porte la métadonnée <code>reset</code> (notion "
+                    "3.1) : d'autres voitures demandent un autre état. Le slot "
+                    "<code>requestCarCount()</code> l'envoie par <code>changeParameters()</code>, "
+                    "comme un champ en direct. Le moteur fait le tri lui-même, par "
+                    "<code>needsReset()</code> (notion 2.1) : il retient les paramètres, puis "
+                    "réinitialise la simulation, comme par <code>reset()</code> (notion 1.2)."
+                    "<br><br>Les deux gestes forment une seule commande : aucun pas ne s'insère "
+                    "entre eux, même moteur en marche. La réinitialisation remet l'horloge du moteur "
+                    "à zéro avec l'état neuf, émet <code>simulationReset</code> et arrête le moteur : "
+                    "le panneau affiche Stopped, 0 s et 0 pas. Pour relancer un moteur qui tournait, "
+                    "le slot lirait <code>runState()</code> avant l'appel, puis enverrait "
+                    "<code>start()</code> après. L'exemple ne le fait pas : un autre nombre de "
+                    "voitures recommence la simulation, arrêtée."
+                    "<br><br>Les 40 voitures roulent à la probabilité 0,5 : un paramètre survit à la "
+                    "réinitialisation. La méthode <code>setCarCount()</code> de la fenêtre de "
+                    "l'exemple fait le même geste, avec un message : « Simulation restarted… » si "
+                    "<code>needsReset()</code> voit le nombre changer, moteur hors d'Erreur, et "
+                    "« Car count set to… » sinon, comme <code>setBallCount()</code> (notion 2.3). "
+                    "Elle borne d'abord par "
+                    "<code>self.RoadLength</code>, une constante de classe de la fenêtre : la "
+                    "longueur de sa route, 400 cases. Un nombre plus grand serait refusé, puisque "
+                    "les voitures ne dépassent pas le nombre de cases."
+                ),
+                run=self.rebuildTraffic,
+                codeSource=(self.requestCarCount, self.rebuildTraffic, Window.setCarCount),
+                references=[("QTrafficWindow.setCarCount", edustem_doc_url(Window, "setCarCount"))],
+            ),
+            QStepWalkthrough.Step(
+                title="Des paramètres entiers : setParameters()",
+                explanation=(
+                    "Le slot <code>setParameters(parameters)</code> du moteur reçoit des paramètres "
+                    "entiers, un <code>TrafficParameters</code>, au lieu de champs nommés. Le "
+                    "vérificateur de types en connaît le type : un champ mal écrit se voit dans "
+                    "l'éditeur. Des paramètres égaux aux paramètres demandés ne changent rien. "
+                    "Le moteur les applique comme <code>changeParameters()</code>, qui passe "
+                    "d'ailleurs par lui."
+                    "<br><br>Ici, le code rend au moteur ses paramètres par défaut, "
+                    "<code>defaultParameters()</code> : 80 voitures, la probabilité 0,25. Le nombre "
+                    "de voitures change, et le moteur réinitialise. Le raccourci "
+                    "<code>restoreDefaultParameters()</code> fait le même geste. Le slot "
+                    "<code>restoreDefaults()</code> va plus loin : la configuration par défaut "
+                    "(notion 1.2), les paramètres par défaut, puis <code>reset()</code>. C'est la "
+                    "commande <b>Restore defaults</b> du panneau de commande (notion 1.3)."
+                ),
+                run=self.restoreTrafficDefaults,
+                references=[
+                    ("QSimulationEngine.setParameters", edustem_doc_url(Engine, "setParameters")),
+                    ("QSimulationEngine.restoreDefaults", edustem_doc_url(Engine, "restoreDefaults")),
+                ],
+            ),
+            QStepWalkthrough.Step(
+                title="Ce qui reste à modify() : une action",
+                explanation=(
+                    "Une valeur qui définit l'expérience est un paramètre : on la retrouve dans un "
+                    "fichier d'expérience (chapitre 4), et <b>Restore defaults</b> la rétablit. Une "
+                    "<b>action</b> ponctuelle, faite en cours de marche et sans trace dans les "
+                    "paramètres, reste une modification, par <code>modify()</code> (notion 1.2) : "
+                    "frapper une balle au clic, ajouter un élément, provoquer une perturbation. "
+                    "Une simulation sans paramètres déclarés, comme l'aiguille, passe aussi par "
+                    "<code>modify()</code> (notion 1.2)."
+                    "<br><br>La classe <code>BrakingTraffic</code>, écrite pour ce guide, dans le "
+                    "module de cette notion, ajoute une action au trafic : un coup de frein. Elle "
+                    "hérite de <code>Traffic</code>. Sa méthode <code>brake(car)</code> retient la "
+                    "voiture qui freinera ; elle refuse un numéro négatif par "
+                    "<code>ValueError</code> (notion 3.6). La méthode <code>brakingCar()</code> rend "
+                    "la voiture retenue. La redéfinition de "
+                    "<code>nextSpeeds()</code>, le point d'extension de la notion 3.1, met la "
+                    "vitesse de cette voiture à 0 au pas suivant, puis oublie le coup de frein. "
+                    "La redéfinition de <code>reset()</code> l'oublie aussi : un coup de frein en "
+                    "attente fait partie de l'état. Elle lui donne la valeur -1, aucune voiture ; le "
+                    "constructeur de <code>Traffic</code> appelle <code>reset()</code>, et l'attribut "
+                    "existe donc dès la construction."
+                    "<br><br>Le moteur de cette page exécute une <code>BrakingTraffic</code> depuis le "
+                    "récapitulatif. Un bouton enverra <code>modify(lambda traffic: "
+                    "traffic.brake(car))</code> (étape « À vous ») : une voiture arrêtée net fait "
+                    "naître un bouchon, qui remonte la file. Les deux étapes suivantes montrent "
+                    "d'abord le piège d'une telle fonction, hors du moteur."
+                ),
+                run=self._actionOnly,
+                codeSource=(BrakingTraffic,),
+                references=[("QSimulationEngine.modify", edustem_doc_url(Engine, "modify"))],
             ),
             QStepWalkthrough.Step(
                 title="Le piège : une fonction capture une variable",
@@ -379,15 +573,15 @@ class QTopicModifyTab(QWidget):
                     "fonction et son exécution. Le code en montre deux cas, numérotés par ses "
                     "commentaires :"
                     "<ul>"
-                    "<li><b>1.</b> Une variable de boucle. Trois modifications, une par "
-                    "probabilité, puis appliquées une à une : toutes appliquent 0,3. Quand elles "
-                    "s'exécutent, la boucle est finie, et <code>slowdown</code> vaut sa dernière "
+                    "<li><b>1.</b> Une variable de boucle. Trois modifications, une par voiture, "
+                    "puis appliquées une à une : toutes font freiner la voiture 11. Quand elles "
+                    "s'exécutent, la boucle est finie, et <code>car</code> vaut sa dernière "
                     "valeur ;</li>"
                     "<li><b>2.</b> Un attribut, la forme qu'on écrit le plus souvent dans un slot : "
-                    "<code>lambda simulation: simulation.set_slowdown(self.requestedSlowdown)</code>. "
-                    "La fonction lit <code>self.requestedSlowdown</code> quand elle s'exécute. "
-                    "L'interface l'a changé entre-temps, de 0,5 à 0,9 : la fonction applique "
-                    "0,9.</li>"
+                    "<code>lambda simulation: simulation.brake(self.requestedCar)</code>. "
+                    "La fonction lit <code>self.requestedCar</code> quand elle s'exécute. "
+                    "L'interface l'a changé entre-temps, de 5 à 9 : la fonction fait freiner la "
+                    "voiture 9.</li>"
                     "</ul>"
                     "Avec le moteur, la fonction s'exécute plus tard, dans le fil du moteur. Si "
                     "l'interface change l'attribut après <code>modify()</code>, la valeur appliquée "
@@ -397,8 +591,8 @@ class QTopicModifyTab(QWidget):
                     "chance. Pour la même raison, une modification ne lit jamais un widget, comme la "
                     "valeur d'un curseur : un widget ne se touche que dans le fil de "
                     "l'interface."
-                    "<br><br><i>Pour l'exemple</i> : les fonctions s'appliquent à un "
-                    "<code>Traffic()</code> local, sans moteur, et l'attribut change entre la "
+                    "<br><br><i>Pour l'exemple</i> : les fonctions s'appliquent à une "
+                    "<code>BrakingTraffic()</code> locale, sans moteur, et l'attribut change entre la "
                     "création et l'exécution, comme pourrait le faire un second clic. Le résultat ne "
                     "dépend d'aucune course, et la lecture le montre tel quel. Ranger une "
                     "<code>lambda</code> dans une variable, <code>fromAttribute</code>, ne sert qu'à "
@@ -413,147 +607,72 @@ class QTopicModifyTab(QWidget):
                     "Le remède : capturer une valeur que rien ne réaffecte. Les deux cas du piège, "
                     "corrigés :"
                     "<ul>"
-                    "<li><b>1.</b> La fonction <code>slowdown_modification(slowdown)</code>, écrite "
+                    "<li><b>1.</b> La fonction <code>brakeModification(car)</code>, écrite "
                     "pour ce guide, rend une modification. À chaque appel, elle crée une fonction "
-                    "neuve, qui garde <code>slowdown</code>, le paramètre de cet appel-là. Aucune "
+                    "neuve, qui garde <code>car</code>, le paramètre de cet appel-là. Aucune "
                     "instruction ne le réaffecte ensuite : chaque fonction applique sa propre "
-                    "valeur, 0,1, 0,2 et 0,3. L'annotation <code>Callable[[Traffic], None]</code> "
-                    "désigne une fonction qui reçoit une <code>Traffic</code> et ne rend rien. Le "
-                    "type <code>Callable</code> vient du module <code>collections.abc</code>. C'est ce "
-                    "qu'attend <code>modify()</code> d'un moteur du trafic, un "
-                    "<code>QSimulationEngine[Traffic]</code>. Son paramètre de type "
-                    "<code>Sim</code> y vaut <code>Traffic</code> (notion 1.2). Le retour attendu "
-                    "est un <code>object</code> : une fonction qui ne rend rien convient ;</li>"
+                    "valeur, 3, 7 et 11. L'annotation <code>Callable[[BrakingTraffic], None]</code> "
+                    "désigne une fonction qui reçoit une <code>BrakingTraffic</code> et ne rend "
+                    "rien. Le type <code>Callable</code> vient du module "
+                    "<code>collections.abc</code>. C'est ce qu'attend <code>modify()</code> d'un "
+                    "moteur qui exécute une <code>BrakingTraffic</code> : son paramètre de type "
+                    "<code>Sim</code> y vaut <code>BrakingTraffic</code> (notion 1.2). Le retour "
+                    "attendu est un <code>object</code> : une fonction qui ne rend rien "
+                    "convient ;</li>"
                     "<li><b>2.</b> L'attribut est copié dans une variable locale, "
                     "<code>requested</code>, dans le fil de l'interface, au moment de "
                     "<code>modify()</code>. La fonction capture cette variable, que rien ne "
-                    "réaffecte : elle applique 0,5, même si l'attribut passe ensuite à 0,9.</li>"
+                    "réaffecte : elle fait freiner la voiture 5, même si l'attribut passe ensuite "
+                    "à 9.</li>"
                     "</ul>"
-                    "Un slot fait comme le second cas. La classe <code>QTrafficWindow</code>, du "
-                    "module <code>q_traffic_window.py</code>, est la fenêtre de l'exemple, "
-                    "construite comme <code>QBouncingBallsWindow</code> (notion 2.3). Ses dialogues "
-                    "(<code>QInputDialog</code>) demandent un réglage à l'utilisateur, en partant "
-                    "de la valeur courante : la fenêtre garde donc chaque valeur demandée dans un "
-                    "attribut. Sa méthode <code>setMaxSpeed()</code> borne la vitesse demandée dans "
-                    "<code>speed</code>, une variable locale, et la range aussi dans l'attribut "
-                    "<code>self.__maxSpeed</code>, pour ses dialogues. La fonction passée à <code>modify()</code> capture la variable "
-                    "locale, jamais l'attribut : chaque appel du slot crée la sienne. Son "
-                    "commentaire le dit. La vitesse change en marche, sans réinitialiser : le temps "
-                    "continue."
-                    "<br><br>La docstring de la fenêtre compte la vitesse en cases par seconde, et "
-                    "la simulation en cases par pas : c'est la même chose, puisque "
-                    "<code>dt</code> vaut 1 s. Le message de la barre d'état la donne en km/h : "
-                    "1 case par seconde vaut 7,5 × 3,6 = 27 km/h."
+                    "Un slot fait comme le second cas : il lit ce qu'il envoie dans une variable "
+                    "locale, et la fonction capture cette variable, jamais un attribut ni un "
+                    "widget."
                 ),
                 run=self.captureEachValue,
-                codeSource=(slowdown_modification, self.captureEachValue, Window.setMaxSpeed),
-                references=[("QTrafficWindow.setMaxSpeed", edustem_doc_url(Window, "setMaxSpeed"))],
+                codeSource=(brakeModification, self.captureEachValue),
+                references=[("QSimulationEngine.modify", edustem_doc_url(Engine, "modify"))],
             ),
             QStepWalkthrough.Step(
-                title="Valider avant modify()",
+                title="À vous : les paramètres du trafic",
                 explanation=(
-                    "L'appel <code>set_slowdown(1.5)</code> lèverait <code>ValueError</code> (notion "
-                    "3.1). "
-                    "Dans une modification, l'exception serait levée dans le fil du moteur, qui "
-                    "passerait à l'état Erreur. Seule une réinitialisation en sort, et elle efface "
-                    "l'état (notion 3.6)."
-                    "<br><br>Le slot <code>requestSlowdown()</code> valide donc la valeur dans le "
-                    "fil de l'interface, avant <code>modify()</code>. Une valeur infinie ou NaN vaut "
-                    "0 : <code>math.isfinite()</code> rend faux pour elles. Puis la valeur est ramenée "
-                    "entre 0 et 1. Le slot l'envoie au fil du moteur, puis écrit dans la lecture "
-                    "la valeur envoyée. Ici, 1,5 devient 1,0. La méthode <code>setSlowdown()</code> "
-                    "de la fenêtre de l'exemple fait de même ; elle range aussi la valeur, pour ses "
-                    "dialogues, et écrit un message dans la barre d'état. Son commentaire donne la "
-                    "raison de la validation."
-                    "<br><br>Borner en silence est un choix : la valeur la plus proche est "
-                    "envoyée, sans rien dire. L'autre voie refuse la valeur et le dit à "
-                    "l'utilisateur, par un message, sans appeler <code>modify()</code>. Dans les "
-                    "deux cas, la simulation ne reçoit jamais de valeur invalide."
-                    "<br><br>À la probabilité 1, une voiture qui roule n'accélère plus : la règle 1 "
-                    "lui ajoute une case, la règle 3 la retire. À la vitesse maximale, la règle 1 "
-                    "n'ajoute rien, et la voiture ralentit. Une voiture arrêtée ne repart jamais : "
-                    "elle accélère à 1, puis retombe aussitôt à 0. Comme toute étape, celle-ci "
-                    "rejoue les précédentes depuis un état vierge (« Comment se servir du "
-                    "guide ») : le moteur repart de l'état initial, voitures arrêtées, et les "
-                    "deux modifications, 0,5 puis 1, s'exécutent avant son premier pas. Aucune "
-                    "voiture ne démarre : le diagramme ne trace que des lignes verticales rouges."
-                ),
-                run=self.validateBeforeModify,
-                codeSource=(self.requestSlowdown, self.validateBeforeModify, Window.setSlowdown),
-                references=[("QTrafficWindow.setSlowdown", edustem_doc_url(Window, "setSlowdown"))],
-            ),
-            QStepWalkthrough.Step(
-                title="Un réglage qui recrée l'état : modify(…, reset=True)",
-                explanation=(
-                    "La méthode <code>set_count()</code> recrée l'état elle-même (notion 3.1) : la "
-                    "simulation reste cohérente seule, sans moteur, comme dans un test. Mais le "
-                    "moteur a sa propre horloge : le temps simulé et le nombre de pas, qu'il compte "
-                    "à chaque pas. Le slot <code>requestCarCount()</code> borne le nombre de "
-                    "voitures, puis l'envoie par <code>modify(…, reset=True)</code>. Il écrit "
-                    "enfin le nombre envoyé dans la lecture."
-                    + QStepWalkthrough.DiagramMarker +
-                    "Avec <code>reset=True</code>, le moteur exécute la modification, puis se "
-                    "réinitialise juste après, comme par <code>reset()</code> (notion 1.2). Les "
-                    "deux gestes forment une seule commande : aucun pas ne s'insère entre eux, "
-                    "même moteur en marche. La réinitialisation du moteur rappelle "
-                    "<code>reset()</code> de la simulation, qui recrée une seconde fois le même "
-                    "état : c'est inoffensif. Elle remet surtout l'horloge à zéro, avec l'état "
-                    "neuf. Sans <code>reset=True</code>, l'horloge continuerait. Mesuré sur la "
-                    "machine de mise au point, moteur en marche : 29 s et 29 pas, pour un "
-                    "historique de 11 rangs seulement. L'état a été recréé il y a 10 pas, avec "
-                    "son rang initial, mais l'horloge compte depuis le démarrage."
-                    "<br><br>La réinitialisation arrête aussi le moteur (notion 1.2) : le panneau "
-                    "affiche Stopped, 0 s et 0 pas. Pour relancer un moteur qui tournait, le slot "
-                    "lirait <code>runState()</code> avant <code>modify()</code>, puis enverrait "
-                    "<code>start()</code> après. L'exemple ne le fait pas : un autre nombre de "
-                    "voitures recommence la simulation, arrêtée."
-                    "<br><br>Les 40 voitures restent immobiles. La probabilité vaut toujours 1 : un "
-                    "réglage de la simulation survit à la réinitialisation. La méthode "
-                    "<code>setCarCount()</code> de la fenêtre de l'exemple fait le même geste, "
-                    "avec un message. Elle borne par <code>self.RoadLength</code>, une constante de "
-                    "classe de la fenêtre : la longueur de sa route, 400 cases."
-                ),
-                run=self.rebuildTraffic,
-                codeSource=(self.requestCarCount, self.rebuildTraffic, Window.setCarCount),
-                diagram=uml_diagram("engine-modify"),
-                references=[
-                    ("QTrafficWindow.setCarCount", edustem_doc_url(Window, "setCarCount")),
-                    ("QSimulationEngine.modify", edustem_doc_url(QSimulationEngine, "modify")),
-                ],
-            ),
-            QStepWalkthrough.Step(
-                title="À vous : les réglages du trafic",
-                explanation=(
-                    "Trois contrôles, sous la vue, aux libellés courts ; l'infobulle de chacun en "
+                    "Quatre contrôles, sous la vue, aux libellés courts ; l'infobulle de chacun en "
                     "donne le détail :"
                     "<ul>"
                     "<li>un curseur (<code>QSlider</code>), « Ralentir » "
-                    "(<code>self.slowdownSlider</code>), de 0 à 100 %, qui part de 100 %. "
+                    "(<code>self.slowdownSlider</code>), de 0 à 100 %, qui part de 25 %. "
                     "Le slot <code>applySlowdownPercent()</code> convertit le pourcentage en "
                     "probabilité, puis appelle <code>requestSlowdown()</code> ;</li>"
                     "<li>un second curseur, « Vitesse max. », la vitesse maximale "
                     "(<code>self.maxSpeedSlider</code>), de 1 à 9 cases par pas, qui part de 5. "
-                    "Le slot <code>requestMaxSpeed()</code> la borne et l'envoie, comme "
-                    "<code>setMaxSpeed()</code> de la fenêtre, sans réinitialiser. La borne "
-                    "supérieure est <code>Traffic.SPEED_LIMIT</code>, 9 (notion 3.1) ;</li>"
+                    "Le slot <code>requestMaxSpeed()</code> l'envoie par "
+                    "<code>changeParameters()</code>, sans réinitialiser. Ses bornes sont le "
+                    "domaine du champ, de 1 à <code>TrafficParameters.SpeedLimit</code> (notion "
+                    "3.1) : le moteur n'a rien à refuser ;</li>"
                     "<li>une liste déroulante (<code>QComboBox</code>), « Voitures » "
-                    "(<code>self.carCountCombo</code>), de 20 à 400 voitures, qui part de 40. "
+                    "(<code>self.carCountCombo</code>), de 20 à 400 voitures, qui part de 80. "
                     "Chaque choix porte son nombre, que <code>currentData()</code> rend, et "
-                    "<code>applyCarCount()</code> le demande à <code>requestCarCount()</code>.</li>"
+                    "<code>applyCarCount()</code> le demande à <code>requestCarCount()</code> ;</li>"
+                    "<li>un bouton (<code>QPushButton</code>), « Freiner la voiture 0 » "
+                    "(<code>self.brakeButton</code>). Son slot, <code>brakeFirstCar()</code>, n'est "
+                    "pas un paramètre : il envoie une action, par <code>modify()</code> et "
+                    "<code>brakeModification()</code> (étape « Le remède »).</li>"
                     "</ul>"
-                    "Chaque contrôle part de la valeur que les étapes précédentes ont laissée : la "
-                    "probabilité 1 de l'étape « Valider avant modify() », la vitesse maximale par "
-                    "défaut, et les 40 voitures de l'étape précédente. Chaque slot écrit dans la "
-                    "lecture la valeur qu'il envoie."
-                    "<br><br>Démarrez le moteur (<b>Start</b>), puis baissez « Ralentir » à 25 % : "
-                    "les voitures repartent. Changez la vitesse maximale en marche : le temps "
+                    "Chaque contrôle part du paramètre par défaut, que l'étape « Des paramètres "
+                    "entiers » vient de rétablir. Chaque slot écrit dans la lecture la valeur "
+                    "demandée."
+                    "<br><br>Démarrez le moteur (<b>Start</b>), puis montez « Ralentir » à 60 % : "
+                    "les bouchons se multiplient. Changez la vitesse maximale en marche : le temps "
                     "continue. Changez le nombre de voitures : le moteur s'arrête, son horloge "
                     "repart de zéro, et il faut le redémarrer. À 240 voitures et plus, la plupart "
-                    "des voitures restent arrêtées : la route est saturée."
+                    "des voitures restent arrêtées : la route est saturée. Moteur en marche, à "
+                    "« Ralentir » 0 %, cliquez sur « Freiner la voiture 0 » : la voiture s'arrête "
+                    "net le temps d'un pas, et un bouchon rouge remonte la file dans le diagramme. "
+                    "Le coup de frein ne laisse aucune trace dans les paramètres."
                 ),
-                run=self._exploreSettings,
+                run=self._exploreParameters,
                 codeSource=(self.connectControls, self.applySlowdownPercent, self.requestMaxSpeed,
-                            self.applyCarCount),
-                references=[("QSimulationEngine.modify", edustem_doc_url(QSimulationEngine, "modify"))],
+                            self.applyCarCount, self.brakeFirstCar),
+                references=[("QSimulationEngine.changeParameters", edustem_doc_url(Engine, "changeParameters"))],
             ),
         ]

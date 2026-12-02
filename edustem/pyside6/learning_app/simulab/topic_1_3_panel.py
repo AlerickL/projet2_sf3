@@ -26,10 +26,10 @@ from __future__ import annotations
 from PySide6.QtCore import Qt, Slot
 from PySide6.QtWidgets import QVBoxLayout, QWidget
 
-from ...simulation.core.q_simulation_engine import QSimulationEngine
-from ...simulation.core.simulation_contract import Snapshot
-from ...simulation.examples.clock_hand.clock_hand import MultiClockHand, MultiClockHandState
-from ...simulation.widgets.q_simulation_control_panel import QSimulationControlPanel
+from ...simulab.core.q_simulation_engine import QSimulationEngine
+from ...simulab.core.simulation_contract import Snapshot
+from ...simulab.examples.clock_hand.clock_hand import MultiClockHand, MultiClockHandState
+from ...simulab.widgets.q_simulation_control_panel import QSimulationControlPanel
 from ..common.doc_urls import edustem_doc_url
 from ..common.q_readout_label import QReadoutLabel
 from ..common.q_step_walkthrough import QStepWalkthrough, createSplitterLayout
@@ -49,7 +49,7 @@ _DetailTable = (
     "<tr><td><code>Detail.Extended</code></td><td>tous les blocs : s'y ajoutent "
     "<code>Block.Rates</code>, les cadences, c'est-à-dire les pas, les instantanés et les images "
     "dessinées par une vue (notion 2.3), par seconde ; <code>Block.Configuration</code>, la configuration du moteur, qui montre aussi "
-    "en lecture seule les réglages du moteur que le panneau n'offre pas ; "
+    "en lecture seule les valeurs de la configuration que le panneau n'offre pas ; "
     "<code>Block.ErrorTrace</code>, la trace d'une erreur. Ce niveau offre aussi les réglages du tic "
     "et de la livraison, présentés à l'étape « Les réglages du moteur offerts »</td></tr>"
     "</table>"
@@ -59,10 +59,12 @@ _DetailTable = (
 _SettingsTable = (
     "<table border='1' cellspacing='0' cellpadding='3'>"
     "<tr><th>Réglage</th><th>À faire dans le code</th></tr>"
-    "<tr><td>le flux de livraison, quatrième réglage du moteur (notion 1.2)</td><td>par sa "
-    "méthode de réglage, présentée en notion 3.4</td></tr>"
-    "<tr><td>un réglage de la simulation, comme <code>set_rate()</code></td><td>par "
+    "<tr><td>le flux de livraison, quatrième valeur de la configuration du moteur (notion 1.2)"
+    "</td><td>par son mutateur, présenté en notion 3.4</td></tr>"
+    "<tr><td>un réglage de la simulation, comme <code>setRate()</code></td><td>par "
     "<code>modify()</code>, qui l'exécute dans le fil du moteur (notion 1.2)</td></tr>"
+    "<tr><td>un paramètre déclaré de la simulation (notion 2.1)</td><td>par "
+    "<code>changeParameters()</code> du moteur (notion 2.3)</td></tr>"
     "</table>"
 )
 
@@ -98,7 +100,8 @@ class QTopicPanelTab(QWidget):
         "Le panneau de commande : un widget tout fait qui pilote un moteur et montre ce qu'il fait.",
         "Le branchement : sans moteur, le panneau est inactif ; branché, il suit le moteur de lui-même.",
         "Un bloc : une partie du contenu du panneau, choisie par niveaux tout faits ou une à une.",
-        "Un réglage offert : un réglage du moteur que l'utilisateur change dans le panneau.",
+        "Un réglage offert : une valeur de la configuration du moteur que l'utilisateur change dans "
+        "le panneau.",
         "La présentation : une colonne ou une bande, aérée ou resserrée.",
     ]
     KeyApis = [
@@ -168,7 +171,7 @@ class QTopicPanelTab(QWidget):
         """
         self.readout.setText(
             f"snapshot.time -> {snapshot.time:.2f}\n"
-            f"snapshot.step_count -> {snapshot.step_count}\n"
+            f"snapshot.stepCount -> {snapshot.stepCount}\n"
             f"snapshot.state.angles -> {snapshot.state.angles.round(1)}\n"
             f"snapshot.state.arrows -> {snapshot.state.arrows}"
         )
@@ -237,7 +240,7 @@ class QTopicPanelTab(QWidget):
                     "Après le contrat et le moteur, la bibliothèque du moteur de simulation fournit un "
                     "troisième élément, prêt à l'emploi, le <b>panneau de commande</b> : la classe "
                     "<code>QSimulationControlPanel</code>, du "
-                    "module <code>edustem.pyside6.simulation.widgets.q_simulation_control_panel</code>. "
+                    "module <code>edustem.pyside6.simulab.widgets.q_simulation_control_panel</code>. "
                     "C'est un widget qui pilote un moteur et montre ce qu'il fait. Il ne connaît que "
                     "le moteur, jamais la simulation."
                     "<br><br>La méthode <code>createPanel()</code> s'exécute une seule fois, à la "
@@ -263,7 +266,7 @@ class QTopicPanelTab(QWidget):
                 explanation=(
                     "La méthode <code>setEngine(engine)</code> branche le panneau sur un moteur. Le panneau "
                     "relie lui-même les signaux du moteur à ses propres slots : il suit l'état de "
-                    "marche, les instantanés, les erreurs et les réglages du moteur, sans autre ligne de code. Au "
+                    "marche, les instantanés, les erreurs et la configuration du moteur, sans autre ligne de code. Au "
                     "branchement, il lit <code>lastSnapshot()</code> : c'est la règle du "
                     "branchement de la notion 1.2. Il ne possède pas le moteur : "
                     "<code>setEngine(None)</code> l'en débranche, sans l'arrêter ni le détruire."
@@ -271,12 +274,40 @@ class QTopicPanelTab(QWidget):
                     "actives, chacune un bouton à icône et à texte : <b>Start</b> (ou <b>Pause</b>), "
                     "<b>Step</b> et <b>Reset</b>, "
                     "les slots <code>togglePause()</code>, <code>stepOnce()</code> et "
-                    "<code>reset()</code> du moteur. La vitesse (<b>Speed</b>) se règle dans le "
-                    "panneau. Le constructeur accepte aussi le moteur, "
+                    "<code>reset()</code> du moteur. À la fin d'une simulation qui en a une (notion "
+                    "1.2), le bandeau dit « Finished » : <b>Start</b> et <b>Step</b> restent grisés "
+                    "jusqu'à <b>Reset</b>, et leur infobulle dit « Reset to restart ». La petite "
+                    "flèche de <b>Reset</b> ouvre un menu de deux commandes : <b>Reset</b>, le même "
+                    "geste que le bouton, et <b>Restore defaults</b>, le retour au défaut du moteur "
+                    "(notion 1.2, étape « Le défaut à trois niveaux ») et aux paramètres par défaut "
+                    "de la simulation, s'il y en a (notion 2.1), puis à l'état initial. Cette "
+                    "seconde commande est active à l'arrêt et en erreur, grisée en marche. La vitesse "
+                    "(<b>Speed</b>) se règle dans le panneau. Le constructeur accepte aussi le moteur, "
                     "<code>QSimulationControlPanel(engine)</code> : c'est la forme courte du "
                     "même branchement."
+                    "<br><br><b>Le menu de Step : Tick.</b> La flèche de <b>Step</b> ouvre de même "
+                    "deux commandes : <b>Step</b>, un pas, et <b>Tick</b>, un tic, grisé comme "
+                    "<b>Step</b>. <b>Tick</b> appelle <code>tickOnce()</code>, une commande du moteur "
+                    "que la notion 1.2 n'a pas montrée, sans argument, comme <code>stepOnce()</code>. "
+                    "Moteur arrêté, un tic fait ce que fait un tic en marche (notion 1.2, étape « Le "
+                    "temps réel »), la période du tic tenant lieu de temps réel écoulé : il ajoute au "
+                    "compte la période multipliée par la vitesse, calcule autant de pas entiers que le "
+                    "compte contient de <code>dt</code>, et garde le reste. Il ne calcule donc aucun "
+                    "pas quand le compte reste sous <code>dt</code>. Cela arrive quand la période "
+                    "multipliée par la vitesse est plus courte que <code>dt</code>, par exemple au "
+                    "ralenti, une vitesse plus petite que 1. Avec une période de 0, un tic calcule un "
+                    "pas. <b>Reset</b> et <b>Start</b> vident le compte. Le panneau montre le nombre "
+                    "de pas calculés sous le libellé <b>Steps</b>."
                     "<br><br><i>Essai</i> : Start, puis Pause, Step et Reset. La lecture et le "
-                    "panneau suivent le même moteur."
+                    "panneau suivent le même moteur. Puis la vitesse à ×0,5 et deux <b>Tick</b> : le "
+                    "tic de 10 ms ne met que 5 ms au compte, sous le <code>dt</code> de 10 ms des "
+                    "aiguilles. Le premier ne calcule aucun pas : le nombre de pas (<b>Steps</b>) ne change pas. Le "
+                    "second en calcule un. Essayez aussi <b>Restore defaults</b> : les "
+                    "aiguilles ne proposent pas de configuration, et le défaut du moteur est donc le "
+                    "défaut absolu, un pas par tic au plus vite (notion 1.2). Le tic de 10 ms du "
+                    "récapitulatif est perdu, et les aiguilles filent dès <b>Start</b>. Rejouer "
+                    "l'étape le rétablit ; l'étape « Les réglages du moteur offerts » offre aussi "
+                    "le tic dans le panneau."
                 ),
                 run=self.attachEngine,
                 references=[("QSimulationControlPanel.setEngine",
@@ -292,11 +323,13 @@ class QTopicPanelTab(QWidget):
                     "travailler. Sa référence, 100 %, vaut un cœur du processeur ; le total peut la "
                     "dépasser. Ses parts Compute et "
                     "Copy, en bleus, sont celles du fil du moteur, qui calcule les pas et copie l'état ; "
-                    "Slots et Drawing, en violets, celles du fil de l'interface, qui exécute les slots "
-                    "branchés sur <code>snapshotReady</code> et dessine. La notion 3.5 la lit en "
+                    "Slots, Drawing et Other, en violets, celles du fil de l'interface, qui exécute les "
+                    "slots branchés sur <code>snapshotReady</code>, dessine la vue et fait tout le reste "
+                    "de son travail (Other). La notion 3.5 la lit en "
                     "détail, total au-delà de 100 % compris. Par défaut, elle est resserrée (étape "
                     "« La présentation ») : sa légende est dans son infobulle. La part Drawing reste "
-                    "vide tant qu'aucune vue n'est confiée au panneau (notion 2.3)."
+                    "vide tant qu'aucune vue n'est confiée au panneau (notion 2.3) : le dessin compte "
+                    "alors dans Other."
                     "<br><br>L'appel <code>setDetail(Detail.Minimal)</code> ne garde que le temps simulé et "
                     "le nombre de pas : de quoi faire tourner une simulation. Le niveau se "
                     "nomme par sa classe : <code>QSimulationControlPanel.Detail.Minimal</code>."
@@ -387,7 +420,11 @@ class QTopicPanelTab(QWidget):
                     "réduisent. Le contenu et les réglages du moteur offerts ne changent pas."
                     + QStepWalkthrough.DiagramMarker +
                     "Les méthodes de présentation vont par paires, un accesseur et un mutateur ; "
-                    "l'énumération <code>CompactGroup</code> est un <code>Flag</code>."
+                    "l'énumération <code>CompactGroup</code> est un <code>Flag</code>. Le diagramme "
+                    "montre aussi <code>zoneStyle()</code> et <code>setZoneStyle()</code> : le "
+                    "style des zones du panneau, des membres de l'énumération <code>ZoneStyle</code>. "
+                    "Le guide n'en a pas besoin : la synthèse du chapitre renvoie à la documentation "
+                    "du panneau."
                     "<br><br>Revenir à la colonne : "
                     "<code>setOrientation(Qt.Orientation.Vertical)</code>. "
                     "L'appel <code>setCompact(False)</code> desserre tous les groupes, barre Load "

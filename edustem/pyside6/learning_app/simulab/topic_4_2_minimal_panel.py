@@ -1,24 +1,25 @@
 """Notion 4.2 : le panneau minimal des balles, vérifié, testé et ajouté à Simulab.
 
 La page crée la fenêtre de Simulab, présente le panneau minimal des balles,
-`QMinimalBallsPanel`, écrit pour ce guide, le vérifie par `check_panel`, le
+`QMinimalBallsPanel`, écrit pour ce guide, le vérifie par `checkPanel`, le
 teste par `PanelTestCase`, puis l'ajoute à la fenêtre. Le panneau minimal
-redéfinit les onze méthodes abstraites de la base : l'essentiel pour que
-Simulab l'accueille. Il rend ``None`` pour chaque exportation.
+redéfinit les neuf méthodes abstraites de la base, et `showParameters`, qui
+montre les paramètres de la simulation dans son réglage : l'essentiel pour
+que Simulab l'accueille. Il rend ``None`` pour chaque exportation.
 
 Étapes couvertes : récapitulatif, la fenêtre de Simulab et la base des
-panneaux ; le constructeur du panneau ; son identité ; sa vue et la règle
-du grisage ; ce qu'il n'offre pas ; `check_panel` ; les réglages qu'elle
-reconnaît et le grisage qu'elle vérifie ; le test du panneau,
-`PanelTestCase` et `assert_follows_contract`, lancé dans le guide ;
-`addSimulationPanel` ; les imports et le programme de Simulab (`main`,
-montrée, jamais appelée). L'étape « À vous » vérifie trois panneaux fautifs
-exprès, chacun dérivé du panneau minimal. Le nom de ce module ne commence
-pas par ``test_`` : la découverte des tests du dépôt ne lance pas
-`MinimalBallsPanelTests`.
+panneaux ; le constructeur du panneau et son réglage ; `showParameters` ;
+son identité ; sa vue et la règle du grisage ; ce qu'il n'offre pas ;
+`checkPanel`, avec *changes* ; les réglages qu'elle reconnaît et le grisage
+qu'elle vérifie ; le test du panneau, `PanelTestCase` et
+`assertFollowsContract`, lancé dans le guide ; `addSimulationPanel` ; les
+imports et le programme de Simulab (`main`, montrée, jamais appelée).
+L'étape « À vous » vérifie quatre panneaux fautifs exprès, chacun dérivé du
+panneau minimal. Le nom de ce module ne commence pas par ``test_`` : la
+découverte des tests du dépôt ne lance pas `MinimalBallsPanelTests`.
 
 Code propre à la notion, au niveau du module : `QMinimalBallsPanel`, que la
-notion 4.3 dérive, ses trois variantes fautives, `main`, le programme, et
+notion 4.3 dérive, ses quatre variantes fautives, `main`, le programme, et
 `MinimalBallsPanelTests`, le test du panneau.
 
 Plomberie, jamais montrée : `pauseEnginesWhileHidden` met en pause les
@@ -41,13 +42,14 @@ from PySide6.QtCore import Slot
 from PySide6.QtGui import QImage
 from PySide6.QtWidgets import QApplication, QFormLayout, QHBoxLayout, QSpinBox, QVBoxLayout, QWidget
 
-from ...simulation.core.q_simulation_engine import QSimulationEngine, periodForRate
-from ...simulation.examples.bouncing_balls.bouncing_balls import BouncingBalls
-from ...simulation.examples.bouncing_balls.q_bouncing_balls_view import QBouncingBallsView
-from ...simulation.widgets.panel_check import check_panel
-from ...simulation.widgets.panel_test_case import PanelTestCase
-from ...simulation.widgets.q_simulab_window import QSimulabWindow
-from ...simulation.widgets.q_simulation_panel import QSimulationPanel
+from ...simulab.core.q_simulation_engine import QSimulationEngine
+from ...simulab.examples.bouncing_balls.bouncing_balls import BouncingBalls, BouncingBallsParameters
+from ...simulab.examples.bouncing_balls.q_bouncing_balls_view import QBouncingBallsView
+from ...simulab.widgets.panel_check import checkPanel, checkPanelCost
+from ...simulab.widgets.panel_test_case import PanelTestCase
+from ...simulab.widgets.panel_tool_tip import panelToolTip
+from ...simulab.widgets.q_simulab_window import QSimulabWindow
+from ...simulab.widgets.q_simulation_panel import QSimulationPanel
 from ..common.doc_urls import edustem_doc_url, qt_doc_url
 from ..common.q_control_panel import QControlPanel
 from ..common.q_readout_label import QReadoutLabel
@@ -69,12 +71,12 @@ _PanelImportsBlock = (
     "from PySide6.QtGui import QImage\n"
     "from PySide6.QtWidgets import QFormLayout, QHBoxLayout, QSpinBox, QWidget\n"
     "\n"
-    "from edustem.pyside6.simulation.core import QSimulationEngine, periodForRate\n"
-    "from edustem.pyside6.simulation.examples.bouncing_balls.bouncing_balls import (\n"
-    "    BouncingBalls)\n"
-    "from edustem.pyside6.simulation.examples.bouncing_balls.q_bouncing_balls_view import (\n"
+    "from edustem.pyside6.simulab.core import QSimulationEngine\n"
+    "from edustem.pyside6.simulab.examples.bouncing_balls.bouncing_balls import (\n"
+    "    BouncingBalls, BouncingBallsParameters)\n"
+    "from edustem.pyside6.simulab.examples.bouncing_balls.q_bouncing_balls_view import (\n"
     "    QBouncingBallsView)\n"
-    "from edustem.pyside6.simulation.widgets import QSimulationPanel"
+    "from edustem.pyside6.simulab.widgets import QSimulationPanel, panelToolTip"
     "</pre>"
 )
 
@@ -85,7 +87,7 @@ _MainImportsBlock = (
     "\n"
     "from PySide6.QtWidgets import QApplication\n"
     "\n"
-    "from edustem.pyside6.simulation.widgets import QSimulabWindow\n"
+    "from edustem.pyside6.simulab.widgets import QSimulabWindow\n"
     "\n"
     "from .q_minimal_balls_panel import QMinimalBallsPanel"
     "</pre>"
@@ -93,6 +95,7 @@ _MainImportsBlock = (
 
 # Python's documentation of unittest: TestCase.setUp() and tearDown(), run before and after each test.
 _SetUpUrl = "https://docs.python.org/3/library/unittest.html#unittest.TestCase.setUp"
+
 
 class QMinimalBallsPanel(QSimulationPanel[BouncingBalls]):
     """Le panneau minimal des balles : ce que Simulab exige, et rien de plus."""
@@ -104,42 +107,54 @@ class QMinimalBallsPanel(QSimulationPanel[BouncingBalls]):
             parent: Le widget parent ; les onglets de Simulab le remplacent.
         """
         # 1. La simulation, passée à la base, qui crée le moteur et le garde.
-        super().__init__(BouncingBalls(200), parent)
-        # 2. Le rythme : le tic en temps réel, à 125 Hz (notion 2.3).
-        self.engine().setTickPeriod(periodForRate(125.0))
+        #    Le moteur prend la configuration qu'elle propose : un tic en temps réel.
+        super().__init__(BouncingBalls(BouncingBallsParameters(count=200)), parent)
 
-        # 3. La vue, et à sa droite le réglage du nombre de balles.
+        # 2. La vue, et à sa droite le réglage du nombre de balles, sans valeur :
+        #    showParameters() la lui donne, à la fin du constructeur.
         self.__view: QBouncingBallsView = QBouncingBallsView()
         self.__ballCountBox: QSpinBox = QSpinBox()
-        self.__ballCountBox.setRange(0, 5000)
-        self.__ballCountBox.setValue(200)
+        self.__ballCountBox.setRange(0, BouncingBallsParameters.MaxCount)
         # Une valeur tapée s'applique à Entrée ou en quittant la boîte,
         # et non à chaque chiffre.
         self.__ballCountBox.setKeyboardTracking(False)
-        form = QFormLayout()
-        form.addRow("Nombre de balles", self.__ballCountBox)
+        # L'infobulle, après setRange() : l'aide y écrit les bornes de la boîte.
+        self.__ballCountBox.setToolTip(panelToolTip(
+            "Nombre de balles", "Le nombre de balles dans la boîte, placées au hasard.",
+            self.__ballCountBox, default=self.engine().parameters().count,
+            detail="Le changer réinitialise la simulation."))
+        self.__form: QFormLayout = QFormLayout()
+        self.__form.addRow("Nombre de balles", self.__ballCountBox)
         layout = QHBoxLayout(self)
         layout.addWidget(self.__view, 1)
-        layout.addLayout(form)
+        layout.addLayout(self.__form)
 
-        # 4. Les branchements, dans le constructeur qui crée le moteur.
+        # 3. Les branchements, dans le constructeur qui crée le moteur.
         self.engine().snapshotReady.connect(self.__view.showSnapshot)
         self.__ballCountBox.valueChanged.connect(self.__applyBallCount)
 
-    def ballCount(self) -> int:
-        """Rend le nombre de balles demandé."""
-        return self.__ballCountBox.value()
+        # 4. En dernier : la boîte montre les paramètres de la simulation.
+        self.showParameters(self.engine().parameters())
 
-    def setBallCount(self, count: int) -> None:
-        """Change le nombre de balles, comme la boîte, et réinitialise la simulation."""
-        self.__ballCountBox.setValue(count)
+    def _settingsForm(self) -> QFormLayout:
+        """Rend le formulaire des réglages, où une classe dérivée ajoute les siens."""
+        return self.__form
 
     @Slot(int)
     def __applyBallCount(self, count: int) -> None:
         """Envoie le nombre de balles au moteur, qui réinitialise la simulation."""
-        # La modification capture l'entier, jamais la boîte (notion 1.2).
-        self.engine().modify(lambda simulation: simulation.set_count(count), reset=True)
+        # Le champ count porte la métadonnée reset : le moteur réinitialise lui-même.
+        self.engine().changeParameters(count=count)
         self.parameterChanged.emit("Nombre de balles", str(count))
+
+    @override
+    @Slot(object)
+    def showParameters(self, parameters: BouncingBallsParameters) -> None:
+        """Montre le nombre de balles de parameters dans la boîte, signaux bloqués."""
+        # Signaux bloqués : une valeur montrée ne repart pas au moteur.
+        self.__ballCountBox.blockSignals(True)
+        self.__ballCountBox.setValue(parameters.count)
+        self.__ballCountBox.blockSignals(False)
 
     @override
     def shortTitle(self) -> str:
@@ -184,16 +199,6 @@ class QMinimalBallsPanel(QSimulationPanel[BouncingBalls]):
     def exportImages(self) -> dict[str, QImage] | None:
         return None  # aucune image
 
-    @override
-    def exportParameters(self) -> dict[str, object] | None:
-        return None  # aucun paramètre exporté
-
-    @override
-    def importParameters(self, values: dict[str, object]) -> None:
-        """Refuse toute clé, inconnue ici ; un dictionnaire vide ne change rien."""
-        if values:
-            raise ValueError(f"paramètres inconnus : {sorted(values)!r}")
-
 
 def main() -> int:
     """Lance Simulab, avec le panneau minimal des balles dans un onglet."""
@@ -217,6 +222,16 @@ class QUngreyedBallsPanel(QMinimalBallsPanel):
         pass  # la faute : le nombre de balles reste actif en marche et en erreur
 
 
+class QUnblockedBallsPanel(QMinimalBallsPanel):
+    """Fautif exprès : showParameters() ne bloque pas les signaux de la boîte."""
+
+    @override
+    @Slot(object)
+    def showParameters(self, parameters: BouncingBallsParameters) -> None:
+        # la faute : la valeur montrée repart au moteur, par le slot de la boîte
+        self.findChild(QSpinBox).setValue(parameters.count)
+
+
 class QTwoLineSummaryPanel(QMinimalBallsPanel):
     """Fautif exprès : summary() tient sur deux lignes."""
 
@@ -237,10 +252,10 @@ class QNullImagePanel(QMinimalBallsPanel):
 class MinimalBallsPanelTests(PanelTestCase):
     """Les tests du panneau minimal des balles."""
 
-    def test_follows_the_contract(self) -> None:
-        """Le panneau respecte le contrat de sa base."""
+    def testFollowsTheContract(self) -> None:
+        """Le panneau respecte le contrat de sa base, paramètres compris."""
         panel = self.track(QMinimalBallsPanel())
-        self.assert_follows_contract(panel)
+        self.assertFollowsContract(panel, changes={"count": 300})
 
 
 class QTopicMinimalPanelTab(QWidget):
@@ -258,7 +273,7 @@ class QTopicMinimalPanelTab(QWidget):
         simulab: La fenêtre de Simulab, créée par `createSimulab`, ou None
             avant elle.
         simulabLayout: Le layout de la zone de gauche qui reçoit la fenêtre.
-        panel: Le panneau minimal, créé par `addPanel`, ou None avant lui.
+        panel: Le panneau minimal, créé par `checkMinimalPanel`, ou None avant lui.
         readout: La lecture sous la fenêtre (outil présenté en 1.1).
         controls: Le panneau des contrôles de l'étape « À vous » (plomberie).
         variantCombo: La liste des panneaux à vérifier, chaque choix portant
@@ -267,15 +282,19 @@ class QTopicMinimalPanelTab(QWidget):
     """
 
     TabTitle = "Le panneau minimal des balles"
-    TabToolTip = ("QMinimalBallsPanel : les onze méthodes abstraites, check_panel(), PanelTestCase et "
-                  "addSimulationPanel()")
+    TabToolTip = ("QMinimalBallsPanel : les neuf méthodes abstraites, showParameters(), checkPanel(), "
+                  "PanelTestCase et addSimulationPanel()")
     RecommendedPanelWidth = 760
     Objective = (
-        "Écrire le panneau minimal d'une simulation, celui des balles : redéfinir les onze méthodes "
-        "abstraites de la base, le vérifier, le tester, puis l'ajouter à Simulab."
+        "Écrire le panneau minimal d'une simulation, celui des balles : redéfinir les neuf méthodes "
+        "abstraites de la base, montrer les paramètres dans le réglage, le vérifier, le tester, puis "
+        "l'ajouter à Simulab."
     )
     KeyConcepts = [
         "<b>Constructeur d'un panneau</b> : la simulation passe à la base, qui crée le moteur.",
+        "<b>Réglage</b> : un widget qui change un paramètre par le moteur, puis l'annonce.",
+        "<b>Paramètres montrés</b> : le moteur annonce chaque changement, et le panneau le montre, "
+        "signaux bloqués.",
         "<b>Identité</b> : quatre textes, que Simulab affiche dans l'onglet, l'en-tête et les détails.",
         "<b>Règle du grisage</b> : un réglage qui réinitialise la simulation n'est actif qu'à l'arrêt.",
         "<b>Service non offert</b> : une exportation qui rend <code>None</code>.",
@@ -288,9 +307,12 @@ class QTopicMinimalPanelTab(QWidget):
     ]
     KeyApis = [
         "QSimulationPanel", "QSimulationPanel.engine", "QSimulationPanel.parameterChanged",
-        "QSimulationPanel.view", "QSimulationPanel.updateSettings", "QSimulationPanel.importParameters",
-        "QSimulabWindow.addSimulationPanel", "check_panel", "PanelTestCase",
-        "PanelTestCase.track", "PanelTestCase.assert_follows_contract", "QSimulabWindow.restoreSettings",
+        "QSimulationPanel.showParameters", "QSimulationEngine.parameters",
+        "QSimulationEngine.changeParameters", "BouncingBallsParameters.MaxCount",
+        "QSimulationEngine.parametersChanged", "QSimulationPanel.view", "QSimulationPanel.updateSettings",
+        "QSimulabWindow.addSimulationPanel", "checkPanel", "PanelTestCase",
+        "PanelTestCase.track", "PanelTestCase.assertFollowsContract", "checkPanelCost",
+        "PanelTestCase.warnAboutCost", "QSimulabWindow.restoreSettings",
         "QSimulabWindow.saveSettings",
     ]
 
@@ -303,7 +325,8 @@ class QTopicMinimalPanelTab(QWidget):
         self.controls = QControlPanel()
         self.variantCombo = self.controls.addComboBox("Panneau", [
             ("Le panneau minimal", QMinimalBallsPanel), ("Grisage oublié", QUngreyedBallsPanel),
-            ("Sommaire sur deux lignes", QTwoLineSummaryPanel), ("Image nulle", QNullImagePanel),
+            ("Signaux non bloqués", QUnblockedBallsPanel), ("Sommaire sur deux lignes", QTwoLineSummaryPanel),
+            ("Image nulle", QNullImagePanel),
         ])
 
         self.simulabLayout = QVBoxLayout()
@@ -345,6 +368,9 @@ class QTopicMinimalPanelTab(QWidget):
     def _constructorOnly(self) -> None:
         """Un plan de classe : rien ne s'exécute."""
 
+    def _showParametersOnly(self) -> None:
+        """Un plan de classe : rien ne s'exécute."""
+
     def _identityOnly(self) -> None:
         """Un plan de classe : rien ne s'exécute."""
 
@@ -354,22 +380,24 @@ class QTopicMinimalPanelTab(QWidget):
     def _exportsOnly(self) -> None:
         """Un plan de classe : rien ne s'exécute."""
 
-    def checkPanel(self) -> None:
+    def checkMinimalPanel(self) -> None:
         """Crée le panneau minimal, le vérifie, puis écrit les problèmes trouvés."""
         self.panel = QMinimalBallsPanel()
-        self.readout.setText(f"check_panel(self.panel) -> {check_panel(self.panel)}")
+        changes = {"count": 300}
+        problems = checkPanel(self.panel, changes=changes)
+        self.readout.setText(f"checkPanel(self.panel, changes={changes}) -> {problems}")
 
     def _settingsCheckOnly(self) -> None:
         """Un plan de classe : rien ne s'exécute."""
 
     def runPanelTests(self) -> None:
         """Lance le test du contrat du panneau minimal, puis écrit son verdict."""
-        test = MinimalBallsPanelTests("test_follows_the_contract")
+        test = MinimalBallsPanelTests("testFollowsTheContract")
         result = unittest.TestResult()
         unittest.TestSuite([test]).run(result)
         failed = result.failures + result.errors
         self.readout.setText(
-            f"test_follows_the_contract ... {'FAIL' if failed else 'ok'}"
+            f"testFollowsTheContract ... {'FAIL' if failed else 'ok'}"
         )
 
     def addPanel(self) -> None:
@@ -391,8 +419,8 @@ class QTopicMinimalPanelTab(QWidget):
         """
         panelClass = self.variantCombo.itemData(index)
         panel = panelClass()
-        problems = check_panel(panel)
-        self.readout.setText(f"check_panel({panelClass.__name__}()) -> {problems}")
+        problems = checkPanel(panel, changes={"count": 300})
+        self.readout.setText(f"checkPanel({panelClass.__name__}(), …) -> {problems}")
         panel.shutdown()
         panel.deleteLater()
 
@@ -415,10 +443,10 @@ class QTopicMinimalPanelTab(QWidget):
                     "<code>QSimulationPanel</code>, dont le diagramme rappelle les trois sortes de "
                     "méthodes (notion 4.1)."
                     + QStepWalkthrough.DiagramMarker +
-                    "Un panneau redéfinit les onze méthodes abstraites, et seulement elles s'il n'a "
-                    "besoin de rien d'autre : c'est le <b>panneau minimal</b>. Cette notion écrit celui "
-                    "des balles de la notion 2.1, avec la vue de la notion 2.2. La notion 4.3 en "
-                    "dérive un panneau complet."
+                    "Un panneau redéfinit les neuf méthodes abstraites. S'il a des réglages, il redéfinit "
+                    "aussi <code>showParameters()</code>, qui les montre. Rien de plus : c'est le "
+                    "<b>panneau minimal</b>. Cette notion écrit celui des balles de la notion 2.1, avec "
+                    "la vue de la notion 2.2. La notion 4.3 en dérive un panneau complet."
                     "<br><br>Le paquet des balles range déjà un panneau de Simulab, "
                     "<code>q_bouncing_balls_panel.py</code> (notion 2.3), entre le minimal et le "
                     "complet ; le guide ne le montre pas, et écrit les siens pour que chaque ligne se "
@@ -435,46 +463,134 @@ class QTopicMinimalPanelTab(QWidget):
                     "La classe <code>QMinimalBallsPanel</code> a été écrite pour ce guide, dans le "
                     "module de cette notion. Elle dérive de <code>QSimulationPanel[BouncingBalls]</code> : "
                     "le paramètre de type <code>Sim</code> de la base vaut "
-                    "<code>BouncingBalls</code>. Le code montre son constructeur, son slot et deux "
-                    "méthodes, en plan. Son constructeur suit quatre sections numérotées :"
+                    "<code>BouncingBalls</code>. Le code montre son constructeur, une méthode protégée et son "
+                    "slot, en plan. "
+                    "Son constructeur suit quatre sections numérotées :"
                     "<ul>"
-                    "<li><b>1.</b> la simulation, deux cents balles, passée à la base par "
+                    "<li><b>1.</b> la simulation, deux cents balles, ses autres paramètres à leur "
+                    "défaut (<code>BouncingBallsParameters</code>, notion 2.1). Elle passe à la base par "
                     "<code>super().__init__()</code>, en premier. La base crée le moteur et le garde "
-                    "(notion 4.1) : dès la ligne suivante, <code>self.engine()</code> le rend ;</li>"
-                    "<li><b>2.</b> le tic en temps réel, comme la fenêtre minimale (notion 2.3). La "
-                    "fenêtre de Simulab retient ce rythme à l'ajout du panneau. <i>Edit › Restore "
-                    "default parameters</i> le rétablit : pour ce panneau sans paramètres, la commande "
-                    "reste active et ne rétablit que les rythmes du moteur (notion 4.1) ;</li>"
-                    "<li><b>3.</b> la vue, et le réglage. La boîte numérique, un <code>QSpinBox</code>, "
-                    "va de 0 à 5000 par <code>setRange(0, 5000)</code>, et part de 200. "
+                    "(notion 4.1) : dès la ligne suivante, <code>self.engine()</code> le rend. Le moteur "
+                    "prend la configuration que propose la simulation, un tic en temps réel, par "
+                    "<code>engineConfig()</code> (notion 2.1) : le panneau ne règle pas le moteur ;</li>"
+                    "<li><b>2.</b> la vue, et le réglage. La boîte numérique, un <code>QSpinBox</code>, "
+                    "a pour plage, par <code>setRange()</code>, le domaine du champ <code>count</code>. "
+                    "Le plancher, 0, vient de la notion 2.1. Le plafond est "
+                    "<code>BouncingBallsParameters.MaxCount</code>, une constante de classe des "
+                    "paramètres, en <code>ClassVar</code> comme <code>BallRadius</code> (notion 2.1) : "
+                    "elle vaut 5000, et <code>__post_init__()</code> refuse un nombre plus grand, comme "
+                    "il refuse un nombre négatif. C'est le plafond que la fenêtre des balles nomme "
+                    "<code>MaximumBallCount</code> (notion 2.3) : un choix qui protège la machine d'un "
+                    "calcul trop lourd, déclaré dans les paramètres pour qu'un fichier ne puisse pas le "
+                    "dépasser. Avec la même plage, la boîte peut montrer toute valeur que les paramètres "
+                    "acceptent, et n'offre aucune valeur qu'ils refusent. La boîte ne reçoit aucune "
+                    "valeur ici : la section 4 la lui donne. "
                     "<code>setKeyboardTracking(False)</code> retient une valeur tapée jusqu'à Entrée "
                     "ou à la sortie de la boîte : chaque chiffre tapé ne réinitialise pas la simulation. "
-                    "Un <code>QFormLayout</code> range le libellé et la boîte sur une rangée, par "
-                    "<code>addRow()</code>, à droite de la vue ;</li>"
-                    "<li><b>4.</b> les branchements, dans le constructeur qui crée le moteur (règle du "
+                    "La fonction <code>panelToolTip()</code> de Simulab, importée comme la base de "
+                    "<code>edustem.pyside6.simulab.widgets</code>, écrit le texte de l'infobulle, que "
+                    "<code>setToolTip()</code> donne à la boîte. Elle reçoit un titre, une phrase, la "
+                    "boîte, puis, par leur nom, une valeur par défaut et un détail. Le défaut est ici "
+                    "le nombre de départ, que rend <code>parameters()</code> du moteur (notion 3.3, et "
+                    "étape suivante). Elle rend un texte riche : un petit HTML, que Qt coupe à la ligne "
+                    "dans l'infobulle. Un texte brut, lui, s'étire sur une seule ligne, aussi large que "
+                    "l'écran. L'infobulle montre le titre en gras, la phrase, la ligne des valeurs, "
+                    "« Min: 0 · Max: 5000 · Default: 200 · Step: 1 », puis le détail. Ces mots sont "
+                    "en anglais, comme Simulab dans cette page. <i>Step</i> y est le pas de la boîte, "
+                    "son incrément (<code>singleStep()</code>), et non un pas de simulation. La "
+                    "fonction lit les bornes et le pas dans la boîte, au moment de l'appel : d'où "
+                    "l'appel après <code>setRange()</code>. "
+                    "Un <code>QFormLayout</code>, gardé dans l'attribut privé <code>__form</code>, "
+                    "range le libellé et la boîte sur une rangée, par <code>addRow()</code>, à droite "
+                    "de la vue ;</li>"
+                    "<li><b>3.</b> les branchements, dans le constructeur qui crée le moteur (règle du "
                     "branchement, notion 1.2) : la vue sur la livraison, et la boîte sur le slot "
-                    "<code>__applyBallCount()</code>.</li>"
+                    "<code>__applyBallCount()</code> ;</li>"
+                    "<li><b>4.</b> en dernier, l'appel de <code>showParameters()</code>, qui montre "
+                    "les paramètres de la simulation dans la boîte (étape suivante).</li>"
                     "</ul>"
                     "Le slot <code>__applyBallCount(count)</code>, privé, change le nombre de balles "
-                    "comme la fenêtre des balles (notion 2.3) : par <code>modify(…, reset=True)</code>. "
-                    "La simulation revient alors à son état initial, et le moteur s'arrête (notion "
-                    "4.1). Puis il émet "
-                    "<code>parameterChanged</code> (notion "
-                    "4.1), que la barre d'état de Simulab annonce. Les méthodes "
-                    "<code>ballCount()</code> et <code>setBallCount(count)</code> sont un accesseur et "
-                    "un mutateur du réglage, hors de la base : la notion 4.3 s'en sert."
+                    "comme la fenêtre des balles (notion 2.3) : par <code>changeParameters()</code> du "
+                    "moteur. Le champ <code>count</code> porte la métadonnée <code>reset</code> "
+                    "(notion 2.1) : le moteur ramène la simulation à son état initial, et s'arrête. Puis "
+                    "le slot émet <code>parameterChanged</code> (notion 4.1), que la barre d'état de "
+                    "Simulab annonce. La boîte reste dans le domaine du champ : "
+                    "<code>changeParameters()</code> ne lève jamais d'exception ici."
+                    "<br><br><b>Un membre protégé.</b> La méthode <code>_settingsForm()</code> rend le "
+                    "formulaire des réglages. Son nom commence par un seul souligné, comme "
+                    "<code>_fitInView()</code> de la vue (notion 2.2) : un membre protégé, qu'une "
+                    "classe dérivée appelle. Le panneau minimal garde ses widgets privés, et offre ce "
+                    "point d'extension voulu : une classe dérivée y ajoute ses propres réglages "
+                    "(notion 4.3)."
+                    "<br><br>Le panneau minimal n'affiche aucune mesure. Un panneau qui en affiche "
+                    "suit les cadences de la notion 3.4 : la vue sur la livraison, comme ici ; "
+                    "chaque mesure dans un <code>QMeasureLabel</code>, lu par un minuteur que "
+                    "<code>showEvent()</code> démarre et <code>hideEvent()</code> arrête, comme la "
+                    "barre d'état de la fenêtre des balles (notion 2.3)."
                     + QStepWalkthrough.DiagramMarker +
                     "Le diagramme montre la classe en gris, le code de l'exemple, sous la base. Le "
-                    "compartiment « redéfinitions » réunit ses onze méthodes redéfinies ; les étapes "
-                    "suivantes les montrent. Le signe <code>-</code> marque le slot privé."
+                    "compartiment <i>overrides</i> réunit ses méthodes redéfinies ; les étapes "
+                    "suivantes les montrent. Le signe <code>-</code> marque le slot privé. Sous la "
+                    "classe, la boîte «utility» du module <code>panel_tool_tip</code> donne la "
+                    "signature de <code>panelToolTip()</code>. Ses autres paramètres servent à d'autres "
+                    "widgets. Une boîte écrit son unité par son suffixe (<code>setSuffix()</code>), "
+                    "que l'aide lit. Un curseur n'a pas de suffixe : <code>unit</code> lui donne son "
+                    "unité, et <code>valueText</code> écrit les valeurs d'un curseur dont les crans ne "
+                    "sont pas les valeurs elles-mêmes. Pour une liste déroulante, <code>choices</code> "
+                    "écrit ses choix. Sa documentation les détaille."
                 ),
                 run=self._constructorOnly,
-                codeSource=(Outline(Minimal, members=["__init__", "ballCount", "setBallCount", "__applyBallCount"],
-                                    complete=["__init__", "ballCount", "setBallCount", "__applyBallCount"]),),
+                codeSource=(Outline(Minimal, members=["__init__", "_settingsForm", "__applyBallCount"],
+                                    complete=["__init__", "_settingsForm", "__applyBallCount"]),),
                 diagram=uml_diagram("minimal-panel"),
                 references=[
                     ("QSimulationPanel.engine", edustem_doc_url(Panel, "engine")),
+                    ("QSimulationEngine.changeParameters", edustem_doc_url(QSimulationEngine, "changeParameters")),
+                    ("BouncingBallsParameters.MaxCount", edustem_doc_url(BouncingBallsParameters, "MaxCount")),
+                    ("panelToolTip", edustem_doc_url(Panel, panelToolTip)),
                     ("QSpinBox", qt_doc_url("QtWidgets", "QSpinBox")),
+                ],
+            ),
+            QStepWalkthrough.Step(
+                title="Montrer les paramètres : showParameters()",
+                explanation=(
+                    "Les paramètres de la simulation vivent dans le moteur. Ils changent par la boîte du "
+                    "panneau, mais aussi sans elle : par un fichier importé, ou par la commande qui "
+                    "rétablit les valeurs par défaut (notion 4.3). La boîte doit alors montrer la valeur "
+                    "du moteur."
+                    "<br><br><b>Le signal du moteur.</b> Le moteur émet son signal "
+                    "<code>parametersChanged(parameters)</code> à chaque changement de ses paramètres, "
+                    "quelle qu'en soit la cause. Le signal porte les nouveaux paramètres, ici un "
+                    "<code>BouncingBallsParameters</code>. La méthode <code>parameters()</code> du "
+                    "moteur rend les mêmes, à tout moment : les paramètres demandés, à jour dès le "
+                    "retour de <code>changeParameters()</code> (notion 3.3)."
+                    "<br><br><b>La méthode redéfinissable.</b> La base branche "
+                    "<code>parametersChanged</code> sur sa méthode <code>showParameters(parameters)</code>, "
+                    "dans son constructeur. Par défaut, elle ne fait rien. Un panneau qui a des réglages "
+                    "la redéfinit : il y montre chaque paramètre dans son widget. Sa redéfinition porte "
+                    "<code>@Slot(object)</code>, comme celle de la base : le signal porte un objet "
+                    "Python. Elle annonce le type précis, <code>BouncingBallsParameters</code>, plutôt "
+                    "que le <code>Any</code> de la base."
+                    "<br><br><b>Les signaux bloqués.</b> La méthode <code>blockSignals(True)</code> d'un "
+                    "objet Qt suspend ses signaux, et <code>blockSignals(False)</code> les rétablit. "
+                    "Entre les deux, <code>setValue()</code> change la boîte sans émettre "
+                    "<code>valueChanged</code>. Sans ce blocage, montrer une valeur la renverrait au "
+                    "moteur par le slot <code>__applyBallCount()</code>. Le slot émettrait "
+                    "<code>parameterChanged</code>, et la barre d'état annoncerait un réglage que "
+                    "personne n'a fait."
+                    "<br><br><b>L'appel du constructeur.</b> Le panneau appelle "
+                    "<code>showParameters()</code> lui-même, en dernière ligne de son constructeur, "
+                    "avec <code>self.engine().parameters()</code> : la boîte part ainsi des paramètres "
+                    "de la simulation, deux cents balles. La base ne peut pas le faire à sa place : son "
+                    "constructeur finit avant que celui du panneau crée la boîte."
+                ),
+                run=self._showParametersOnly,
+                codeSource=(Outline(Minimal, members=["showParameters"], complete=["showParameters"]),),
+                references=[
+                    ("QSimulationPanel.showParameters", edustem_doc_url(Panel, "showParameters")),
+                    ("QSimulationEngine.parametersChanged",
+                     edustem_doc_url(QSimulationEngine, "parametersChanged")),
+                    ("QObject.blockSignals", qt_doc_url("QtCore", "QObject", "blockSignals")),
                 ],
             ),
             QStepWalkthrough.Step(
@@ -509,10 +625,11 @@ class QTopicMinimalPanelTab(QWidget):
                     "l'accepte : une <code>QBouncingBallsView</code> est une "
                     "<code>QSimulationView</code>. La notion 4.3 s'en sert."
                     "<br><br>Le slot <code>updateSettings(runState)</code> suit la règle du grisage "
-                    "(notion 4.1). Le nombre de balles réinitialise la simulation : il n'est actif qu'à "
-                    "l'arrêt, <code>RunState.Stopped</code>. L'opérateur <code>is</code> compare "
-                    "deux membres d'énumération. La base relie <code>runStateChanged</code> à cette "
-                    "méthode : c'est un slot. La redéfinition porte donc aussi "
+                    "(notion 4.1). Le nombre de balles réinitialise la simulation, puisque son champ "
+                    "porte la métadonnée <code>reset</code> : il n'est actif qu'à l'arrêt, "
+                    "<code>RunState.Stopped</code>. L'opérateur <code>is</code> compare deux membres "
+                    "d'énumération. La base relie <code>runStateChanged</code> à cette méthode : c'est "
+                    "un slot. La redéfinition porte donc aussi "
                     "<code>@Slot(QSimulationEngine.RunState)</code>, comme tout slot : un décorateur "
                     "ne s'hérite pas, il marque la seule méthode qu'il décore."
                 ),
@@ -523,33 +640,29 @@ class QTopicMinimalPanelTab(QWidget):
             QStepWalkthrough.Step(
                 title="Ce que le panneau n'offre pas : None",
                 explanation=(
-                    "Les quatre méthodes d'exportation rendent <code>None</code> : le panneau "
-                    "minimal n'offre aucune exportation. La redéfinition reste obligatoire, puisque "
-                    "ces méthodes sont abstraites ; elle tient en une ligne. Le commentaire dit ce qui "
-                    "manque."
-                    "<br><br>La méthode <code>importParameters(values)</code> refuse toute clé : une "
-                    "clé inconnue lève <code>ValueError</code> (notion 4.1), et pour ce panneau, toute "
-                    "clé l'est. Un dictionnaire vide, lui, ne change rien : la condition "
-                    "<code>if values:</code> est fausse pour un dictionnaire vide. Simulab ne "
-                    "l'appelle d'ailleurs jamais : <code>exportParameters()</code> rend "
-                    "<code>None</code>, et la fenêtre grise alors <i>Import parameters…</i> et "
-                    "<i>Export parameters…</i>. La fonction <code>sorted()</code> rend les clés "
-                    "triées, dans une liste. Le format <code>!r</code> d'une f-string écrit la valeur "
-                    "comme Python l'écrit, guillemets et crochets compris."
+                    "Les trois méthodes d'exportation rendent <code>None</code> : le panneau "
+                    "minimal n'exporte ni son état, ni de graphique, ni d'image. La redéfinition reste "
+                    "obligatoire, puisque ces méthodes sont abstraites ; elle tient en une ligne. Le "
+                    "commentaire dit ce qui manque."
+                    "<br><br>Les paramètres, eux, ne demandent rien au panneau. Leur exportation et leur "
+                    "importation sont fournies par la base (notion 4.1), d'après les paramètres que "
+                    "déclare la simulation. Le panneau minimal a donc déjà ses paramètres dans "
+                    "Simulab : les quatre champs de <code>BouncingBallsParameters</code> (notion 2.1). "
+                    "La notion 4.3 montre ce que la base en fait. Le panneau n'a pas d'options "
+                    "d'affichage non plus : il garde le défaut de la base, qui n'en déclare aucune "
+                    "(notion 4.3)."
                 ),
                 run=self._exportsOnly,
-                codeSource=(Outline(Minimal, members=["exportStateTable", "exportPlotTables", "exportImages",
-                                                      "exportParameters", "importParameters"],
-                                    complete=["exportStateTable", "exportPlotTables", "exportImages",
-                                              "exportParameters", "importParameters"]),),
-                references=[("QSimulationPanel.importParameters", edustem_doc_url(Panel, "importParameters"))],
+                codeSource=(Outline(Minimal, members=["exportStateTable", "exportPlotTables", "exportImages"],
+                                    complete=["exportStateTable", "exportPlotTables", "exportImages"]),),
+                references=[("QSimulationPanel.exportStateTable", edustem_doc_url(Panel, "exportStateTable"))],
             ),
             QStepWalkthrough.Step(
-                title="Vérifier le panneau : check_panel()",
+                title="Vérifier le panneau : checkPanel()",
                 explanation=(
-                    "La fonction <code>check_panel(panel, changes=None)</code>, du module "
-                    "<code>edustem.pyside6.simulation.widgets.panel_check</code>, est au panneau ce "
-                    "que <code>check_simulation()</code> est à la simulation (notion 1.1). Elle "
+                    "La fonction <code>checkPanel(panel, changes=None, viewChanges=None)</code>, du "
+                    "module <code>edustem.pyside6.simulab.widgets.panel_check</code>, est au panneau ce "
+                    "que <code>checkSimulation()</code> est à la simulation (notion 1.1). Elle "
                     "appelle les méthodes du panneau comme Simulab, et rend une phrase en anglais par "
                     "règle enfreinte ; une liste vide si rien n'est détecté. Chaque phrase nomme la "
                     "méthode en cause et ce qui ne va pas : pour une description vide, "
@@ -560,41 +673,73 @@ class QTopicMinimalPanelTab(QWidget):
                     "fichier refuse, comme <code>/</code> ou <code>:</code> ;</li>"
                     "<li>la simulation de départ, par <code>checkSimulation()</code> ;</li>"
                     "<li>la vue, <code>None</code> ou une <code>QSimulationView</code> ;</li>"
-                    "<li>la règle du grisage, sur chaque réglage du panneau (étape suivante) ;</li>"
+                    "<li>chaque réglage du panneau : la règle du grisage, et d'autres règles (étape "
+                    "suivante) ;</li>"
+                    "<li>les infobulles (plus bas, « Les infobulles ») ;</li>"
                     "<li>chaque exportation : <code>None</code>, ou un contenu de la bonne forme. Une "
                     "table a des champs numpy d'une dimension et de même longueur ; une image n'est "
                     "pas nulle, elle a des pixels ;</li>"
-                    "<li>les paramètres, s'il y en a : un aller-retour en JSON, puis l'application de "
-                    "<code>changes</code> par <code>importParameters()</code>, qui doit passer par "
-                    "<code>modify()</code> et émettre <code>parameterChanged</code>. Ce panneau n'en a "
-                    "pas : <code>changes</code> garde son défaut, <code>None</code>.</li>"
+                    "<li>les paramètres et leur affichage, par <code>changes</code> ;</li>"
+                    "<li>les options d'affichage, par <code>viewChanges</code> (notion 4.3). Ce panneau "
+                    "n'en a pas : <code>viewChanges</code> garde son défaut, <code>None</code>.</li>"
                     "</ul>"
+                    "<b>L'argument changes.</b> Un dictionnaire de nouvelles valeurs, une par champ "
+                    "des paramètres, sous le nom du champ, ici <code>{'count': 300}</code>. Chaque "
+                    "valeur doit différer de la valeur courante, deux cents : une valeur égale ne "
+                    "changerait rien. La fonction applique <code>changes</code>, puis vérifie trois "
+                    "choses : les paramètres du moteur ont les nouvelles valeurs ; la boîte montre une "
+                    "autre valeur qu'avant ; <code>showParameters()</code> n'a rien renvoyé au moteur. "
+                    "Au début, elle appelle aussi <code>showParameters()</code> une fois de plus : une "
+                    "boîte qui change alors n'était pas à jour, faute de l'appel du constructeur. La "
+                    "simulation des balles a des paramètres : sans <code>changes</code>, la fonction "
+                    "rapporte qu'il manque."
+                    "<br><br><b>Les infobulles.</b> Une boîte numérique ou un curseur doit porter une "
+                    "infobulle, qui donne son minimum et son maximum, écrits comme le widget les "
+                    "écrit : une boîte sans infobulle est refusée. Les autres widgets, comme une case, "
+                    "un bouton ou une étiquette, peuvent s'en passer. Toute infobulle présente doit être "
+                    "en texte riche : celle du panneau, de chacun de ses widgets et de chaque élément "
+                    "d'une liste déroulante. Pour une case ou un bouton, "
+                    "<code>panelToolTip(titre, phrase)</code>, sans widget, l'écrit ainsi. Pour une "
+                    "liste déroulante, <code>panelToolTip(titre, phrase, liste, choices=True)</code> "
+                    "écrit l'infobulle de la liste, ses choix compris. Un élément de la liste peut "
+                    "porter sa propre infobulle, par <code>setItemData(index, texte, "
+                    "Qt.ItemDataRole.ToolTipRole)</code> de <code>QComboBox</code> : ce texte aussi "
+                    "doit être riche, et <code>panelToolTip(titre, phrase)</code> l'écrit. La règle "
+                    "lit aussi les widgets cachés : un widget que le panneau cache, par exemple un "
+                    "réglage qui ne sert qu'à l'un des choix d'une liste, peut se montrer plus tard, "
+                    "et son infobulle doit déjà être juste. Elle trouve les bornes par "
+                    "<code>toolTipBounds(widget)</code>, l'autre fonction de "
+                    "<code>panel_tool_tip</code>, qui rend le minimum et le maximum du widget tels que "
+                    "<code>panelToolTip()</code> les écrit ; puis elle les cherche dans l'infobulle. "
+                    "Une faute s'écrit, par exemple, <code>the tool tip of 'Nombre de balles' (QSpinBox) "
+                    "is plain text, which Qt never wraps</code>, suivie du remède."
                     + QStepWalkthrough.DiagramMarker +
                     "À sa création, le moteur livre de lui-même l'état initial, sans être démarré "
                     "(notion 1.2). La fonction fait tourner la boucle d'événements le temps de le "
                     "recevoir, et ne démarre jamais le moteur. Elle change chaque réglage d'un cran (étape "
-                    "« Les réglages »), puis remet chaque réglage et chaque paramètre à sa valeur ; "
-                    "mais un réglage qui réinitialise a ramené la simulation à son état initial. Une exception levée par le panneau devient une phrase de la liste. Dans "
+                    "« Les réglages »), puis remet chaque réglage et les paramètres de départ ; "
+                    "mais un réglage qui réinitialise a ramené la simulation à son état initial. Une "
+                    "exception levée par le panneau devient une phrase de la liste. Dans "
                     "les tests d'un panneau, on l'appelle rarement soi-même : "
-                    "<code>assert_follows_contract()</code> le fait (étape « Tester le panneau »)."
-                    "<br><br>La méthode <code>checkPanel()</code> crée le panneau, puis le vérifie "
-                    "avant de l'ajouter à Simulab : vérifier un panneau déjà en marche effacerait sa "
-                    "course. Le guide le vérifie ici pour montrer la liste rendue dans la lecture. "
+                    "<code>assertFollowsContract()</code> le fait (étape « Tester le panneau »)."
+                    "<br><br>La méthode <code>checkMinimalPanel()</code> de la page crée le panneau, puis le "
+                    "vérifie "
+                    "avant de l'ajouter à Simulab : vérifier un panneau déjà en marche effacerait ce "
+                    "qu'il a simulé. Le guide le vérifie ici pour montrer la liste rendue dans la lecture : "
+                    "elle est vide, et la boîte passe donc aussi la règle des infobulles. "
                     "Dans un projet, la vérification vit dans les tests du panneau (étape « Tester le "
-                    "panneau ») : "
-                    "le programme ne l'appelle pas."
+                    "panneau ») : le programme ne l'appelle pas."
                 ),
-                run=self.checkPanel,
+                run=self.checkMinimalPanel,
                 diagram=uml_diagram("check-panel"),
-                references=[("check_panel", edustem_doc_url(Panel, check_panel))],
+                references=[("checkPanel", edustem_doc_url(Panel, checkPanel))],
             ),
             QStepWalkthrough.Step(
                 title="Les réglages : les widgets reconnus et le grisage",
                 explanation=(
-                    "Pour vérifier la règle du grisage, <code>check_panel()</code> doit d'abord trouver "
-                    "les réglages du panneau. Le code rappelle ce qu'elle en voit ici : la boîte du "
-                    "constructeur, le slot qui appelle <code>modify()</code>, puis "
-                    "<code>updateSettings()</code>."
+                    "Pour vérifier ses règles, <code>checkPanel()</code> doit d'abord trouver les "
+                    "réglages du panneau. Le code rappelle ce qu'elle en voit ici : la boîte du "
+                    "constructeur, le slot qui appelle le moteur, puis <code>updateSettings()</code>."
                     "<br><br><b>Où elle les cherche.</b> Parmi les widgets enfants du panneau, à toute "
                     "profondeur, par <code>findChildren()</code> de Qt : qu'un attribut soit privé n'y "
                     "change rien. Elle écarte un widget caché : <code>isVisibleTo(panel)</code> doit "
@@ -613,16 +758,18 @@ class QTopicMinimalPanelTab(QWidget):
                     "</ul>"
                     "Un autre widget, comme un <code>QLineEdit</code> ou un widget écrit pour le "
                     "panneau, n'est pas vérifié."
-                    "<br><br><b>Comment elle les classe.</b> Pendant le changement d'un cran, elle note "
-                    "si le panneau appelle <code>modify()</code> du moteur, et avec quel "
-                    "<code>reset</code>. Puis elle remet le réglage. Avec <code>reset=True</code>, comme "
-                    "le slot <code>__applyBallCount()</code>, le réglage réinitialise ; sans lui, il "
-                    "s'applique en direct. Un réglage qui n'appelle pas <code>modify()</code>, comme le "
-                    "choix d'un affichage, n'est pas vérifié."
-                    "<br><br><b>Le grisage.</b> Elle appelle ensuite <code>updateSettings()</code> avec "
-                    "chaque état de marche, puis lit <code>isEnabled()</code> de chaque réglage. La "
-                    "règle (notion 4.1) : un réglage qui réinitialise n'est actif qu'à l'arrêt ; un "
-                    "réglage en direct l'est aussi en marche ; aucun ne l'est en erreur."
+                    "<br><br><b>Comment elle les classe.</b> Pendant le cran, elle note les appels du "
+                    "panneau au moteur. Un réglage qui change un champ marqué <code>reset</code>, comme "
+                    "<code>count</code> par <code>__applyBallCount()</code>, réinitialise ; un réglage "
+                    "qui ne change que des champs sans la métadonnée s'applique en direct. Puis elle "
+                    "remet le réglage. Un réglage qui n'appelle pas le moteur, comme le choix d'un "
+                    "affichage, n'est pas classé."
+                    "<br><br><b>Ce qu'elle vérifie.</b> Le cran d'un réglage qui change les paramètres "
+                    "émet <code>parameterChanged</code>, et sa valeur est acceptée par les paramètres. "
+                    "Puis vient le grisage : elle appelle <code>updateSettings()</code> avec chaque "
+                    "état de marche, et lit <code>isEnabled()</code> de chaque réglage. La règle "
+                    "(notion 4.1) : un réglage qui réinitialise n'est actif qu'à l'arrêt ; un réglage "
+                    "en direct l'est aussi en marche ; aucun ne l'est en erreur."
                     "<br><br><b>Le nom d'un réglage.</b> Ses phrases nomment un réglage par son nom "
                     "d'objet, celui que fixe <code>setObjectName()</code> de Qt. Sans lui, elles "
                     "prennent le libellé de sa rangée de <code>QFormLayout</code> : la boîte de ce "
@@ -631,7 +778,7 @@ class QTopicMinimalPanelTab(QWidget):
                 run=self._settingsCheckOnly,
                 codeSource=(Outline(Minimal, members=["__init__", "__applyBallCount", "updateSettings"],
                                     complete=["__init__", "__applyBallCount", "updateSettings"]),),
-                references=[("check_panel", edustem_doc_url(Panel, check_panel))],
+                references=[("checkPanel", edustem_doc_url(Panel, checkPanel))],
             ),
             QStepWalkthrough.Step(
                 title="Tester le panneau : PanelTestCase",
@@ -643,7 +790,7 @@ class QTopicMinimalPanelTab(QWidget):
                     "panneau demande les mêmes : il ne se crée pas sans application Qt, et son moteur "
                     "tourne dans un fil, qu'il faut arrêter."
                     "<br><br>La classe <code>PanelTestCase</code>, du paquet "
-                    "<code>edustem.pyside6.simulation.widgets</code>, dérive de "
+                    "<code>edustem.pyside6.simulab.widgets</code>, dérive de "
                     "<code>unittest.TestCase</code> et prend ces soins pour vous. Une classe de test qui "
                     "en dérive reçoit :"
                     "<ul>"
@@ -655,12 +802,12 @@ class QTopicMinimalPanelTab(QWidget):
                     "<code>shutdown()</code>, puis demande sa destruction, par "
                     "<code>deleteLater()</code>. L'appel se lit comme un <code>addCleanup()</code> du "
                     "panneau ;</li>"
-                    "<li><code>assert_follows_contract(panel, changes=None)</code>, qui appelle "
-                    "<code>check_panel(panel, changes=changes)</code> et fait échouer le test si la "
-                    "liste rendue n'est pas vide. Le contrat d'un panneau, ce sont les règles de sa "
-                    "base que vérifie <code>check_panel()</code>. Le message d'échec commence par une "
+                    "<li><code>assertFollowsContract(panel, changes=None, viewChanges=None)</code>, qui "
+                    "appelle <code>checkPanel()</code> avec les mêmes arguments et fait échouer le test "
+                    "si la liste rendue n'est pas vide. Le contrat d'un panneau, ce sont les règles de "
+                    "sa base que vérifie <code>checkPanel()</code>. Le message d'échec commence par une "
                     "ligne comme <code>QMinimalBallsPanel breaks the contract of "
-                    "QSimulationPanel:</code>, puis donne chaque phrase de <code>check_panel()</code> "
+                    "QSimulationPanel:</code>, puis donne chaque phrase de <code>checkPanel()</code> "
                     "sur sa ligne, après un tiret.</li>"
                     "</ul>"
                     + QStepWalkthrough.DiagramMarker +
@@ -669,35 +816,54 @@ class QTopicMinimalPanelTab(QWidget):
                     "guide, en gris, sous elle. Une flèche mène aux panneaux "
                     "retenus, zéro, un ou plusieurs : <code>track()</code> les range dans un attribut "
                     "privé, <code>__panels</code>, noté <code>- panels</code> sur la flèche. Les points de "
-                    "suspension marquent un membre "
-                    "présenté en notion 4.3."
+                    "suspension marquent un membre présenté en notion 4.3."
                     + boxHtml(
                         "<b>Bonne pratique</b> : <code>PanelTestCase</code> redéfinit "
                         "<code>setUp()</code> et <code>tearDown()</code>, que <code>unittest</code> "
                         "appelle avant et après chaque test. Si votre classe de test les redéfinit à son "
                         "tour, appelez celles de la base, par <code>super()</code> (notion 4.3).") +
                     "<b>Le test.</b> La classe <code>MinimalBallsPanelTests</code> dérive de "
-                    "<code>PanelTestCase</code>. Une classe de test n'est pas une classe de Qt : ses "
-                    "méthodes suivent PEP 8, en <i>snake_case</i>, comme celles de "
-                    "<code>PanelTestCase</code> et les tests de la notion 3.2 ; les noms en "
-                    "<i>camelCase</i> viennent de <code>unittest</code>, comme <code>setUp()</code>, "
-                    "ou du panneau, une classe de Qt. "
-                    "Son test crée le panneau minimal, le confie à "
-                    "<code>track()</code>, puis vérifie le contrat. Le panneau minimal n'a pas de "
-                    "paramètres : <code>changes</code> garde son défaut. Ce panneau n'est pas celui "
-                    "de <code>checkPanel()</code> : chaque test crée le sien. La méthode "
+                    "<code>PanelTestCase</code>. Ses méthodes s'écrivent en <i>camelCase</i>, comme "
+                    "les tests de la notion 3.2 : une classe de test d'un panneau dérive d'une classe de "
+                    "Simulab, et suit donc la même convention que Qt. Son test crée le panneau minimal, "
+                    "le confie à <code>track()</code>, puis vérifie le contrat, avec le même "
+                    "<code>changes</code> que <code>checkPanel()</code> à l'étape « Vérifier le "
+                    "panneau ». Ce panneau n'est pas celui de <code>checkMinimalPanel()</code> : chaque test "
+                    "crée le sien. La méthode "
                     "<code>runPanelTests()</code> lance le test comme <code>runTests()</code> à la "
                     "notion 3.2 : le constructeur d'un <code>TestCase</code> reçoit le nom du test à "
                     "lancer. Les listes <code>failures</code> et <code>errors</code> du résultat "
                     "réunissent les tests échoués, par une assertion ou par une autre exception "
                     "(notion 3.2). La méthode écrit ensuite le verdict dans la lecture."
+                    "<br><br><b>Le coût d'affichage.</b> Le module <code>panel_check</code> offre une "
+                    "seconde fonction, <code>checkPanelCost(panel)</code>. Elle fait tourner le moteur "
+                    "du panneau pendant une seconde, hors de l'écran, et rend une liste de phrases "
+                    "d'avertissement, en anglais, une par cause de coût d'affichage trouvée :"
+                    "<ul>"
+                    "<li>une étiquette changée à presque chaque instantané (notion 3.5) ;</li>"
+                    "<li>une demande de mise en page qui remonte du panneau jusqu'à la fenêtre, comme "
+                    "celle d'un <code>QLabel</code> ordinaire (notion 2.3) ;</li>"
+                    "<li>un minuteur encore actif dans un onglet caché, ce qu'évite le patron "
+                    "<code>showEvent()</code> et <code>hideEvent()</code> (notion 2.3).</li>"
+                    "</ul>"
+                    "Une liste vide dit qu'aucune de ces causes n'a été trouvée. Ce sont des "
+                    "avertissements : un panneau averti reste valide pour <code>checkPanel()</code>. "
+                    "La fonction demande un panneau tel qu'un test le crée : sans parent, caché, moteur "
+                    "arrêté. Elle le laisse moteur arrêté, la simulation dans son état initial. Dans un "
+                    "test, la méthode <code>warnAboutCost(panel)</code> de <code>PanelTestCase</code> "
+                    "l'appelle, puis fait de chaque phrase un avertissement du module "
+                    "<code>warnings</code> de Python : <code>unittest</code> l'affiche, sans faire "
+                    "échouer le test. Elle rend aussi la liste. Le panneau minimal n'affiche aucune "
+                    "mesure : la fonction n'y trouverait rien, et son test ne l'appelle pas. Un "
+                    "panneau qui affiche des mesures ajoute un test qui appelle "
+                    "<code>self.warnAboutCost(panel)</code>."
                     "<br><br>Hors du guide, la classe va dans un fichier "
                     "<code>test_q_minimal_balls_panel.py</code>, dans le dossier <code>tests/</code> de "
                     "votre paquet, avec son <code>__init__.py</code>, même vide (notion 2.3). Elle "
                     "importe sa base du paquet <code>widgets</code>, et le panneau, du module "
                     "<code>q_minimal_balls_panel.py</code> du paquet, par un chemin relatif (notion "
                     "2.3) :"
-                    "<pre>from edustem.pyside6.simulation.widgets import PanelTestCase\n"
+                    "<pre>from edustem.pyside6.simulab.widgets import PanelTestCase\n"
                     "\n"
                     "from ..q_minimal_balls_panel import QMinimalBallsPanel</pre>"
                     "Depuis le dossier qui contient <code>edustem</code> et votre paquet, nommé "
@@ -711,23 +877,25 @@ class QTopicMinimalPanelTab(QWidget):
                 references=[
                     ("PanelTestCase", edustem_doc_url(PanelTestCase)),
                     ("PanelTestCase.track", edustem_doc_url(PanelTestCase, "track")),
-                    ("PanelTestCase.assert_follows_contract",
-                     edustem_doc_url(PanelTestCase, "assert_follows_contract")),
+                    ("PanelTestCase.assertFollowsContract",
+                     edustem_doc_url(PanelTestCase, "assertFollowsContract")),
                     ("unittest.TestCase.setUp", _SetUpUrl),
+                    ("checkPanelCost", edustem_doc_url(Panel, checkPanelCost)),
+                    ("PanelTestCase.warnAboutCost", edustem_doc_url(PanelTestCase, "warnAboutCost")),
                 ],
             ),
             QStepWalkthrough.Step(
                 title="Ajouter le panneau : addSimulationPanel()",
                 explanation=(
                     "La méthode <code>addPanel()</code> confie à Simulab <code>self.panel</code>, le "
-                    "panneau minimal que <code>checkPanel()</code> a créé et vérifié (étape « Vérifier le "
-                    "panneau : check_panel() »). La méthode <code>addSimulationPanel(panel)</code> de la fenêtre l'ajoute "
-                    "dans un nouvel onglet, à la fin. Elle appelle les méthodes du panneau que liste la "
-                    "notion 4.1 (étape « Le polymorphisme ») : elle branche ses deux signaux à la barre "
-                    "d'état, retient ses valeurs par défaut, appelle <code>updateSettings()</code>, "
-                    "puis crée l'onglet, son en-tête et son entrée du menu <i>View › Simulation</i>. "
-                    "Le premier panneau ajouté devient le panneau courant. Ajouter deux fois le même "
-                    "panneau lève <code>ValueError</code>."
+                    "panneau minimal que <code>checkMinimalPanel()</code> a créé et vérifié (étape « Vérifier le "
+                    "panneau : checkPanel() »). La méthode <code>addSimulationPanel(panel)</code> de la "
+                    "fenêtre l'ajoute dans un nouvel onglet, à la fin. Elle appelle les méthodes du "
+                    "panneau que liste la notion 4.1 (étape « Le polymorphisme ») : elle branche ses "
+                    "deux signaux à la barre d'état, retient ses options d'affichage (notion 4.3), "
+                    "appelle <code>updateSettings()</code>, puis crée l'onglet, son en-tête et son "
+                    "entrée du menu <i>View › Simulation</i>. Le premier panneau ajouté devient le "
+                    "panneau courant. Ajouter deux fois le même panneau lève <code>ValueError</code>."
                     + QStepWalkthrough.DiagramMarker +
                     "Ce qui apparaît : l'onglet <b>Balles</b> ; l'en-tête, avec le sommaire et le "
                     "bouton <i>Details…</i> ; le panneau, sa vue et sa boîte. Sous lui, le panneau de "
@@ -738,9 +906,9 @@ class QTopicMinimalPanelTab(QWidget):
                     "balles se grise. Mettez-la en pause par <b>Pause</b> : une pause ramène le moteur "
                     "à l'état Arrêté, <code>RunState.Stopped</code> (notion 1.2), et la boîte redevient "
                     "active. Changez le nombre, puis lisez la barre d'état : la simulation revient à son "
-                    "état initial, arrêtée. "
-                    "Ouvrez <i>Details…</i>. Dans le menu <i>File</i>, <i>Export state</i> répond que "
-                    "le panneau n'exporte pas son état, et les commandes des paramètres sont grisées."
+                    "état initial, arrêtée. Ouvrez <i>Details…</i>. Dans le menu <i>File</i>, "
+                    "<i>Export state</i> répond que le panneau n'exporte pas son état ; <i>Export "
+                    "experiment…</i>, elle, est active : la base exporte les paramètres (notion 4.3)."
                 ),
                 run=self.addPanel,
                 diagram=uml_diagram("simulab-panels"),
@@ -756,12 +924,14 @@ class QTopicMinimalPanelTab(QWidget):
                     "<code>q_minimal_balls_panel.py</code>, et le programme dans "
                     "<code>__main__.py</code>, que lance <code>python -m</code>."
                     "<br><br><b>Les imports du panneau.</b> Le paquet "
-                    "<code>edustem.pyside6.simulation.widgets</code> réexporte "
+                    "<code>edustem.pyside6.simulab.widgets</code> réexporte "
                     "<code>QSimulationPanel</code>, comme le paquet <code>core</code> réexporte le moteur "
-                    "(notion 2.3). Le module du panneau importe :" + _PanelImportsBlock +
+                    "(notion 2.3). Le module du panneau importe, à commencer par "
+                    "<code>from __future__ import annotations</code> (notion 2.3, étape « Le "
+                    "programme ») :" + _PanelImportsBlock +
                     "Dans votre projet, la simulation et la vue sont vos modules : importez-les par un "
                     "chemin relatif (notion 2.3). Le paquet <code>widgets</code> réexporte aussi "
-                    "<code>check_panel</code> et <code>PanelTestCase</code>, réservés aux tests (étape "
+                    "<code>checkPanel</code> et <code>PanelTestCase</code>, réservés aux tests (étape "
                     "« Tester le panneau : PanelTestCase »). Le module du panneau ne les importe pas."
                     "<br><br><b>Le programme.</b> La fonction <code>main()</code>, écrite pour ce "
                     "guide, lance Simulab avec le panneau minimal. Elle va dans "
@@ -801,24 +971,33 @@ class QTopicMinimalPanelTab(QWidget):
                 title="À vous : des panneaux fautifs",
                 explanation=(
                     "Une liste déroulante (<code>QComboBox</code>), « Panneau » "
-                    "(<code>self.variantCombo</code>), propose quatre panneaux. Chaque choix porte sa "
+                    "(<code>self.variantCombo</code>), propose cinq panneaux. Chaque choix porte sa "
                     "classe, que <code>itemData(index)</code> rend : <code>QMinimalBallsPanel</code>, "
-                    "puis trois classes fautives exprès, chacune dérivée du panneau minimal et "
+                    "puis quatre classes fautives exprès, chacune dérivée du panneau minimal et "
                     "redéfinissant une seule méthode, mal :"
                     "<ul>"
                     "<li><code>QUngreyedBallsPanel</code> : <code>updateSettings()</code> ne grise "
                     "rien ;</li>"
+                    "<li><code>QUnblockedBallsPanel</code> : <code>showParameters()</code> ne bloque "
+                    "pas les signaux de la boîte. Il trouve la boîte par "
+                    "<code>findChild(QSpinBox)</code> de Qt, qui rend le premier widget enfant de ce "
+                    "type, à toute profondeur, ou <code>None</code>. C'est un moyen d'observer un "
+                    "panneau de l'extérieur, celui d'un test (notion 4.4) : le panneau fautif s'en sert "
+                    "faute d'accès à l'attribut privé <code>__ballCountBox</code> du minimal. Le code "
+                    "d'un panneau correct passe par ses attributs, ou par un membre protégé de sa base, "
+                    "comme <code>_settingsForm()</code> ;</li>"
                     "<li><code>QTwoLineSummaryPanel</code> : <code>summary()</code> tient sur deux "
                     "lignes ;</li>"
                     "<li><code>QNullImagePanel</code> : <code>exportImages()</code> rend une "
                     "<code>QImage()</code> nulle, sans pixels.</li>"
                     "</ul>"
                     "Le slot <code>checkVariant(index)</code> crée le panneau choisi, sans l'ajouter "
-                    "à Simulab, le vérifie, écrit le résultat dans la lecture, puis arrête son moteur "
-                    "par <code>shutdown()</code> et le détruit par <code>deleteLater()</code>. "
+                    "à Simulab, le vérifie avec le <code>changes</code> de l'étape « Vérifier le "
+                    "panneau », écrit le résultat dans la lecture, puis arrête son moteur par "
+                    "<code>shutdown()</code> et le détruit par <code>deleteLater()</code>. "
                     "L'attribut <code>__name__</code> d'une classe est son nom."
                     "<br><br>Avant chaque choix, prédisez la règle enfreinte, parmi celles des étapes "
-                    "« Vérifier le panneau : check_panel() » et « Les réglages : les widgets reconnus "
+                    "« Vérifier le panneau : checkPanel() » et « Les réglages : les widgets reconnus "
                     "et le grisage ». Puis choisissez le panneau, et comparez avec la lecture. Revenez "
                     "enfin au panneau minimal."
                     "<br><br><b>Corrigé de la première faute, à lire après vos essais.</b> "
@@ -829,11 +1008,11 @@ class QTopicMinimalPanelTab(QWidget):
                     "état de marche, puis lit <code>isEnabled()</code> de la boîte. D'où deux phrases : "
                     "en marche, <code>RunState.Running</code>, et en erreur, "
                     "<code>RunState.Error</code> (notion 4.1). Dans un test, "
-                    "<code>assert_follows_contract()</code> échouerait sur ces mêmes phrases."
+                    "<code>assertFollowsContract()</code> échouerait sur ces mêmes phrases."
                 ),
                 run=self._exploreVariants,
-                codeSource=(self.connectControls, self.checkVariant, QUngreyedBallsPanel, QTwoLineSummaryPanel,
-                            QNullImagePanel),
-                references=[("check_panel", edustem_doc_url(Panel, check_panel))],
+                codeSource=(self.connectControls, self.checkVariant, QUngreyedBallsPanel, QUnblockedBallsPanel,
+                            QTwoLineSummaryPanel, QNullImagePanel),
+                references=[("checkPanel", edustem_doc_url(Panel, checkPanel))],
             ),
         ]

@@ -1,21 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="513" height="154" viewBox="0 0 513 154">
+<svg xmlns="http://www.w3.org/2000/svg" width="531" height="154" viewBox="0 0 531 154">
 <title>UML : simulab-panel-settings</title>
 <desc>[Diagramme UML : simulab-panel-settings]
-QSimulationPanel[Sim : Simulation[Any]] (abstraite)
-  -- abstraites --
+QSimulationPanel[Sim : Simulation[Any, Any]] (abstraite)
+  -- abstract --
   + view() : QSimulationView[Any] | None {query} (en italique : abstrait)
   + updateSettings(runState : QSimulationEngine.RunState) (en italique : abstrait)
   ...</desc>
-<rect x="0" y="0" width="513" height="154" fill="#1F232A"/>
-<rect x="8.0" y="22.0" width="496.8" height="124.0" rx="4" fill="#2e3434" stroke="none" stroke-width="1"/>
-<path d="M8.0,62.0 V26.0 Q8.0,22.0 12.0,22.0 H500.8 Q504.8,22.0 504.8,26.0 V62.0 Z" fill="#495138"/>
-<rect x="8.0" y="22.0" width="496.8" height="124.0" rx="4" fill="none" stroke="#C5D64A" stroke-width="1.6"/>
-<text x="191.4" y="48.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold; font-style: italic;">QSimulationPanel</text>
-<line x1="8.0" y1="62.0" x2="504.8" y2="62.0" stroke="#C5D64A" stroke-width="1"/>
-<text x="229.9" y="81.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">abstraites</text>
+<rect x="0" y="0" width="531" height="154" fill="#1F232A"/>
+<rect x="8.0" y="22.0" width="515.0" height="124.0" rx="4" fill="#2e3434" stroke="none" stroke-width="1"/>
+<path d="M8.0,62.0 V26.0 Q8.0,22.0 12.0,22.0 H519.0 Q523.0,22.0 523.0,26.0 V62.0 Z" fill="#495138"/>
+<rect x="8.0" y="22.0" width="515.0" height="124.0" rx="4" fill="none" stroke="#C5D64A" stroke-width="1.6"/>
+<text x="200.5" y="48.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold; font-style: italic;">QSimulationPanel</text>
+<line x1="8.0" y1="62.0" x2="523.0" y2="62.0" stroke="#C5D64A" stroke-width="1"/>
+<text x="243.0" y="81.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">abstract</text>
 <text x="18.0" y="99.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ view() : QSimulationView[Any] | None {query}</text>
 <text x="18.0" y="117.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px; font-style: italic;">+ updateSettings(runState : QSimulationEngine.RunState)</text>
 <text x="18.0" y="135.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 13px;">...</text>
-<rect x="336.0" y="10.0" width="162.9" height="20.0" rx="0" fill="#262B33" stroke="#C5D64A" stroke-width="1" stroke-dasharray="5 3"/>
-<text x="341.0" y="24.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Sim : Simulation[Any]</text>
+<rect x="317.8" y="10.0" width="199.3" height="20.0" rx="0" fill="#262B33" stroke="#C5D64A" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="322.8" y="24.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Sim : Simulation[Any, Any]</text>
 </svg>

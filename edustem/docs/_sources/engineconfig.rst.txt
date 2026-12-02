@@ -1,0 +1,4 @@
+Classe EngineConfig
+===================
+
+.. qtclass:: edustem.pyside6.simulab.core.simulation_contract.EngineConfig

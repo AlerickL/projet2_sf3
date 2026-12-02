@@ -4,16 +4,16 @@ import sys
 
 from PySide6.QtWidgets import QApplication, QWidget
 
-from edustem.pyside6.simulation.core import QSimulationEngine
-from edustem.pyside6.simulation.examples.traffic.q_traffic_view import QTrafficView
-from edustem.pyside6.simulation.examples.traffic.traffic import Traffic
+from edustem.pyside6.simulab.core import QSimulationEngine
+from edustem.pyside6.simulab.examples.traffic.q_traffic_view import QTrafficView
+from edustem.pyside6.simulab.examples.traffic.traffic import Traffic, TrafficParameters
 
 
 def build() -> QWidget:
     view = QTrafficView()
     # Five minutes of traffic, computed before the simulation is handed to the engine.
-    traffic = Traffic(count=100)
-    for _ in range(Traffic.HISTORY_LENGTH):
+    traffic = Traffic(TrafficParameters(count=100))
+    for _ in range(Traffic.HistoryLength):
         traffic.step()
     # The view owns the engine. A stopped engine still delivers the current state, at the first turn of the event loop.
     engine = QSimulationEngine(traffic, view)

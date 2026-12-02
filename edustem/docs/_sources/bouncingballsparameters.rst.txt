@@ -1,0 +1,4 @@
+Classe BouncingBallsParameters
+==============================
+
+.. qtclass:: edustem.pyside6.simulab.examples.bouncing_balls.bouncing_balls.BouncingBallsParameters

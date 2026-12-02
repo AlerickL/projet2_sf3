@@ -3,13 +3,13 @@
 import sys
 from typing import override
 
-from PySide6.QtCore import QLineF, QSize, Qt
+from PySide6.QtCore import QLineF, QRectF, QSize, Qt
 from PySide6.QtGui import QColor, QPainter, QPalette, QPen
 from PySide6.QtWidgets import QApplication, QWidget
 
-from edustem.pyside6.simulation.core import QSimulationEngine
-from edustem.pyside6.simulation.examples.clock_hand.clock_hand import ClockHand, ClockHandState
-from edustem.pyside6.simulation.widgets import QSimulationView
+from edustem.pyside6.simulab.core import QSimulationEngine
+from edustem.pyside6.simulab.examples.clock_hand.clock_hand import ClockHand, ClockHandState
+from edustem.pyside6.simulab.widgets import QSimulationView
 
 
 class QClockFaceView(QSimulationView[ClockHandState]):
@@ -30,18 +30,23 @@ class QClockFaceView(QSimulationView[ClockHandState]):
     @override
     def paintState(self, painter: QPainter, state: ClockHandState) -> None:
         # The painter is already open on the widget, and ends after this call.
-        radius = 0.4 * min(self.width(), self.height())
+        # The dial has a radius of 1, in a box of 2.5: it takes 80 % of the smaller side.
+        # The y axis keeps the direction of Qt, which points down.
+        self._fitInView(painter, QRectF(-1.25, -1.25, 2.5, 2.5), yUp=False)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-        painter.translate(self.width() / 2.0, self.height() / 2.0)
-        painter.setPen(QPen(QColor("#5d6d7e"), 2.0))
+        # Cosmetic pens keep their width in pixels, whatever the scale.
+        ticks = QPen(QColor("#5d6d7e"), 2.0)
+        ticks.setCosmetic(True)
+        painter.setPen(ticks)
         for _ in range(12):
-            painter.drawLine(QLineF(0.0, -0.85 * radius, 0.0, -radius))
+            painter.drawLine(QLineF(0.0, -0.85, 0.0, -1.0))
             painter.rotate(30.0)
         painter.rotate(state.angle)
         hand = QPen(QColor("#f5b041"), 4.0)
+        hand.setCosmetic(True)
         hand.setCapStyle(Qt.PenCapStyle.RoundCap)
         painter.setPen(hand)
-        painter.drawLine(QLineF(0.0, 0.0, 0.0, -0.9 * radius))
+        painter.drawLine(QLineF(0.0, 0.0, 0.0, -0.9))
 
 
 def build() -> QWidget:

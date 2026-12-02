@@ -24,6 +24,7 @@ import sys
 from pathlib import Path
 from types import ModuleType
 
+from edustem.pyside6.gui.offscreen_font import use_windows_font
 from edustem.pyside6.uml.gui import draw_svg, svg_size
 from edustem.pyside6.uml.widgets import offscreen_application, write_diagram
 
@@ -53,6 +54,7 @@ def main(names: list[str]) -> int:
         print(f"Unknown sheets: {', '.join(unknown)}", file=sys.stderr)
         return 1
     offscreen_application()
+    use_windows_font()  # the offscreen platform has no system font of its own
     status = 0
     for name in names or sorted(modules):
         module = modules[name]

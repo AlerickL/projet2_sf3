@@ -1,4 +1,4 @@
 Classe BouncingBallsState
 =========================
 
-.. qtclass:: edustem.pyside6.simulation.examples.bouncing_balls.bouncing_balls.BouncingBallsState
+.. qtclass:: edustem.pyside6.simulab.examples.bouncing_balls.bouncing_balls.BouncingBallsState

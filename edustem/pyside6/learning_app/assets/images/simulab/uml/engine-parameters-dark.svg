@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="407" height="274" viewBox="0 0 407 274">
+<title>UML : engine-parameters</title>
+<desc>[Diagramme UML : engine-parameters]
+QSimulationEngine[Sim : Simulation[Any, Any]]
+  -- signals --
+  + parametersChanged : Signal(object)
+  ...
+  -- parameters --
+  + parameters() : Any {query}
+  + setParameters(parameters : Any)
+  + changeParameters(**changes : object)
+  + defaultParameters() : Any {query}
+  + restoreDefaultParameters()
+  + restoreDefaults()</desc>
+<rect x="0" y="0" width="407" height="274" fill="#1F232A"/>
+<rect x="8.0" y="22.0" width="391.3" height="244.0" rx="4" fill="#312e39" stroke="none" stroke-width="1"/>
+<path d="M8.0,62.0 V26.0 Q8.0,22.0 12.0,22.0 H395.3 Q399.3,22.0 399.3,26.0 V62.0 Z" fill="#56394e"/>
+<rect x="8.0" y="22.0" width="391.3" height="244.0" rx="4" fill="none" stroke="#FF6AAE" stroke-width="1.6"/>
+<text x="137.1" y="48.0" fill="#E8EAED" style="font-family: Segoe UI; font-size: 15px; font-weight: bold;">QSimulationEngine</text>
+<line x1="8.0" y1="62.0" x2="399.3" y2="62.0" stroke="#FF6AAE" stroke-width="1"/>
+<text x="185.1" y="81.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">signals</text>
+<text x="18.0" y="99.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ parametersChanged : Signal(object)</text>
+<text x="18.0" y="117.0" fill="#A4ABB6" style="font-family: Consolas; font-size: 13px;">...</text>
+<line x1="8.0" y1="128.0" x2="399.3" y2="128.0" stroke="#FF6AAE" stroke-width="1"/>
+<text x="172.1" y="147.0" fill="#A4ABB6" style="font-family: Segoe UI; font-size: 13px; font-style: italic;">parameters</text>
+<text x="18.0" y="165.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ parameters() : Any {query}</text>
+<text x="18.0" y="183.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ setParameters(parameters : Any)</text>
+<text x="18.0" y="201.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ changeParameters(**changes : object)</text>
+<text x="18.0" y="219.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ defaultParameters() : Any {query}</text>
+<text x="18.0" y="237.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ restoreDefaultParameters()</text>
+<text x="18.0" y="255.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">+ restoreDefaults()</text>
+<rect x="194.0" y="10.0" width="199.3" height="20.0" rx="0" fill="#262B33" stroke="#FF6AAE" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="199.0" y="24.0" fill="#E8EAED" style="font-family: Consolas; font-size: 13px;">Sim : Simulation[Any, Any]</text>
+</svg>

@@ -1,4 +1,4 @@
 Classe QSimulationView
 ======================
 
-.. qtclass:: edustem.pyside6.simulation.widgets.q_simulation_view.QSimulationView
+.. qtclass:: edustem.pyside6.simulab.widgets.q_simulation_view.QSimulationView

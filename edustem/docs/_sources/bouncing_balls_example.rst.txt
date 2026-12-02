@@ -1,7 +1,7 @@
 Exemple : des balles qui rebondissent
 =====================================
 
-.. qtmodule:: edustem.pyside6.simulation.examples.bouncing_balls
+.. qtmodule:: edustem.pyside6.simulab.examples.bouncing_balls
 
 Modules de l'exemple
 --------------------

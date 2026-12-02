@@ -4,7 +4,7 @@
 
 Une classe qui sert surtout à porter des données oblige à écrire les mêmes méthodes à chaque fois : `__init__` recopie les paramètres dans les attributs, `__repr__` les affiche, `__eq__` les compare. Ce code répétitif est source d'erreurs : un champ ajouté et oublié dans `__eq__` ne provoque aucune erreur visible.
 
-> Note : Python possède plusieurs fonctions spéciales nommées *dunder function* (*dunder* pour *double underscore*) : `__init__`, `__repr__`, `__eq__`, etc. 
+> Note : Python possède plusieurs méthodes spéciales nommées *dunder methods* (*dunder* pour *double underscore*) : `__init__`, `__repr__`, `__eq__`, etc. 
 >
 > Elles sont appelées par des opérations usuelles : initialisation, affichage, comparaison `==`. Le décorateur `@dataclass` génère ces méthodes automatiquement.
 
@@ -45,7 +45,7 @@ L'annotation de type sert à repérer le champ. Elle n'est jamais vérifiée à 
 | `__match_args__` | oui | les noms des champs, pour le filtrage par motif (`match p: case Point(x, y): ...`) |
 | `__slots__` | non | avec `slots=True` |
 
-Une méthode écrite à la main dans la classe n'est jamais écrasée : le décorateur ne génère que ce qui manque. Seule exception : avec `order=True`, une comparaison écrite à la main lève `TypeError`.
+Une méthode écrite à la main dans la classe n'est jamais écrasée : le décorateur ne génère que ce qui manque. Exceptions : une comparaison écrite à la main avec `order=True`, un `__setattr__` ou un `__delattr__` avec `frozen=True`, un `__hash__` avec `unsafe_hash=True` ; chacune lève `TypeError`.
 
 La règle du hachage découle d'un principe : deux objets égaux doivent avoir le même hachage, et le hachage d'un objet ne doit pas changer pendant qu'il est dans un ensemble ou une clé de dictionnaire.
 
@@ -179,6 +179,7 @@ Les champs d'une classe parente précèdent ceux de la classe enfant dans `__ini
 | Valider dans `__post_init__` | les invariants (signe, bornes, cohérence entre champs) y sont vérifiés une fois, à la création |
 | `default_factory` pour tout défaut modifiable | jamais `[]` ni `{}` comme défaut |
 | Méthodes métier permises, mais minces | une méthode qui calcule à partir des champs est à sa place ; une logique lourde appartient à une autre classe |
+| Nommer les champs selon la convention du code qui les emploie | les exemples de ce rappel suivent PEP 8 ; un cadre logiciel qui impose sa propre convention l'impose aussi aux classes de données qu'il échange, et `time_step` y devient `timeStep` ([norme de codage, section 3.4.1](../informations/norme_de_codage.md#341-portée-de-la-norme-qt)) |
 | Pas de préfixe `__` sur un champ | le nom est déformé par Python : `__x` dans `Point` devient le paramètre `_Point__x` de `__init__` ; un champ public ou `_x` avec `field(init=False)` |
 
 ### Pièges avec NumPy
@@ -208,16 +209,16 @@ Une configuration figée ne change plus après sa création. Une variante est un
 from dataclasses import dataclass, replace
 
 @dataclass(frozen=True, kw_only=True)
-class SimulationConfig:
+class CalculationSettings:
     time_step: float = 0.01
     duration: float = 10.0
     gravity: float = 9.81
 
-base = SimulationConfig()
-step_counts: dict[SimulationConfig, int] = {}
+base = CalculationSettings()
+step_counts: dict[CalculationSettings, int] = {}
 for h in (0.1, 0.01, 0.001):
-    config = replace(base, time_step=h)
-    step_counts[config] = round(config.duration / config.time_step)
+    settings = replace(base, time_step=h)
+    step_counts[settings] = round(settings.duration / settings.time_step)
 # step_counts : 100, 1000 et 10000 pas
 # base.time_step = 0.5  lève FrozenInstanceError
 ```
