@@ -1,0 +1,22 @@
+import numpy as np
+from numpy.typing import NDArray
+from points import Points
+
+class Liens: 
+    def __init__(self, liaisons : NDArray[np.float64], points : NDArray[np.float64]):
+        self.__liaisons : NDArray[np.float64] = liaisons
+        self.__points : NDArray[np.float64] = points
+
+    @property
+    def liaisons(self) -> NDArray[np.float64]:
+        return self.__liaisons
+
+    @property
+    def points(self) -> NDArray[np.float64]:
+        return self.__points
+
+    def lier(self, dt: float, points : Points) -> None:
+        pass
+
+    def reset(self) -> None:
+        pass
