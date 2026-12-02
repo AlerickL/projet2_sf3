@@ -1,6 +1,5 @@
 from abc import ABC, abstractmethod
-from information import Information
-from parametre import Parametre
+from parametre import Parametre, Information
 from objet_physique import ObjetPhysique
 
 class Modificateur(ABC):

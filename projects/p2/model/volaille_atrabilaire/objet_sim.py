@@ -6,7 +6,6 @@ from modificateur import Modificateur
 from objet_physique import ObjetPhysique
 
 class ObjetSim(ObjetPhysique, ABC):
-
     def __init__(self, pos : NDArray[np.float64]):
         super().__init__(pos)
         self._params : list[Parametre] = []
@@ -21,4 +20,6 @@ class ObjetSim(ObjetPhysique, ABC):
         return self._mods
 
     def reset(self) -> None:
-        pass
+        super().reset()
+        for param in self.__params:
+            param.reset()

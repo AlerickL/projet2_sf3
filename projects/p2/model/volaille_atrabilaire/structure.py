@@ -2,7 +2,6 @@ from liens import Liens
 from points import Points
 
 class Structure:
-
     def __init__(self, points : Points, liens : Liens, chemin : str) -> None:
         self.__points : Points = points
         self.__liens : Liens = liens

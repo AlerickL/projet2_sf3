@@ -1,4 +1,4 @@
-from etat_simulation import EtatSimulation 
+from etat_simulation import EtatSimulation
 from structure import Structure
 from oiseau import Oiseau
 

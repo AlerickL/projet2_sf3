@@ -1,18 +1,18 @@
-from abc import ABC
+from abc import ABC, abstractmethod
 
 import numpy as np
 from numpy.typing import NDArray
 
 class ObjetPhysique(ABC):
     def __init__(self, pos : NDArray[np.float64]):
-        self._pos : NDArray[np.float64] = pos
-        self._vitesse : NDArray[np.float64] = np.zeros_like(2)
-        self._forces : NDArray[np.float64] = np.zeros_like(2)
-        self._masse : float = 0.0
+        self.__position_initale : NDArray[np.float64] = pos
+        self._position : NDArray[np.float64] = pos.copy()
+        self._vitesse : NDArray[np.float64] = np.zeros_like(pos)
+        self._forces : NDArray[np.float64] = np.zeros_like(pos)
 
     @property
-    def pos(self) -> NDArray[np.float64]:
-        return self._pos    
+    def position(self) -> NDArray[np.float64]:
+        return self._position
 
     @property
     def vitesse(self) -> NDArray[np.float64]:
@@ -22,12 +22,17 @@ class ObjetPhysique(ABC):
     def forces(self) -> NDArray[np.float64]:
         return self._forces
 
+    @abstractmethod
     @property
     def masse(self) -> float:
-        return self._masse
+        pass
 
     def step(self, dt : float) -> None:
-        pass
+        self.vitesse += self.forces / self.masse * dt
+        self.pos += self.vitesse * dt
+        self.forces[:, :] = 0
 
     def reset(self) -> None:
-        pass
+        self.position[:, :] = self.__position_initale
+        self.vitesse[:, :] = 0
+        self.forces[:, :] = 0
