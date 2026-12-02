@@ -10,5 +10,11 @@
 [Circle-Line Collision Tutorial ](https://ericleong.me/research/circle-line/#the-closest-point-on-a-line-to-a-point-algorithm)
 
 
-- **Resolution de collision entre masses ponctuelles**  
+- **Résolution de collision entre masses ponctuelles**  
 [Collisions of Point Masses in Two Dimensions - Andrew Morrison](https://phys.libretexts.org/Courses/Joliet_Junior_College/JJC_-_PHYS_110/College_Physics_for_Health_Professions/08%3A_Linear_Momentum_and_Collisions/8.07%3A_Collisions_of_Point_Masses_in_Two_Dimensions)
+
+
+## Modificateurs
+
+- **Trainée**  
+[Trainée - Wikipedia](https://fr.wikipedia.org/wiki/Tra%C3%AEn%C3%A9e)

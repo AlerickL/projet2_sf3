@@ -3,9 +3,10 @@ from objet_physique import ObjetPhysique
 from parametre import Parametre, Information
 from typing import override
 
-class flottaison(Modificateur):
-    def __init__(self, info : Information, params : list[Parametre]):
-        super().__init__(info, params)
+class Flottaison(Modificateur):
+    def __init__(self):
+        self.__h : Parametre[float] = Parametre(Information("Hauteur de l'eau (m)"))
+        super().__init__(Information(""), [self.__h])
 
     @override
     def appliquer(self, objet : ObjetPhysique, dt : float) -> None:
