@@ -1,0 +1,35 @@
+from __future__ import annotations
+from abc import ABC, abstractmethod
+import numpy as np
+from numpy.typing import NDArray
+
+class ObjetSimule(ABC):
+    def __init__(self, position : NDArray[np.float64]) -> None:
+        self._position : NDArray[np.float64] = position.copy()
+        self._vitesse : NDArray[np.float64] = np.zeros_like(position)
+        self._forces : NDArray[np.float64] = np.zeros_like(position)
+    
+    @property
+    def position(self) -> NDArray[np.float64]:
+        return self._position
+
+    @property
+    def vitesse(self) -> NDArray[np.float64]:
+        return self._vitesse
+    
+    @property
+    def forces(self) -> NDArray[np.float64]:
+        return self._forces
+    
+    @abstractmethod
+    def masse(self, params : VolailleParams) -> float:
+        pass
+
+    def step(self, params : VolailleParams) -> None:
+        self._vitesse[:, :] += self._forces / self.masse(params) * dt
+        self._position[:, :] += self._vitesse[:, :] * dt
+        self._forces[:, :] = 0
+    
+    def reset(self) -> None:
+        self._vitesse[:, :] = 0
+        self._forces[:, :] = 0

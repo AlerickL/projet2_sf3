@@ -12,7 +12,9 @@ class VolailleState <<dataclass>> {
 }
 
 class VolailleParams <<dataclass>> {
-    + ...
+    + dt : float = 0.01
+    + gravite : float = 9.8
+    ...
 }
 
 class VolailleAtrabilaireSim <VolailleState, VolailleParams> {
@@ -38,7 +40,7 @@ abstract ObjetSimule {
     + <<property>> forces : np.ndarray[2d, float] {readonly}
     + {abstract} masse(params : VolailleParams) : float
     + ObjetPhysique(position : np.ndarray[2d, float])
-    + step(params : VolailleParams, dt : float) : None
+    + step(params : VolailleParams) : None
     + reset() : None
 }
 
@@ -46,7 +48,9 @@ ObjetSimule *-- Modificateur
 
 class Oiseau {
     + masse(params : VolailleParams) : float
-    + Oiseau()
+    + volume(rayon : float) : float
+    + aire(rayon : float) : float
+    + Oiseau(pos : np.ndarray[2d, float])
 }
 
 Oiseau --^ ObjetSimule
@@ -63,7 +67,7 @@ class Structure {
 class Points {
     - positions_initiales : np.ndarray[2d, float] {readonly}
     + masse(params : VolailleParams) : float
-    + Points(pos : np.ndarray[...], masse : float)
+    + Points(pos : np.ndarray[...])
     + reset() : None
 }
 
@@ -81,8 +85,11 @@ Structure *-- Points
 Structure *-- Liens
 
 abstract Modificateur {
-    + <<property>> sujets : list[ObjetSimule]
-    + {abstract} appliquer(objet : ObjetPhysique, params : VolailleParams, dt : float) : None
+    + <<property>> sujets : list[ObjetSimule] {readonly}
+    + ajouter_sujet(objet : ObjetSimule) : None
+    + retirer_sujet(objet : ObjetSimule) : None
+    + Modificateur()
+    + {abstract} appliquer(params : VolailleParams) : None
     + reset() : None
 }
 
@@ -91,12 +98,11 @@ Modificateur *-- VolailleParams
 class Gravite {
     + appliquer(...) : None
 }
+
 class Trainee {
     + appliquer(...) : None
 }
-class Vent {
-    + appliquer(...) : None
-}
+
 class Flottaison {
     + appliquer(...) : None
 }
