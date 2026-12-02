@@ -1,0 +1,115 @@
+@startuml VolailleAtrabilaire
+
+class VolailleState <<dataclass>> {
+    + position_structure : np.ndarray[2d, float]
+    + liens_structure : np.ndarray[2d, float] 
+    + position_oiseau : np.ndarray[2d, float]
+    + vitesse_oiseau : np.ndarray[1d, float]
+    + acceleration_oiseau : np.ndarray[1d, float]
+    + temps : np.ndarray[1d, float]
+    + E_k() : float
+    + E_p() : float
+}
+
+class VolailleParams <<dataclass>> {
+    + ...
+}
+
+class VolailleAtrabilaireSim <VolailleState, VolailleParams> {
+    + <<property>> dt : float {readonly}
+    + <<property>> structure : Structure
+    + <<property>> oiseau : Oiseau
+    + frozen_state() : EtatSimulation
+    + step() : None
+    + reset() : None
+}
+
+VolailleAtrabilaireSim *-- Structure
+VolailleAtrabilaireSim *-- Oiseau
+VolailleAtrabilaireSim ..> VolailleState
+VolailleAtrabilaireSim *-- VolailleParams
+
+abstract ObjetSimule {
+    # position : np.ndarray[2d, float]
+    # vitesse : np.ndarray[2d, float]
+    # forces : np.ndarray[2d, float]
+    + <<property>> position : np.ndarray[2d, float] {readonly}
+    + <<property>> vitesse : np.ndarray[2d, float] {readonly}
+    + <<property>> forces : np.ndarray[2d, float] {readonly}
+    + {abstract} masse(params : VolailleParams) : float
+    + ObjetPhysique(position : np.ndarray[2d, float])
+    + step(params : VolailleParams, dt : float) : None
+    + reset() : None
+}
+
+ObjetSimule *-- Modificateur
+
+class Oiseau {
+    + masse(params : VolailleParams) : float
+    + Oiseau()
+}
+
+Oiseau --^ ObjetSimule
+
+class Structure {
+    + <<property>> points : Points {readonly}
+    + <<property>> liens : Liens {readonly}
+    + Structure(points : np.ndarray[2d, float], liens : np.ndarray[2d, int], m : float)
+    + {static} charger(chemin : str) : Structure
+    + step(params : VolailleParams, dt : float) : None
+    + reset() : None
+}
+
+class Points {
+    - positions_initiales : np.ndarray[2d, float] {readonly}
+    + masse(params : VolailleParams) : float
+    + Points(pos : np.ndarray[...], masse : float)
+    + reset() : None
+}
+
+Points --^ ObjetSimule
+
+class Liens {
+    + <<property>> liaisons : np.ndarray[2d, int] {readonly}
+    + <<property>> data : np.ndarray[?, float] | None
+    + Liens(liaisons : np.ndarray[2d, int], points : Points)
+    + appliquer(dt : float, points : Points) : None
+    + reset() : None
+}
+
+Structure *-- Points
+Structure *-- Liens
+
+abstract Modificateur {
+    + <<property>> sujets : list[ObjetSimule]
+    + {abstract} appliquer(objet : ObjetPhysique, params : VolailleParams, dt : float) : None
+    + reset() : None
+}
+
+Modificateur *-- VolailleParams
+
+class Gravite {
+    + appliquer(...) : None
+}
+class Trainee {
+    + appliquer(...) : None
+}
+class Vent {
+    + appliquer(...) : None
+}
+class Flottaison {
+    + appliquer(...) : None
+}
+
+class Slingshot {
+    + appliquer(...) : None
+    + reset() : None
+}
+
+Gravite --^ Modificateur
+Trainee --^ Modificateur
+Vent --^ Modificateur
+Flottaison --^ Modificateur
+Slingshot --^ Modificateur
+
+@enduml
