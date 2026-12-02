@@ -6,5 +6,6 @@ class Gravite(Modificateur):
 
     @override
     def appliquer(self,params:VolailleParams) -> None:
-        pass
-    
+        p = params
+        for sujet in self.sujets:
+            sujet
