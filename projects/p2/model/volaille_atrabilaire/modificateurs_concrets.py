@@ -7,5 +7,7 @@ class Gravite(Modificateur):
     @override
     def appliquer(self,params:VolailleParams) -> None:
         p = params
-        for sujet in self.sujets:
-            sujet
+        for sujet in self.sujets: 
+            sujet.forces[:,1] -= p.gravite * sujet.masse(p)
+
+        

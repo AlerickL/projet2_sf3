@@ -2,6 +2,7 @@ import numpy as np
 from numpy.typing import NDArray
 from objet_simule import ObjetSimule
 from typing import override
+from p2.model.volaille_atrabilaire.volaille_params import VolailleParams
 
 class Oiseau(ObjetSimule):
     def __init__(self, pos : NDArray[np.float64]):

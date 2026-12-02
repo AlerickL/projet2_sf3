@@ -44,7 +44,8 @@ abstract ObjetSimule {
     + reset() : None
 }
 
-ObjetSimule *-- Modificateur
+VolailleAtrabilaireSim *-- Modificateur
+ObjetSimule --* Modificateur
 
 class Oiseau {
     + masse(params : VolailleParams) : float
@@ -92,8 +93,6 @@ abstract Modificateur {
     + {abstract} appliquer(params : VolailleParams) : None
     + reset() : None
 }
-
-Modificateur *-- VolailleParams
 
 class Gravite {
     + appliquer(...) : None

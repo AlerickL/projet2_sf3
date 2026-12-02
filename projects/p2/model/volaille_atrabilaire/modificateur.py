@@ -1,6 +1,5 @@
 from abc import ABC, abstractmethod
-from parametre import Parametre, Information
-from objet_physique import ObjetSimule
+from objet_simule import ObjetSimule
 from p2.model.volaille_atrabilaire.volaille_params import VolailleParams
 
 class Modificateur(ABC):

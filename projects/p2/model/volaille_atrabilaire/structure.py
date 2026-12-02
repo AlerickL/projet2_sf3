@@ -1,3 +1,4 @@
+from __future__ import annotations
 from liens import Liens
 from points import Points
 

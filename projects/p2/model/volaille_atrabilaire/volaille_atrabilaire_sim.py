@@ -1,12 +1,16 @@
 import numpy as np
 from numpy.typing import NDArray
-from structure import Structure
-from oiseau import Oiseau
+from p2.model.volaille_atrabilaire.structure import Structure
+from p2.model.volaille_atrabilaire.oiseau import Oiseau
+from p2.model.volaille_atrabilaire.volaille_params import VolailleParams
 from edustem.pyside6.simulab.core.simulation_contract import EngineConfig, Simulation, frozenCopy, periodForRate
 from dataclasses import dataclass
+from typing import override
+from p2.model.volaille_atrabilaire.modificateur import Modificateur
+from p2.model.volaille_atrabilaire.modificateurs_concrets import Gravite
 
 @dataclass(frozen=True)
-class EtatSimulation:
+class VolailleState:
     position_structure : NDArray[np.float64]
     liens_structure : NDArray[np.float64]
     position_oiseau : NDArray[np.float64]
@@ -21,22 +25,22 @@ class EtatSimulation:
     def energie_potentielle(self) -> float:
         return self.masse_oiseau * self.gravite * self.position_oiseau[1]
 
-@dataclass(frozen=True)
-class ParametresSimulation:
-    pass
 
-class VolailleAtrabilaireSim(Simulation[EtatSimulation]):
-    def __init__(self):
-        super().__init__()
-        self.__dt : float = 0
+
+
+class VolailleAtrabilaireSim(Simulation[VolailleState, VolailleParams]):
+    def __init__(self,modificateurs: list[Modificateur],parametres:VolailleParams = VolailleParams()):
+        super().__init__(parametres)
         self.__structure : Structure = None
         self.__oiseau : Oiseau = None
+        self.__modificateurs = modificateurs
         
-        self.lancement_sim()
+        self.reset()
 
     @property
+    @override
     def dt(self) -> float:
-        return self.__dt
+        return self.parameters().dt
 
     @property
     def structure(self) -> Structure:
@@ -54,14 +58,19 @@ class VolailleAtrabilaireSim(Simulation[EtatSimulation]):
     def oiseau(self, oiseau : Oiseau) -> None:
         self.__oiseau = oiseau
 
-    def lancement_sim(self) -> None:
-        pass
+    @override
+    def frozen_state(self) -> VolailleState:
+        p = self.parameters()
+        return VolailleState(frozenCopy(self.__structure.points),frozenCopy(self.__structure.liens),frozenCopy(self.__oiseau.position),frozenCopy(self.__oiseau.vitesse),self.oiseau.masse(p),frozenCopy(self.oiseau.avoir_acceleration(p)),p.gravite)
 
-    def frozen_state(self) -> EtatSimulation:
-        pass
-
+    @override
     def step(self) -> None:
-        pass
+        params = self.parameters()
+        for modificateur in self.__modificateurs:
+            modificateur.appliquer(params)
+        self.oiseau.step()
+        self.structure.step()
 
+    @override
     def reset(self) -> None:
         pass
