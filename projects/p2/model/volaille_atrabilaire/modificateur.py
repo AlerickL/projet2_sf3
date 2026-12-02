@@ -1,16 +1,24 @@
 from abc import ABC, abstractmethod
 from parametre import Parametre, Information
-from objet_physique import ObjetPhysique
+from objet_physique import ObjetSimule
+from p2.model.volaille_atrabilaire.volaille_params import VolailleParams
 
 class Modificateur(ABC):
-    def __init__(self, info : Information, params : list[Parametre]):
-        self.__info = info
-        self.__params = params
+    def __init__(self):
+        self.__sujets :list[ObjetSimule] = []
+
+    @property
+    def sujets(self) -> list[ObjetSimule]:
+        return self.__sujets
 
     @abstractmethod
-    def appliquer(self, objet : ObjetPhysique, dt : float) -> None:
+    def appliquer(self, params : VolailleParams) -> None:
         pass
+
+    def ajouter_sujet(self, sujet:ObjetSimule):
+        if not isinstance(sujet,ObjetSimule):
+            raise TypeError("sujet doit être de type ObjetSimule")
+        self.__sujets.append(sujet)
     
     def reset(self) -> None:
-        for param in self.__params:
-            param.reset()
+        pass
