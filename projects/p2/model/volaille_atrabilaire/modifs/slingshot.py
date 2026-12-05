@@ -1,12 +1,9 @@
-from modificateur import Modificateur
-from objet_physique import ObjetPhysique
-from parametre import Parametre, Information
 from typing import override
+from p2.model.volaille_atrabilaire.modificateur import Modificateur
+from p2.model.volaille_atrabilaire.volaille_params import VolailleParams
 
 class Slingshot(Modificateur):
-    def __init__(self, info : Information, params : list[Parametre]):
-        super().__init__(info, params)
-
     @override
-    def appliquer(self, objet : ObjetPhysique, dt : float) -> None:
+    def appliquer(self, params:VolailleParams) -> None:
+        # TODO : Faire plus tard
         pass

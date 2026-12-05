@@ -6,8 +6,13 @@ from numpy.typing import NDArray
 @dataclass(frozen=True)
 class VolailleParams:
 
-    coefficient_trainee : ClassVar[float] = 0.47
+    coefficient_trainee_oiseau : ClassVar[float] = 0.47
     """Utilisé pour le calcul du vent et de trainée"""
+    coefficient_trainee_mur : ClassVar[float] = 1.05
+    """Utilisé pour le calcul du vent et de trainée"""
+    aire_mur : ClassVar[float] = 0.5
+    """Aire estimée de chaque mur, pour le vent et la trainée"""
+
     gravite_max : ClassVar[float] = 50
     gravite_min : ClassVar[float] = -50
     dt_min : ClassVar[float] = 0.0001
@@ -21,20 +26,21 @@ class VolailleParams:
     masse_points_max:ClassVar[float] = 100
     masse_points_min : ClassVar[float] = 0.1
 
-    gravite = field(default=9.8,metadata={"reset":False})
+    gravite : float = field(default=9.8,metadata={"reset":False})
     """La gravité qui s'applique ; quand elle est positive, elle est dirigée vers le bas."""
-    densite_air = field(default=1.23,metadata={"reset":False})
-    vent = field(default=np.ndarray([0,0],dtype=np.float64),metadata={"reset":False})
+    densite_air : float = field(default=1.23,metadata={"reset":False})
+    """Densité de l'air, en kg/m^3"""
+    vent : NDArray[np.float64] = field(default=np.ndarray([0,0],dtype=np.float64),metadata={"reset":False})
     """Vecteur représentant la direction du vent"""
 
-    rayon_oiseau = field(default=0.5,metadata={"reset":False})
-    graisse_oiseau = field(default=0.25,metadata={"reset":False})
+    rayon_oiseau : float = field(default=0.5,metadata={"reset":False})
+    graisse_oiseau : float = field(default=0.25,metadata={"reset":False})
     """Correspond à sa masse volumique, car nous avons approximé les oiseaux comme des boules remplies de graisses. En réalité, c'ets une autre approximation, car ils sont en réalité rempli de bile."""
 
-    masse_points = field(default=1,metadata={"reset":False})
+    masse_points : float = field(default=1,metadata={"reset":False})
     """masse partagée par l'intégralité des points"""
 
-    dt = field(default=0.001,metadata={"reset":False})
+    dt : float = field(default=0.001,metadata={"reset":False})
     """pas de temps"""
 
     def __post_init__(self) -> None:
