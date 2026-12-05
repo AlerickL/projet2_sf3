@@ -43,6 +43,7 @@ from edustem.pyside6.simulab.widgets import QSimulabWindow
 
 from .gui.pendulum.translations.pendulum_translation import PendulumTranslation
 from .gui.pendulum.q_pendulum_panel import QPendulumPanel
+from .gui.volaille_atrabilaire.q_volaille_panel import QVolaillePanel
 # from .gui.my_simulation.q_my_simulation_panel import QMySimulationPanel
 
 LANGUAGES: dict[str, QLocale] = {
@@ -68,6 +69,7 @@ def main() -> int:
     window.addSimulationPanel(QBouncingBallsPanel())
     window.addSimulationPanel(QTrafficPanel())
     window.addSimulationPanel(QPendulumPanel())
+    window.addSimulationPanel(QVolaillePanel())
     # window.addSimulationPanel(QMySimulationPanel())
 
     # The configuration of the last session: the window, the control and the simulation shown.

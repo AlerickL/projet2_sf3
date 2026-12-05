@@ -2,7 +2,7 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 import numpy as np
 from numpy.typing import NDArray
-from p2.model.volaille_atrabilaire.volaille_params import VolailleParams
+from projects.p2.model.volaille_atrabilaire.volaille_params import VolailleParams
 
 class ObjetSimule(ABC):
     def __init__(self, position : NDArray[np.float64]) -> None:

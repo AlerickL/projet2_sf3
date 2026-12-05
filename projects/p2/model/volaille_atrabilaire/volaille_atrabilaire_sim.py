@@ -1,13 +1,13 @@
 import numpy as np
 from numpy.typing import NDArray
-from p2.model.volaille_atrabilaire.structure import Structure
-from p2.model.volaille_atrabilaire.oiseau import Oiseau
-from p2.model.volaille_atrabilaire.volaille_params import VolailleParams
+from projects.p2.model.volaille_atrabilaire.structure import Structure
+from projects.p2.model.volaille_atrabilaire.oiseau import Oiseau
+from projects.p2.model.volaille_atrabilaire.volaille_params import VolailleParams
 from edustem.pyside6.simulab.core.simulation_contract import EngineConfig, Simulation, frozenCopy, periodForRate
 from dataclasses import dataclass
 from typing import override
-from p2.model.volaille_atrabilaire.modificateur import Modificateur
-from p2.model.volaille_atrabilaire.modificateurs_concrets import Gravite
+from projects.p2.model.volaille_atrabilaire.modificateur import Modificateur
+from projects.p2.model.volaille_atrabilaire.modificateurs_concrets import Gravite
 
 @dataclass(frozen=True)
 class VolailleState:

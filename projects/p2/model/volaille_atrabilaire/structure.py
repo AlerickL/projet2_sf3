@@ -1,6 +1,6 @@
 from __future__ import annotations
-from liens import Liens
-from points import Points
+from projects.p2.model.volaille_atrabilaire.liens import Liens
+from projects.p2.model.volaille_atrabilaire.points import Points
 
 class Structure:
     def __init__(self, points : Points, liens : Liens, chemin : str) -> None:

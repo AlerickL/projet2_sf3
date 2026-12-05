@@ -1,6 +1,6 @@
 import numpy as np
 from numpy.typing import NDArray
-from points import Points
+from projects.p2.model.volaille_atrabilaire.points import Points
 
 class Liens: 
     def __init__(self, liaisons : NDArray[np.float64], points : NDArray[np.float64]):
