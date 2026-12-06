@@ -1,6 +1,7 @@
 import numpy as np
 from numpy.typing import NDArray
 from projects.p2.model.volaille_atrabilaire.points import Points
+from projects.p2.model.volaille_atrabilaire.volaille_params import VolailleParams
 
 class Liens: 
     def __init__(self, liaisons : NDArray[np.float64], points : NDArray[np.float64]):
@@ -15,7 +16,7 @@ class Liens:
     def points(self) -> NDArray[np.float64]:
         return self.__points
 
-    def lier(self, dt: float, points : Points) -> None:
+    def appliquer(self, points : Points, params : VolailleParams) -> None:
         pass
 
     def reset(self) -> None:

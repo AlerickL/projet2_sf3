@@ -7,7 +7,7 @@ from edustem.pyside6.simulab.core.simulation_contract import EngineConfig, Simul
 from dataclasses import dataclass
 from typing import override
 from projects.p2.model.volaille_atrabilaire.modificateur import Modificateur
-from projects.p2.model.volaille_atrabilaire.modificateurs_concrets import Gravite
+from projects.p2.model.volaille_atrabilaire.modificateurs_concrets import *
 
 @dataclass(frozen=True)
 class VolailleState:
@@ -26,14 +26,12 @@ class VolailleState:
         return self.masse_oiseau * self.gravite * self.position_oiseau[1]
 
 
-
-
 class VolailleAtrabilaireSim(Simulation[VolailleState, VolailleParams]):
-    def __init__(self,modificateurs: list[Modificateur],parametres:VolailleParams = VolailleParams()):
+    def __init__(self, parametres : VolailleParams = VolailleParams()):
         super().__init__(parametres)
         self.__structure : Structure = None
         self.__oiseau : Oiseau = None
-        self.__modificateurs = modificateurs
+        self.__modificateurs : list[Modificateur] = [Gravite(), Trainee()] # TODO : Ajouter les modificateurs additionels
         
         self.reset()
 

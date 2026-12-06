@@ -1,6 +1,10 @@
 from __future__ import annotations
+import numpy as np
+from numpy.typing import NDArray
 from projects.p2.model.volaille_atrabilaire.liens import Liens
 from projects.p2.model.volaille_atrabilaire.points import Points
+from projects.p2.model.volaille_atrabilaire.volaille_params import VolailleParams
+import json
 
 class Structure:
     def __init__(self, points : Points, liens : Liens, chemin : str) -> None:
@@ -27,21 +31,22 @@ class Structure:
         self.__chemin = chemin
 
     @staticmethod
-    def charger(chemin : str | None) -> Structure:
+    def charger(chemin : str) -> Structure:
+        with open(chemin) as fp:
+            decoder = json.load(fp)
+            points : NDArray[np.float64] = np.array(decoder["points"])
+            liens : NDArray[np.int32] = np.array(decoder["liens"])
 
-        # DEFINIR AVEC LE CHEMIN DU FICHIER DE STRUCTURE
-        __points : Points = None
-        __liens : Liens = None
+        struct = Structure(points, liens, chemin)
+        struct.chemin = chemin
 
-        __struct = Structure(__points, __liens, chemin)
-        __struct.chemin = chemin
+        return struct
 
-        return __struct
-
-    def step(self, dt : float) -> None:
-        pass
+    def step(self, params : VolailleParams) -> None:
+        self.liens.appliquer(self.points, params)
+        self.points.step(params)
 
     def reset(self) -> None:
-        self = self.charger()
-
+        self.points.reset()
+        self.liens.reset()
     
