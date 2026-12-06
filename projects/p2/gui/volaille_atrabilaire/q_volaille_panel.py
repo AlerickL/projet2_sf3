@@ -16,7 +16,7 @@ from projects.p2.gui.volaille_atrabilaire.q_volaille_vue import QVolailleVue
 class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
 
     def __init__(self,parent: QWidget|None = None):
-        super().__init__(VolailleAtrabilaireSim([]),parent)
+        super().__init__(VolailleAtrabilaireSim(),parent)
 
         self.__vue = QVolailleVue()
 
@@ -54,7 +54,7 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
 
     @override
     def exportedFilePrefix(self) ->str:
-        return "volaille"
+        return "vol"
 
     @override
     def view(self):
@@ -66,11 +66,13 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
         pass
 
     @override
-    def exportImages(self) :
+    def exportImages(self):
         pass
+
     @override
-    def exportPlotTables(self) :
+    def exportPlotTables(self):
         pass
+
     @override
     def exportStateTable(self):
         pass
