@@ -16,7 +16,7 @@ from projects.p2.gui.volaille_atrabilaire.q_volaille_vue import QVolailleVue
 class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
 
     def __init__(self,parent: QWidget|None = None):
-        super().__init__(VolailleAtrabilaireSim(),parent)
+        super().__init__(VolailleAtrabilaireSim([]),parent)
 
         self.__vue = QVolailleVue()
 
@@ -63,6 +63,16 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
     @override
     @Slot(QSimulationEngine.RunState)
     def updateSettings(self, runState) -> None:
+        pass
+
+    @override
+    def exportImages(self) :
+        pass
+    @override
+    def exportPlotTables(self) :
+        pass
+    @override
+    def exportStateTable(self):
         pass
 
 

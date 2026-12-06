@@ -18,8 +18,8 @@ class VolailleParams:
     rayon_oiseau_min : ClassVar[float] = 0.3
     graisse_oiseau_max : ClassVar[float] = 10
     graisse_oiseau_min : ClassVar[float] = 0.1
-    densite_air_max : ClassVar[float] = 1
-    densite_air_min : ClassVar[float] = 2
+    densite_air_max : ClassVar[float] = 2
+    densite_air_min : ClassVar[float] = 1
     masse_points_max:ClassVar[float] = 100
     masse_points_min : ClassVar[float] = 0.1
 
