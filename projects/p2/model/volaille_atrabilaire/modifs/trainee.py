@@ -1,8 +1,8 @@
 from typing import override
 import numpy as np
-from p2.model.volaille_atrabilaire.modificateur import Modificateur
-from p2.model.volaille_atrabilaire.volaille_params import VolailleParams
-from p2.model.volaille_atrabilaire.oiseau import Oiseau
+from projects.p2.model.volaille_atrabilaire.modificateur import Modificateur
+from projects.p2.model.volaille_atrabilaire.volaille_params import VolailleParams
+from projects.p2.model.volaille_atrabilaire.oiseau import Oiseau
 
 class Trainee(Modificateur):
     @override

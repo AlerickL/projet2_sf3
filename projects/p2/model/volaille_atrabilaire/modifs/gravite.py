@@ -1,6 +1,6 @@
 from typing import override
-from p2.model.volaille_atrabilaire.modificateur import Modificateur
-from p2.model.volaille_atrabilaire.volaille_params import VolailleParams
+from projects.p2.model.volaille_atrabilaire.modificateur import Modificateur
+from projects.p2.model.volaille_atrabilaire.volaille_params import VolailleParams
 
 class Gravite(Modificateur):
     @override
