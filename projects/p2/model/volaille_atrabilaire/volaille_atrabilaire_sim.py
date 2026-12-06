@@ -1,6 +1,6 @@
 import numpy as np
 from numpy.typing import NDArray
-from projects.p2.model.volaille_atrabilaire.structure import Structure, Points, Liens
+from projects.p2.model.volaille_atrabilaire.structure import Structure
 from projects.p2.model.volaille_atrabilaire.oiseau import Oiseau
 from projects.p2.model.volaille_atrabilaire.volaille_params import VolailleParams
 from edustem.pyside6.simulab.core.simulation_contract import EngineConfig, Simulation, frozenCopy, periodForRate
@@ -76,3 +76,7 @@ class VolailleAtrabilaireSim(Simulation[VolailleState, VolailleParams]):
     @override
     def reset(self) -> None:
         pass
+
+    @override
+    def engineConfig(self) -> EngineConfig:
+        return EngineConfig(tickPeriod=periodForRate(60))

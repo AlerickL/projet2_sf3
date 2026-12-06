@@ -7,8 +7,8 @@ from projects.p2.model.volaille_atrabilaire.volaille_params import VolailleParam
 class ObjetSimule(ABC):
     def __init__(self, position : NDArray[np.float64]) -> None:
         self._position : NDArray[np.float64] = position.copy()
-        self._vitesse : NDArray[np.float64] = np.zeros_like(position)
-        self._forces : NDArray[np.float64] = np.zeros_like(position)
+        self._vitesse : NDArray[np.float64] = np.zeros_like(position, dtype=np.float64)
+        self._forces : NDArray[np.float64] = np.zeros_like(position, dtype=np.float64)
     
     @property
     def position(self) -> NDArray[np.float64]:
@@ -29,11 +29,11 @@ class ObjetSimule(ABC):
     def step(self, params : VolailleParams) -> None:
         self._vitesse[:, :] += self.avoir_acceleration(params) * params.dt
         self._position[:, :] += self._vitesse[:, :] * params.dt
-        self._forces[:, :] = 0
+        self._forces[:, :] = 0.0
     
     def reset(self) -> None:
-        self._vitesse[:, :] = 0
-        self._forces[:, :] = 0
+        self._vitesse[:, :] = 0.0
+        self._forces[:, :] = 0.0
 
     def avoir_acceleration(self, params):
         return self._forces / self.masse(params) 
