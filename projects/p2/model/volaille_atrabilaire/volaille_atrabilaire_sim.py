@@ -29,8 +29,8 @@ class VolailleState:
 class VolailleAtrabilaireSim(Simulation[VolailleState, VolailleParams]):
     def __init__(self, parametres : VolailleParams = VolailleParams()):
         super().__init__(parametres)
-        self.__structure : Structure = None
-        self.__oiseau : Oiseau = None
+        self.__structure : Structure = Structure(None,None,None)
+        self.__oiseau : Oiseau = Oiseau(np.array([[0,0]],dtype=np.float64))
         self.__modificateurs : list[Modificateur] = [Gravite(), Trainee()] # TODO : Ajouter les modificateurs additionels
         
         self.reset()
@@ -38,6 +38,7 @@ class VolailleAtrabilaireSim(Simulation[VolailleState, VolailleParams]):
     @property
     @override
     def dt(self) -> float:
+        print(self.parameters())
         return self.parameters().dt
 
     @property
@@ -66,8 +67,8 @@ class VolailleAtrabilaireSim(Simulation[VolailleState, VolailleParams]):
         params = self.parameters()
         for modificateur in self.__modificateurs:
             modificateur.appliquer(params)
-        self.oiseau.step()
-        self.structure.step()
+        self.oiseau.step(params)
+        self.structure.step(params)
 
     @override
     def reset(self) -> None:

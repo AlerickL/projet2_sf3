@@ -16,4 +16,4 @@ class Oiseau(ObjetSimule):
 
     @override
     def masse(self, params : VolailleParams) -> float:
-        return self.volume(params.rayon_oiseau) * params.graisse
+        return self.volume(params.rayon_oiseau) * params.graisse_oiseau

@@ -15,7 +15,7 @@ from projects.p2.model.volaille_atrabilaire.volaille_atrabilaire_sim import Vola
 class QVolailleVue(QSimulationView[VolailleState]):
 
     def __init__(self, parent:QWidget|None = None):
-
+        super().__init__(VolailleState,parent)
         self.setAutoFillBackground(True)
 
     @override
