@@ -13,7 +13,7 @@ from edustem.pyside6.simulab.widgets.q_simulation_view import QSimulationView
 from projects.p2.model.volaille_atrabilaire.volaille_atrabilaire_sim import VolailleAtrabilaireSim, VolailleState
 
 class QVolailleVue(QSimulationView[VolailleState]):
-
+    
     def __init__(self, parent:QWidget|None = None):
         super().__init__(VolailleState,parent)
         self.setAutoFillBackground(True)

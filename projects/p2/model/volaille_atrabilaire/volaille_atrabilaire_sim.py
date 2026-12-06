@@ -1,6 +1,9 @@
 import numpy as np
 from numpy.typing import NDArray
 from projects.p2.model.volaille_atrabilaire.structure import Structure
+from projects.p2.model.volaille_atrabilaire.liens import Liens
+from projects.p2.model.volaille_atrabilaire.points import Points
+
 from projects.p2.model.volaille_atrabilaire.oiseau import Oiseau
 from projects.p2.model.volaille_atrabilaire.volaille_params import VolailleParams
 from edustem.pyside6.simulab.core.simulation_contract import EngineConfig, Simulation, frozenCopy, periodForRate
@@ -29,7 +32,7 @@ class VolailleState:
 class VolailleAtrabilaireSim(Simulation[VolailleState, VolailleParams]):
     def __init__(self, parametres : VolailleParams = VolailleParams()):
         super().__init__(parametres)
-        self.__structure : Structure = Structure(None,None,None)
+        self.__structure : Structure = Structure(Points(np.array([[]])),Liens(np.array([]),np.array([])),"")
         self.__oiseau : Oiseau = Oiseau(np.array([[0,0]],dtype=np.float64))
         self.__modificateurs : list[Modificateur] = [Gravite(), Trainee()] # TODO : Ajouter les modificateurs additionels
         
@@ -38,7 +41,6 @@ class VolailleAtrabilaireSim(Simulation[VolailleState, VolailleParams]):
     @property
     @override
     def dt(self) -> float:
-        print(self.parameters())
         return self.parameters().dt
 
     @property
@@ -73,3 +75,7 @@ class VolailleAtrabilaireSim(Simulation[VolailleState, VolailleParams]):
     @override
     def reset(self) -> None:
         pass
+
+    @override
+    def engineConfig(self) -> EngineConfig:
+        return EngineConfig(tickPeriod=periodForRate(60))

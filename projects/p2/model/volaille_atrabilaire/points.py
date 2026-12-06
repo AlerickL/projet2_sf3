@@ -11,7 +11,7 @@ class Points(ObjetSimule):
     
     @override
     def masse(self, params : VolailleParams) -> float:
-        return params.masse
+        return params.masse_points
     
     def reset(self) -> None:
         self.positions[:, :] =  self.__positions_initales[:, :]

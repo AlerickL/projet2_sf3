@@ -28,12 +28,12 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
         self.__rafraichissementTemps = QTimer(self)
         self.__rafraichissementTemps.setInterval(round(1000/15))
         self.__rafraichissementTemps.timeout.connect(self.__rafraichirPlots)
-        #self.layOut()
+        self.layOut()
 
         self.showParameters(self.engine().parameters())
 
     def layOut(self):
-        for widget in self.__vue:
+        for widget in (self.__vue,):
             layout = QHBoxLayout(self)
             layout.addWidget(widget)
     @override
