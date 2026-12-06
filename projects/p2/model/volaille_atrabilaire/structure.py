@@ -42,6 +42,12 @@ class Structure:
 
         return struct
 
+    @staticmethod
+    def vide() -> Structure:
+        pts = np.empty((0,0), dtype=np.float64)
+        liens = np.empty((0,0), dtype=np.int32)
+        return Structure(Points(pts), Liens(liens, pts), "")
+
     def step(self, params : VolailleParams) -> None:
         self.liens.appliquer(self.points, params)
         self.points.step(params)

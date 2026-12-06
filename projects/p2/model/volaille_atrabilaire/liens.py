@@ -4,12 +4,12 @@ from projects.p2.model.volaille_atrabilaire.points import Points
 from projects.p2.model.volaille_atrabilaire.volaille_params import VolailleParams
 
 class Liens: 
-    def __init__(self, liaisons : NDArray[np.float64], points : NDArray[np.float64]):
-        self.__liaisons : NDArray[np.float64] = liaisons
+    def __init__(self, liaisons : NDArray[np.int32], points : NDArray[np.float64]):
+        self.__liaisons : NDArray[np.int32] = liaisons
         self.__points : NDArray[np.float64] = points
 
     @property
-    def liaisons(self) -> NDArray[np.float64]:
+    def liaisons(self) -> NDArray[np.int32]:
         return self.__liaisons
 
     @property

@@ -35,5 +35,5 @@ class ObjetSimule(ABC):
         self._vitesse[:, :] = 0
         self._forces[:, :] = 0
 
-    def avoir_acceleration(self,params):
+    def avoir_acceleration(self, params):
         return self._forces / self.masse(params) 

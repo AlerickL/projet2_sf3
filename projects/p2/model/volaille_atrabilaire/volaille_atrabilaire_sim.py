@@ -1,6 +1,6 @@
 import numpy as np
 from numpy.typing import NDArray
-from projects.p2.model.volaille_atrabilaire.structure import Structure
+from projects.p2.model.volaille_atrabilaire.structure import Structure, Points, Liens
 from projects.p2.model.volaille_atrabilaire.oiseau import Oiseau
 from projects.p2.model.volaille_atrabilaire.volaille_params import VolailleParams
 from edustem.pyside6.simulab.core.simulation_contract import EngineConfig, Simulation, frozenCopy, periodForRate
@@ -12,11 +12,11 @@ from projects.p2.model.volaille_atrabilaire.modificateurs_concrets import *
 @dataclass(frozen=True)
 class VolailleState:
     position_structure : NDArray[np.float64]
-    liens_structure : NDArray[np.float64]
+    liens_structure : NDArray[np.int32]
     position_oiseau : NDArray[np.float64]
-    vitesse_oiseau : float
+    vitesse_oiseau : NDArray[np.float64]
     masse_oiseau : float
-    acceleration_oiseau : float
+    acceleration_oiseau : NDArray[np.float64]
     gravite : float
 
     def energie_cinetique(self) -> float:
@@ -29,8 +29,8 @@ class VolailleState:
 class VolailleAtrabilaireSim(Simulation[VolailleState, VolailleParams]):
     def __init__(self, parametres : VolailleParams = VolailleParams()):
         super().__init__(parametres)
-        self.__structure : Structure = None
-        self.__oiseau : Oiseau = None
+        self.__structure : Structure = Structure.vide()
+        self.__oiseau : Oiseau = Oiseau(np.array([[0, 0]], np.float64))
         self.__modificateurs : list[Modificateur] = [Gravite(), Trainee()] # TODO : Ajouter les modificateurs additionels
         
         self.reset()
@@ -57,17 +57,21 @@ class VolailleAtrabilaireSim(Simulation[VolailleState, VolailleParams]):
         self.__oiseau = oiseau
 
     @override
+    def engineConfig(self) -> EngineConfig:
+        return EngineConfig(tickPeriod=periodForRate(60.0))
+
+    @override
     def frozenState(self) -> VolailleState:
         p = self.parameters()
-        return VolailleState(frozenCopy(self.__structure.points),frozenCopy(self.__structure.liens),frozenCopy(self.__oiseau.position),frozenCopy(self.__oiseau.vitesse),self.oiseau.masse(p),frozenCopy(self.oiseau.avoir_acceleration(p)),p.gravite)
+        return VolailleState(frozenCopy(self.__structure.points.position),frozenCopy(self.__structure.liens.liaisons),frozenCopy(self.__oiseau.position),frozenCopy(self.__oiseau.vitesse),self.oiseau.masse(p),frozenCopy(self.oiseau.avoir_acceleration(p)),p.gravite)
 
     @override
     def step(self) -> None:
         params = self.parameters()
         for modificateur in self.__modificateurs:
             modificateur.appliquer(params)
-        self.oiseau.step()
-        self.structure.step()
+        self.oiseau.step(params)
+        self.structure.step(params)
 
     @override
     def reset(self) -> None:
