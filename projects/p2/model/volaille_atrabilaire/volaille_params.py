@@ -26,8 +26,7 @@ class VolailleParams:
     gravite:float = field(default=9.8,metadata={"reset":False})
     """La gravité qui s'applique ; quand elle est positive, elle est dirigée vers le bas."""
     densite_air:float = field(default=1.23,metadata={"reset":False})
-    valeur = frozenCopy(np.ndarray([0,0],dtype=np.float64))
-    vent:np.ndarray = field(default=0,metadata={"reset":False})
+    vent:tuple[float, float] = (0, 0)
     """Vecteur représentant la direction du vent"""
 
     rayon_oiseau:float = field(default=0.5,metadata={"reset":False})
