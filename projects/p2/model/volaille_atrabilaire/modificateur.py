@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
-from objet_simule import ObjetSimule
-from p2.model.volaille_atrabilaire.volaille_params import VolailleParams
+from projects.p2.model.volaille_atrabilaire.objet_simule import ObjetSimule
+from projects.p2.model.volaille_atrabilaire.volaille_params import VolailleParams
 
 class Modificateur(ABC):
     def __init__(self):

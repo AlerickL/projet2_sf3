@@ -2,6 +2,8 @@ from dataclasses import dataclass, field
 from typing import ClassVar
 import numpy as np
 from numpy.typing import NDArray
+from edustem.pyside6.simulab.core.simulation_contract import EngineConfig, Simulation, frozenCopy
+
 
 @dataclass(frozen=True)
 class VolailleParams:
@@ -21,20 +23,21 @@ class VolailleParams:
     masse_points_max:ClassVar[float] = 100
     masse_points_min : ClassVar[float] = 0.1
 
-    gravite = field(default=9.8,metadata={"reset":False})
+    gravite:float = field(default=9.8,metadata={"reset":False})
     """La gravité qui s'applique ; quand elle est positive, elle est dirigée vers le bas."""
-    densite_air = field(default=1.23,metadata={"reset":False})
-    vent = field(default=np.ndarray([0,0],dtype=np.float64),metadata={"reset":False})
+    densite_air:float = field(default=1.23,metadata={"reset":False})
+    valeur = frozenCopy(np.ndarray([0,0],dtype=np.float64))
+    vent:np.ndarray = field(default=0,metadata={"reset":False})
     """Vecteur représentant la direction du vent"""
 
-    rayon_oiseau = field(default=0.5,metadata={"reset":False})
-    graisse_oiseau = field(default=0.25,metadata={"reset":False})
+    rayon_oiseau:float = field(default=0.5,metadata={"reset":False})
+    graisse_oiseau:float = field(default=0.25,metadata={"reset":False})
     """Correspond à sa masse volumique, car nous avons approximé les oiseaux comme des boules remplies de graisses. En réalité, c'ets une autre approximation, car ils sont en réalité rempli de bile."""
 
-    masse_points = field(default=1,metadata={"reset":False})
+    masse_points:float = field(default=1,metadata={"reset":False})
     """masse partagée par l'intégralité des points"""
 
-    dt = field(default=0.001,metadata={"reset":False})
+    dt:float = field(default=0.001,metadata={"reset":False})
     """pas de temps"""
 
     def __post_init__(self) -> None:
