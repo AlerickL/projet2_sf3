@@ -2,7 +2,7 @@
 
 class VolailleState <<dataclass>> {
     + position_structure : np.ndarray[2d, float]
-    + liens_structure : np.ndarray[2d, float] 
+    + liens_structure : np.ndarray[2d, float]
     + position_oiseau : np.ndarray[2d, float]
     + vitesse_oiseau : np.ndarray[1d, float]
     + acceleration_oiseau : np.ndarray[1d, float]
@@ -59,9 +59,9 @@ Oiseau --^ ObjetSimule
 class Structure {
     + <<property>> points : Points {readonly}
     + <<property>> liens : Liens {readonly}
-    + Structure(points : np.ndarray[2d, float], liens : np.ndarray[2d, int], m : float)
+    + Structure(points : np.ndarray[2d, float], liens : np.ndarray[2d, int])
     + {static} charger(chemin : str) : Structure
-    + step(params : VolailleParams, dt : float) : None
+    + step(params : VolailleParams) : None
     + reset() : None
 }
 
@@ -78,7 +78,7 @@ class Liens {
     + <<property>> liaisons : np.ndarray[2d, int] {readonly}
     + <<property>> data : np.ndarray[?, float] | None
     + Liens(liaisons : np.ndarray[2d, int], points : Points)
-    + appliquer(dt : float, points : Points) : None
+    + appliquer(points : Points, params : VolailleParams) : None
     + reset() : None
 }
 
@@ -113,7 +113,6 @@ class Slingshot {
 
 Gravite --^ Modificateur
 Trainee --^ Modificateur
-Vent --^ Modificateur
 Flottaison --^ Modificateur
 Slingshot --^ Modificateur
 

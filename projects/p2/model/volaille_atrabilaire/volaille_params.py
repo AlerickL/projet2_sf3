@@ -8,8 +8,13 @@ from edustem.pyside6.simulab.core.simulation_contract import EngineConfig, Simul
 @dataclass(frozen=True)
 class VolailleParams:
 
-    coefficient_trainee : ClassVar[float] = 0.47
+    coefficient_trainee_oiseau : ClassVar[float] = 0.47
     """Utilisé pour le calcul du vent et de trainée"""
+    coefficient_trainee_mur : ClassVar[float] = 1.05
+    """Utilisé pour le calcul du vent et de trainée"""
+    aire_mur : ClassVar[float] = 0.5
+    """Aire estimée de chaque mur, pour le vent et la trainée"""
+
     gravite_max : ClassVar[float] = 50
     gravite_min : ClassVar[float] = -50
     dt_min : ClassVar[float] = 0.0001

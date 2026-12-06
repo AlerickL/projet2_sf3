@@ -1,13 +1,9 @@
-from modificateur import Modificateur
-from objet_physique import ObjetPhysique
-from parametre import Parametre, Information
 from typing import override
+from p2.model.volaille_atrabilaire.modificateur import Modificateur
+from p2.model.volaille_atrabilaire.volaille_params import VolailleParams
 
 class Flottaison(Modificateur):
-    def __init__(self):
-        self.__h : Parametre[float] = Parametre(Information("Hauteur de l'eau (m)"))
-        super().__init__(Information(""), [self.__h])
-
     @override
-    def appliquer(self, objet : ObjetPhysique, dt : float) -> None:
+    def appliquer(self, params:VolailleParams) -> None:
+        # TODO : Ajoutons la flottaison si nous avons le temps
         pass
