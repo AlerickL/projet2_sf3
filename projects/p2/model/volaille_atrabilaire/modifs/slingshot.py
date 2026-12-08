@@ -14,9 +14,9 @@ class Slingshot(Modificateur):
     def appliquer(self, params : VolailleParams, sujet : ObjetSimule) -> None:
         distance_slingshot = params.distance_slingshot
 
-        if isinstance(sujet, Oiseau) and sujet.position[0, 0] <= distance_slingshot:
+        if isinstance(sujet, Oiseau) and sujet.position[0, 0] < distance_slingshot:
             p_slingshot : NDArray = np.array([distance_slingshot, params.hauteur_slingshot])
             d : NDArray = p_slingshot - sujet.position[0]            
-            sujet._forces += params.constante_rappel *  d
+            sujet._forces[:] += params.constante_rappel *  d
   
         

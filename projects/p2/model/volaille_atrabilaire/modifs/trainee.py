@@ -10,11 +10,13 @@ class Trainee(Modificateur):
     @override
     def appliquer(self, params : VolailleParams, sujet : ObjetSimule) -> None:
         vitesse_relative = params.vent - sujet.vitesse
-        V = np.linalg.vector_norm(vitesse_relative)
+        V = np.linalg.vector_norm(vitesse_relative, axis=1)
+        mask = V != 0
+        if not np.any(mask):
+            return
         if isinstance(sujet, Oiseau):
-            Fx = 0.5 * params.densite_air * 2 * np.pi * params.rayon_oiseau ** 2 * params.coefficient_trainee * V ** 2
-            sujet.forces += (vitesse_relative / V) * Fx
+            Fx = 0.5 * params.densite_air * 2 * np.pi * params.rayon_oiseau ** 2 * params.coefficient_trainee_oiseau * V[mask] ** 2
+            sujet.forces[mask, :] += (vitesse_relative[mask, :] / V[mask]) * Fx
         else:
-            Cx = 1.05
-            Fx = 0.5 * params.densite_air * params.aire_mur * Cx * V**2
-            sujet.forces += (vitesse_relative / V)
+            Fx = 0.5 * params.densite_air * params.aire_mur * params.coefficient_trainee_mur * V[mask]**2
+            sujet.forces[mask, :] += (vitesse_relative[mask, :] / V[mask]) * Fx
