@@ -17,18 +17,19 @@ class QVolailleVue(QSimulationView[VolailleState]):
     def __init__(self, parent:QWidget|None = None):
         super().__init__(VolailleState, parent)
         self.setAutoFillBackground(True)
-        self.sprite : QImage = QImage("projects\\p2\\assets\\sprites\\le_oizo_jaune.png")
-
+        self.__centre_camera : tuple[float, float] = (0, 0)
+        self.__aspect_ratio = self.width() / self.height()
+        self.__taille_camera : tuple[float, float] = (50 * self.__aspect_ratio, 50)
+        self.__volaille_de_couleurs_assorties : QImage = QImage("projects\\p2\\assets\\sprites\\le_oizo_jaune.png")
 
     @override
     def paintState(self, painter:QPainter, state:VolailleState):
-        for i in range(state.position_oiseau.shape[0]):
-            pos : QPointF = QPointF(state.position_oiseau[i,0], state.position_oiseau[i,1])
-            taille : QSize = QSize(50, 50)
-            rectF : QRectF = QRectF(pos, taille)
-            painter.setClipPath(self.avoirPainterPath(pos, taille))
+        pos : QPointF = QPointF((state.position_oiseau[0, 0] - self.__centre_camera[0]) / self.__taille_camera[0] * self.width(), (-state.position_oiseau[0, 1] - self.__centre_camera[1]) / self.__taille_camera[1] * self.height())
+        taille : QSize = QSize(state.rayon_oiseau / self.__taille_camera[1] * self.height(), state.rayon_oiseau / self.__taille_camera[1] * self.height())
+        rectF : QRectF = QRectF(pos, taille)
+        painter.setClipPath(self.avoirPainterPath(pos, taille))
 
-            painter.drawImage(rectF, self.sprite)
+        painter.drawImage(rectF, self.__volaille_de_couleurs_assorties)
 
     @override
     def sizeHint(self) -> QSize:
