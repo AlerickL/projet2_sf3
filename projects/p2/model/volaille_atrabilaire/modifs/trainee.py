@@ -9,11 +9,11 @@ class Trainee(Modificateur):
     def appliquer(self, params:VolailleParams) -> None:
         for sujet in self.sujets:
             vitesse_relative = params.vent - sujet.vitesse
-            V = np.linalg.vector_norm(vitesse_relative)
+            v = np.linalg.vector_norm(vitesse_relative)
             if isinstance(sujet, Oiseau):
-                Fx = 0.5 * params.densite_air * 2*np.pi*params.rayon_oiseau**2 * params.coefficient_trainee * V**2
-                sujet.forces += (vitesse_relative / V) * Fx
+                f = 0.5 * params.densite_air * 2*np.pi*params.rayon_oiseau**2 * params.coefficient_trainee * v**2
+                sujet.forces += (vitesse_relative / v) * f
             else:
-                Cx = 1.05
-                Fx = 0.5 * params.densite_air * params.aire_mur * Cx * V**2
-                sujet.forces += (vitesse_relative / V)
+                c_x = 1.05
+                f = 0.5 * params.densite_air * params.aire_mur * c_x * v**2
+                sujet.forces += (vitesse_relative / v)
