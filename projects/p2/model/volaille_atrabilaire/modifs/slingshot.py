@@ -4,6 +4,6 @@ from projects.p2.model.volaille_atrabilaire.volaille_params import VolailleParam
 
 class Slingshot(Modificateur):
     @override
-    def appliquer(self, params:VolailleParams) -> None:
+    def appliquer(self, params : VolailleParams) -> None:
         # TODO : Faire plus tard
         pass
