@@ -32,6 +32,7 @@ class VolailleAtrabilaireSim(Simulation[VolailleState, VolailleParams]):
         self.__structure : Structure = Structure.vide()
         self.__oiseau : Oiseau = Oiseau(np.array([[0, 0]], np.float64))
         self.__modificateurs : list[Modificateur] = [Gravite(), Trainee()] # TODO : Ajouter les modificateurs additionels
+        self.__modificateurs[0].ajouter_sujet(self.__oiseau)
         
         self.reset()
 

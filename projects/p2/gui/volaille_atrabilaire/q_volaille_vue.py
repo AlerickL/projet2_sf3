@@ -20,7 +20,8 @@ class QVolailleVue(QSimulationView[VolailleState]):
 
     @override
     def paintState(self, painter:QPainter, state:VolailleState):
-        painter.drawEllipse(QPointF(0,0),10,10)
+        for i in range(state.position_oiseau.shape[0]):
+            painter.drawEllipse(QPointF(state.position_oiseau[i,0],state.position_oiseau[i,1]),10,10)
 
     @override
     def sizeHint(self) -> QSize:
