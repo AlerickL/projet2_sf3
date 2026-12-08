@@ -18,6 +18,7 @@ class VolailleState:
     masse_oiseau : float
     acceleration_oiseau : NDArray[np.float64]
     gravite : float
+    rayon_oiseau : float
 
     def energie_cinetique(self) -> float:
         return 0.5 * self.masse_oiseau * self.vitesse_oiseau ** 2
