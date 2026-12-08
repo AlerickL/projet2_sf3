@@ -23,15 +23,22 @@ class VolailleParams:
     rayon_oiseau_min : ClassVar[float] = 0.3
     graisse_oiseau_max : ClassVar[float] = 10
     graisse_oiseau_min : ClassVar[float] = 0.1
-    densite_air_max : ClassVar[float] = 2
-    densite_air_min : ClassVar[float] = 1
-    masse_points_max:ClassVar[float] = 100
+    densite_air_max : ClassVar[float] = 10.0
+    densite_air_min : ClassVar[float] = 0.01
+    masse_points_max:ClassVar[float] = 1000.0
     masse_points_min : ClassVar[float] = 0.1
+    hauteur_slingshot : ClassVar[float] = 100
+    constante_rappel_max : ClassVar[float] = 50
+    constante_rappel_min : ClassVar[float] = -50
+    distance_slingshot_max : ClassVar[float] = 300
+    distance_slingshot_min : ClassVar[float] = 0
+    
 
-    gravite:float = field(default=9.8,metadata={"reset":False})
+    gravite:float = field(default=9.81, metadata={"reset":False})
     """La gravité qui s'applique ; quand elle est positive, elle est dirigée vers le bas."""
-    densite_air:float = field(default=1.23,metadata={"reset":False})
-    vent:tuple[float, float] = (0.0, 0.0)
+    densite_air:float = field(default=1.23, metadata={"reset":False})
+
+    vent:tuple[float, float] = (0.0, 0.0) 
     """Vecteur représentant la direction du vent"""
 
     rayon_oiseau:float = field(default=0.5,metadata={"reset":False})
@@ -43,6 +50,10 @@ class VolailleParams:
 
     dt:float = field(default=0.001,metadata={"reset":False})
     """pas de temps"""
+
+    constante_rappel : float = field(default=0.25, metadata={"reset":False})
+
+    distance_slingshot : float = field(default=50, metadata={"reset":True})
 
     def __post_init__(self) -> None:
         if self.gravite_max<self.gravite:
