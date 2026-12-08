@@ -36,6 +36,7 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
         for widget in (self.__vue,):
             layout = QHBoxLayout(self)
             layout.addWidget(widget)
+    
     @override
     def shortTitle(self) -> str:
         return self.tr("Volaille")
@@ -46,7 +47,7 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
 
     @override
     def summary(self) ->str:
-        return self.tr("Voir des volailles atrabillaires en pleine action.")
+        return self.tr("Voir des volailles atrabillaires en pleine action. UNCENSORED!!!")
 
     @override
     def description(self) -> str:
@@ -71,6 +72,10 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
     @override
     @Slot(QSimulationEngine.RunState)
     def updateSettings(self, runState) -> None:
+        pass
+
+    @override
+    def reset(self) -> None:
         pass
 
     @override

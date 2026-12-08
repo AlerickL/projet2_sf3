@@ -17,7 +17,7 @@ class QVolailleVue(QSimulationView[VolailleState]):
     def __init__(self, parent:QWidget|None = None):
         super().__init__(VolailleState, parent)
         self.setAutoFillBackground(True)
-        self.sprite : QImage = QImage("projects\\p2\\assets\\sprites\\petit_monsieur_rouge.png")
+        self.sprite : QImage = QImage("projects\\p2\\assets\\sprites\\le_oizo_jaune.png")
 
 
     @override
@@ -29,7 +29,6 @@ class QVolailleVue(QSimulationView[VolailleState]):
             painter.setClipPath(self.avoirPainterPath(pos, taille))
 
             painter.drawImage(rectF, self.sprite)
-            # painter.drawEllipse(QPointF(state.position_oiseau[i,0], state.position_oiseau[i,1]), 10, 10)
 
     @override
     def sizeHint(self) -> QSize:

@@ -76,8 +76,11 @@ class VolailleAtrabilaireSim(Simulation[VolailleState, VolailleParams]):
 
     @override
     def reset(self) -> None:
-        pass
-
+        self.__oiseau.reset()
+        self.__structure.reset()
+        for mod in self.__modificateurs:
+            mod.reset()
+        
     @override
     def engineConfig(self) -> EngineConfig:
         return EngineConfig(tickPeriod=periodForRate(60))

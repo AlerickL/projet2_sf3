@@ -31,14 +31,14 @@ class VolailleParams:
     gravite:float = field(default=9.8,metadata={"reset":False})
     """La gravité qui s'applique ; quand elle est positive, elle est dirigée vers le bas."""
     densite_air:float = field(default=1.23,metadata={"reset":False})
-    vent:tuple[float, float] = (0, 0)
+    vent:tuple[float, float] = (0.0, 0.0)
     """Vecteur représentant la direction du vent"""
 
     rayon_oiseau:float = field(default=0.5,metadata={"reset":False})
     graisse_oiseau:float = field(default=0.25,metadata={"reset":False})
     """Correspond à sa masse volumique, car nous avons approximé les oiseaux comme des boules remplies de graisses. En réalité, c'ets une autre approximation, car ils sont en réalité rempli de bile."""
 
-    masse_points:float = field(default=1,metadata={"reset":False})
+    masse_points:float = field(default=1.0,metadata={"reset":False})
     """masse partagée par l'intégralité des points"""
 
     dt:float = field(default=0.001,metadata={"reset":False})
@@ -70,4 +70,5 @@ class VolailleParams:
         if self.masse_points>self.masse_points_max:
             raise ValueError(f"masse_points ne peut pas être plus grand que {self.masse_points_max}. A reçu {self.masse_points}")               
                
-        
+    def reset(self) -> None:
+        pass

@@ -55,4 +55,3 @@ class Structure:
     def reset(self) -> None:
         self.points.reset()
         self.liens.reset()
-    
