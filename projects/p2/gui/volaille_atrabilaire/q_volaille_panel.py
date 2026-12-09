@@ -22,8 +22,8 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
     def __init__(self,parent: QWidget|None = None):
         super().__init__(VolailleAtrabilaireSim(VolailleParams()),parent)
 
-        self.__graphEnergie = QGraphique("Graphique de l'énergie de l'oiseau",["Énergie potentielle","Énergie cinétique"],[])
-        self.__graphTraj = QGraphique("Graphique de la trajectoire",["Trajectoire"],[])
+        self.__graphEnergie = QGraphique("Graphique de l'énergie de l'oiseau",["Énergie potentielle","Énergie cinétique"],[], (0, 200))
+        self.__graphTraj = QGraphique("Graphique de la trajectoire",["Trajectoire"],[], (0, 100))
 
         self.__params = QVBoxLayout()
 
@@ -31,7 +31,10 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
         
         engine = self.engine()
         engine.snapshotReady.connect(self.__vue.showSnapshot)
+        engine.snapshotReady.connect(self.__actualiser)
         engine.simulationReset.connect(self.__vue.resetVue)
+        engine.simulationReset.connect(self.__graphEnergie.reset)
+        engine.simulationReset.connect(self.__graphTraj.reset)
 
         self.__rafraichissementTemps = QTimer(self)
         self.__rafraichissementTemps.setInterval(round(1000/15))
@@ -110,6 +113,7 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
 
     @Slot(Snapshot)
     def __actualiser(self,snapshot:Snapshot):
+
         etat:VolailleState = snapshot.state
 
         temps = snapshot.time
@@ -117,8 +121,8 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
         energieCinetique = etat.energie_cinetique()
         hauteurOiseau = etat.position_oiseau[0,1]
 
-        self.__graphEnergie.ajouterPoints(temps,[energiePotentielle,energieCinetique])
-        self.__graphTraj.ajouterPoints(temps,hauteurOiseau)
+        self.__graphEnergie.ajouterPoints(temps, [energiePotentielle, energieCinetique])
+        self.__graphTraj.ajouterPoints(temps,[hauteurOiseau])
 
     @staticmethod
     def __creerGraphique(nom: str) -> pg.PlotWidget:

@@ -48,7 +48,7 @@ class VolailleParams:
     masse_points:float = field(default=1.0,metadata={"reset":False})
     """masse partagée par l'intégralité des points"""
 
-    dt:float = field(default=0.001,metadata={"reset":False})
+    dt:float = field(default=0.01,metadata={"reset":False})
     """pas de temps"""
 
     constante_rappel : float = field(default=5.0, metadata={"reset":False})
