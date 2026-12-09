@@ -1,6 +1,6 @@
 from typing import override
 
-from PySide6.QtWidgets import QWidget, QHBoxLayout, QVBoxLayout, QLayout
+from PySide6.QtWidgets import QWidget, QHBoxLayout, QVBoxLayout, QLayout, QDoubleSpinBox
 from PySide6.QtCore import QEvent, QPoint, QSize, QRect, Qt, QTimer, Slot
 from PySide6.QtGui import QColor, QHideEvent, QIcon, QImage, QPainter, QPalette, QPen, QPixmap, QShowEvent
 
@@ -14,6 +14,7 @@ from projects.p2.model.volaille_atrabilaire.volaille_atrabilaire_sim import Vola
 from projects.p2.model.volaille_atrabilaire.volaille_params import VolailleParams
 from projects.p2.gui.volaille_atrabilaire.q_volaille_vue import QVolailleVue
 from projects.p2.gui.volaille_atrabilaire.q_graphique import QGraphique
+from projects.p2.gui.volaille_atrabilaire.q_params import QParams
 
 import pyqtgraph as pg
 
@@ -25,8 +26,6 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
         self.__graphEnergie = QGraphique("Graphique de l'énergie de l'oiseau",["Énergie potentielle","Énergie cinétique"],[], (0, 200))
         self.__graphTraj = QGraphique("Graphique de la trajectoire",["Trajectoire"],[], (0, 100))
 
-        self.__params = QVBoxLayout()
-
         self.__vue = QVolailleVue()
         
         engine = self.engine()
@@ -36,12 +35,22 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
         engine.simulationReset.connect(self.__graphEnergie.reset)
         engine.simulationReset.connect(self.__graphTraj.reset)
 
+        self.__params = QParams(engine.parameters())
+
+        self.__params.graviteChange.connect(self.changerGravite)
+
         self.__rafraichissementTemps = QTimer(self)
         self.__rafraichissementTemps.setInterval(round(1000/15))
         self.__rafraichissementTemps.timeout.connect(self.__rafraichirPlots)
         self.__faireLayout()
 
         self.showParameters(self.engine().parameters())
+
+    @Slot(float)
+    def changerGravite(self,valeur:float):
+        self.engine().changeParameters(gravite=valeur)
+
+
 
     def __faireLayout(self):
         principalLayout = QHBoxLayout(self)
@@ -55,8 +64,6 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
                 principalLayout.addWidget(objet)
             else:
                 principalLayout.addLayout(objet)
-
-            
     
     @override
     def shortTitle(self) -> str:
