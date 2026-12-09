@@ -24,6 +24,7 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
         
         engine = self.engine()
         engine.snapshotReady.connect(self.__vue.showSnapshot)
+        engine.simulationReset.connect(self.__vue.resetVue)
 
         self.__rafraichissementTemps = QTimer(self)
         self.__rafraichissementTemps.setInterval(round(1000/15))
