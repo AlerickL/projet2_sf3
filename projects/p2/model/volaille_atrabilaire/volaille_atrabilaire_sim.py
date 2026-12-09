@@ -15,8 +15,8 @@ class VolailleState:
     liens_structure : NDArray[np.int32]
     position_oiseau : NDArray[np.float64]
     vitesse_oiseau : NDArray[np.float64]
-    masse_oiseau : float
     acceleration_oiseau : NDArray[np.float64]
+    masse_oiseau : float
     gravite : float
     rayon_oiseau : float
 
@@ -31,7 +31,7 @@ class VolailleAtrabilaireSim(Simulation[VolailleState, VolailleParams]):
     def __init__(self, parametres : VolailleParams = VolailleParams()):
         super().__init__(parametres)
         self.__structure : Structure = Structure.vide()
-        self.__oiseau : Oiseau = Oiseau(np.array([[0, 50]], np.float64))
+        self.__oiseau : Oiseau = Oiseau(np.array([[0, 1]], np.float64))
         self.__modificateurs : list[Modificateur] = [Gravite(), Trainee(), Slingshot()] # TODO : Ajouter les modificateurs additionels
         for mod in self.__modificateurs:
             mod.ajouter_sujet(self.oiseau)
@@ -66,7 +66,7 @@ class VolailleAtrabilaireSim(Simulation[VolailleState, VolailleParams]):
     @override
     def frozenState(self) -> VolailleState:
         p = self.parameters()
-        return VolailleState(frozenCopy(self.__structure.points.position),frozenCopy(self.__structure.liens.liaisons),frozenCopy(self.__oiseau.position),frozenCopy(self.__oiseau.vitesse),self.oiseau.masse(p),frozenCopy(self.oiseau.avoir_acceleration(p)),p.gravite, p.rayon_oiseau)
+        return VolailleState(frozenCopy(self.__structure.points.position),frozenCopy(self.__structure.liens.liaisons),frozenCopy(self.__oiseau.position),frozenCopy(self.__oiseau.vitesse),self.oiseau.masse(p),frozenCopy(self.oiseau.avoir_acceleration(p)),p.gravite,p.rayon_oiseau)
 
     @override
     def step(self) -> None:
