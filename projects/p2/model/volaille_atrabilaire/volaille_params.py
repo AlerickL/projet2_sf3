@@ -27,7 +27,7 @@ class VolailleParams:
     densite_air_min : ClassVar[float] = 0.1
     masse_points_max:ClassVar[float] = 1000.0
     masse_points_min : ClassVar[float] = 0.1
-    hauteur_slingshot : ClassVar[float] = 5
+    hauteur_slingshot : ClassVar[float] = 3.5
     constante_rappel_max : ClassVar[float] = 50
     constante_rappel_min : ClassVar[float] = 0.01
     distance_slingshot_max : ClassVar[float] = 300
@@ -41,7 +41,7 @@ class VolailleParams:
     vent:tuple[float, float] = (0.0, 0.0)
     """Vecteur représentant la direction du vent"""
 
-    rayon_oiseau:float = field(default=0.5,metadata={"reset":False})
+    rayon_oiseau:float = field(default=1.0,metadata={"reset":False})
     graisse_oiseau:float = field(default=1.0,metadata={"reset":False})
     """Correspond à sa masse volumique, car nous avons approximé les oiseaux comme des boules remplies de graisses. En réalité, c'ets une autre approximation, car ils sont en réalité rempli de bile."""
 
@@ -51,7 +51,7 @@ class VolailleParams:
     dt:float = field(default=0.01,metadata={"reset":False})
     """pas de temps"""
 
-    constante_rappel : float = field(default=5.0, metadata={"reset":False})
+    constante_rappel : float = field(default=10.0, metadata={"reset":False})
 
     distance_slingshot : float = field(default=5.0, metadata={"reset":True})
 

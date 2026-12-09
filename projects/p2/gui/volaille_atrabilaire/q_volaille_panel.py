@@ -1,7 +1,7 @@
 from typing import override
 
 from PySide6.QtWidgets import QWidget, QHBoxLayout, QVBoxLayout, QLayout
-from PySide6.QtCore import QEvent, QPointF, QSize, Qt, QTimer, Slot
+from PySide6.QtCore import QEvent, QPoint, QSize, QRect, Qt, QTimer, Slot
 from PySide6.QtGui import QColor, QHideEvent, QIcon, QImage, QPainter, QPalette, QPen, QPixmap, QShowEvent
 
 from edustem.pyside6.simulab.core.q_simulation_engine import QSimulationEngine
@@ -77,6 +77,8 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
     @override
     def icon(self) -> QIcon:
         pixmap = QPixmap(64,64)
+        with QPainter(pixmap) as painter:
+            painter.drawImage(QRect(QPoint(0, 0), QSize(64, 64)), QImage("projects/p2/assets/sprites/petit_monsieur_rouge.png"))
         return QIcon(pixmap)
     
     def __rafraichirPlots(self):
