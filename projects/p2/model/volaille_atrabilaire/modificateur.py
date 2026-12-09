@@ -12,7 +12,7 @@ class Modificateur(ABC):
 
     @abstractmethod
     def appliquer(self, params : VolailleParams) -> None:
-        pass
+        pass 
 
     def ajouter_sujet(self, sujet : ObjetSimule):
         if not isinstance(sujet, ObjetSimule):
