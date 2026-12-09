@@ -1,6 +1,6 @@
 from typing import override
 
-from PySide6.QtWidgets import QWidget, QHBoxLayout
+from PySide6.QtWidgets import QWidget, QHBoxLayout, QVBoxLayout, QLayout
 from PySide6.QtCore import QEvent, QPointF, QSize, Qt, QTimer, Slot
 from PySide6.QtGui import QColor, QHideEvent, QIcon, QImage, QPainter, QPalette, QPen, QPixmap, QShowEvent
 
@@ -10,33 +10,53 @@ from edustem.pyside6.simulab.widgets.panel_tool_tip import panelToolTip
 from edustem.pyside6.simulab.widgets.q_simulation_panel import QSimulationPanel
 from edustem.pyside6.simulab.widgets.q_simulation_view import QSimulationView
 
-from projects.p2.model.volaille_atrabilaire.volaille_atrabilaire_sim import VolailleAtrabilaireSim
+from projects.p2.model.volaille_atrabilaire.volaille_atrabilaire_sim import VolailleAtrabilaireSim, VolailleState
 from projects.p2.model.volaille_atrabilaire.volaille_params import VolailleParams
 from projects.p2.gui.volaille_atrabilaire.q_volaille_vue import QVolailleVue
+from projects.p2.gui.volaille_atrabilaire.q_graphique import QGraphique
+
+import pyqtgraph as pg
 
 class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
 
     def __init__(self,parent: QWidget|None = None):
         super().__init__(VolailleAtrabilaireSim(VolailleParams()),parent)
 
+        self.__graphEnergie = QGraphique("Graphique de l'énergie de l'oiseau",["Énergie potentielle","Énergie cinétique"],[], (0, 200))
+        self.__graphTraj = QGraphique("Graphique de la trajectoire",["Trajectoire"],[], (0, 100))
+
+        self.__params = QVBoxLayout()
 
         self.__vue = QVolailleVue()
         
         engine = self.engine()
         engine.snapshotReady.connect(self.__vue.showSnapshot)
+        engine.snapshotReady.connect(self.__actualiser)
         engine.simulationReset.connect(self.__vue.resetVue)
+        engine.simulationReset.connect(self.__graphEnergie.reset)
+        engine.simulationReset.connect(self.__graphTraj.reset)
 
         self.__rafraichissementTemps = QTimer(self)
         self.__rafraichissementTemps.setInterval(round(1000/15))
         self.__rafraichissementTemps.timeout.connect(self.__rafraichirPlots)
-        self.layOut()
+        self.__faireLayout()
 
         self.showParameters(self.engine().parameters())
 
-    def layOut(self):
-        for widget in (self.__vue,):
-            layout = QHBoxLayout(self)
-            layout.addWidget(widget)
+    def __faireLayout(self):
+        principalLayout = QHBoxLayout(self)
+
+        graphiqueLayout = QVBoxLayout()
+        graphiqueLayout.addWidget(self.__graphEnergie)
+        graphiqueLayout.addWidget(self.__graphTraj)
+        
+        for objet in (self.__params,self.__vue, graphiqueLayout):
+            if isinstance(objet, QWidget):
+                principalLayout.addWidget(objet)
+            else:
+                principalLayout.addLayout(objet)
+
+            
     
     @override
     def shortTitle(self) -> str:
@@ -90,3 +110,29 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
     @override
     def exportStateTable(self):
         pass
+
+    @Slot(Snapshot)
+    def __actualiser(self,snapshot:Snapshot):
+
+        etat:VolailleState = snapshot.state
+
+        temps = snapshot.time
+        energiePotentielle = etat.energie_potentielle()
+        energieCinetique = etat.energie_cinetique()
+        hauteurOiseau = etat.position_oiseau[0,1]
+
+        self.__graphEnergie.ajouterPoints(temps, [energiePotentielle, energieCinetique])
+        self.__graphTraj.ajouterPoints(temps,[hauteurOiseau])
+
+    @staticmethod
+    def __creerGraphique(nom: str) -> pg.PlotWidget:
+        """Un graphique vide, sans parent ; ses couleurs viennent ensuite de la palette (`QPendulumPanel._Plots.applyColors`)."""
+        graphique = pg.PlotWidget()
+        graphique.setObjectName(nom)
+        graphique.setMinimumHeight(120)
+
+        graphique.getPlotItem().disableAutoRange()
+
+        graphique.getPlotItem().setDownsampling(auto=True, mode="peak")
+        graphique.getPlotItem().setClipToView(True)
+        return graphique

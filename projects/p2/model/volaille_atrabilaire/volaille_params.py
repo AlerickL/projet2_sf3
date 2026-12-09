@@ -19,7 +19,7 @@ class VolailleParams:
     gravite_min : ClassVar[float] = -50
     dt_min : ClassVar[float] = 0.0001
     dt_max : ClassVar[float] = 0.01
-    rayon_oiseau_max : ClassVar[float] = 3
+    rayon_oiseau_max : ClassVar[float] = 100
     rayon_oiseau_min : ClassVar[float] = 0.3
     graisse_oiseau_max : ClassVar[float] = 10
     graisse_oiseau_min : ClassVar[float] = 0.1
@@ -48,7 +48,7 @@ class VolailleParams:
     masse_points:float = field(default=1.0,metadata={"reset":False})
     """masse partagée par l'intégralité des points"""
 
-    dt:float = field(default=0.001,metadata={"reset":False})
+    dt:float = field(default=0.01,metadata={"reset":False})
     """pas de temps"""
 
     constante_rappel : float = field(default=5.0, metadata={"reset":False})
