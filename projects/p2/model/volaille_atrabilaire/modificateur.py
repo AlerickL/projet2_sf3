@@ -10,9 +10,14 @@ class Modificateur(ABC):
     def sujets(self) -> list[ObjetSimule]:
         return self.__sujets
 
+    
+    def appliquer_tout(self, params : VolailleParams) -> None:
+        for sujet in self.sujets:
+            self.appliquer(params, sujet)
+    
     @abstractmethod
-    def appliquer(self, params : VolailleParams) -> None:
-        pass 
+    def appliquer(self, params : VolailleParams, sujet : ObjetSimule) -> None:
+        pass
 
     def ajouter_sujet(self, sujet : ObjetSimule):
         if not isinstance(sujet, ObjetSimule):
