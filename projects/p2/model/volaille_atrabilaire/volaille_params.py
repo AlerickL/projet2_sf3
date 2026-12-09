@@ -19,7 +19,7 @@ class VolailleParams:
     gravite_min : ClassVar[float] = -50
     dt_min : ClassVar[float] = 0.0001
     dt_max : ClassVar[float] = 0.01
-    rayon_oiseau_max : ClassVar[float] = 3
+    rayon_oiseau_max : ClassVar[float] = 100
     rayon_oiseau_min : ClassVar[float] = 0.3
     graisse_oiseau_max : ClassVar[float] = 10
     graisse_oiseau_min : ClassVar[float] = 0.1
@@ -41,7 +41,7 @@ class VolailleParams:
     vent:tuple[float, float] = (0.0, 0.0) 
     """Vecteur représentant la direction du vent"""
 
-    rayon_oiseau:float = field(default=0.5,metadata={"reset":False})
+    rayon_oiseau:float = field(default=25,metadata={"reset":False})
     graisse_oiseau:float = field(default=0.25,metadata={"reset":False})
     """Correspond à sa masse volumique, car nous avons approximé les oiseaux comme des boules remplies de graisses. En réalité, c'ets une autre approximation, car ils sont en réalité rempli de bile."""
 

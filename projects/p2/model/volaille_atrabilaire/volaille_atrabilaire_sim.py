@@ -66,7 +66,7 @@ class VolailleAtrabilaireSim(Simulation[VolailleState, VolailleParams]):
     @override
     def frozenState(self) -> VolailleState:
         p = self.parameters()
-        return VolailleState(frozenCopy(self.__structure.points.position),frozenCopy(self.__structure.liens.liaisons),frozenCopy(self.__oiseau.position),frozenCopy(self.__oiseau.vitesse),self.oiseau.masse(p),frozenCopy(self.oiseau.avoir_acceleration(p)),p.gravite)
+        return VolailleState(frozenCopy(self.__structure.points.position),frozenCopy(self.__structure.liens.liaisons),frozenCopy(self.__oiseau.position),frozenCopy(self.__oiseau.vitesse),self.oiseau.masse(p),frozenCopy(self.oiseau.avoir_acceleration(p)), p.gravite, p.rayon_oiseau)
 
     @override
     def step(self) -> None:

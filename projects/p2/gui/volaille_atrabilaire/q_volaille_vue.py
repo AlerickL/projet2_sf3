@@ -59,7 +59,7 @@ class QVolailleVue(QSimulationView[VolailleState]):
 
     @override
     def paintState(self, painter:QPainter, state:VolailleState):
-        dessiner_oiseau(painter, state)
+        self.dessiner_oiseau(painter, state)
         
     @override
     def sizeHint(self) -> QSize:
