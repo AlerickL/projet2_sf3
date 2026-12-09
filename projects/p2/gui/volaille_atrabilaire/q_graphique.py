@@ -17,7 +17,7 @@ class QGraphique(pg.PlotWidget):
 
         couleurs = ["red","blue"]
 
-        self.__nombreCourbe:int = len(noms)
+        self.__nombreCourbe:int = len(noms) 
 
         self.showGrid(x=True, y=True)
         self.setTitle(titre)
