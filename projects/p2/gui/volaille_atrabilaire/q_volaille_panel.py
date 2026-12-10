@@ -23,8 +23,8 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
     def __init__(self,parent: QWidget|None = None):
         super().__init__(VolailleAtrabilaireSim(VolailleParams()),parent)
 
-        self.__graphEnergie = QGraphique("Graphique de l'énergie de l'oiseau",["Énergie potentielle","Énergie cinétique"],[], (0, 200))
-        self.__graphTraj = QGraphique("Graphique de la trajectoire",["Trajectoire"],[], (0, 100))
+        self.__graphEnergie = QGraphique("Graphique de l'énergie de l'oiseau (J)",["Ug","K"],[], (0, 200))
+        self.__graphTraj = QGraphique("Graphique de la trajectoire (m)",["h(t)","x(t)"], [], (0, 100))
 
         self.__vue = QVolailleVue()
         
@@ -34,7 +34,7 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
         engine.simulationReset.connect(self.__vue.resetVue)
         engine.simulationReset.connect(self.__graphEnergie.reset)
         engine.simulationReset.connect(self.__graphTraj.reset)
-
+        
         self.__params = QParams(engine)
 
         self.__rafraichissementTemps = QTimer(self)
@@ -79,6 +79,7 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
     def icon(self) -> QIcon:
         pixmap = QPixmap(64,64)
         with QPainter(pixmap) as painter:
+            painter.fillRect(QRect(0, 0, 64, 64), QColor("#87CEEB"))
             painter.drawImage(QRect(QPoint(0, 0), QSize(64, 64)), QImage("projects/p2/assets/sprites/petit_monsieur_rouge.png"))
         return QIcon(pixmap)
     
@@ -123,9 +124,10 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
         energiePotentielle = etat.energie_potentielle()
         energieCinetique = etat.energie_cinetique()
         hauteurOiseau = etat.position_oiseau[0,1]
+        xOiseau = etat.position_oiseau[0, 0]
 
         self.__graphEnergie.ajouterPoints(temps, [energiePotentielle, energieCinetique])
-        self.__graphTraj.ajouterPoints(temps,[hauteurOiseau])
+        self.__graphTraj.ajouterPoints(temps,[hauteurOiseau, xOiseau])
 
     @staticmethod
     def __creerGraphique(nom: str) -> pg.PlotWidget:

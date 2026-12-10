@@ -1,6 +1,6 @@
 from typing import override
 
-from PySide6.QtWidgets import QWidget
+from PySide6.QtWidgets import QWidget, QSizePolicy
 from PySide6.QtCore import QPointF, QRectF, QSizeF, QSize, Qt, Slot, QRect
 from PySide6.QtGui import QColor, QFont, QFontDatabase, QPainter, QPainterPath, QImage, QPalette, QPen, QPolygonF, QStaticText, QTextItem
 
@@ -22,6 +22,9 @@ class QVolailleVue(QSimulationView[VolailleState]):
         super().__init__(VolailleState, parent)
         self.setAutoFillBackground(True)
 
+        self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
+        self.setMinimumSize(self.sizeHint())
+
         self.__centreCamera : tuple[float, float] = (self.CENTRE_INITIAL[0] + self.DECALAGE_CAMERA, self.CENTRE_INITIAL[1])
         self.__aspectRatio : float = self.width() / self.height()
         self.__zoom : float = self.ZOOM_INITIAL
@@ -31,7 +34,11 @@ class QVolailleVue(QSimulationView[VolailleState]):
     
     def centreCamera(self) -> tuple[float, float]:
         return self.__centreCamera
-    
+
+    @Slot(str)
+    def setVolailleSprite(self, path : str) -> None:
+        self.__volailleDeCouleursAssorties = QImage(path)
+
     @Slot(tuple)
     def setCentreCamera(self, value : tuple[float, float]) -> None:
         self.__centreCamera = value
@@ -92,7 +99,7 @@ class QVolailleVue(QSimulationView[VolailleState]):
 
     @override
     def paintState(self, painter:QPainter, state:VolailleState):
-        painter.setBackground(QColor("#87CEEB"))
+        painter.fillRect(QRect(0, 0, self.width(), self.height()), QColor("#87CEEB"))
         painter.setPen(QColor(0, 0, 0, 0))
         self.__updateEcran(state)
         self.__dessinerSol(painter, state)

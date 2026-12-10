@@ -29,9 +29,11 @@ class QGraphique(pg.PlotWidget):
         # self.setAspectLocked(True)
         # self.setAntialiasing(False)
 
-        legend : pg.LegendItem = pg.LegendItem(colCount=self.__nombreCourbe, labelTextSize="6pt")
+        legend : pg.LegendItem = pg.LegendItem(colCount=self.__nombreCourbe, labelTextSize="10pt")
 
         self.setSizePolicy(QSizePolicy.Policy.Maximum,QSizePolicy.Policy.Maximum)
+        self.setMinimumWidth(350)
+        self.setMinimumHeight(200)
 
         self.__temps:NDArray[np.float64] = np.zeros(self.MAX_VALEURS, dtype=np.float64)
         self.__valeurs:NDArray[np.float64] = np.zeros((self.MAX_VALEURS, self.__nombreCourbe), dtype=np.float64)
