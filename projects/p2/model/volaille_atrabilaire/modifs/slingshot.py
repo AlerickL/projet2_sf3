@@ -17,6 +17,7 @@ class Slingshot(Modificateur):
         if isinstance(sujet, Oiseau) and sujet.position[0, 0] < distance_slingshot:
             p_slingshot : NDArray = np.array([distance_slingshot, params.hauteur_slingshot])
             d : NDArray = p_slingshot - sujet.position[0]            
-            sujet._forces[:] += params.constante_rappel *  d
+            sujet.forces[:] += params.constante_rappel *  d
+            sujet.forces[:, 1] += params.gravite * sujet.masse(params)
   
         
