@@ -8,38 +8,62 @@ from PySide6.QtWidgets import QGraphicsPolygonItem, QSizePolicy
 from numpy.typing import NDArray
 import pyqtgraph as pg
 
+import numpy as np
+from numpy.typing import NDArray
 from edustem.pyside6.simulab.core.simulation_contract import Snapshot
 
 
 class QGraphique(pg.PlotWidget):
-    def __init__(self : pg.PlotWidget,titre:str, noms:list[str], axes:tuple[str]):
-        super().__init__()
+    MAX_VALEURS : int = 150
 
-        couleurs = ["red","blue"]
+    def __init__(self, titre:str, noms:list[str], axes:tuple[str], yrange : tuple[float, float] | None = None):
+        super().__init__()
+        pg.setConfigOptions(antialias=False)
+
+        couleurs = ["red","blue","green","yellow","purple"]
 
         self.__nombreCourbe:int = len(noms)
 
-        self.showGrid(x=True, y=True)
+        # self.showGrid(x=True, y=True)
         self.setTitle(titre)
-        self.setAspectLocked(True)
+        # self.setAspectLocked(True)
+        # self.setAntialiasing(False)
 
+        legend : pg.LegendItem = pg.LegendItem(colCount=self.__nombreCourbe, labelTextSize="10pt")
 
-        self.__temps:list[list[float]] = [[] for _ in range(self.__nombreCourbe) ]
-        self.__valeurs:list[list[float]] = [[] for _ in range(self.__nombreCourbe) ]
+        self.setSizePolicy(QSizePolicy.Policy.Maximum,QSizePolicy.Policy.Maximum)
+        self.setMinimumWidth(350)
+        self.setMinimumHeight(200)
+
+        self.__temps:NDArray[np.float64] = np.zeros(self.MAX_VALEURS, dtype=np.float64)
+        self.__valeurs:NDArray[np.float64] = np.zeros((self.MAX_VALEURS, self.__nombreCourbe), dtype=np.float64)
         self.__courbes : list[pg.PlotDataItem] = []
         for i in range(self.__nombreCourbe):
-            self.__courbes.append(pg.PlotDataItem(self.__temps[i],self.__valeurs[i], pen=couleurs[i%2], width=4, name = noms[i]))
+            self.__courbes.append(pg.PlotDataItem([], [], pen=pg.mkPen(couleurs[i%len(couleurs)],width=1), width=4, name = noms[i]))
+            self.__courbes[i].setDownsampling(auto=True, method="peak")
+            self.__courbes[i].setClipToView(True)
+            legend.addItem(self.__courbes[i], noms[i])
         self.__viewBox : pg.ViewBox = self.getViewBox()
+
+        if yrange is not None:
+            self.__viewBox.setYRange(yrange[0], yrange[1])
+        self.__viewBox.disableAutoRange()
 
         for i in range(self.__nombreCourbe):
             self.addItem(self.__courbes[i])
+        legend.setParentItem(self.getPlotItem())
 
     def ajouterPoints(self, temps:float, valeurs:list[float]):
+        self.__temps[:-1] = self.__temps[1:]
+        self.__valeurs[:-1, :] = self.__valeurs[1:, :]
+        self.__temps[-1] = temps
         for i in range(self.__nombreCourbe):
-            self.__temps[i].append(temps)
-            self.__valeurs[i].append(valeurs[i])
-            self.__courbes[i].setData(self.__temps[i], self.__valeurs[i])
-        
-        
+            self.__valeurs[-1, i] = valeurs[i]
+            self.__viewBox.setXRange(self.__temps[0], self.__temps[-1])
+            self.__courbes[i].setData(self.__temps[:], self.__valeurs[:, i])
 
+    @Slot()
+    def reset(self):
+        self.__temps[:] = 0
+        self.__valeurs[:, :] = 0
     

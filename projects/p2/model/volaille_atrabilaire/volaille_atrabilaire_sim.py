@@ -16,12 +16,13 @@ class VolailleState:
     position_oiseau : NDArray[np.float64]
     vitesse_oiseau : NDArray[np.float64]
     acceleration_oiseau : NDArray[np.float64]
-    masse_oiseau : float
+    masse_oiseau : NDArray[np.float64]
     gravite : float
     rayon_oiseau : float
+    position_slingshot : tuple[float, float]
 
     def energie_cinetique(self) -> float:
-        return 0.5 * self.masse_oiseau * self.vitesse_oiseau ** 2
+        return 0.5 * self.masse_oiseau * np.linalg.norm(self.vitesse_oiseau[0]) ** 2
 
     def energie_potentielle(self) -> float:
         return self.masse_oiseau * self.gravite * self.position_oiseau[0,1]
@@ -70,10 +71,11 @@ class VolailleAtrabilaireSim(Simulation[VolailleState, VolailleParams]):
                              frozenCopy(self.__structure.liens.liaisons),
                              frozenCopy(self.__oiseau.position),
                              frozenCopy(self.__oiseau.vitesse),
-                             self.oiseau.masse(p),
                              frozenCopy(self.oiseau.avoir_acceleration(p)),
+                             self.oiseau.masse(p),
                              p.gravite,
-                             p.rayon_oiseau)
+                             p.rayon_oiseau,
+                             (p.distance_slingshot, p.hauteur_slingshot))
 
     @override
     def step(self) -> None:
