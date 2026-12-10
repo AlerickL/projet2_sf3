@@ -14,24 +14,30 @@ from projects.p2.model.volaille_atrabilaire.volaille_atrabilaire_sim import Vola
 from projects.p2.model.volaille_atrabilaire.volaille_params import VolailleParams
 from projects.p2.gui.volaille_atrabilaire.q_volaille_vue import QVolailleVue
 
+from typing import Any
+
 class QParams(QGroupBox):
 
-    graviteChange = Signal(float)
-
-    def __init__(self,params:VolailleParams,parent:QWidget|None = None):
+    def __init__(self,engine:QSimulationEngine,parent:QWidget|None = None):
         super().__init__(parent)
+        self.__engine = engine
+        params = self.__engine.parameters()
+
         self.setTitle('Réglage')
 
         principalLayout = QVBoxLayout(self)
 
+        self.__parametres : dict[str, QDoubleSpinBox] = {}
+
         self.__gravite = QDoubleSpinBox()
         self.__gravite.setPrefix("Gravité ")
         self.__gravite.setSuffix(" m/s^2")
-        self.__gravite.setRange(params.gravite_min,params.gravite_max)
+        self.__gravite.setRange(params.gravite_min, params.gravite_max)
+        self.__parametres["gravite"] = self.__gravite
 
         self.__densiteAir = QDoubleSpinBox()
         self.__densiteAir.setPrefix("Densité de l'air ")
-        self.__densiteAir.setSuffix(" kg/m^2")
+        self.__densiteAir.setSuffix(" g/m^3")
         self.__densiteAir.setRange(params.densite_air_min,params.densite_air_max)
 
         self.__rayonOiseau = QDoubleSpinBox()
@@ -54,11 +60,13 @@ class QParams(QGroupBox):
         self.__rayonOiseau.setValue(params.rayon_oiseau)
         self.__constanteRappel.setValue(params.constante_rappel)
 
-        self.__gravite.valueChanged.connect(self.graviteChange)
+        self.__gravite.valueChanged.connect(lambda x: self.__engine.changeParameters(gravite=x))
 
+    def __ajouterParametre(self, membre : str, nom : str, suffixe : str = "") -> None:
+        pass
 
-    def __mettreValeurs(self,params:VolailleParams):
-        self.__gravite.setValue(params.gravite)
+    @Slot(Any)
+    def changerParametres(self, )
 
 
         

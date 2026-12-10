@@ -37,18 +37,12 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
 
         self.__params = QParams(engine.parameters())
 
-        self.__params.graviteChange.connect(self.changerGravite)
-
         self.__rafraichissementTemps = QTimer(self)
         self.__rafraichissementTemps.setInterval(round(1000/15))
         self.__rafraichissementTemps.timeout.connect(self.__rafraichirPlots)
         self.__faireLayout()
 
         self.showParameters(self.engine().parameters())
-
-    @Slot(float)
-    def changerGravite(self,valeur:float):
-        self.engine().changeParameters(gravite=valeur)
 
 
 
