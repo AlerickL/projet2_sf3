@@ -78,8 +78,11 @@ class QVolailleVue(QSimulationView[VolailleState]):
         painter.drawRect(rect)
 
         if state.position_oiseau[0, 0] < state.position_slingshot[0]:
-            painter.setBrush(QColor("#91042f"))
-            painter.drawLine(rect.topLeft(), self.transformerCoordonnees(state.position_oiseau[0, 0], state.position_oiseau[0, 1]))
+            painter.setPen(QColor("#91042f"))
+            oiseau : QPointF = self.transformerCoordonnees(state.position_oiseau[0, 0], state.position_oiseau[0, 1])
+            for i in range(4):
+                painter.drawLine(rect.topLeft() + QPointF(0, i), oiseau + QPointF(0, i))
+            painter.setPen(QColor(0, 0, 0, 0))
 
     def __dessinerSol(self, painter : QPainter, state : VolailleState) -> None:
         pos : QPointF = self.transformerCoordonnees(0, 0)
@@ -89,6 +92,8 @@ class QVolailleVue(QSimulationView[VolailleState]):
 
     @override
     def paintState(self, painter:QPainter, state:VolailleState):
+        painter.setBackground(QColor("#87CEEB"))
+        painter.setPen(QColor(0, 0, 0, 0))
         self.__updateEcran(state)
         self.__dessinerSol(painter, state)
         self.__dessinerSlingshot(painter, state)

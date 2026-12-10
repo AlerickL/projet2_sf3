@@ -35,7 +35,7 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
         engine.simulationReset.connect(self.__graphEnergie.reset)
         engine.simulationReset.connect(self.__graphTraj.reset)
 
-        self.__params = QParams(engine.parameters())
+        self.__params = QParams(engine)
 
         self.__rafraichissementTemps = QTimer(self)
         self.__rafraichissementTemps.setInterval(round(1000/15))
