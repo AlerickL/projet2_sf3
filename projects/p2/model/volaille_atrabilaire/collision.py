@@ -12,7 +12,7 @@ class InfoCollision:
     """Informations sur une collision entre un objet A et un ou plusieurs objets B."""
 
     normale : NDArray[np.float64]
-    """La normale de la collision pour l'objet A."""
+    """La normale unitaire de la collision pour l'objet A."""
     penetration : float | NDArray[np.float64]
     """La pénétration des deux objets entre eux."""
     masque : NDArray[np.bool] | None = None
