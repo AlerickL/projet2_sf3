@@ -20,6 +20,10 @@ class InfoCollision:
 
 
 class DetectionCollision:
+    """Classe utilitaire qui contient plusieurs staticmethod. Chacune revoit une InfoCollision. 
+    La nomenclature est la suivante : collision_(sujet)_(objet).
+    le nom est au pluriel si il y a plusieurs choses."""
+
     @staticmethod
     def collision_cercle_sol(cy : float, r : float, h : float) -> InfoCollision | None:
         if cy - h <= r:
@@ -96,7 +100,7 @@ class DetectionCollision:
     @staticmethod
     def collision_cercle_segments(cx : float, cy : float, r : float, x1 : NDArray[np.float64], y1 : NDArray[np.float64], x2 : NDArray[np.float64], y2 : NDArray[np.float64]) -> InfoCollision | None:
         pt : NDArray[np.float64] = DetectionCollision.point_plus_proche(cx, cy, x1, y1, x2, y2)
-        u = (x - x1) / (x2 - x1)
+        u = (cx - x1) / (x2 - x1)
         dp : NDArray[np.float64] = np.array([cx, cy])[:, np.newaxis] - pt
         d : NDArray[np.float64] = np.linalg.vector_norm(dp, axis=1)
         
@@ -105,3 +109,5 @@ class DetectionCollision:
             return None
         
         return InfoCollision(dp / d, r-d, masque)
+
+    
