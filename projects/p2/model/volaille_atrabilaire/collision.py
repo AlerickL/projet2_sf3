@@ -85,7 +85,7 @@ class DetectionCollision:
         det : NDArray[np.float64] = A1*A1 - B1*B1
 
         masque : NDArray[np.bool] = det != 0
-        pts = empty((cx.shape[0], 2))
+        pts = np.empty((cx.shape[0], 2))
 
         pts[masque, 0] = (A1 * C1 - B1 * C2) / det
         pts[masque, 1] = (A1 * C2 + B1 * C1) / det
