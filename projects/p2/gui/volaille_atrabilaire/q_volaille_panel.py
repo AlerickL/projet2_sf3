@@ -24,7 +24,7 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
         super().__init__(VolailleAtrabilaireSim(VolailleParams()),parent)
 
         self.__graphEnergie : QGraphique = QGraphique("Graphique de l'énergie de l'oiseau (J)",["Ug","K"], (0, 1000))
-        self.__graphTraj : QGraphique = QGraphique("Graphique de la trajectoire (m)",["h(t)","x(t)"], (0, 500))
+        self.__graphTraj : QGraphique = QGraphique("Graphique de la trajectoire (m)",["h(t)","x(t)"], (0, 200))
 
         self.__vue = QVolailleVue()
 
@@ -39,7 +39,7 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
 
         self.__rafraichissementTemps = QTimer(self)
         self.__rafraichissementTemps.setInterval(round(1000/15))
-        self.__rafraichissementTemps.timeout.connect(self.__rafraichirPlots)
+        # self.__rafraichissementTemps.timeout.connect(self.__rafraichirPlots)
         self.__faireLayout()
 
         self.showParameters(self.engine().parameters())
@@ -81,11 +81,8 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
             painter.drawImage(QRect(QPoint(0, 0), QSize(64, 64)), QImage("projects/p2/assets/sprites/petit_monsieur_rouge.png"))
         return QIcon(pixmap)
 
-    def __rafraichirPlots(self):
-        pass
-
     @override
-    def exportedFilePrefix(self) ->str:
+    def exportedFilePrefix(self) -> str:
         return "vol"
 
     @override
