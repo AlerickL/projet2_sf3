@@ -5,9 +5,6 @@ from typing import override
 from projects.p2.model.volaille_atrabilaire.volaille_params import VolailleParams
 
 class Oiseau(ObjetSimule):
-    def __init__(self, pos : NDArray[np.float64]):
-        super().__init__(pos)
-
     def volume(self, params : VolailleParams) -> float:
         return (4/3) * np.pi * params.rayonOiseau ** 3
 
