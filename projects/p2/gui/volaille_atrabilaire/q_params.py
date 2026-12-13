@@ -35,8 +35,8 @@ class QCustomParamWidget[T](QAbstractWidget):
 class QVentEditor(QCustomParamWidget[tuple[float, float]]):
     valueChanged : Signal = Signal(tuple)
 
-    LARGEUR_GRAPHIQUE = 64
-    HAUTEUR_GRAPHIQUE = 64
+    LARGEUR_GRAPHIQUE = 72
+    HAUTEUR_GRAPHIQUE = 72
 
     def __init__(self, parent : QWidget | None = None) -> None:
         super().__init__(parent)
@@ -61,7 +61,7 @@ class QVentEditor(QCustomParamWidget[tuple[float, float]]):
         layout2.addRow("Norme", self.__normeSlider)
 
         self.__graphiqueVent : QLabel = QLabel()
-        self.__graphiqueVent.setMinimumSize(64, 64)
+        self.__graphiqueVent.setMinimumSize(QVentEditor.LARGEUR_GRAPHIQUE, QVentEditor.HAUTEUR_GRAPHIQUE)
         layout.addWidget(self.__graphiqueVent)
 
         self.__directionSlider.valueChanged.connect(self.__emitValue)
@@ -70,7 +70,7 @@ class QVentEditor(QCustomParamWidget[tuple[float, float]]):
 
     @Slot(tuple)
     def updateGraphique(self, vent : tuple[float, float]) -> None:
-        w, h = 64, 64
+        w, h = QVentEditor.LARGEUR_GRAPHIQUE, QVentEditor.HAUTEUR_GRAPHIQUE
         pix : QPixmap = QPixmap(w, h)
         pix.fill(QColor(0, 0, 0, 0))
         with QPainter(pix) as painter:
@@ -81,16 +81,15 @@ class QVentEditor(QCustomParamWidget[tuple[float, float]]):
                 painter.drawEllipse(QPointF(centreX, centreY), 2, 2)
             else:
                 multVent = np.sqrt(self.norme() / VolailleParams.ventMax) / self.norme() # Rend le vecteur de vent plus visible quand il est petit
-                boutX, boutY = centreX + vent[0] * multVent * w / 2, centreY - vent[1] * multVent * h / 2
-                vX, vY = vent[0] / self.norme(), vent[1] / self.norme()
-                coteX, coteY = vY, -vX
+                boutX, boutY = centreX + vent[0] * multVent * (w / 2 - 1), centreY - vent[1] * multVent * (h / 2 - 1)
+                vX, vY = vent[0] / self.norme(), -vent[1] / self.norme()
                 centre = QPointF(centreX, centreY)
                 bout = QPointF(boutX, boutY)
-                coteDroite = QPointF(vY, -vX)
-                coteGauche = QPointF(-vY, vX)
+                n = QPointF(-vY, vX)
+                v = QPointF(vX, vY)
                 painter.drawEllipse(centre, 1, 1)
-                painter.drawEllipse(bout, 1, 1)
-                painter.drawLines([centre, bout, coteDroite, coteGauche])
+                painter.drawLine(centre, bout)
+                painter.drawPolygon([bout, bout + n * 3 - v * 4, bout - n * 3 - v * 4])
         self.__graphiqueVent.setPixmap(pix)
 
     def direction(self) -> float:
@@ -202,6 +201,8 @@ class QParams(QGroupBox):
         return spinbox
 
     def __ajouterParametreCustom(self, membre : str, custom : QCustomParamWidget, layout : QFormLayout | None = None) -> QCustomParamWidget:
+        custom.setValue(getattr(self.__engine.parameters(), membre))
+        custom.valueChanged.connect(self.__changerParametres)
         self.__parametres[membre] = custom
         (self.__principalLayout if layout is None else layout).addRow(custom)
         return custom

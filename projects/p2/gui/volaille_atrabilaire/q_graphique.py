@@ -36,7 +36,9 @@ class QGraphique(pg.PlotWidget):
         self.setMinimumHeight(200)
 
         self.__temps:NDArray[np.float64] = np.zeros(self.MAX_VALEURS, dtype=np.float64)
-        self.__valeurs:NDArray[np.float64] = np.zeros((self.MAX_VALEURS, self.__nombreCourbe), dtype=np.float64)
+        self.__valeursVisuelles:NDArray[np.float64] = np.zeros((self.MAX_VALEURS, self.__nombreCourbe), dtype=np.float64)
+        self.__valeurs : NDArray[np.float64] = np.empty((512, self.__nombreCourbe), dtype=np.float64)
+        self.__nbreValeurs : int = 0
         self.__courbes : list[pg.PlotDataItem] = []
         for i in range(self.__nombreCourbe):
             self.__courbes.append(pg.PlotDataItem([], [], pen=pg.mkPen(couleurs[i%len(couleurs)],width=1), width=4, name = noms[i]))
@@ -53,16 +55,27 @@ class QGraphique(pg.PlotWidget):
             self.addItem(self.__courbes[i])
         legend.setParentItem(self.getPlotItem())
 
+    def valeurs(self) -> NDArray[np.float64]:
+        return self.__valeurs[:self.__nbreValeurs, :]
+
     def ajouterPoints(self, temps:float, valeurs:list[float]):
         self.__temps[:-1] = self.__temps[1:]
-        self.__valeurs[:-1, :] = self.__valeurs[1:, :]
+        self.__valeursVisuelles[:-1, :] = self.__valeursVisuelles[1:, :]
         self.__temps[-1] = temps
         for i in range(self.__nombreCourbe):
-            self.__valeurs[-1, i] = valeurs[i]
+            if self.__valeurs.shape[0] == self.__nbreValeurs:
+                temp = self.__valeurs
+                self.__valeurs = np.empty((512 + self.__nbreValeurs, self.__nombreCourbe), dtype=np.float64)
+                self.__valeurs[:self.__nbreValeurs, :] = temp[:, :]
+            self.__valeurs[self.__nbreValeurs] = valeurs[i]
+            self.__valeursVisuelles[-1, i] = valeurs[i]
             self.__viewBox.setXRange(self.__temps[0], self.__temps[-1])
-            self.__courbes[i].setData(self.__temps[:], self.__valeurs[:, i])
+            self.__courbes[i].setData(self.__temps[:], self.__valeursVisuelles[:, i])
+        self.__nbreValeurs += 1
 
     @Slot()
     def reset(self):
+        self.__nbreValeurs = 0
         self.__temps[:] = 0
-        self.__valeurs[:, :] = 0
+        self.__valeurs = np.empty((512, self.__nombreCourbe), dtype=np.float64)
+        self.__valeursVisuelles[:, :] = 0
