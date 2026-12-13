@@ -36,7 +36,7 @@ class VolailleAtrabilaireSim(Simulation[VolailleState, VolailleParams]):
         self.__modificateurs : list[Modificateur] = [Gravite(), Trainee(), Slingshot()] # TODO : Ajouter les modificateurs additionels
         for mod in self.__modificateurs:
             mod.ajouter_sujet(self.oiseau)
-        
+
         self.reset()
 
     @property
@@ -74,8 +74,8 @@ class VolailleAtrabilaireSim(Simulation[VolailleState, VolailleParams]):
                              frozenCopy(self.oiseau.avoir_acceleration(p)),
                              self.oiseau.masse(p),
                              p.gravite,
-                             p.rayon_oiseau,
-                             (p.distance_slingshot, p.hauteur_slingshot))
+                             p.rayonOiseau,
+                             (p.distanceSlingshot, p.hauteurSlingshot))
 
     @override
     def step(self) -> None:
@@ -91,7 +91,7 @@ class VolailleAtrabilaireSim(Simulation[VolailleState, VolailleParams]):
         self.__structure.reset()
         for mod in self.__modificateurs:
             mod.reset()
-        
+
     @override
     def engineConfig(self) -> EngineConfig:
         return EngineConfig(tickPeriod=periodForRate(60))

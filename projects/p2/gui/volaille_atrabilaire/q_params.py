@@ -1,7 +1,5 @@
-from typing import override
-
-from PySide6.QtWidgets import QWidget, QHBoxLayout, QVBoxLayout, QFormLayout, QDoubleSpinBox, QGroupBox, QSizePolicy, QLabel
-from PySide6.QtCore import QEvent, QPoint, QSize, QRect, Qt, QTimer, Slot, Signal
+from PySide6.QtWidgets import QWidget, QHBoxLayout, QVBoxLayout, QFormLayout, QDoubleSpinBox, QGroupBox, QSizePolicy, QLabel, QFrame
+from PySide6.QtCore import QEvent, QPointF, QSize, QRect, Qt, QTimer, Slot, Signal
 from PySide6.QtGui import QColor, QHideEvent, QIcon, QImage, QPainter, QPalette, QPen, QPixmap, QShowEvent
 
 from edustem.pyside6.simulab.core.q_simulation_engine import QSimulationEngine
@@ -16,45 +14,160 @@ from projects.p2.model.volaille_atrabilaire.volaille_atrabilaire_sim import Vola
 from projects.p2.model.volaille_atrabilaire.volaille_params import VolailleParams
 from projects.p2.gui.volaille_atrabilaire.q_volaille_vue import QVolailleVue
 
-from typing import Any
+from numpy.typing import NDArray
+import numpy as np
 
-class QVentEditor(QWidget):
+from typing import Any, override
+from abc import abstractmethod
+
+class QCustomParamWidget[T](QAbstractWidget):
+    valueChanged : Signal = Signal(Any)
+
+    @abstractmethod
+    def value(self) -> T:
+        pass
+
+    @abstractmethod
+    @Slot(Any)
+    def setValue(self, value : T) -> None:
+        pass
+
+class QVentEditor(QCustomParamWidget[tuple[float, float]]):
+    valueChanged : Signal = Signal(tuple)
+
+    LARGEUR_GRAPHIQUE = 64
+    HAUTEUR_GRAPHIQUE = 64
+
     def __init__(self, parent : QWidget | None = None) -> None:
         super().__init__(parent)
 
-        layout = QHBoxLayout(self)
-        layout2 = QVBoxLayout(layout)
+        self.setToolTip(panelToolTip("Modificateur de vent", "Permet de modifier le vent appliqué sur tout objet simulé. "))
 
+        layout = QHBoxLayout(self)
+        layout2 = QFormLayout()
+        layout.addLayout(layout2)
+
+        self.__directionSlider : QRealSliderSpinBox = QRealSliderSpinBox()
+        self.__directionSlider.setValue(0)
+        self.__directionSlider.setRange(-180, 180)
+        self.__directionSlider.setSuffix("°")
+
+        self.__normeSlider : QRealSliderSpinBox = QRealSliderSpinBox()
+        self.__normeSlider.setValue(VolailleParams.ventMin)
+        self.__normeSlider.setRange(VolailleParams.ventMin, VolailleParams.ventMax)
+        self.__normeSlider.setSuffix("m/s")
+
+        layout2.addRow("Direction", self.__directionSlider)
+        layout2.addRow("Norme", self.__normeSlider)
+
+        self.__graphiqueVent : QLabel = QLabel()
+        self.__graphiqueVent.setMinimumSize(64, 64)
+        layout.addWidget(self.__graphiqueVent)
+
+        self.__directionSlider.valueChanged.connect(self.__emitValue)
+        self.__normeSlider.valueChanged.connect(self.__emitValue)
+        self.valueChanged.connect(self.updateGraphique)
+
+    @Slot(tuple)
+    def updateGraphique(self, vent : tuple[float, float]) -> None:
+        w, h = 64, 64
+        pix : QPixmap = QPixmap(w, h)
+        pix.fill(QColor(0, 0, 0, 0))
+        with QPainter(pix) as painter:
+            painter.setBrush(QColor("#007FFF"))
+            painter.setPen(QColor("#007FFF"))
+            centreX, centreY = w / 2, h / 2
+            if vent[0] == 0 and vent[1] == 0:
+                painter.drawEllipse(QPointF(centreX, centreY), 2, 2)
+            else:
+                multVent = np.sqrt(self.norme() / VolailleParams.ventMax) / self.norme() # Rend le vecteur de vent plus visible quand il est petit
+                boutX, boutY = centreX + vent[0] * multVent * w / 2, centreY - vent[1] * multVent * h / 2
+                vX, vY = vent[0] / self.norme(), vent[1] / self.norme()
+                coteX, coteY = vY, -vX
+                centre = QPointF(centreX, centreY)
+                bout = QPointF(boutX, boutY)
+                coteDroite = QPointF(vY, -vX)
+                coteGauche = QPointF(-vY, vX)
+                painter.drawEllipse(centre, 1, 1)
+                painter.drawEllipse(bout, 1, 1)
+                painter.drawLines([centre, bout, coteDroite, coteGauche])
+        self.__graphiqueVent.setPixmap(pix)
+
+    def direction(self) -> float:
+        return self.__directionSlider.value()
+
+    @Slot(float)
+    def setDirection(self, value : float) -> None:
+        self.__directionSlider.setValue(value)
+
+    def norme(self) -> float:
+        return self.__normeSlider.value()
+
+    @Slot(float)
+    def setNorme(self, value : float) -> None:
+        self.__normeSlider.setValue(value)
+
+    @override
+    def value(self) -> tuple[float, float]:
+        x = self.norme() * np.cos(np.deg2rad(self.direction()))
+        y = self.norme() * np.sin(np.deg2rad(self.direction()))
+        return (float(x), float(y))
+
+    @Slot(Any)
+    def __emitValue(self, *_args) -> None:
+        self.valueChanged.emit(self.value())
+
+    @override
+    @Slot(tuple)
+    def setValue(self, value : tuple[float, float]) -> None:
+        self.__directionSlider.blockSignals(True)
+        direction = np.rad2deg(np.atan2(value[1], value[0]))
+        self.setDirection(direction)
+        self.__directionSlider.blockSignals(False)
+        norme = np.sqrt(value[0] ** 2 + value[1] ** 2)
+        self.setNorme(norme)
+
+type QGeneralParamWidget = QRealSliderSpinBox | QDoubleSpinBox | QCustomParamWidget
 class QParams(QGroupBox):
     def __init__(self,engine:QSimulationEngine,parent:QWidget|None = None):
         super().__init__(parent)
         self.__engine : QSimulationEngine = engine
-        params = self.__engine.parameters()
-        self.setToolTip(panelToolTip("Paramètres de la simulation", "Permet de modifier les conditions générales de la simulation."))
 
         self.setSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Preferred)
 
         self.setTitle('Paramètres')
 
         self.__principalLayout = QFormLayout(self)
+        # self.__principalLayout.setLabelAlignment(Qt.AlignmentFlag.AlignJustify)
 
-        self.__parametres : dict[str, QRealSliderSpinBox | QDoubleSpinBox] = {}
+        self.__parametres : dict[str, QGeneralParamWidget] = {}
+
+        self.__ajouterSpinBoxParametre("dt", "Délai", suffixe="s", description="Le délai de temps entre chaque étape de simulation.", decimales=3)
+        self.__ajouterSeparation()
 
         self.__ajouterSliderParametre("gravite", "Gravité", "m/s²", description="L'accélération gravitationelle verticale de la simulation.")
-        self.__ajouterSliderParametre("densite_air", "Densité de l'air", "g/m³", description="La densité de l'air, utilisé pour la trainée et le vent.")
-        self.__ajouterSliderParametre("graisse_oiseau", "Taux de graisse", "kg/m³", description="Correspond à sa masse volumique, car nous avons approximé les oiseaux comme des boules remplies de graisses.\nEn réalité, c'ets une autre approximation, car ils sont en réalité rempli de bile.")
-        self.__ajouterSliderParametre("rayon_oiseau", "Rayon de l'oiseau", "m", description="Le rayon de l'oiseau en mètres, car un oiseau est une boule de graisse.")
-        self.__ajouterSliderParametre("constante_rappel", "Rappel du slingshot", "N/m", description="La constante de rappel de l'élastique du slingshot.")
-        self.__ajouterSliderParametre("distance_slingshot", "Distance du slingshot", "m", description="La distance horizontale entre le slingshot et l'oiseau.")
-        self.__ajouterSliderParametre("hauteur_slingshot", "Hauteur du slingshot", "m", description="La distance verticale entre le dessus du slingshot et le sol.")
+        self.__ajouterSliderParametre("densiteAir", "Densité de l'air", "kg/m³", description="La densité de l'air, utilisé pour la trainée et le vent.", decimales=4)
+
+        _, vent = self.__ajouterGroupe("Vent")
+        ventParam : QVentEditor = self.__ajouterParametreCustom("vent", QVentEditor(), layout=vent)
+        ventParam.updateGraphique(ventParam.value())
+
+        _, oiseau = self.__ajouterGroupe("Oiseau")
+        self.__ajouterSliderParametre("graisseOiseau", "Taux de graisse", "kg/m³", description="Correspond à la masse volumique de l'oiseau, car nous avons approximé les oiseaux comme des boules remplies de graisses.En réalité, c'est une autre approximation, car ils sont en réalité rempli de bile.", layout=oiseau)
+        self.__ajouterSliderParametre("rayonOiseau", "Rayon", "m", description="Le rayon de l'oiseau en mètres, car un oiseau est une boule de graisse.", layout=oiseau)
+
+        _, slingshot = self.__ajouterGroupe("Slingshot")
+        self.__ajouterSliderParametre("constanteRappel", "Constante de rappel", "N/m", description="La constante de rappel de l'élastique du slingshot.", layout=slingshot)
+        self.__ajouterSliderParametre("distanceSlingshot", "Distance", "m", description="La distance horizontale entre le slingshot et l'oiseau.", layout=slingshot)
+        self.__ajouterSliderParametre("hauteurSlingshot", "Hauteur", "m", description="La distance verticale entre le dessus du slingshot et le sol.", layout=slingshot)
 
         self.__engine.simulationReset.connect(self.chargerParametres)
-    
+
     @Slot()
     def __changerParametres(self, *_args) -> None:
         dico : dict[str, Any] = {name: param.value() for name, param in self.__parametres.items()}
         self.__engine.changeParameters(**dico)
-    
+
     @Slot()
     def chargerParametres(self) -> None:
         for membre, param in self.__parametres.items():
@@ -62,33 +175,44 @@ class QParams(QGroupBox):
             param.setValue(getattr(self.__engine.parameters(), membre))
             param.blockSignals(False)
 
-    def __ajouterSliderParametre(self, membre : str, nom : str, suffixe : str = "", description : str = "") -> QRealSliderSpinBox:
+    def __ajouterSliderParametre(self, membre : str, nom : str, suffixe : str = "", description : str = "", decimales : int = 2, layout : QFormLayout | None = None) -> QRealSliderSpinBox:
         slider = QRealSliderSpinBox()
         slider.setMinimumWidth(250)
+        slider.setDecimals(decimales)
         if suffixe: slider.setSuffix(" "+suffixe)
-        slider.setRange(getattr(self.__engine.parameters(), membre+"_min"),getattr(self.__engine.parameters(), membre+"_max"))
+        if description: slider.setToolTip(panelToolTip(nom, description))
+        slider.setRange(getattr(self.__engine.parameters(), membre+"Min"),getattr(self.__engine.parameters(), membre+"Max"))
         slider.setValue(getattr(self.__engine.parameters(), membre))
-        self.__principalLayout.addRow(nom, slider)
+        (self.__principalLayout if layout is None else layout).addRow(nom, slider)
         slider.valueChanged.connect(self.__changerParametres)
         self.__parametres[membre] = slider
         return slider
-    
-    def __ajouterSpinBoxParametre(self, membre : str, nom : str, prefixe : str = "", suffixe : str = "", description : str = "") -> QDoubleSpinBox:
-        spinbox = QDoubleSpinBox()
+
+    def __ajouterSpinBoxParametre(self, membre : str, nom : str, prefixe : str = "", suffixe : str = "", description : str = "", decimales : int = 2, layout : QFormLayout | None = None) -> QDoubleSpinBox:
+        spinbox = QDoubleSpinBox(decimals=decimales)
         if prefixe: spinbox.setPrefix(prefixe + " ")
         if suffixe: spinbox.setSuffix(" "+suffixe)
-        spinbox.setRange(getattr(self.__engine.parameters(), membre+"_min"),getattr(self.__engine.parameters(), membre+"_max"))
+        if description: spinbox.setToolTip(panelToolTip(nom, description))
+        spinbox.setRange(getattr(self.__engine.parameters(), membre+"Min"),getattr(self.__engine.parameters(), membre+"Max"))
         spinbox.setValue(getattr(self.__engine.parameters(), membre))
-        self.__principalLayout.addRow(nom, spinbox)
+        spinbox.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
+        (self.__principalLayout if layout is None else layout).addRow(nom, spinbox)
         spinbox.valueChanged.connect(self.__changerParametres)
         self.__parametres[membre] = spinbox
         return spinbox
-        
 
+    def __ajouterParametreCustom(self, membre : str, custom : QCustomParamWidget, layout : QFormLayout | None = None) -> QCustomParamWidget:
+        self.__parametres[membre] = custom
+        (self.__principalLayout if layout is None else layout).addRow(custom)
+        return custom
 
-        
+    def __ajouterGroupe(self, nom : str) -> tuple[QGroupBox, QFormLayout]:
+        group : QGroupBox = QGroupBox()
+        group.setTitle(nom)
+        layout = QFormLayout()
+        group.setLayout(layout)
+        self.__principalLayout.addRow(group)
+        return (group, layout)
 
-
-
-
-
+    def __ajouterSeparation(self) -> None:
+        self.__principalLayout.addRow(QFrame(frameShape=QFrame.Shape.HLine, frameShadow=QFrame.Shadow.Raised))

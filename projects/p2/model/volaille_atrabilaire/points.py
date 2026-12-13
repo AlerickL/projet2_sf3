@@ -8,10 +8,10 @@ class Points(ObjetSimule):
     def __init__(self, pos : NDArray[np.float64]):
         super().__init__(pos.copy())
         self.__positions_initales : NDArray[np.float64] = pos
-    
+
     @override
     def masse(self, params : VolailleParams) -> float:
-        return params.masse_points
-    
+        return params.massePoints
+
     def reset(self) -> None:
         self.position[:, :] =  self.__positions_initales[:, :]
