@@ -5,13 +5,7 @@ from typing import override
 from projects.p2.model.volaille_atrabilaire.volaille_params import VolailleParams
 
 class Points(ObjetSimule):
-    def __init__(self, pos : NDArray[np.float64]):
-        super().__init__(pos.copy())
-        self.__positions_initales : NDArray[np.float64] = pos
-
     @override
     def masse(self, params : VolailleParams) -> float:
         return params.massePoints
 
-    def reset(self) -> None:
-        self.position[:, :] =  self.__positions_initales[:, :]
