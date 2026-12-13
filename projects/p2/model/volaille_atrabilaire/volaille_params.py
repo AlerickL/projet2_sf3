@@ -15,23 +15,24 @@ class VolailleParams:
     aire_mur : ClassVar[float] = 0.5
     """Aire estimée de chaque mur, pour le vent et la trainée"""
 
-    gravite_max : ClassVar[float] = 50
-    gravite_min : ClassVar[float] = -50
+    gravite_max : ClassVar[float] = 50.0
+    gravite_min : ClassVar[float] = -50.0
     dt_min : ClassVar[float] = 0.0001
     dt_max : ClassVar[float] = 0.01
-    rayon_oiseau_max : ClassVar[float] = 100
+    rayon_oiseau_max : ClassVar[float] = 5.0
     rayon_oiseau_min : ClassVar[float] = 0.3
     graisse_oiseau_max : ClassVar[float] = 10
-    graisse_oiseau_min : ClassVar[float] = 0.1
-    densite_air_max : ClassVar[float] = 500.0
+    graisse_oiseau_min : ClassVar[float] = 0.01
+    densite_air_max : ClassVar[float] = 2000.0
     densite_air_min : ClassVar[float] = 0.1
     masse_points_max:ClassVar[float] = 1000.0
     masse_points_min : ClassVar[float] = 0.1
-    hauteur_slingshot : ClassVar[float] = 3.5
-    constante_rappel_max : ClassVar[float] = 50
+    constante_rappel_max : ClassVar[float] = 200.0
     constante_rappel_min : ClassVar[float] = 0.01
-    distance_slingshot_max : ClassVar[float] = 300
-    distance_slingshot_min : ClassVar[float] = 0
+    distance_slingshot_min : ClassVar[float] = 1.0
+    distance_slingshot_max : ClassVar[float] = 10.0
+    hauteur_slingshot_min : ClassVar[float] = 1.0
+    hauteur_slingshot_max : ClassVar[float] = 10.0
     
 
     gravite:float = field(default=9.81, metadata={"reset":False})
@@ -41,7 +42,7 @@ class VolailleParams:
     vent:tuple[float, float] = (0.0, 0.0)
     """Vecteur représentant la direction du vent"""
 
-    rayon_oiseau:float = field(default=1.0,metadata={"reset":False})
+    rayon_oiseau:float = field(default=1.0,metadata={"reset":True})
     graisse_oiseau:float = field(default=1.0,metadata={"reset":False})
     """Correspond à sa masse volumique, car nous avons approximé les oiseaux comme des boules remplies de graisses. En réalité, c'ets une autre approximation, car ils sont en réalité rempli de bile."""
 
@@ -52,8 +53,13 @@ class VolailleParams:
     """pas de temps"""
 
     constante_rappel : float = field(default=10.0, metadata={"reset":False})
+    """La constante de rappel du slingshot."""
 
     distance_slingshot : float = field(default=5.0, metadata={"reset":True})
+    """La distance du slingshot à l'oiseau horizontalement."""
+
+    hauteur_slingshot : float = field(default=3.5, metadata={"reset":True})
+    """La hauteur du slingshot depuis le sol."""
 
     def __post_init__(self) -> None:
         if self.gravite_max<self.gravite:

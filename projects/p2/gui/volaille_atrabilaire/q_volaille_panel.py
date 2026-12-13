@@ -23,8 +23,8 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
     def __init__(self,parent: QWidget|None = None):
         super().__init__(VolailleAtrabilaireSim(VolailleParams()),parent)
 
-        self.__graphEnergie = QGraphique("Graphique de l'énergie de l'oiseau (J)",["Ug","K"],[], (0, 200))
-        self.__graphTraj = QGraphique("Graphique de la trajectoire (m)",["h(t)","x(t)"], [], (0, 100))
+        self.__graphEnergie = QGraphique("Graphique de l'énergie de l'oiseau (J)",["Ug","K"],[], (0, 1000))
+        self.__graphTraj = QGraphique("Graphique de la trajectoire (m)",["h(t)","x(t)"], [], (0, 500))
 
         self.__vue = QVolailleVue()
         
