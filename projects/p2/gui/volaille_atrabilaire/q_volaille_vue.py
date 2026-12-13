@@ -64,12 +64,15 @@ class QVolailleVue(QSimulationView[VolailleState]):
         self.__zoom = self.ZOOM_INITIAL
 
     def transformerCoordonnees(self, x : float, y : float) -> QPointF:
+        """Transformation des coordonnées du référentiel physique à celui du dessin. """
         return QPointF((x - self.__centreCamera[0]) / self.__tailleCamera[0] * self.width() + self.width() / 2, -(y - self.__centreCamera[1]) / self.__tailleCamera[1] * self.height() + self.height() / 2)
 
     def transformerTaille(self, largeur : float, hauteur : float) -> QSizeF:
+        """Comme transformationCoordonnees mais avec des longueurs et largeurs"""
         return QSizeF(largeur / self.__tailleCamera[0] * self.width(), hauteur / self.__tailleCamera[1] * self.height())
     
     def transformerRectangle(self, x : float, y : float, w : float, h : float) -> QRectF:
+        """Traduit les coordonnées du référentiel physique au référentiel du dessin et le centre"""
         pos : QPointF = self.transformerCoordonnees(x, y)
         taille : QSizeF = self.transformerTaille(w, h)
         rectF : QRectF = QRectF(pos - QPointF(taille.width() / 2, taille.height() / 2), taille)
@@ -80,6 +83,7 @@ class QVolailleVue(QSimulationView[VolailleState]):
         painter.drawImage(rect, self.__volailleDeCouleursAssorties)
 
     def __dessinerSlingshot(self, painter : QPainter, state : VolailleState) -> None:
+        """Dessine le slingshot et sa corde"""
         rect : QRectF = self.transformerRectangle(state.position_slingshot[0], state.position_slingshot[1] / 2, 0.25, state.position_slingshot[1])
         painter.setBrush(QColor("#D7BA89"))
         painter.drawRect(rect)
@@ -92,6 +96,7 @@ class QVolailleVue(QSimulationView[VolailleState]):
             painter.setPen(QColor(0, 0, 0, 0))
 
     def __dessinerSol(self, painter : QPainter, state : VolailleState) -> None:
+        """Dessine un gros rectangle qui prend toute la place d'en bas"""
         pos : QPointF = self.transformerCoordonnees(0, 0)
         rect : QRectF = QRectF(0, pos.y(), self.width(), self.height() - pos.y())
         painter.setBrush(QColor("#138510"))
