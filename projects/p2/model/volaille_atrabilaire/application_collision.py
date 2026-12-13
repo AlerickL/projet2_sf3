@@ -33,7 +33,6 @@ class AppliquerCollision:
         collision_oiseau : InfoCollision | None = DetectionCollision.collision_cercle_sol(self.sim.oiseau.position[0, 1], params.rayonOiseau, params.hauteurSol)
         if collision_oiseau:
             self.sim.oiseau.position[0, :] += collision_oiseau.normale * collision_oiseau.penetration
-            self.sim.oiseau.vitesse[0, :] +=
 
     def appliquer_oiseau_murs(self, params : VolailleParams) -> None:
         pass
