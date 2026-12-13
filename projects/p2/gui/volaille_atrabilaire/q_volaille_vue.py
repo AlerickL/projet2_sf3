@@ -12,11 +12,16 @@ from edustem.pyside6.simulab.widgets.q_simulation_view import QSimulationView
 
 from projects.p2.model.volaille_atrabilaire.volaille_atrabilaire_sim import VolailleAtrabilaireSim, VolailleState
 
+import numpy as np
+from numpy.typing import NDArray
+
 class QVolailleVue(QSimulationView[VolailleState]):
     DECALAGE_CAMERA : float = 1.5
     CENTRE_INITIAL : tuple[float, float] = (0, 4)
     ZOOM_INITIAL : float = 10
     VITESSE_CAMERA : float = 0.5
+
+    RAYON_POINT_STRUCTURE : float =0.5
 
     def __init__(self, parent:QWidget|None = None):
         super().__init__(VolailleState, parent)
@@ -105,6 +110,7 @@ class QVolailleVue(QSimulationView[VolailleState]):
         rectF : QRectF = QRectF(pos - QPointF(taille.width() / 2, taille.height() / 2), taille)
         return rectF
 
+
     def __dessinerOiseau(self, painter : QPainter, state : VolailleState) -> None:
         rect : QRectF = self.transformerRectangle(state.position_oiseau[0, 0], state.position_oiseau[0, 1], state.rayon_oiseau * 2, state.rayon_oiseau * 2)
         painter.drawImage(rect, self.__volailleDeCouleursAssorties)
@@ -129,6 +135,18 @@ class QVolailleVue(QSimulationView[VolailleState]):
         painter.setBrush(QColor("#138510"))
         painter.drawRect(rect)
 
+    def __dessinerPoints(self, painter: QPainter, state : VolailleState) -> None:
+        painter.setBrush(QColor("#818181"))
+        for i in range(state.position_structure.shape[0]):
+            rect: QRectF = self.transformerRectangle(state.position_structure[i,0],state.position_structure[i,1],self.RAYON_POINT_STRUCTURE,self.RAYON_POINT_STRUCTURE)
+            painter.drawEllipse(rect)
+
+    def __dessinerLiens(self,painter:QPainter,state:VolailleState) -> None:
+        painter.setPen(QColor("#818181"))
+        for i in range(state.liens_structure.shape[0]):
+            painter.drawLine(self.transformerCoordonnees(state.position_structure[state.liens_structure[i,0],0],state.position_structure[state.liens_structure[i,0],1]),self.transformerCoordonnees(state.position_structure[state.liens_structure[i,1],0],state.position_structure[state.liens_structure[i,1],1]))
+
+
     @override
     def paintState(self, painter:QPainter, state:VolailleState):
         painter.fillRect(QRect(0, 0, self.width(), self.height()), QColor("#87CEEB"))
@@ -137,6 +155,8 @@ class QVolailleVue(QSimulationView[VolailleState]):
         self.__dessinerSol(painter, state)
         self.__dessinerSlingshot(painter, state)
         self.__dessinerOiseau(painter, state)
+        self.__dessinerPoints(painter,state)
+        self.__dessinerLiens(painter,state)
 
     @override
     def sizeHint(self) -> QSize:

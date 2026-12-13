@@ -8,9 +8,19 @@ import json
 
 class Structure:
     def __init__(self, points : Points, liens : Liens, chemin : str) -> None:
+        """Initialise structure.
+
+        Args:
+            points (Points): les points
+            liens (Liens): les liens entre les points
+            chemin (str): le chemin vers le fichier
+
+        Il y a l'attribut __donnees en supplément. C'est un ndarray en une dimension représentant la distance entre les points dans l'ordre de celui des liens.
+        """
         self.__points : Points = points
         self.__liens : Liens = liens
         self.__chemin : str = chemin
+        self.__donnees : NDArray[np.float64] = np.linalg.norm(self.__points.position[self.__liens.liaisons[:,1]]-self.__points.position[self.__liens.liaisons[:,0]], axis=1)
 
     @property
     def points(self) -> Points:
@@ -46,7 +56,13 @@ class Structure:
     def vide() -> Structure:
         pts = np.empty((0,0), dtype=np.float64)
         liens = np.empty((0,0), dtype=np.int32)
-        return Structure(Points(pts), Liens(liens, pts), "")
+        return Structure(Points(pts), Liens(liens), "")
+
+    @staticmethod
+    def construire_base() -> Structure:
+        pts = np.array([[5,0],[5,5],[0,5],[0,0]], dtype = np.float64)
+        liens = np.array([[0,1],[1,2],[2,0],[3,0],[3,2],[3,0]], dtype = np.int32)
+        return Structure(Points(pts), Liens(liens),"")
 
     def step(self, params : VolailleParams) -> None:
         self.liens.appliquer(self.points, params)
@@ -55,3 +71,12 @@ class Structure:
     def reset(self) -> None:
         self.points.reset()
         self.liens.reset()
+
+    def appliquer_liens(self) -> None:
+        """en cour"""
+        pos_points_a = self.points.position[self.liens[:,0]]
+        pos_points_b = self.points.position[self.liens[:,1]]
+        distance = np.linalg.norm(pos_points_b-pos_points_a,axis=1)
+        vecteur_unitaire = (pos_points_b-pos_points_a)/distance
+
+
