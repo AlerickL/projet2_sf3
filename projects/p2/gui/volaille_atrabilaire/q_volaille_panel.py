@@ -96,8 +96,10 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
 
     @override
     @Slot(QSimulationEngine.RunState)
-    def updateSettings(self, runState) -> None:
-        pass
+    def updateSettings(self, runState : QSimulationEngine.RunState) -> None:
+        drapeau : bool = runState is QSimulationEngine.RunState.Running
+        self.__params.updateSettings(drapeau)
+
 
     @override
     def exportImages(self) -> dict[str, QImage] | None:

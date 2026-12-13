@@ -85,6 +85,3 @@ class Structure:
         etirement = -distance+self.__donnees
         self.points.forces[premiers_points,0] += etirement * vecteur_unitaire_x[premiers_points]
         self.points.forces[seconds_points,1] += etirement*vecteur_unitaire_y[seconds_points]
-
-
-

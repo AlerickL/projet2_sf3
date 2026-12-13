@@ -8,6 +8,7 @@ from edustem.pyside6.simulab.widgets.panel_tool_tip import panelToolTip
 from edustem.pyside6.simulab.widgets.q_simulation_panel import QSimulationPanel
 from edustem.pyside6.simulab.widgets.q_simulation_view import QSimulationView
 from edustem.pyside6.widgets.q_slider_spin_box import QRealSliderSpinBox
+from edustem.pyside6.widgets.q_real_slider import QRealDial
 from edustem.pyside6.widgets.q_abstract_widget import QAbstractWidget
 
 from projects.p2.model.volaille_atrabilaire.volaille_atrabilaire_sim import VolailleAtrabilaireSim, VolailleState
@@ -32,6 +33,61 @@ class QCustomParamWidget[T](QAbstractWidget):
     def setValue(self, value : T) -> None:
         pass
 
+class QRealDialSpinBox(QWidget):
+    valueChanged : Signal = Signal(float)
+
+    def __init__(self, parent : QWidget | None = None) -> None:
+        super().__init__(parent)
+
+        layout = QHBoxLayout(self)
+
+        self.__dial : QRealDial = QRealDial()
+        self.__dial.valueChanged.connect(self.__updateSpinBox)
+        self.__dial.valueChanged.connect(self.valueChanged)
+        layout.addWidget(self.__dial)
+
+        self.__spinbox : QDoubleSpinBox = QDoubleSpinBox()
+        self.__spinbox.valueChanged.connect(self.__updateDial)
+        self.__spinbox.valueChanged.connect(self.valueChanged)
+        self.__spinbox.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
+        layout.addWidget(self.__spinbox)
+
+    @Slot(float)
+    def __updateSpinBox(self, value : float) -> None:
+        self.__dial.blockSignals(True)
+        self.__dial.setValue(value)
+        self.__dial.blockSignals(False)
+
+    @Slot(float)
+    def __updateDial(self, value : float) -> None:
+        self.__spinbox.blockSignals(True)
+        self.__spinbox.setValue(value)
+        self.__spinbox.blockSignals(False)
+
+    def value(self) -> float:
+        return self.__dial.value()
+
+    @Slot(float)
+    def setValue(self, value : float) -> None:
+        self.__dial.blockSignals(True)
+        self.__dial.setValue(value)
+        self.__dial.blockSignals(False)
+        self.__spinbox.setValue(value)
+
+    def setRange(self, min : float, max : float) -> None:
+        self.__dial.setRange(min, max)
+        self.__spinbox.setRange(min, max)
+
+    def setDecimals(self, decimals : int) -> None:
+        self.__dial.setDecimals(decimals)
+        self.__spinbox.setDecimals(decimals)
+
+    def setSuffix(self, suffix : str) -> None:
+        self.__spinbox.setSuffix(suffix)
+
+    def setWrapping(self, on : bool) -> None:
+        self.__dial.setWrapping(on)
+
 class QVentEditor(QCustomParamWidget[tuple[float, float]]):
     valueChanged : Signal = Signal(tuple)
 
@@ -50,7 +106,9 @@ class QVentEditor(QCustomParamWidget[tuple[float, float]]):
         self.__directionSlider : QRealSliderSpinBox = QRealSliderSpinBox()
         self.__directionSlider.setValue(0)
         self.__directionSlider.setRange(-180, 180)
+        self.__directionSlider.setWrapping(True)
         self.__directionSlider.setSuffix("°")
+        self.__directionSlider.setWrapping(True)
 
         self.__normeSlider : QRealSliderSpinBox = QRealSliderSpinBox()
         self.__normeSlider.setValue(VolailleParams.ventMin)
@@ -126,7 +184,7 @@ class QVentEditor(QCustomParamWidget[tuple[float, float]]):
         norme = np.sqrt(value[0] ** 2 + value[1] ** 2)
         self.setNorme(norme)
 
-type QGeneralParamWidget = QRealSliderSpinBox | QDoubleSpinBox | QCustomParamWidget
+type QGeneralParamWidget = QRealSliderSpinBox | QDoubleSpinBox | QRealDialSpinBox | QCustomParamWidget
 class QParams(QGroupBox):
     def __init__(self,engine:QSimulationEngine,parent:QWidget|None = None):
         super().__init__(parent)
@@ -154,11 +212,16 @@ class QParams(QGroupBox):
         _, oiseau = self.__ajouterGroupe("Oiseau")
         self.__ajouterSliderParametre("graisseOiseau", "Taux de graisse", "kg/m³", description="Correspond à la masse volumique de l'oiseau, car nous avons approximé les oiseaux comme des boules remplies de graisses.En réalité, c'est une autre approximation, car ils sont en réalité rempli de bile.", layout=oiseau)
         self.__ajouterSliderParametre("rayonOiseau", "Rayon", "m", description="Le rayon de l'oiseau en mètres, car un oiseau est une boule de graisse.", layout=oiseau)
+        self.__ajouterSliderParametre("restitutionOiseau", "Restitution", description="Le coefficient de restitution de l'oiseau.", layout=oiseau)
 
         _, slingshot = self.__ajouterGroupe("Slingshot")
         self.__ajouterSliderParametre("constanteRappel", "Constante de rappel", "N/m", description="La constante de rappel de l'élastique du slingshot.", layout=slingshot)
         self.__ajouterSliderParametre("distanceSlingshot", "Distance", "m", description="La distance horizontale entre le slingshot et l'oiseau.", layout=slingshot)
         self.__ajouterSliderParametre("hauteurSlingshot", "Hauteur", "m", description="La distance verticale entre le dessus du slingshot et le sol.", layout=slingshot)
+
+        _, building = self.__ajouterGroupe("Bâtiment")
+        self.__ajouterSliderParametre("massePoints", "Masse / point", "kg", description="La masse de chaque point dans le bâtiment simulé.", layout=building)
+        self.__ajouterSliderParametre("restitutionStructure", "Restitution", description="Le coefficient de restitution du bâtiment simulé.", layout=building)
 
         self.__engine.simulationReset.connect(self.chargerParametres)
 
@@ -174,12 +237,21 @@ class QParams(QGroupBox):
             param.setValue(getattr(self.__engine.parameters(), membre))
             param.blockSignals(False)
 
+    def updateSettings(self, simulation_roule : bool) -> None:
+        for param in self.__parametres:
+            # Lit le metadata de tous les paramètres pour voir s'ils ont reset=True
+            # C'est vraiment bizarre mais c'est plus modulaire que devoir les écrire 1 par 1
+            # Source : https://stackoverflow.com/questions/58725075/python-dataclass-getting-metadata-from-attribute-name
+            reset : bool = VolailleParams.__dataclass_fields__[param].metadata.get("reset", False)
+            if reset: self.__parametres[param].setEnabled(not simulation_roule)
+
     def __ajouterSliderParametre(self, membre : str, nom : str, suffixe : str = "", description : str = "", decimales : int = 2, layout : QFormLayout | None = None) -> QRealSliderSpinBox:
         slider = QRealSliderSpinBox()
         slider.setMinimumWidth(250)
         slider.setDecimals(decimales)
         if suffixe: slider.setSuffix(" "+suffixe)
         if description: slider.setToolTip(panelToolTip(nom, description))
+        # On utilise getattre et le standard de nomenclature adopté pour avoir les valeurs drette là
         slider.setRange(getattr(self.__engine.parameters(), membre+"Min"),getattr(self.__engine.parameters(), membre+"Max"))
         slider.setValue(getattr(self.__engine.parameters(), membre))
         (self.__principalLayout if layout is None else layout).addRow(nom, slider)
@@ -199,6 +271,19 @@ class QParams(QGroupBox):
         spinbox.valueChanged.connect(self.__changerParametres)
         self.__parametres[membre] = spinbox
         return spinbox
+
+    def __ajouterDialParametre(self, membre : str, nom : str, suffixe : str = "", description : str = "", decimales : int = 2, wrap : bool = False, layout : QFormLayout | None = None) -> QRealDialSpinBox:
+        dial = QRealDialSpinBox()
+        if suffixe: dial.setSuffix(suffixe)
+        if description: dial.setToolTip(panelToolTip(nom, description))
+        dial.setDecimals(decimales)
+        dial.setWrapping(wrap)
+        dial.setRange(getattr(self.__engine.parameters(), membre+"Min"),getattr(self.__engine.parameters(), membre+"Max"))
+        dial.setValue(getattr(self.__engine.parameters(), membre))
+        (self.__principalLayout if layout is None else layout).addRow(nom, dial)
+        dial.valueChanged.connect(self.__changerParametres)
+        self.__parametres[membre] = dial
+        return dial
 
     def __ajouterParametreCustom(self, membre : str, custom : QCustomParamWidget, layout : QFormLayout | None = None) -> QCustomParamWidget:
         custom.setValue(getattr(self.__engine.parameters(), membre))
