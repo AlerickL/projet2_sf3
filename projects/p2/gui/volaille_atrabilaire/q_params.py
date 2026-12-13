@@ -213,7 +213,7 @@ class QParams(QGroupBox):
         ventParam.updateGraphique(ventParam.value())
 
         _, oiseau = self.__ajouterGroupe("Oiseau")
-        self.__ajouterComboBoxSprites("Oiseau", description="Le sprite(l'image) représentant l'oiseau.", layout=oiseau)
+        self.__ajouterComboBoxSprites("Carcasse", description="Le sprite(l'image) représentant l'oiseau.", layout=oiseau)
         self.__ajouterSliderParametre("graisseOiseau", "Taux de graisse", "kg/m³", description="Correspond à la masse volumique de l'oiseau, car nous avons approximé les oiseaux comme des boules remplies de graisses.En réalité, c'est une autre approximation, car ils sont en réalité rempli de bile.", layout=oiseau)
         self.__ajouterSliderParametre("rayonOiseau", "Rayon", "m", description="Le rayon de l'oiseau en mètres, car un oiseau est une boule de graisse.", layout=oiseau)
         self.__ajouterSliderParametre("restitutionOiseau", "Restitution", description="Le coefficient de restitution de l'oiseau.", layout=oiseau)
