@@ -1,4 +1,4 @@
-from PySide6.QtWidgets import QWidget, QHBoxLayout, QVBoxLayout, QFormLayout, QDoubleSpinBox, QGroupBox, QSizePolicy, QLabel, QFrame
+from PySide6.QtWidgets import QWidget, QHBoxLayout, QVBoxLayout, QFormLayout, QDoubleSpinBox, QGroupBox, QSizePolicy, QLabel, QFrame, QComboBox
 from PySide6.QtCore import QEvent, QPointF, QSize, QRect, Qt, QTimer, Slot, Signal
 from PySide6.QtGui import QColor, QHideEvent, QIcon, QImage, QPainter, QPalette, QPen, QPixmap, QShowEvent
 
@@ -18,6 +18,7 @@ from numpy.typing import NDArray
 import numpy as np
 
 from typing import Any, override
+from pathlib import Path
 from abc import abstractmethod
 
 class QCustomParamWidget[T](QAbstractWidget):
@@ -128,6 +129,8 @@ class QVentEditor(QCustomParamWidget[tuple[float, float]]):
 
 type QGeneralParamWidget = QRealSliderSpinBox | QDoubleSpinBox | QCustomParamWidget
 class QParams(QGroupBox):
+    changerVolaille = Signal(int)
+
     def __init__(self,engine:QSimulationEngine,parent:QWidget|None = None):
         super().__init__(parent)
         self.__engine : QSimulationEngine = engine
@@ -152,6 +155,7 @@ class QParams(QGroupBox):
         ventParam.updateGraphique(ventParam.value())
 
         _, oiseau = self.__ajouterGroupe("Oiseau")
+        self.__ajouterComboBoxSprites("Oiseau", description="Le sprite(l'image) représentant l'oiseau.", layout=oiseau)
         self.__ajouterSliderParametre("graisseOiseau", "Taux de graisse", "kg/m³", description="Correspond à la masse volumique de l'oiseau, car nous avons approximé les oiseaux comme des boules remplies de graisses.En réalité, c'est une autre approximation, car ils sont en réalité rempli de bile.", layout=oiseau)
         self.__ajouterSliderParametre("rayonOiseau", "Rayon", "m", description="Le rayon de l'oiseau en mètres, car un oiseau est une boule de graisse.", layout=oiseau)
 
@@ -187,6 +191,22 @@ class QParams(QGroupBox):
         self.__parametres[membre] = slider
         return slider
 
+    def __ajouterComboBoxSprites(self, nom : str, description : str = "", layout : QFormLayout | None = None) -> QRealSliderSpinBox:
+        comboBox = QComboBox()
+        comboBox.setCurrentIndex(0)
+        comboBox.setMinimumWidth(250)
+
+        for item in avoirListeSprites():
+            item = item.removesuffix(".png")
+            item = item.removeprefix("projects\\p2\\assets\\sprites\\")
+            comboBox.addItem(item)
+        
+        if description: comboBox.setToolTip(panelToolTip(nom, description))
+        (self.__principalLayout if layout is None else layout).addRow(nom, comboBox)
+        comboBox.currentIndexChanged.connect(self.changerVolaille)
+
+        return comboBox
+
     def __ajouterSpinBoxParametre(self, membre : str, nom : str, prefixe : str = "", suffixe : str = "", description : str = "", decimales : int = 2, layout : QFormLayout | None = None) -> QDoubleSpinBox:
         spinbox = QDoubleSpinBox(decimals=decimales)
         if prefixe: spinbox.setPrefix(prefixe + " ")
@@ -217,3 +237,16 @@ class QParams(QGroupBox):
 
     def __ajouterSeparation(self) -> None:
         self.__principalLayout.addRow(QFrame(frameShape=QFrame.Shape.HLine, frameShadow=QFrame.Shadow.Raised))
+
+@staticmethod
+def avoirListeSprites() -> list[str]:
+    """Retourne la liste des sprites disponibles pour l'oiseau"""
+
+    fichiersSprites : Path = Path("projects/p2/assets/sprites")
+    listeSprites : list[str] = []
+
+    for fichier in fichiersSprites.iterdir():
+        
+        listeSprites.append(str(fichier))
+
+    return listeSprites

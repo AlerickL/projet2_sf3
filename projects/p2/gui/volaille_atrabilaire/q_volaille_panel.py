@@ -10,6 +10,7 @@ from edustem.pyside6.simulab.widgets.panel_tool_tip import panelToolTip
 from edustem.pyside6.simulab.widgets.q_simulation_panel import QSimulationPanel
 from edustem.pyside6.simulab.widgets.q_simulation_view import QSimulationView
 
+from projects.p2.gui.volaille_atrabilaire import q_params
 from projects.p2.model.volaille_atrabilaire.volaille_atrabilaire_sim import VolailleAtrabilaireSim, VolailleState
 from projects.p2.model.volaille_atrabilaire.volaille_params import VolailleParams
 from projects.p2.gui.volaille_atrabilaire.q_volaille_vue import QVolailleVue
@@ -46,6 +47,7 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
         engine.simulationReset.connect(self.__graphTraj.reset)
 
         self.__params = QParams(engine)
+        self.__params.changerVolaille.connect(self.changerVolaille)
 
         self.__rafraichissementTemps = QTimer(self)
         self.__rafraichissementTemps.setInterval(round(1000/15))
@@ -138,6 +140,13 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
     def importView(self, values: dict[str, object]) -> None:
         pass
 
+    @Slot(int)
+    def changerVolaille(self, i : int) -> None:
+        """Change le sprite de l'oiseau"""
+        
+        self.__vue.changerVolaille(q_params.avoirListeSprites()[i])
+        self.engine().reset()
+        
     @Slot(Snapshot)
     def __actualiser(self,snapshot:Snapshot):
 
