@@ -16,7 +16,7 @@ from edustem.pyside6.simulab.core.simulation_contract import Snapshot
 class QGraphique(pg.PlotWidget):
     MAX_VALEURS : int = 150
 
-    def __init__(self, titre:str, noms:list[str], axes:tuple[str], yrange : tuple[float, float] | None = None):
+    def __init__(self, titre:str, noms:list[str], yrange : tuple[float, float] | None = None):
         super().__init__()
         pg.setConfigOptions(antialias=False)
 
@@ -31,7 +31,7 @@ class QGraphique(pg.PlotWidget):
 
         legend : pg.LegendItem = pg.LegendItem(colCount=self.__nombreCourbe, labelTextSize="10pt")
 
-        self.setSizePolicy(QSizePolicy.Policy.Maximum,QSizePolicy.Policy.Maximum)
+        self.setSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Maximum)
         self.setMinimumWidth(350)
         self.setMinimumHeight(200)
 
@@ -66,4 +66,3 @@ class QGraphique(pg.PlotWidget):
     def reset(self):
         self.__temps[:] = 0
         self.__valeurs[:, :] = 0
-    

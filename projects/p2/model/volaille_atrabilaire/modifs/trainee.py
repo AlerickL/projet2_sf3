@@ -14,8 +14,8 @@ class Trainee(Modificateur):
         if not np.any(mask):
             return
         if isinstance(sujet, Oiseau):
-            Fx = 0.5 * params.densite_air / 1e3 * 2 * np.pi * params.rayon_oiseau ** 2 * params.coefficient_trainee_oiseau * V[mask] ** 2
+            Fx = 0.5 * params.densiteAir * 2 * np.pi * params.rayonOiseau ** 2 * params.coefficientTraineeOiseau * V[mask] ** 2
             sujet.forces[mask, :] += (vitesse_relative[mask, :] / V[mask]) * Fx
         else:
-            Fx = 0.5 * params.densite_air / 1e3 * params.aire_mur * params.coefficient_trainee_mur * V[mask]**2
+            Fx = 0.5 * params.densiteAir * params.aireMur * params.coefficientTraineeMur * V[mask]**2
             sujet.forces[mask, :] += (vitesse_relative[mask, :] / V[mask]) * Fx

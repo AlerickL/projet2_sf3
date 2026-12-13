@@ -23,18 +23,18 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
     def __init__(self,parent: QWidget|None = None):
         super().__init__(VolailleAtrabilaireSim(VolailleParams()),parent)
 
-        self.__graphEnergie = QGraphique("Graphique de l'énergie de l'oiseau (J)",["Ug","K"],[], (0, 1000))
-        self.__graphTraj = QGraphique("Graphique de la trajectoire (m)",["h(t)","x(t)"], [], (0, 500))
+        self.__graphEnergie : QGraphique = QGraphique("Graphique de l'énergie de l'oiseau (J)",["Ug","K"], (0, 1000))
+        self.__graphTraj : QGraphique = QGraphique("Graphique de la trajectoire (m)",["h(t)","x(t)"], (0, 500))
 
         self.__vue = QVolailleVue()
-        
+
         engine = self.engine()
         engine.snapshotReady.connect(self.__vue.showSnapshot)
         engine.snapshotReady.connect(self.__actualiser)
         engine.simulationReset.connect(self.__vue.resetVue)
         engine.simulationReset.connect(self.__graphEnergie.reset)
         engine.simulationReset.connect(self.__graphTraj.reset)
-        
+
         self.__params = QParams(engine)
 
         self.__rafraichissementTemps = QTimer(self)
@@ -44,21 +44,19 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
 
         self.showParameters(self.engine().parameters())
 
-
-
     def __faireLayout(self):
         principalLayout = QHBoxLayout(self)
 
         graphiqueLayout = QVBoxLayout()
         graphiqueLayout.addWidget(self.__graphEnergie)
         graphiqueLayout.addWidget(self.__graphTraj)
-        
-        for objet in (self.__params,self.__vue, graphiqueLayout):
+
+        for objet in (self.__params, self.__vue, graphiqueLayout):
             if isinstance(objet, QWidget):
                 principalLayout.addWidget(objet)
             else:
                 principalLayout.addLayout(objet)
-    
+
     @override
     def shortTitle(self) -> str:
         return self.tr("Volaille")
@@ -73,7 +71,7 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
 
     @override
     def description(self) -> str:
-        pass
+        return self.tr("Une simulation de volailles variées, mais de très mauvais humeur, qui détruisent la propriété de l'état comme seul moyen de pression dans une société oligarche où le prolétariat n'a aucun pouvoir. Les bâtiments sont des masses reliées par des ressorts amortis et les oiseaux sont des boules remplies de bile (noire).")
 
     @override
     def icon(self) -> QIcon:
@@ -82,7 +80,7 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
             painter.fillRect(QRect(0, 0, 64, 64), QColor("#87CEEB"))
             painter.drawImage(QRect(QPoint(0, 0), QSize(64, 64)), QImage("projects/p2/assets/sprites/petit_monsieur_rouge.png"))
         return QIcon(pixmap)
-    
+
     def __rafraichirPlots(self):
         pass
 
@@ -100,10 +98,6 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
         pass
 
     @override
-    def reset(self) -> None:
-        pass
-
-    @override
     def exportImages(self):
         pass
 
@@ -112,7 +106,7 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
         pass
 
     @override
-    def exportStateTable(self):
+    def exportStateTable(self, state):
         pass
 
     @Slot(Snapshot)
@@ -128,16 +122,3 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
 
         self.__graphEnergie.ajouterPoints(temps, [energiePotentielle, energieCinetique])
         self.__graphTraj.ajouterPoints(temps,[hauteurOiseau, xOiseau])
-
-    @staticmethod
-    def __creerGraphique(nom: str) -> pg.PlotWidget:
-        """Un graphique vide, sans parent ; ses couleurs viennent ensuite de la palette (`QPendulumPanel._Plots.applyColors`)."""
-        graphique = pg.PlotWidget()
-        graphique.setObjectName(nom)
-        graphique.setMinimumHeight(120)
-
-        graphique.getPlotItem().disableAutoRange()
-
-        graphique.getPlotItem().setDownsampling(auto=True, mode="peak")
-        graphique.getPlotItem().setClipToView(True)
-        return graphique
