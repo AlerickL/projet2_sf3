@@ -74,6 +74,13 @@ class QGraphique(pg.PlotWidget):
         self.__nbreValeurs += 1
 
     @Slot()
+    def toggleGraphique(self):
+        if self.isVisible():
+            self.hide()
+        else:
+            self.show()
+
+    @Slot()
     def reset(self):
         self.__nbreValeurs = 0
         self.__temps[:] = 0

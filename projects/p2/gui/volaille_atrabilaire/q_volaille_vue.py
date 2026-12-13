@@ -73,7 +73,7 @@ class QVolailleVue(QSimulationView[VolailleState]):
         zoom_oiseau = self.__zoomPourX((state.position_oiseau[0, 0]+np.mean(state.position_structure, axis=0)[0])/2, state.rayon_oiseau)
         zoom_slingshot = self.__zoomPourX(state.position_slingshot[0]) if state.position_oiseau[0, 0] <= state.position_slingshot[0] else 0
         zoom_batiment = self.__zoomPourX(np.mean(state.position_structure, axis=0)[0])
-        return max(zoom_oiseau, zoom_slingshot)
+        return max(zoom_oiseau, zoom_slingshot, zoom_batiment)
 
     def __avoirZoomOptimal(self, state : VolailleState) -> float:
         return max(self.ZOOM_INITIAL, self.__avoirZoomHorizontal(state), self.__avoirZoomVertical(state))

@@ -1,8 +1,8 @@
 from typing import override
 
-from PySide6.QtWidgets import QWidget, QHBoxLayout, QVBoxLayout, QLayout, QDoubleSpinBox
+from PySide6.QtWidgets import QWidget, QHBoxLayout, QVBoxLayout, QPushButton, QSizePolicy
 from PySide6.QtCore import QEvent, QPoint, QSize, QRect, Qt, QTimer, Slot
-from PySide6.QtGui import QColor, QHideEvent, QIcon, QImage, QPainter, QPalette, QPen, QPixmap, QShowEvent
+from PySide6.QtGui import QColor, QHideEvent, QIcon, QImage, QPainter, QPalette, QPen, QPixmap
 
 from edustem.pyside6.simulab.core.q_simulation_engine import QSimulationEngine
 from edustem.pyside6.simulab.core.simulation_contract import Snapshot
@@ -28,8 +28,13 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
     def __init__(self,parent: QWidget|None = None):
         super().__init__(VolailleAtrabilaireSim(VolailleParams()),parent)
 
+
+        self.__toggleGraphiques : QPushButton = QPushButton("Afficher/masquer", checkable=True)
         self.__graphEnergie : QGraphique = QGraphique("Graphique de l'énergie de l'oiseau (J)",["Ug","K"], (0, 1000))
         self.__graphTraj : QGraphique = QGraphique("Graphique de la trajectoire (m)",["h(t)","x(t)"], (0, 200))
+
+        self.__toggleGraphiques.toggled.connect(self.__graphEnergie.toggleGraphique)
+        self.__toggleGraphiques.toggled.connect(self.__graphTraj.toggleGraphique)
 
         self.__vue = QVolailleVue()
 
@@ -53,6 +58,7 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
         principalLayout = QHBoxLayout(self)
 
         graphiqueLayout = QVBoxLayout()
+        graphiqueLayout.addWidget(self.__toggleGraphiques)
         graphiqueLayout.addWidget(self.__graphEnergie)
         graphiqueLayout.addWidget(self.__graphTraj)
 
