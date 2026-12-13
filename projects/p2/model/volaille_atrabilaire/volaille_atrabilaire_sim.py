@@ -33,7 +33,7 @@ class VolailleAtrabilaireSim(Simulation[VolailleState, VolailleParams]):
         super().__init__(parametres)
         self.__structure : Structure = Structure.construire_base()
         self.__oiseau : Oiseau = Oiseau(np.array([[0, 1]], np.float64))
-        self.__modificateurs : list[Modificateur] = [Gravite(), Trainee(), Slingshot()] # TODO : Ajouter les modificateurs additionels
+        self.__modificateurs : list[Modificateur] = [Gravite(), Trainee(), Slingshot()]
         for mod in self.__modificateurs:
             mod.ajouter_sujet(self.oiseau)
         self.__modificateurs[0].ajouter_sujet(self.__structure.points)

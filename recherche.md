@@ -13,6 +13,9 @@
 - **Résolution de collision entre masses ponctuelles**  
 [Collisions of Point Masses in Two Dimensions - Andrew Morrison](https://phys.libretexts.org/Courses/Joliet_Junior_College/JJC_-_PHYS_110/College_Physics_for_Health_Professions/08%3A_Linear_Momentum_and_Collisions/8.07%3A_Collisions_of_Point_Masses_in_Two_Dimensions)
 
+- **Résolution de contacts entre masses ponctuelles**  
+*Game physics engine development* -- *Ian Millington*, Chapitre 7 (*page 103*)
+
 
 ## Modificateurs
 

@@ -27,13 +27,18 @@ class VolailleParams:
     ventMin : ClassVar[float] = 0.0
     ventMax : ClassVar[float] = 100.0
     massePointsMax:ClassVar[float] = 1000.0
-    massePointsMin : ClassVar[float] = 0.1
+    massePointsMin : ClassVar[float] = 0.01
     constanteRappelMax : ClassVar[float] = 200.0
     constanteRappelMin : ClassVar[float] = 0.01
     distanceSlingshotMin : ClassVar[float] = 1.0
     distanceSlingshotMax : ClassVar[float] = 10.0
     hauteurSlingshotMin : ClassVar[float] = 1.0
     hauteurSlingshotMax : ClassVar[float] = 10.0
+    hauteurSol : ClassVar[float] = 0.0
+    restitutionOiseauMin : ClassVar[float] = 0.0
+    restitutionOiseauMax : ClassVar[float] = 1.0
+    restitutionStructureMin : ClassVar[float] = 0.0
+    restitutionStructureMax : ClassVar[float] = 1.0
 
 
     gravite:float = 9.81
@@ -46,6 +51,12 @@ class VolailleParams:
     rayonOiseau:float = field(default=1.0,metadata={"reset":True})
     graisseOiseau:float = 1.0
     """Correspond à sa masse volumique, car nous avons approximé les oiseaux comme des boules remplies de graisses. En réalité, c'ets une autre approximation, car ils sont en réalité rempli de bile."""
+
+    restitutionOiseau : float = 0.5
+    """Correspond au coefficient de restitution de l'oiseau lors des collisions."""
+
+    restitutionStructure : float = 0.5
+    """Correspond au coefficient de restitution du batiment."""
 
     massePoints:float = 1.0
     """masse partagée par l'intégralité des points"""
@@ -63,27 +74,24 @@ class VolailleParams:
     """La hauteur du slingshot depuis le sol."""
 
     def __post_init__(self) -> None:
-        if self.graviteMax<self.gravite:
-            raise ValueError(f"gravite ne peut pas être plus grand que {self.graviteMax}. A reçu {self.gravite}")
-        if self.graviteMin>self.gravite:
-            raise ValueError(f"gravite ne peut pas être plus petit que {self.graviteMin}. A reçu {self.gravite}")
-        if self.densiteAir>self.densiteAirMax:
-            raise ValueError(f"densite ne peut pas être plus grand que {self.densiteAirMax}. A reçu {self.densiteAir}")
-        if self.densiteAir<self.densiteAirMin:
-            raise ValueError(f"densite ne peut pas être plus petit que {self.densiteAirMin}. A reçu {self.densiteAir}")
-        if self.graisseOiseau>self.graisseOiseauMax:
-            raise ValueError(f"graisse_oiseau ne peut pas être plus grand que {self.graisseOiseauMax}. A reçu {self.graisseOiseau}")
-        if self.graisseOiseau<self.graisseOiseauMin:
-            raise ValueError(f"graisse_oiseau ne peut pas être plus petit que {self.graisseOiseauMin}. A reçu {self.graisseOiseau}")
-        if self.rayonOiseau>self.rayonOiseauMax:
-            raise ValueError(f"rayon_oiseau ne peut pas être plus grand que {self.rayonOiseauMax}. A reçu {self.rayonOiseau}")
-        if self.rayonOiseau<self.rayonOiseauMin:
-            raise ValueError(f"rayon_oiseau ne peut pas être plus petit que {self.rayonOiseauMin}. A reçu {self.rayonOiseau}")
-        if self.dt>self.dtMax:
-            raise ValueError(f"dt ne peut pas être plus grand que {self.dtMax}. A reçu {self.dt}")
-        if self.dt<self.dtMin:
-            raise ValueError(f"dt ne peut pas être plus petit que {self.dtMin}. A reçu {self.dt}")
-        if self.massePoints<self.massePointsMin:
-            raise ValueError(f"masse_points ne peut pas être plus petit que {self.massePointsMin}. A reçu {self.massePoints}")
-        if self.massePoints>self.massePointsMax:
-            raise ValueError(f"masse_points ne peut pas être plus grand que {self.massePointsMax}. A reçu {self.massePoints}")
+        def check_parametre(nom : str):
+            # Genre un espèce de macro pour rendre le code beaucoup plus court
+            valeur = getattr(self, nom)
+            min, max = getattr(self, nom+"Min"), getattr(self, nom+"Max")
+            if not (min <= valeur <= max):
+                raise ValueError(f"{nom} ne peut pas être hors de l'intervale [{min}, {max}]. A reçu {valeur!r}")
+
+        check_parametre("gravite")
+        check_parametre("densiteAir")
+        check_parametre("graisseOiseau")
+        check_parametre("rayonOiseau")
+        check_parametre("restitutionOiseau")
+        check_parametre("restitutionStructure")
+        check_parametre("massePoints")
+        check_parametre("dt")
+        check_parametre("constanteRappel")
+        check_parametre("distanceSlingshot")
+        check_parametre("hauteurSlingshot")
+
+        if not (self.ventMin <= (self.vent[0] ** 2 + self.vent[1]**2)**0.5 <= self.ventMax):
+            raise ValueError(f"La norme de vent doit rester dans l'intervale [{self.ventMin}, {self.ventMax}]. A reçu {self.vent} avec une norme de {(self.vent[0] ** 2 + self.vent[1] ** 2) ** 0.5}")

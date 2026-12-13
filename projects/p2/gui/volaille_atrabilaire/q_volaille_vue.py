@@ -16,10 +16,9 @@ import numpy as np
 from numpy.typing import NDArray
 
 class QVolailleVue(QSimulationView[VolailleState]):
-    DECALAGE_CAMERA : float = 1.5
     CENTRE_INITIAL : tuple[float, float] = (0, 4)
     ZOOM_INITIAL : float = 10
-    VITESSE_CAMERA : float = 0.5
+    VITESSE_CAMERA : float = 0.75
 
     RAYON_POINT_STRUCTURE : float =0.5
 
@@ -30,10 +29,12 @@ class QVolailleVue(QSimulationView[VolailleState]):
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         self.setMinimumSize(self.sizeHint())
 
-        self.__centreCamera : tuple[float, float] = (self.CENTRE_INITIAL[0] + self.DECALAGE_CAMERA, self.CENTRE_INITIAL[1])
+        self.__centreCamera : tuple[float, float] = (self.CENTRE_INITIAL[0], self.CENTRE_INITIAL[1])
         self.__aspectRatio : float = self.width() / self.height()
         self.__zoom : float = self.ZOOM_INITIAL
         self.__tailleCamera : tuple[float, float] = (self.__zoom * self.__aspectRatio, self.__zoom)
+
+        self.__slingshotTermine : bool = False
 
         self.__volailleDeCouleursAssorties : QImage = QImage("projects/p2/assets/sprites/gros_gras.png")
 
@@ -72,7 +73,8 @@ class QVolailleVue(QSimulationView[VolailleState]):
     def __avoirZoomHorizontal(self, state : VolailleState) -> float:
         zoom_oiseau = self.__zoomPourX((state.position_oiseau[0, 0]+np.mean(state.position_structure, axis=0)[0])/2, state.rayon_oiseau)
         zoom_slingshot = self.__zoomPourX(state.position_slingshot[0]) if state.position_oiseau[0, 0] <= state.position_slingshot[0] else 0
-        zoom_batiment = self.__zoomPourX(np.mean(state.position_structure, axis=0)[0])
+        centre_batiment = np.mean(state.position_structure[:, 0])
+        zoom_batiment = self.__zoomPourX(centre_batiment, np.max(np.abs(state.position_structure[:, 0] - centre_batiment)))
         return max(zoom_oiseau, zoom_slingshot, zoom_batiment)
 
     def __avoirZoomOptimal(self, state : VolailleState) -> float:
@@ -81,7 +83,9 @@ class QVolailleVue(QSimulationView[VolailleState]):
     def __avoirCentreCamera(self, state : VolailleState) -> tuple[float, float]:
         def lerp(a : float, b : float, t : float) -> float:
             return a + (b - a) * t
-        x = lerp(self.__centreCamera[0], state.position_oiseau[0, 0] + self.DECALAGE_CAMERA, self.VITESSE_CAMERA)
+        centre_batiment = np.mean(state.position_structure[:, 0])
+        centre_scene = (centre_batiment + state.position_oiseau[0, 0]) / 2
+        x = lerp(self.__centreCamera[0], centre_scene, self.VITESSE_CAMERA)
         y = lerp(self.__centreCamera[1], self.CENTRE_INITIAL[1] + (self.__zoom - self.ZOOM_INITIAL) / 2, self.VITESSE_CAMERA)
         return (x, y)
 
@@ -93,16 +97,29 @@ class QVolailleVue(QSimulationView[VolailleState]):
 
     @Slot()
     def resetVue(self) -> None:
-        self.__centreCamera = (self.CENTRE_INITIAL[0] + self.DECALAGE_CAMERA, self.CENTRE_INITIAL[1])
+        self.__centreCamera = (self.CENTRE_INITIAL[0], self.CENTRE_INITIAL[1])
         self.__zoom = self.ZOOM_INITIAL
+        self.__slingshotTermine = False
+
+    def transformerCoordonneesNumpy(self, x : NDArray[np.float64], y : NDArray[np.float64]) -> NDArray[np.float64]:
+        return np.c_[(x - self.__centreCamera[0]) / self.__tailleCamera[0] * self.width() + self.width() / 2, -(y - self.__centreCamera[1]) / self.__tailleCamera[1] * self.height() + self.height() / 2]
 
     def transformerCoordonnees(self, x : float, y : float) -> QPointF:
         """Transformation des coordonnées du référentiel physique à celui du dessin. """
         return QPointF((x - self.__centreCamera[0]) / self.__tailleCamera[0] * self.width() + self.width() / 2, -(y - self.__centreCamera[1]) / self.__tailleCamera[1] * self.height() + self.height() / 2)
 
+    def transformerTailleNumpy(self, largeur : NDArray[np.float64], hauteur : NDArray[np.float64]) -> NDArray[np.float64]:
+        return np.c_[largeur / self.__tailleCamera[0] * self.width(), hauteur / self.__tailleCamera[1] * self.height()]
+
     def transformerTaille(self, largeur : float, hauteur : float) -> QSizeF:
         """Comme transformationCoordonnees mais avec des longueurs et largeurs"""
         return QSizeF(largeur / self.__tailleCamera[0] * self.width(), hauteur / self.__tailleCamera[1] * self.height())
+
+    def transformerRectangleNumpy(self, x : NDArray[np.float64], y : NDArray[np.float64], w : NDArray[np.float64], h : NDArray[np.float64]) -> NDArray[np.float64]:
+        pos : NDArray[np.float64] = self.transformerCoordonneesNumpy(x, y)
+        taille : NDArray[np.float64] = self.transformerTailleNumpy(w, h)
+        pos -= taille / 2
+        return np.c_[pos, taille]
 
     def transformerRectangle(self, x : float, y : float, w : float, h : float) -> QRectF:
         """Traduit les coordonnées du référentiel physique au référentiel du dessin et le centre"""
@@ -110,7 +127,6 @@ class QVolailleVue(QSimulationView[VolailleState]):
         taille : QSizeF = self.transformerTaille(w, h)
         rectF : QRectF = QRectF(pos - QPointF(taille.width() / 2, taille.height() / 2), taille)
         return rectF
-
 
     def __dessinerOiseau(self, painter : QPainter, state : VolailleState) -> None:
         rect : QRectF = self.transformerRectangle(state.position_oiseau[0, 0], state.position_oiseau[0, 1], state.rayon_oiseau * 2, state.rayon_oiseau * 2)
@@ -122,12 +138,14 @@ class QVolailleVue(QSimulationView[VolailleState]):
         painter.setBrush(QColor("#D7BA89"))
         painter.drawRect(rect)
 
-        if state.position_oiseau[0, 0] < state.position_slingshot[0]:
+        if state.position_oiseau[0, 0] < state.position_slingshot[0] and not self.__slingshotTermine:
             painter.setPen(QColor("#91042f"))
             oiseau : QPointF = self.transformerCoordonnees(state.position_oiseau[0, 0], state.position_oiseau[0, 1])
             for i in range(4):
                 painter.drawLine(rect.topLeft() + QPointF(0, i), oiseau + QPointF(0, i))
             painter.setPen(QColor(0, 0, 0, 0))
+        elif state.position_oiseau[0, 0] > state.position_slingshot[0]:
+            self.__slingshotTermine = True
 
     def __dessinerSol(self, painter : QPainter, state : VolailleState) -> None:
         """Dessine un gros rectangle qui prend toute la place d'en bas"""
@@ -138,14 +156,18 @@ class QVolailleVue(QSimulationView[VolailleState]):
 
     def __dessinerPoints(self, painter: QPainter, state : VolailleState) -> None:
         painter.setBrush(QColor("#818181"))
+        tailles : NDArray[np.float64] = np.full((state.position_structure.shape[0]), self.RAYON_POINT_STRUCTURE, dtype=np.float64)
+        rectangles : NDArray[np.float64] = self.transformerRectangleNumpy(state.position_structure[:, 0], state.position_structure[:, 1], tailles, tailles)
         for i in range(state.position_structure.shape[0]):
-            rect: QRectF = self.transformerRectangle(state.position_structure[i,0],state.position_structure[i,1],self.RAYON_POINT_STRUCTURE,self.RAYON_POINT_STRUCTURE)
+            rect: QRectF = QRectF(*rectangles[i, :])
             painter.drawEllipse(rect)
 
     def __dessinerLiens(self,painter:QPainter,state:VolailleState) -> None:
         painter.setPen(QColor("#818181"))
+        positions_a : NDArray[np.float64] = self.transformerCoordonneesNumpy(state.position_structure[state.liens_structure[:, 0], 0], state.position_structure[state.liens_structure[:, 0], 1])
+        positions_b : NDArray[np.float64] = self.transformerCoordonneesNumpy(state.position_structure[state.liens_structure[:, 1], 0], state.position_structure[state.liens_structure[:, 1], 1])
         for i in range(state.liens_structure.shape[0]):
-            painter.drawLine(self.transformerCoordonnees(state.position_structure[state.liens_structure[i,0],0],state.position_structure[state.liens_structure[i,0],1]),self.transformerCoordonnees(state.position_structure[state.liens_structure[i,1],0],state.position_structure[state.liens_structure[i,1],1]))
+            painter.drawLine(QPointF(*positions_a[i, :]), QPointF(*positions_b[i, :]))
 
 
     @override
