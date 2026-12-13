@@ -18,7 +18,12 @@ from projects.p2.gui.volaille_atrabilaire.q_params import QParams
 
 import pyqtgraph as pg
 
+from numpy.typing import NDArray
+import numpy as np
+
 class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
+
+    TAILLE_IMAGE : QSize = QSize(800, 600)
 
     def __init__(self,parent: QWidget|None = None):
         super().__init__(VolailleAtrabilaireSim(VolailleParams()),parent)
@@ -95,15 +100,36 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
         pass
 
     @override
-    def exportImages(self):
-        pass
+    def exportImages(self) -> dict[str, QImage] | None:
+        images = {"view": self.__vue.renderImage(QVolaillePanel.TAILLE_IMAGE)}
+        return images
 
     @override
-    def exportPlotTables(self):
-        pass
+    def exportPlotTables(self) -> dict[str, dict[str, np.ndarray]] | None:
+        return {"energies":{"U_g": self.__graphEnergie.valeurs()[:, 0].copy(), "K":self.__graphEnergie.valeurs()[:, 1].copy()}, "trajectoire":{"x":self.__graphTraj.valeurs()[:, 1].copy(), "y":self.__graphTraj.valeurs()[:, 0].copy()}}
 
     @override
-    def exportStateTable(self, state):
+    def exportStateTable(self, state : VolailleState) -> dict[str, np.ndarray] | None:
+        return {
+            "oiseau_pos":state.position_oiseau[0, :],
+            "oiseau_vitesse":state.vitesse_oiseau[0, :],
+            "oiseau_acceleration":state.acceleration_oiseau[0, :],
+            "oiseau_masse":np.array([state.masse_oiseau], np.float64),
+            "oiseau_rayon":np.array([state.masse_oiseau], np.float64),
+            "structure_x":state.position_structure[:, 0],
+            "structure_y":state.position_structure[:, 1],
+            "liens_a":state.liens_structure[:, 0],
+            "liens_b":state.liens_structure[:, 1],
+            "slingshot_pos":np.array(state.position_slingshot, np.float64),
+            "gravite":np.array([state.gravite], np.float64)
+        }
+
+    @override
+    def exportView(self) -> dict[str, object] | None:
+        pass # À faire plus tard
+
+    @override
+    def importView(self, values: dict[str, object]) -> None:
         pass
 
     @Slot(Snapshot)

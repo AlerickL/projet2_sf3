@@ -16,7 +16,7 @@ class VolailleState:
     position_oiseau : NDArray[np.float64]
     vitesse_oiseau : NDArray[np.float64]
     acceleration_oiseau : NDArray[np.float64]
-    masse_oiseau : NDArray[np.float64]
+    masse_oiseau : float
     gravite : float
     rayon_oiseau : float
     position_slingshot : tuple[float, float]

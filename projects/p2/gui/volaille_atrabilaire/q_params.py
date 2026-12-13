@@ -149,7 +149,6 @@ class QParams(QGroupBox):
 
         _, vent = self.__ajouterGroupe("Vent")
         ventParam : QVentEditor = self.__ajouterParametreCustom("vent", QVentEditor(), layout=vent)
-        ventParam.setValue(self.__engine.parameters().vent)
         ventParam.updateGraphique(ventParam.value())
 
         _, oiseau = self.__ajouterGroupe("Oiseau")
@@ -202,6 +201,8 @@ class QParams(QGroupBox):
         return spinbox
 
     def __ajouterParametreCustom(self, membre : str, custom : QCustomParamWidget, layout : QFormLayout | None = None) -> QCustomParamWidget:
+        custom.setValue(getattr(self.__engine.parameters(), membre))
+        custom.valueChanged.connect(self.__changerParametres)
         self.__parametres[membre] = custom
         (self.__principalLayout if layout is None else layout).addRow(custom)
         return custom
