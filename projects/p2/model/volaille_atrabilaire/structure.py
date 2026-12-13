@@ -60,7 +60,7 @@ class Structure:
 
     @staticmethod
     def construire_base() -> Structure:
-        pts = np.array([[5,0],[5,5],[0,5],[0,0]], dtype = np.float64)
+        pts = np.array([[50,10],[50,50],[10,50],[10,10]], dtype = np.float64)
         liens = np.array([[0,1],[1,2],[2,0],[3,0],[3,2],[3,0]], dtype = np.int32)
         return Structure(Points(pts), Liens(liens),"")
 
