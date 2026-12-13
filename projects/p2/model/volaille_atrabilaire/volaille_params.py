@@ -39,7 +39,10 @@ class VolailleParams:
     restitutionOiseauMax : ClassVar[float] = 1.0
     restitutionStructureMin : ClassVar[float] = 0.0
     restitutionStructureMax : ClassVar[float] = 1.0
-
+    etirementCritiqueMax : ClassVar[float] = 100.0
+    etirementCritiqueMin : ClassVar[float] = 1.0
+    forceCritiqueMax : ClassVar[float] = 100.0
+    forceCritiqueMin : ClassVar[float] = 1.0
 
     gravite:float = 9.81
     """La gravité qui s'applique ; quand elle est positive, elle est dirigée vers le bas."""
@@ -73,6 +76,12 @@ class VolailleParams:
     hauteurSlingshot : float = field(default=3.5, metadata={"reset":True})
     """La hauteur du slingshot depuis le sol."""
 
+    etirementCritique : float = field(default=5.0, metadata={"reset":True})
+    """Étirement critique avant la déchirure"""
+
+    forceCritique : float = field(default=5.0, metadata={"reset":True})
+    """FOrce critique exercé sur un lien avant qu'il brise"""
+
     def __post_init__(self) -> None:
         def check_parametre(nom : str):
             # Genre un espèce de macro pour rendre le code beaucoup plus court
@@ -92,6 +101,8 @@ class VolailleParams:
         check_parametre("constanteRappel")
         check_parametre("distanceSlingshot")
         check_parametre("hauteurSlingshot")
+        check_parametre("etirementCritique")
+        check_parametre('forceCritique')
 
         if not (self.ventMin <= (self.vent[0] ** 2 + self.vent[1]**2)**0.5 <= self.ventMax):
             raise ValueError(f"La norme de vent doit rester dans l'intervale [{self.ventMin}, {self.ventMax}]. A reçu {self.vent} avec une norme de {(self.vent[0] ** 2 + self.vent[1] ** 2) ** 0.5}")
