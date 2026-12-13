@@ -74,9 +74,17 @@ class Structure:
 
     def appliquer_liens(self) -> None:
         """en cour"""
-        pos_points_a = self.points.position[self.liens[:,0]]
-        pos_points_b = self.points.position[self.liens[:,1]]
+        premiers_points = self.liens.liaisons[:,0]
+        seconds_points = self.liens.liaisons[:,1]
+        pos_points_a = self.points.position[premiers_points]
+        pos_points_b = self.points.position[seconds_points]
+        variation = pos_points_b-pos_points_a
         distance = np.linalg.norm(pos_points_b-pos_points_a,axis=1)
-        vecteur_unitaire = (pos_points_b-pos_points_a)/distance
+        vecteur_unitaire_x = variation[:,0]/distance
+        vecteur_unitaire_y = variation[:,1]/distance
+        etirement = -distance+self.__donnees
+        self.points.forces[premiers_points,0] += etirement * vecteur_unitaire_x[premiers_points]
+        self.points.forces[seconds_points,1] += etirement*vecteur_unitaire_y[seconds_points]
+
 
 
