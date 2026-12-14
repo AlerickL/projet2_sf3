@@ -114,6 +114,7 @@ class VolailleParams:
         check_parametre("rayonOiseau")
         check_parametre("restitutionOiseau")
         check_parametre("restitutionStructure")
+        check_parametre("amortissementStructure")
         check_parametre("massePoints")
         check_parametre("dt")
         check_parametre("rappelSlingshot")

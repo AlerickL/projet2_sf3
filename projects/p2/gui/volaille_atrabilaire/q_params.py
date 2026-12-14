@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-from PySide6.QtWidgets import QWidget, QHBoxLayout, QVBoxLayout, QFormLayout, QDoubleSpinBox, QGroupBox, QSizePolicy, QLabel, QFrame, QScrollArea
-=======
-from PySide6.QtWidgets import QWidget, QHBoxLayout, QVBoxLayout, QFormLayout, QDoubleSpinBox, QGroupBox, QSizePolicy, QLabel, QFrame, QComboBox
->>>>>>> main
+from PySide6.QtWidgets import QWidget, QHBoxLayout, QVBoxLayout, QFormLayout, QDoubleSpinBox, QGroupBox, QSizePolicy, QLabel, QFrame, QScrollArea, QComboBox
 from PySide6.QtCore import QEvent, QPointF, QSize, QRect, Qt, QTimer, Slot, Signal
 from PySide6.QtGui import QColor, QHideEvent, QIcon, QImage, QPainter, QPalette, QPen, QPixmap, QShowEvent
 
@@ -190,17 +186,12 @@ class QVentEditor(QCustomParamWidget[tuple[float, float]]):
         self.setNorme(norme)
 
 type QGeneralParamWidget = QRealSliderSpinBox | QDoubleSpinBox | QRealDialSpinBox | QCustomParamWidget
-<<<<<<< HEAD
 class QParams(QScrollArea):
-=======
-class QParams(QGroupBox):
     changerVolaille = Signal(int)
 
->>>>>>> main
     def __init__(self,engine:QSimulationEngine,parent:QWidget|None = None):
         super().__init__(parent)
         self.__engine : QSimulationEngine = engine
-
 
         # self.setTitle('Paramètres')
         widget = QWidget()
