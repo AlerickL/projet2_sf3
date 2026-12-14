@@ -78,7 +78,8 @@ class QVolailleVue(QSimulationView[VolailleState]):
     def __avoirZoomVertical(self, state : VolailleState) -> float:
         zoom_oiseau = self.__zoomPourY(state.position_oiseau[0, 1], state.rayon_oiseau)
         zoom_slingshot = self.__zoomPourY(state.position_slingshot[1])
-        return max(zoom_oiseau, zoom_slingshot)
+        zoom_batiment = self.__zoomPourY(np.max(state.position_structure[:, 1]))
+        return max(zoom_oiseau, zoom_slingshot, zoom_batiment)
 
     def __avoirZoomHorizontal(self, state : VolailleState) -> float:
         zoom_oiseau = self.__zoomPourX((state.position_oiseau[0, 0]+np.mean(state.position_structure, axis=0)[0])/2, state.rayon_oiseau)
@@ -101,7 +102,7 @@ class QVolailleVue(QSimulationView[VolailleState]):
 
     def __updateEcran(self, state : VolailleState) -> None:
         self.__aspectRatio : float = self.width() / self.height()
-        self.__zoom : float = self.__avoirZoomOptimal(state) * self.__modifZoom
+        self.__zoom : float = self.__avoirZoomOptimal(state) / self.__modifZoom
         self.__tailleCamera = (self.__zoom * self.__aspectRatio, self.__zoom)
         self.__centreCamera = self.__avoirCentreCamera(state)
 

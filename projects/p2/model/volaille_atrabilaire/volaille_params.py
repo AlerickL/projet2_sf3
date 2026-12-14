@@ -45,9 +45,9 @@ class VolailleParams:
     frictionCinetiqueMin : ClassVar[float] = 0.0
     frictionCinetiqueMax : ClassVar[float] = 10.0
     rappelStructureMin : ClassVar[float] = 0.0
-    rappelStructureMax : ClassVar[float] = 300.0
+    rappelStructureMax : ClassVar[float] = 150.0
     amortissementStructureMin : ClassVar[float] = 0.0
-    amortissementStructureMax : ClassVar[float] = 1.0
+    amortissementStructureMax : ClassVar[float] = 0.6
     etirementCritiqueMax : ClassVar[float] = 100.0
     etirementCritiqueMin : ClassVar[float] = 1.0
     forceCritiqueMax : ClassVar[float] = 100.0
@@ -98,7 +98,7 @@ class VolailleParams:
     """Étirement critique avant la déchirure"""
 
     forceCritique : float = field(default=5.0, metadata={"reset":True})
-    """FOrce critique exercé sur un lien avant qu'il brise"""
+    """Force critique exercé sur un lien avant qu'il brise"""
 
     def __post_init__(self) -> None:
         def check_parametre(nom : str):

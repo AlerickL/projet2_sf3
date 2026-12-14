@@ -61,7 +61,7 @@ class Structure:
     @staticmethod
     def construire_base() -> Structure:
         pts = np.array([[50,10],[50,50],[10,50],[10,10]], dtype = np.float64)
-        liens = np.array([[0,1],[1,2],[2,3],[3,0],[1,3],[0,2]], dtype = np.int32)
+        liens = np.array([[0,1],[1,2],[2,3],[3,0],[1,3]], dtype = np.int32)
         return Structure(Points(pts), Liens(liens), "")
 
     def step(self, params : VolailleParams) -> None:

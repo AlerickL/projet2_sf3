@@ -1,4 +1,4 @@
-from PySide6.QtWidgets import QWidget, QHBoxLayout, QVBoxLayout, QFormLayout, QDoubleSpinBox, QGroupBox, QSizePolicy, QLabel, QFrame, QScrollArea, QComboBox
+from PySide6.QtWidgets import QWidget, QHBoxLayout, QVBoxLayout, QFormLayout, QDoubleSpinBox, QGroupBox, QSizePolicy, QLabel, QFrame, QScrollArea, QComboBox, QRadioButton
 from PySide6.QtCore import QEvent, QPointF, QSize, QRect, Qt, QTimer, Slot, Signal
 from PySide6.QtGui import QColor, QHideEvent, QIcon, QImage, QPainter, QPalette, QPen, QPixmap, QShowEvent
 
@@ -189,7 +189,8 @@ class QVentEditor(QCustomParamWidget[tuple[float, float]]):
 type QGeneralParamWidget = QRealSliderSpinBox | QDoubleSpinBox | QRealDialSpinBox | QCustomParamWidget
 class QParams(QScrollArea):
     changerVolaille = Signal(int)
-    zoomChanged : Signal = Signal(float)
+    changerZoom : Signal = Signal(float)
+    changerAffichageVitesse : Signal = Signal(bool)
 
     def __init__(self,engine:QSimulationEngine,parent:QWidget|None = None):
         super().__init__(parent)
@@ -239,6 +240,20 @@ class QParams(QScrollArea):
         _, sol = self.__ajouterGroupe("Sol")
         self.__ajouterSliderParametre("frictionStatique", "Friction statique", description="La friction statique du sol.", layout=sol)
         self.__ajouterSliderParametre("frictionCinetique", "Friction cinétique", description="La friction cinétique du sol.", layout=sol)
+
+        _, affichage = self.__ajouterGroupe("Affichage")
+
+        vitesse_toggle = QRadioButton("Afficher")
+        vitesse_toggle.setChecked(True)
+        vitesse_toggle.toggled.connect(self.changerAffichageVitesse)
+        affichage.addRow("Vitesse", vitesse_toggle)
+
+        zoom_slider = QRealSliderSpinBox()
+        zoom_slider.setSuffix("x")
+        zoom_slider.setRange(0.01, 10.0)
+        zoom_slider.setValue(1.0)
+        zoom_slider.valueChanged.connect(self.changerZoom)
+        affichage.addRow("Zoom", zoom_slider)
 
         self.__engine.simulationReset.connect(self.chargerParametres)
         self.setMinimumWidth(widget.sizeHint().width())
