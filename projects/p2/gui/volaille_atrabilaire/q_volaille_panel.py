@@ -29,13 +29,8 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
     def __init__(self,parent: QWidget|None = None):
         super().__init__(VolailleAtrabilaireSim(VolailleParams()),parent)
 
-<<<<<<< HEAD
-        self.__graphEnergie : QGraphique = QGraphique("Graphique de l'énergie de l'oiseau (J)",["Ug","K","E"], (0, 1000))
-=======
-
         self.__toggleGraphiques : QPushButton = QPushButton("Afficher/masquer", checkable=True)
-        self.__graphEnergie : QGraphique = QGraphique("Graphique de l'énergie de l'oiseau (J)",["Ug","K"], (0, 1000))
->>>>>>> main
+        self.__graphEnergie : QGraphique = QGraphique("Graphique de l'énergie de l'oiseau (J)",["Ug","K","E"], (0, 1000))
         self.__graphTraj : QGraphique = QGraphique("Graphique de la trajectoire (m)",["h(t)","x(t)"], (0, 200))
 
         self.__toggleGraphiques.toggled.connect(self.__graphEnergie.toggleGraphique)
@@ -148,10 +143,10 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
     @Slot(int)
     def changerVolaille(self, i : int) -> None:
         """Change le sprite de l'oiseau"""
-        
+
         self.__vue.changerVolaille(q_params.avoirListeSprites()[i])
         self.engine().reset()
-        
+
     @Slot(Snapshot)
     def __actualiser(self,snapshot:Snapshot):
         etat:VolailleState = snapshot.state
