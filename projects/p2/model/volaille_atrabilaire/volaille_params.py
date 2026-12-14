@@ -48,6 +48,10 @@ class VolailleParams:
     rappelStructureMax : ClassVar[float] = 300.0
     amortissementStructureMin : ClassVar[float] = 0.0
     amortissementStructureMax : ClassVar[float] = 1.0
+    etirementCritiqueMax : ClassVar[float] = 100.0
+    etirementCritiqueMin : ClassVar[float] = 1.0
+    forceCritiqueMax : ClassVar[float] = 100.0
+    forceCritiqueMin : ClassVar[float] = 1.0
 
     gravite:float = 9.81
     """La gravité qui s'applique ; quand elle est positive, elle est dirigée vers le bas."""
@@ -90,6 +94,11 @@ class VolailleParams:
 
     frictionCinetique : float = 0.32
     """Le coefficient de friction cinétique du sol."""
+    etirementCritique : float = field(default=5.0, metadata={"reset":True})
+    """Étirement critique avant la déchirure"""
+
+    forceCritique : float = field(default=5.0, metadata={"reset":True})
+    """FOrce critique exercé sur un lien avant qu'il brise"""
 
     def __post_init__(self) -> None:
         def check_parametre(nom : str):
@@ -112,6 +121,8 @@ class VolailleParams:
         check_parametre("hauteurSlingshot")
         check_parametre("frictionStatique")
         check_parametre("frictionCinetique")
+        check_parametre("etirementCritique")
+        check_parametre('forceCritique')
 
         if not (self.ventMin - 0.001 <= (self.vent[0] ** 2 + self.vent[1]**2)**0.5 <= self.ventMax + 0.001):
             raise ValueError(f"La norme de vent doit rester dans l'intervale [{self.ventMin}, {self.ventMax}]. A reçu {self.vent} avec une norme de {(self.vent[0] ** 2 + self.vent[1] ** 2) ** 0.5}")
