@@ -39,8 +39,14 @@ class AppliquerCollision:
         objet.forces[masque_uc, 0] -= np.sign(objet.vitesse[masque_uc, 0]) * params.frictionCinetique * objet.masse(params) * params.gravite
 
     def appliquer_sol(self, params : VolailleParams) -> None:
+<<<<<<< HEAD
         self.__appliquer_sol(self.sim.oiseau, params.rayonOiseau, params.restitutionOiseau, params)
         self.__appliquer_sol(self.sim.structure.points, params.rayonPoints, params.restitutionStructure, params)
+=======
+        collision_oiseau : InfoCollision | None = DetectionCollision.collision_cercle_sol(self.sim.oiseau.position[0, 1], params.rayonOiseau, params.hauteurSol)
+        if collision_oiseau:
+            self.sim.oiseau.position[0, :] += collision_oiseau.normale * collision_oiseau.penetration
+>>>>>>> main
 
     def appliquer_oiseau_murs(self, params : VolailleParams) -> None:
         pass

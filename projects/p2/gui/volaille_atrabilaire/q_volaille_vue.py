@@ -44,7 +44,7 @@ class QVolailleVue(QSimulationView[VolailleState]):
         return self.__centreCamera
 
     @Slot(str)
-    def setVolailleSprite(self, path : str) -> None:
+    def changerVolaille(self, path : str) -> None:
         self.__volailleDeCouleursAssorties = QImage(path)
 
     @Slot(tuple)

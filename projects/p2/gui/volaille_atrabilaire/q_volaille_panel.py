@@ -1,8 +1,8 @@
 from typing import override
 
-from PySide6.QtWidgets import QWidget, QHBoxLayout, QVBoxLayout, QLayout, QDoubleSpinBox
+from PySide6.QtWidgets import QWidget, QHBoxLayout, QVBoxLayout, QPushButton, QSizePolicy
 from PySide6.QtCore import QEvent, QPoint, QSize, QRect, Qt, QTimer, Slot
-from PySide6.QtGui import QColor, QHideEvent, QIcon, QImage, QPainter, QPalette, QPen, QPixmap, QShowEvent
+from PySide6.QtGui import QColor, QHideEvent, QIcon, QImage, QPainter, QPalette, QPen, QPixmap
 
 from edustem.pyside6.simulab.core.q_simulation_engine import QSimulationEngine
 from edustem.pyside6.simulab.core.simulation_contract import Snapshot
@@ -10,6 +10,7 @@ from edustem.pyside6.simulab.widgets.panel_tool_tip import panelToolTip
 from edustem.pyside6.simulab.widgets.q_simulation_panel import QSimulationPanel
 from edustem.pyside6.simulab.widgets.q_simulation_view import QSimulationView
 
+from projects.p2.gui.volaille_atrabilaire import q_params
 from projects.p2.model.volaille_atrabilaire.volaille_atrabilaire_sim import VolailleAtrabilaireSim, VolailleState
 from projects.p2.model.volaille_atrabilaire.volaille_params import VolailleParams
 from projects.p2.gui.volaille_atrabilaire.q_volaille_vue import QVolailleVue
@@ -28,8 +29,17 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
     def __init__(self,parent: QWidget|None = None):
         super().__init__(VolailleAtrabilaireSim(VolailleParams()),parent)
 
+<<<<<<< HEAD
         self.__graphEnergie : QGraphique = QGraphique("Graphique de l'énergie de l'oiseau (J)",["Ug","K","E"], (0, 1000))
+=======
+
+        self.__toggleGraphiques : QPushButton = QPushButton("Afficher/masquer", checkable=True)
+        self.__graphEnergie : QGraphique = QGraphique("Graphique de l'énergie de l'oiseau (J)",["Ug","K"], (0, 1000))
+>>>>>>> main
         self.__graphTraj : QGraphique = QGraphique("Graphique de la trajectoire (m)",["h(t)","x(t)"], (0, 200))
+
+        self.__toggleGraphiques.toggled.connect(self.__graphEnergie.toggleGraphique)
+        self.__toggleGraphiques.toggled.connect(self.__graphTraj.toggleGraphique)
 
         self.__vue = QVolailleVue()
 
@@ -41,6 +51,7 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
         engine.simulationReset.connect(self.__graphTraj.reset)
 
         self.__params = QParams(engine)
+        self.__params.changerVolaille.connect(self.changerVolaille)
 
         self.__rafraichissementTemps = QTimer(self)
         self.__rafraichissementTemps.setInterval(round(1000/15))
@@ -53,6 +64,7 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
         principalLayout = QHBoxLayout(self)
 
         graphiqueLayout = QVBoxLayout()
+        graphiqueLayout.addWidget(self.__toggleGraphiques)
         graphiqueLayout.addWidget(self.__graphEnergie)
         graphiqueLayout.addWidget(self.__graphTraj)
 
@@ -133,6 +145,13 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
     def importView(self, values: dict[str, object]) -> None:
         pass
 
+    @Slot(int)
+    def changerVolaille(self, i : int) -> None:
+        """Change le sprite de l'oiseau"""
+        
+        self.__vue.changerVolaille(q_params.avoirListeSprites()[i])
+        self.engine().reset()
+        
     @Slot(Snapshot)
     def __actualiser(self,snapshot:Snapshot):
         etat:VolailleState = snapshot.state
