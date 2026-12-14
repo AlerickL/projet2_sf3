@@ -184,10 +184,12 @@ class QVentEditor(QCustomParamWidget[tuple[float, float]]):
         self.__directionSlider.blockSignals(False)
         norme = np.sqrt(value[0] ** 2 + value[1] ** 2)
         self.setNorme(norme)
+        self.updateGraphique(self.value())
 
 type QGeneralParamWidget = QRealSliderSpinBox | QDoubleSpinBox | QRealDialSpinBox | QCustomParamWidget
 class QParams(QScrollArea):
     changerVolaille = Signal(int)
+    zoomChanged : Signal = Signal(float)
 
     def __init__(self,engine:QSimulationEngine,parent:QWidget|None = None):
         super().__init__(parent)
@@ -265,16 +267,16 @@ class QParams(QScrollArea):
         slider = QRealSliderSpinBox()
         slider.setDecimals(decimales)
         if suffixe: slider.setSuffix(" "+suffixe)
-        if description: slider.setToolTip(panelToolTip(nom, description))
-        # On utilise getattre et le standard de nomenclature adopté pour avoir les valeurs drette là
+        # On utilise getattr et le standard de nomenclature adopté pour avoir les valeurs drette là
         slider.setRange(getattr(self.__engine.parameters(), membre+"Min"),getattr(self.__engine.parameters(), membre+"Max"))
         slider.setValue(getattr(self.__engine.parameters(), membre))
+        if description: slider.setToolTip(panelToolTip(nom, description, slider, default=getattr(self.__engine.parameters(), membre)))
         (self.__principalLayout if layout is None else layout).addRow(nom, slider)
         slider.valueChanged.connect(self.__changerParametres)
         self.__parametres[membre] = slider
         return slider
 
-    def __ajouterComboBoxSprites(self, nom : str, description : str = "", layout : QFormLayout | None = None) -> QRealSliderSpinBox:
+    def __ajouterComboBoxSprites(self, nom : str, description : str = "", layout : QFormLayout | None = None) -> QComboBox:
         comboBox = QComboBox()
         comboBox.setCurrentIndex(0)
         comboBox.setMinimumWidth(250)
@@ -282,6 +284,7 @@ class QParams(QScrollArea):
         for item in avoirListeSprites():
             item = item.removesuffix(".png")
             item = item.removeprefix("projects\\p2\\assets\\sprites\\")
+            item = item.removeprefix("projects/p2/assets/sprites/")
             comboBox.addItem(item)
 
         if description: comboBox.setToolTip(panelToolTip(nom, description))
@@ -294,9 +297,9 @@ class QParams(QScrollArea):
         spinbox = QDoubleSpinBox(decimals=decimales)
         if prefixe: spinbox.setPrefix(prefixe + " ")
         if suffixe: spinbox.setSuffix(" "+suffixe)
-        if description: spinbox.setToolTip(panelToolTip(nom, description))
         spinbox.setRange(getattr(self.__engine.parameters(), membre+"Min"),getattr(self.__engine.parameters(), membre+"Max"))
         spinbox.setValue(getattr(self.__engine.parameters(), membre))
+        if description: spinbox.setToolTip(panelToolTip(nom, description, spinbox, default=getattr(self.__engine.parameters(), membre)))
         spinbox.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
         (self.__principalLayout if layout is None else layout).addRow(nom, spinbox)
         spinbox.valueChanged.connect(self.__changerParametres)
@@ -306,11 +309,11 @@ class QParams(QScrollArea):
     def __ajouterDialParametre(self, membre : str, nom : str, suffixe : str = "", description : str = "", decimales : int = 2, wrap : bool = False, layout : QFormLayout | None = None) -> QRealDialSpinBox:
         dial = QRealDialSpinBox()
         if suffixe: dial.setSuffix(suffixe)
-        if description: dial.setToolTip(panelToolTip(nom, description))
-        dial.setDecimals(decimales)
-        dial.setWrapping(wrap)
         dial.setRange(getattr(self.__engine.parameters(), membre+"Min"),getattr(self.__engine.parameters(), membre+"Max"))
         dial.setValue(getattr(self.__engine.parameters(), membre))
+        if description: dial.setToolTip(panelToolTip(nom, description, dial, default=getattr(self.__engine.parameters(), membre)))
+        dial.setDecimals(decimales)
+        dial.setWrapping(wrap)
         (self.__principalLayout if layout is None else layout).addRow(nom, dial)
         dial.valueChanged.connect(self.__changerParametres)
         self.__parametres[membre] = dial

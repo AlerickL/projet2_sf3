@@ -34,6 +34,7 @@ class QVolailleVue(QSimulationView[VolailleState]):
         self.__centreCamera : tuple[float, float] = (self.CENTRE_INITIAL[0], self.CENTRE_INITIAL[1])
         self.__aspectRatio : float = self.width() / self.height()
         self.__zoom : float = self.ZOOM_INITIAL
+        self.__modifZoom : float = 1.0
         self.__tailleCamera : tuple[float, float] = (self.__zoom * self.__aspectRatio, self.__zoom)
 
         self.__slingshotTermine : bool = False
@@ -61,6 +62,13 @@ class QVolailleVue(QSimulationView[VolailleState]):
     def setTailleCamera(self, value : tuple[float, float]) -> None:
         self.__tailleCamera = value
 
+    def modifZoom(self) -> float:
+        return self.__modifZoom
+
+    @Slot(float)
+    def setModifZoom(self, valeur : float) -> None:
+        self.__modifZoom = valeur
+
     def __zoomPourX(self, x : float, rayon : float = 0.0) -> float:
         return 2 * (abs(x - self.__centreCamera[0]) + rayon)
 
@@ -80,20 +88,20 @@ class QVolailleVue(QSimulationView[VolailleState]):
         return max(zoom_oiseau, zoom_slingshot, zoom_batiment)
 
     def __avoirZoomOptimal(self, state : VolailleState) -> float:
-        return max(self.ZOOM_INITIAL, self.__avoirZoomHorizontal(state), self.__avoirZoomVertical(state))
+        return max(self.ZOOM_INITIAL, self.__avoirZoomHorizontal(state) / self.__aspectRatio + 4, self.__avoirZoomVertical(state) + 4)
 
     def __avoirCentreCamera(self, state : VolailleState) -> tuple[float, float]:
         def lerp(a : float, b : float, t : float) -> float:
             return a + (b - a) * t
         centre_batiment = np.mean(state.position_structure[:, 0])
-        centre_scene = (centre_batiment + state.position_slingshot[0] + state.position_oiseau[0, 0]) / 3
+        centre_scene = centre_batiment * 0.25 + state.position_slingshot[0] * 0.25 + state.position_oiseau[0, 0] * 0.5
         x = lerp(self.__centreCamera[0], centre_scene, self.VITESSE_CAMERA)
         y = lerp(self.__centreCamera[1], self.CENTRE_INITIAL[1] + (self.__zoom - self.ZOOM_INITIAL) / 2.5, self.VITESSE_CAMERA)
         return (x, y)
 
     def __updateEcran(self, state : VolailleState) -> None:
         self.__aspectRatio : float = self.width() / self.height()
-        self.__zoom : float = self.__avoirZoomOptimal(state) / self.__aspectRatio + 2
+        self.__zoom : float = self.__avoirZoomOptimal(state) * self.__modifZoom
         self.__tailleCamera = (self.__zoom * self.__aspectRatio, self.__zoom)
         self.__centreCamera = self.__avoirCentreCamera(state)
 
