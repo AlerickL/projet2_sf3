@@ -27,19 +27,27 @@ class VolailleParams:
     ventMin : ClassVar[float] = 0.0
     ventMax : ClassVar[float] = 100.0
     massePointsMax:ClassVar[float] = 1000.0
-    massePointsMin : ClassVar[float] = 0.01
-    constanteRappelMax : ClassVar[float] = 200.0
-    constanteRappelMin : ClassVar[float] = 0.01
+    massePointsMin : ClassVar[float] = 1.0
+    rappelSlingshotMax : ClassVar[float] = 200.0
+    rappelSlingshotMin : ClassVar[float] = 0.01
     distanceSlingshotMin : ClassVar[float] = 1.0
     distanceSlingshotMax : ClassVar[float] = 10.0
     hauteurSlingshotMin : ClassVar[float] = 1.0
     hauteurSlingshotMax : ClassVar[float] = 10.0
     hauteurSol : ClassVar[float] = 0.0
+    rayonPoints : ClassVar[float] = 0.25
     restitutionOiseauMin : ClassVar[float] = 0.0
     restitutionOiseauMax : ClassVar[float] = 1.0
     restitutionStructureMin : ClassVar[float] = 0.0
     restitutionStructureMax : ClassVar[float] = 1.0
-
+    frictionStatiqueMin : ClassVar[float] = 0.0
+    frictionStatiqueMax : ClassVar[float] = 10.0
+    frictionCinetiqueMin : ClassVar[float] = 0.0
+    frictionCinetiqueMax : ClassVar[float] = 10.0
+    rappelStructureMin : ClassVar[float] = 0.0
+    rappelStructureMax : ClassVar[float] = 300.0
+    amortissementStructureMin : ClassVar[float] = 0.0
+    amortissementStructureMax : ClassVar[float] = 1.0
 
     gravite:float = 9.81
     """La gravité qui s'applique ; quand elle est positive, elle est dirigée vers le bas."""
@@ -58,13 +66,17 @@ class VolailleParams:
     restitutionStructure : float = 0.5
     """Correspond au coefficient de restitution du batiment."""
 
+    rappelStructure : float = 100.0
+
+    amortissementStructure : float = 0.5
+
     massePoints:float = 1.0
     """masse partagée par l'intégralité des points"""
 
     dt:float = field(default=0.01,metadata={"reset":True})
     """pas de temps"""
 
-    constanteRappel : float = 10.0
+    rappelSlingshot : float = 10.0
     """La constante de rappel du slingshot."""
 
     distanceSlingshot : float = field(default=5.0, metadata={"reset":True})
@@ -72,6 +84,12 @@ class VolailleParams:
 
     hauteurSlingshot : float = field(default=3.5, metadata={"reset":True})
     """La hauteur du slingshot depuis le sol."""
+
+    frictionStatique : float = 0.54
+    """Le coefficient de friction statique du sol."""
+
+    frictionCinetique : float = 0.32
+    """Le coefficient de friction cinétique du sol."""
 
     def __post_init__(self) -> None:
         def check_parametre(nom : str):
@@ -89,9 +107,11 @@ class VolailleParams:
         check_parametre("restitutionStructure")
         check_parametre("massePoints")
         check_parametre("dt")
-        check_parametre("constanteRappel")
+        check_parametre("rappelSlingshot")
         check_parametre("distanceSlingshot")
         check_parametre("hauteurSlingshot")
+        check_parametre("frictionStatique")
+        check_parametre("frictionCinetique")
 
-        if not (self.ventMin <= (self.vent[0] ** 2 + self.vent[1]**2)**0.5 <= self.ventMax):
+        if not (self.ventMin - 0.001 <= (self.vent[0] ** 2 + self.vent[1]**2)**0.5 <= self.ventMax + 0.001):
             raise ValueError(f"La norme de vent doit rester dans l'intervale [{self.ventMin}, {self.ventMax}]. A reçu {self.vent} avec une norme de {(self.vent[0] ** 2 + self.vent[1] ** 2) ** 0.5}")

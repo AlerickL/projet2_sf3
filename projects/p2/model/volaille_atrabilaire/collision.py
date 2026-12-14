@@ -18,8 +18,8 @@ class InfoCollision:
     masque : NDArray[np.bool] | None = None
     """Le masque des objets B concernés."""
 
-    def calculer_vitesse_separation(self, v0 : NDArray[np.float64], v1 : NDArray[np.float64] | float = 0) -> float:
-        if self.masque:
+    def calculer_vitesse_separation(self, v0 : NDArray[np.float64], v1 : NDArray[np.float64] | float = 0) -> float | NDArray[np.float64]:
+        if self.masque is not None:
             vitesse_relative = v0[:, np.newaxis] - v1
         else:
             vitesse_relative = v0 - v1
@@ -40,7 +40,7 @@ class DetectionCollision:
         masque : NDArray[np.bool] = cy - h <= r
         if not np.any(masque):
             return None
-        return InfoCollision(np.array([0, 1]), r - (cy - h), masque)
+        return InfoCollision(np.array([0, 1], np.float64), r - (cy - h), masque)
 
     @staticmethod
     def collision_segment_segments(x1 : float, y1 : float, x2 : float, y2 : float, x3 : NDArray[np.float64], y3 : NDArray[np.float64], x4 : NDArray[np.float64], y4 : NDArray[np.float64]) -> InfoCollision | None:

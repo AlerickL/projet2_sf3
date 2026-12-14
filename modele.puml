@@ -137,6 +137,7 @@ DetectionCollision *-- InfoCollision
 class ApplicationCollision {
     + <<property>> sim : VolailleAtrabilaireSim
     + ApplicationCollision(sim : VolailleAtrabilaireSim)
+    - appliquer_sol(params : VolailleParams) : None
     + appliquer_sol(params : VolailleParams) : None
     + appliquer_oiseau_murs(params : VolailleParams) : None
     + appliquer_murs_murs(params : VolailleParams) : None

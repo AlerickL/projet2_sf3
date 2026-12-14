@@ -15,12 +15,14 @@ from projects.p2.model.volaille_atrabilaire.volaille_atrabilaire_sim import Vola
 import numpy as np
 from numpy.typing import NDArray
 
+from projects.p2.model.volaille_atrabilaire.volaille_params import VolailleParams
+
 class QVolailleVue(QSimulationView[VolailleState]):
     CENTRE_INITIAL : tuple[float, float] = (0, 4)
     ZOOM_INITIAL : float = 10
     VITESSE_CAMERA : float = 0.75
 
-    RAYON_POINT_STRUCTURE : float =0.5
+    RAYON_POINT_STRUCTURE : float = VolailleParams.rayonPoints
 
     def __init__(self, parent:QWidget|None = None):
         super().__init__(VolailleState, parent)
@@ -72,7 +74,7 @@ class QVolailleVue(QSimulationView[VolailleState]):
 
     def __avoirZoomHorizontal(self, state : VolailleState) -> float:
         zoom_oiseau = self.__zoomPourX((state.position_oiseau[0, 0]+np.mean(state.position_structure, axis=0)[0])/2, state.rayon_oiseau)
-        zoom_slingshot = self.__zoomPourX(state.position_slingshot[0]) if state.position_oiseau[0, 0] <= state.position_slingshot[0] else 0
+        zoom_slingshot = self.__zoomPourX(state.position_slingshot[0])
         centre_batiment = np.mean(state.position_structure[:, 0])
         zoom_batiment = self.__zoomPourX(centre_batiment, np.max(np.abs(state.position_structure[:, 0] - centre_batiment)))
         return max(zoom_oiseau, zoom_slingshot, zoom_batiment)
@@ -84,14 +86,14 @@ class QVolailleVue(QSimulationView[VolailleState]):
         def lerp(a : float, b : float, t : float) -> float:
             return a + (b - a) * t
         centre_batiment = np.mean(state.position_structure[:, 0])
-        centre_scene = (centre_batiment + state.position_oiseau[0, 0]) / 2
+        centre_scene = (centre_batiment + state.position_slingshot[0] + state.position_oiseau[0, 0]) / 3
         x = lerp(self.__centreCamera[0], centre_scene, self.VITESSE_CAMERA)
-        y = lerp(self.__centreCamera[1], self.CENTRE_INITIAL[1] + (self.__zoom - self.ZOOM_INITIAL) / 2, self.VITESSE_CAMERA)
+        y = lerp(self.__centreCamera[1], self.CENTRE_INITIAL[1] + (self.__zoom - self.ZOOM_INITIAL) / 2.5, self.VITESSE_CAMERA)
         return (x, y)
 
     def __updateEcran(self, state : VolailleState) -> None:
         self.__aspectRatio : float = self.width() / self.height()
-        self.__zoom : float = self.__avoirZoomOptimal(state)
+        self.__zoom : float = self.__avoirZoomOptimal(state) / self.__aspectRatio + 2
         self.__tailleCamera = (self.__zoom * self.__aspectRatio, self.__zoom)
         self.__centreCamera = self.__avoirCentreCamera(state)
 
@@ -156,7 +158,7 @@ class QVolailleVue(QSimulationView[VolailleState]):
 
     def __dessinerPoints(self, painter: QPainter, state : VolailleState) -> None:
         painter.setBrush(QColor("#818181"))
-        tailles : NDArray[np.float64] = np.full((state.position_structure.shape[0]), self.RAYON_POINT_STRUCTURE, dtype=np.float64)
+        tailles : NDArray[np.float64] = np.full((state.position_structure.shape[0]), 2 * self.RAYON_POINT_STRUCTURE, dtype=np.float64)
         rectangles : NDArray[np.float64] = self.transformerRectangleNumpy(state.position_structure[:, 0], state.position_structure[:, 1], tailles, tailles)
         for i in range(state.position_structure.shape[0]):
             rect: QRectF = QRectF(*rectangles[i, :])

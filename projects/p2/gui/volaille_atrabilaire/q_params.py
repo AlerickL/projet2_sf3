@@ -1,4 +1,4 @@
-from PySide6.QtWidgets import QWidget, QHBoxLayout, QVBoxLayout, QFormLayout, QDoubleSpinBox, QGroupBox, QSizePolicy, QLabel, QFrame
+from PySide6.QtWidgets import QWidget, QHBoxLayout, QVBoxLayout, QFormLayout, QDoubleSpinBox, QGroupBox, QSizePolicy, QLabel, QFrame, QScrollArea
 from PySide6.QtCore import QEvent, QPointF, QSize, QRect, Qt, QTimer, Slot, Signal
 from PySide6.QtGui import QColor, QHideEvent, QIcon, QImage, QPainter, QPalette, QPen, QPixmap, QShowEvent
 
@@ -185,16 +185,22 @@ class QVentEditor(QCustomParamWidget[tuple[float, float]]):
         self.setNorme(norme)
 
 type QGeneralParamWidget = QRealSliderSpinBox | QDoubleSpinBox | QRealDialSpinBox | QCustomParamWidget
-class QParams(QGroupBox):
+class QParams(QScrollArea):
     def __init__(self,engine:QSimulationEngine,parent:QWidget|None = None):
         super().__init__(parent)
         self.__engine : QSimulationEngine = engine
 
+
+        # self.setTitle('Paramètres')
+        widget = QWidget()
+        widget.setSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Preferred)
+        self.setWidgetResizable(True)
         self.setSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Preferred)
+        self.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+        self.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.setWidget(widget)
 
-        self.setTitle('Paramètres')
-
-        self.__principalLayout = QFormLayout(self)
+        self.__principalLayout = QFormLayout(widget)
         # self.__principalLayout.setLabelAlignment(Qt.AlignmentFlag.AlignJustify)
 
         self.__parametres : dict[str, QGeneralParamWidget] = {}
@@ -210,20 +216,27 @@ class QParams(QGroupBox):
         ventParam.updateGraphique(ventParam.value())
 
         _, oiseau = self.__ajouterGroupe("Oiseau")
-        self.__ajouterSliderParametre("graisseOiseau", "Taux de graisse", "kg/m³", description="Correspond à la masse volumique de l'oiseau, car nous avons approximé les oiseaux comme des boules remplies de graisses.En réalité, c'est une autre approximation, car ils sont en réalité rempli de bile.", layout=oiseau)
-        self.__ajouterSliderParametre("rayonOiseau", "Rayon", "m", description="Le rayon de l'oiseau en mètres, car un oiseau est une boule de graisse.", layout=oiseau)
-        self.__ajouterSliderParametre("restitutionOiseau", "Restitution", description="Le coefficient de restitution de l'oiseau.", layout=oiseau)
+        self.__ajouterSliderParametre("graisseOiseau", "Graisse", "kg/m³", description="Correspond à la masse volumique de l'oiseau, car nous avons approximé les oiseaux comme des boules remplies de graisses.En réalité, c'est une autre approximation, car ils sont en réalité rempli de bile.", layout=oiseau)
+        self.__ajouterSliderParametre("rayonOiseau", "Rayon", "m", description="Le rayon de l'oiseau en mètres, car un oiseau est approximé avec une boule de bile.", layout=oiseau)
+        self.__ajouterSliderParametre("restitutionOiseau", "Restitution", description="Le coefficient de restitution de collision de l'oiseau. Contrôle l'intensité du rebondissement de l'oiseau après une collision.", layout=oiseau)
 
         _, slingshot = self.__ajouterGroupe("Slingshot")
-        self.__ajouterSliderParametre("constanteRappel", "Constante de rappel", "N/m", description="La constante de rappel de l'élastique du slingshot.", layout=slingshot)
+        self.__ajouterSliderParametre("rappelSlingshot", "Rappel", "N/m", description="La constante de rappel de l'élastique du slingshot. Agît comme un contrôle de puissance du slingshot.", layout=slingshot)
         self.__ajouterSliderParametre("distanceSlingshot", "Distance", "m", description="La distance horizontale entre le slingshot et l'oiseau.", layout=slingshot)
         self.__ajouterSliderParametre("hauteurSlingshot", "Hauteur", "m", description="La distance verticale entre le dessus du slingshot et le sol.", layout=slingshot)
 
         _, building = self.__ajouterGroupe("Bâtiment")
+        self.__ajouterSliderParametre("rappelStructure", "Rappel", "N/m", description="La constante de rappel des liens du bâtiment. Une plus haute constante de rappel crée des redressements plus rapides mais plus violents. Une constante de rappel petite crée des bâtiment mous et lents à se rétablir.", layout=building)
+        self.__ajouterSliderParametre("amortissementStructure", "Amortissement", "Ns/m²", description="Permet de stabiliser les ressorts agissant comme liaisons dans le bâtiment.", layout=building)
         self.__ajouterSliderParametre("massePoints", "Masse / point", "kg", description="La masse de chaque point dans le bâtiment simulé.", layout=building)
         self.__ajouterSliderParametre("restitutionStructure", "Restitution", description="Le coefficient de restitution du bâtiment simulé.", layout=building)
 
+        _, sol = self.__ajouterGroupe("Sol")
+        self.__ajouterSliderParametre("frictionStatique", "Friction statique", description="La friction statique du sol.", layout=sol)
+        self.__ajouterSliderParametre("frictionCinetique", "Friction cinétique", description="La friction cinétique du sol.", layout=sol)
+
         self.__engine.simulationReset.connect(self.chargerParametres)
+        self.setMinimumWidth(widget.sizeHint().width())
 
     @Slot()
     def __changerParametres(self, *_args) -> None:
@@ -247,7 +260,6 @@ class QParams(QGroupBox):
 
     def __ajouterSliderParametre(self, membre : str, nom : str, suffixe : str = "", description : str = "", decimales : int = 2, layout : QFormLayout | None = None) -> QRealSliderSpinBox:
         slider = QRealSliderSpinBox()
-        slider.setMinimumWidth(250)
         slider.setDecimals(decimales)
         if suffixe: slider.setSuffix(" "+suffixe)
         if description: slider.setToolTip(panelToolTip(nom, description))

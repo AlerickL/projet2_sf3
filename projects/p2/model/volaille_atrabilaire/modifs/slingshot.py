@@ -21,7 +21,7 @@ class Slingshot(Modificateur):
             if sujet.position[0, 0] < distance_slingshot and not self.__slingshot_termine:
                 p_slingshot : NDArray = np.array([distance_slingshot, params.hauteurSlingshot])
                 d : NDArray = p_slingshot - sujet.position[0]
-                sujet.forces[:] += params.constanteRappel *  d
+                sujet.forces[:] += params.rappelSlingshot *  d
                 sujet.forces[:, 1] += params.gravite * sujet.masse(params)
             elif sujet.position[0, 0] > distance_slingshot:
                 self.__slingshot_termine = True

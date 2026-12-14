@@ -25,17 +25,20 @@ class VolailleState:
         return 0.5 * self.masse_oiseau * np.linalg.norm(self.vitesse_oiseau[0]) ** 2
 
     def energie_potentielle(self) -> float:
-        return self.masse_oiseau * self.gravite * self.position_oiseau[0,1]
+        return self.masse_oiseau * self.gravite * (self.position_oiseau[0,1] - self.rayon_oiseau)
 
 
 class VolailleAtrabilaireSim(Simulation[VolailleState, VolailleParams]):
     def __init__(self, parametres : VolailleParams = VolailleParams()):
+        from projects.p2.model.volaille_atrabilaire.application_collision import AppliquerCollision
         super().__init__(parametres)
         self.__structure : Structure = Structure.construire_base()
         self.__oiseau : Oiseau = Oiseau(np.array([[0, 1]], np.float64))
         self.__modificateurs : list[Modificateur] = [Gravite(), Trainee(), Slingshot()]
+        self.__collisions : AppliquerCollision = AppliquerCollision(self)
         for mod in self.__modificateurs:
             mod.ajouter_sujet(self.oiseau)
+            mod.ajouter_sujet(self.structure.points)
         self.__modificateurs[0].ajouter_sujet(self.__structure.points)
         self.reset()
 
@@ -82,7 +85,7 @@ class VolailleAtrabilaireSim(Simulation[VolailleState, VolailleParams]):
         params = self.parameters()
         for modificateur in self.__modificateurs:
             modificateur.appliquer_tout(params)
-        self.structure.appliquer_liens()
+        self.__collisions.appliquer_sol(params)
         self.oiseau.step(params)
         self.structure.step(params)
 
@@ -92,7 +95,3 @@ class VolailleAtrabilaireSim(Simulation[VolailleState, VolailleParams]):
         self.__structure.reset()
         for mod in self.__modificateurs:
             mod.reset()
-
-    @override
-    def engineConfig(self) -> EngineConfig:
-        return EngineConfig(tickPeriod=periodForRate(60))

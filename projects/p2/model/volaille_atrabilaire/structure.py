@@ -47,7 +47,7 @@ class Structure:
             points : NDArray[np.float64] = np.array(decoder["points"])
             liens : NDArray[np.int32] = np.array(decoder["liens"])
 
-        struct = Structure(points, liens, chemin)
+        struct = Structure(Points(points), Liens(liens), chemin)
         struct.chemin = chemin
 
         return struct
@@ -61,27 +61,30 @@ class Structure:
     @staticmethod
     def construire_base() -> Structure:
         pts = np.array([[50,10],[50,50],[10,50],[10,10]], dtype = np.float64)
-        liens = np.array([[0,1],[1,2],[2,0],[3,0],[3,2],[3,0]], dtype = np.int32)
-        return Structure(Points(pts), Liens(liens),"")
+        liens = np.array([[0,1],[1,2],[2,3],[3,0],[1,3],[0,2]], dtype = np.int32)
+        return Structure(Points(pts), Liens(liens), "")
 
     def step(self, params : VolailleParams) -> None:
-        self.liens.appliquer(self.points, params)
         self.points.step(params)
+        self.appliquer_liens(params)
 
     def reset(self) -> None:
         self.points.reset()
         self.liens.reset()
 
-    def appliquer_liens(self) -> None:
+    def appliquer_liens(self, params : VolailleParams) -> None:
         """en cour"""
         premiers_points = self.liens.liaisons[:,0]
         seconds_points = self.liens.liaisons[:,1]
         pos_points_a = self.points.position[premiers_points]
         pos_points_b = self.points.position[seconds_points]
-        variation = pos_points_b-pos_points_a
-        distance = np.linalg.norm(pos_points_b-pos_points_a,axis=1)
-        vecteur_unitaire_x = variation[:,0]/distance
-        vecteur_unitaire_y = variation[:,1]/distance
-        etirement = -distance+self.__donnees
-        self.points.forces[premiers_points,0] += etirement * vecteur_unitaire_x[premiers_points]
-        self.points.forces[seconds_points,1] += etirement*vecteur_unitaire_y[seconds_points]
+        variation = pos_points_b - pos_points_a
+        distance = np.linalg.vector_norm(pos_points_b-pos_points_a,axis=1)
+        vecteur_unitaire = variation / distance[:, np.newaxis]
+        etirement = self.__donnees - distance
+        vitesse_rel1 = np.vecdot(self.points.vitesse[premiers_points, :], vecteur_unitaire)
+        vitesse_rel2 = np.vecdot(self.points.vitesse[seconds_points, :], vecteur_unitaire)
+        vitesse_rel = vitesse_rel2 - vitesse_rel1
+        Fr = (etirement - vitesse_rel * params.amortissementStructure)[:, np.newaxis] * vecteur_unitaire * params.rappelStructure
+        self.points.forces[premiers_points, :] -= Fr
+        self.points.forces[seconds_points, :] += Fr

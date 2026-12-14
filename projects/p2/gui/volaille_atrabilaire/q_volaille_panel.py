@@ -28,7 +28,7 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
     def __init__(self,parent: QWidget|None = None):
         super().__init__(VolailleAtrabilaireSim(VolailleParams()),parent)
 
-        self.__graphEnergie : QGraphique = QGraphique("Graphique de l'énergie de l'oiseau (J)",["Ug","K"], (0, 1000))
+        self.__graphEnergie : QGraphique = QGraphique("Graphique de l'énergie de l'oiseau (J)",["Ug","K","E"], (0, 1000))
         self.__graphTraj : QGraphique = QGraphique("Graphique de la trajectoire (m)",["h(t)","x(t)"], (0, 200))
 
         self.__vue = QVolailleVue()
@@ -100,7 +100,6 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
         drapeau : bool = runState is QSimulationEngine.RunState.Running
         self.__params.updateSettings(drapeau)
 
-
     @override
     def exportImages(self) -> dict[str, QImage] | None:
         images = {"view": self.__vue.renderImage(QVolaillePanel.TAILLE_IMAGE)}
@@ -136,7 +135,6 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
 
     @Slot(Snapshot)
     def __actualiser(self,snapshot:Snapshot):
-
         etat:VolailleState = snapshot.state
 
         temps = snapshot.time
@@ -145,5 +143,8 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
         hauteurOiseau = etat.position_oiseau[0,1]
         xOiseau = etat.position_oiseau[0, 0]
 
-        self.__graphEnergie.ajouterPoints(temps, [energiePotentielle, energieCinetique])
+        if energiePotentielle + energieCinetique > self.__graphEnergie.rangeY()[1]:
+            self.__graphEnergie.setRangeY(0, energiePotentielle + energieCinetique)
+
+        self.__graphEnergie.ajouterPoints(temps, [energiePotentielle, energieCinetique, energieCinetique + energiePotentielle])
         self.__graphTraj.ajouterPoints(temps,[hauteurOiseau, xOiseau])
