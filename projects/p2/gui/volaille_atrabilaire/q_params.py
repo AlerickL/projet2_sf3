@@ -265,13 +265,18 @@ class QParams(QGroupBox):
 
     def __ajouterComboBoxSprites(self, nom : str, description : str = "", layout : QFormLayout | None = None) -> QRealSliderSpinBox:
         comboBox = QComboBox()
-        comboBox.setCurrentIndex(0)
         comboBox.setMinimumWidth(250)
 
+        i : int = 0
         for item in avoirListeSprites():
+            i += 1
             item = item.removesuffix(".png")
             item = item.removeprefix("projects\\p2\\assets\\sprites\\")
             comboBox.addItem(item)
+
+            if item == "John":
+                comboBox.setCurrentIndex(i)
+                comboBox.setCurrentText(item)
         
         if description: comboBox.setToolTip(panelToolTip(nom, description))
         (self.__principalLayout if layout is None else layout).addRow(nom, comboBox)
