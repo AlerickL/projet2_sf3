@@ -86,6 +86,7 @@ class VolailleAtrabilaireSim(Simulation[VolailleState, VolailleParams]):
         for modificateur in self.__modificateurs:
             modificateur.appliquer_tout(params)
         self.__collisions.appliquer_sol(params)
+        self.__collisions.appliquer_mur(params)
         self.oiseau.step(params)
         self.structure.step(params)
 
