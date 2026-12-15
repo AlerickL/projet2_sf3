@@ -41,7 +41,7 @@ class QVolailleVue(QSimulationView[VolailleState]):
         self.__slingshotTermine : bool = False
         self.__vitesseAffiche : bool = False
 
-        self.__volailleDeCouleursAssorties : QImage = QImage("projects/p2/assets/sprites/gros_gras.png")
+        self.__volailleDeCouleursAssorties : QImage = QImage("projects/p2/assets/sprites/John.png")
 
         
     def centreCamera(self) -> tuple[float, float]:

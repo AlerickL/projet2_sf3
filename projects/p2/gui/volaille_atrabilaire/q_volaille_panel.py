@@ -92,7 +92,7 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
         pixmap = QPixmap(64,64)
         with QPainter(pixmap) as painter:
             painter.fillRect(QRect(0, 0, 64, 64), QColor("#87CEEB"))
-            painter.drawImage(QRect(QPoint(0, 0), QSize(64, 64)), QImage("projects/p2/assets/sprites/petit_monsieur_rouge.png"))
+            painter.drawImage(QRect(QPoint(0, 0), QSize(64, 64)), QImage("projects/p2/assets/sprites/John.png"))
         return QIcon(pixmap)
 
     @override
@@ -136,7 +136,8 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
 
     @override
     def exportView(self) -> dict[str, object] | None:
-        pass # À faire plus tard
+      pass
+
 
     @override
     def importView(self, values: dict[str, object]) -> None:
