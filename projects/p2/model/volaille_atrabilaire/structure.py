@@ -104,6 +104,6 @@ class Structure:
         vitesse_rel1 = np.vecdot(self.points.vitesse[premiers_points, :], vecteur_unitaire, dtype=np.float64)
         vitesse_rel2 = np.vecdot(self.points.vitesse[seconds_points, :], vecteur_unitaire, dtype=np.float64)
         vitesse_rel = vitesse_rel2 - vitesse_rel1
-        Fr = (etirement - vitesse_rel * params.amortissementStructure)[:, np.newaxis] * vecteur_unitaire * params.rappelStructure
+        Fr = (etirement * params.rappelStructure - vitesse_rel * params.amortissementStructure)[:, np.newaxis] * vecteur_unitaire
         np.add.at(self.points.forces, premiers_points, -Fr)
         np.add.at(self.points.forces, seconds_points, Fr)

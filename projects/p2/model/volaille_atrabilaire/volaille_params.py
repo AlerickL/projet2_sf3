@@ -18,7 +18,7 @@ class VolailleParams:
     graviteMin : ClassVar[float] = -50.0
     dtMin : ClassVar[float] = 0.001
     dtMax : ClassVar[float] = 0.1
-    rayonOiseauMax : ClassVar[float] = 5.0
+    rayonOiseauMax : ClassVar[float] = 2.0
     rayonOiseauMin : ClassVar[float] = 0.3
     graisseOiseauMax : ClassVar[float] = 10
     graisseOiseauMin : ClassVar[float] = 0.01
@@ -26,14 +26,14 @@ class VolailleParams:
     densiteAirMin : ClassVar[float] = 0.0
     ventMin : ClassVar[float] = 0.0
     ventMax : ClassVar[float] = 100.0
-    massePointsMax:ClassVar[float] = 100.0
+    massePointsMax:ClassVar[float] = 10.0
     massePointsMin : ClassVar[float] = 0.5
     rappelSlingshotMax : ClassVar[float] = 200.0
     rappelSlingshotMin : ClassVar[float] = 0.01
     distanceSlingshotMin : ClassVar[float] = 1.0
-    distanceSlingshotMax : ClassVar[float] = 10.0
-    hauteurSlingshotMin : ClassVar[float] = 1.0
-    hauteurSlingshotMax : ClassVar[float] = 10.0
+    distanceSlingshotMax : ClassVar[float] = 15.0
+    hauteurSlingshotMin : ClassVar[float] = 2.0
+    hauteurSlingshotMax : ClassVar[float] = 15.0
     hauteurSol : ClassVar[float] = 0.0
     rayonPoints : ClassVar[float] = 0.25
     restitutionOiseauMin : ClassVar[float] = 0.0
@@ -47,7 +47,7 @@ class VolailleParams:
     rappelStructureMin : ClassVar[float] = 0.0
     rappelStructureMax : ClassVar[float] = 500.0
     amortissementStructureMin : ClassVar[float] = 0.0
-    amortissementStructureMax : ClassVar[float] = 0.2
+    amortissementStructureMax : ClassVar[float] = 50.0
     etirementCritiqueMax : ClassVar[float] = 100.0
     etirementCritiqueMin : ClassVar[float] = 1.0
     forceCritiqueMax : ClassVar[float] = 100.0
@@ -72,7 +72,7 @@ class VolailleParams:
 
     rappelStructure : float = 200.0
 
-    amortissementStructure : float = 0.05
+    amortissementStructure : float = 1.0
 
     massePoints:float = 1.0
     """masse partagée par l'intégralité des points"""
