@@ -43,12 +43,12 @@ class AppliquerCollision:
         if collision is None:
             return
 
-        vitesse_sep : NDArray[np.float64] = np.ravel(collision.calculer_vitesse_separation(objet.vitesse))
-        masque = (vitesse_sep < 0) & (collision.masque)
+        vitesse_separation : NDArray[np.float64] = np.ravel(collision.calculer_vitesse_separation(objet.vitesse))
+        masque = (vitesse_separation < 0) & (collision.masque)
         if not np.any(masque):
             return
-        sep = -vitesse_sep[masque] * restitution
-        delta_v = sep - vitesse_sep[masque]
+        nouvelle_separation = -vitesse_separation[masque] * restitution
+        delta_v = nouvelle_separation - vitesse_separation[masque]
         impulsion = delta_v[:, np.newaxis] * collision.normale + collision.normale * collision.penetration[masque, np.newaxis]
         objet.vitesse[masque, :] += impulsion
         objet.position[masque, :] += collision.normale * collision.penetration[masque, np.newaxis]
@@ -74,7 +74,7 @@ class AppliquerCollision:
 class VolailleAtrabilaireSim(Simulation[VolailleState, VolailleParams]):
     def __init__(self, parametres : VolailleParams = VolailleParams()):
         super().__init__(parametres)
-        self.__structure : Structure = Structure.construire_structure(3, 7, 15, parametres.rayonPoints, 5)
+        self.__structure : Structure = Structure.construire_structure(25, 25, 15, parametres.rayonPoints, 5)
         self.__oiseau : Oiseau = Oiseau(np.array([[0, 2]], np.float64))
         self.__modificateurs : list[Modificateur] = [Gravite(), Trainee(), Slingshot()]
         self.__collisions : AppliquerCollision = AppliquerCollision(self)
