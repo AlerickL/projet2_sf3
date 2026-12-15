@@ -48,6 +48,7 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
         self.__params = QParams(engine)
         self.__params.changerVolaille.connect(self.changerVolaille)
         self.__params.changerZoom.connect(self.__vue.setModifZoom)
+        self.__params.changerAffichageVitesse.connect(self.__vue.afficherVitesse)
 
         self.__rafraichissementTemps = QTimer(self)
         self.__rafraichissementTemps.setInterval(round(1000/15))

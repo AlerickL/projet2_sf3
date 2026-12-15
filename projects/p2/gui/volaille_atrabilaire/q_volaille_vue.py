@@ -21,6 +21,7 @@ class QVolailleVue(QSimulationView[VolailleState]):
     CENTRE_INITIAL : tuple[float, float] = (0, 4)
     ZOOM_INITIAL : float = 10
     VITESSE_CAMERA : float = 0.75
+    
 
     RAYON_POINT_STRUCTURE : float = VolailleParams.rayonPoints
 
@@ -38,9 +39,11 @@ class QVolailleVue(QSimulationView[VolailleState]):
         self.__tailleCamera : tuple[float, float] = (self.__zoom * self.__aspectRatio, self.__zoom)
 
         self.__slingshotTermine : bool = False
+        self.__vitesseAffiche : bool = False
 
         self.__volailleDeCouleursAssorties : QImage = QImage("projects/p2/assets/sprites/gros_gras.png")
 
+        
     def centreCamera(self) -> tuple[float, float]:
         return self.__centreCamera
 
@@ -143,6 +146,25 @@ class QVolailleVue(QSimulationView[VolailleState]):
         rect : QRectF = self.transformerRectangle(state.position_oiseau[0, 0], state.position_oiseau[0, 1], state.rayon_oiseau * 2, state.rayon_oiseau * 2)
         painter.drawImage(rect, self.__volailleDeCouleursAssorties)
 
+    def __dessinerVitesse(self, painter : QPainter, state : VolailleState) -> None:
+
+        boutModele : tuple[float] = (state.position_oiseau[0, 0] + state.vitesse_oiseau[0, 0], 
+                                state.position_oiseau[0, 1] + state.vitesse_oiseau[0, 1])
+        bout : QPointF = self.transformerCoordonnees(boutModele[0], boutModele[1])
+        centreOiseau : QPointF = self.transformerCoordonnees(state.position_oiseau[0, 0], state.position_oiseau[0, 1])
+        diametreBout : float = state.rayon_oiseau / 3
+        rect : QRectF = self.transformerRectangle(boutModele[0], boutModele[1], diametreBout, diametreBout)
+
+        couleur : QColor = QColor("#138510")
+        painter.setBrush(couleur)
+        painter.setPen(couleur)
+        painter.drawLine(centreOiseau, bout)
+        painter.drawEllipse(rect)
+
+    @Slot()
+    def afficherVitesse(self) -> None:
+        self.__vitesseAffiche = not self.__vitesseAffiche
+
     def __dessinerSlingshot(self, painter : QPainter, state : VolailleState) -> None:
         """Dessine le slingshot et sa corde"""
         rect : QRectF = self.transformerRectangle(state.position_slingshot[0], state.position_slingshot[1] / 2, 0.25, state.position_slingshot[1])
@@ -162,8 +184,10 @@ class QVolailleVue(QSimulationView[VolailleState]):
         """Dessine un gros rectangle qui prend toute la place d'en bas"""
         pos : QPointF = self.transformerCoordonnees(0, 0)
         rect : QRectF = QRectF(0, pos.y(), self.width(), self.height() - pos.y())
+        gazon : QImage = QImage("projects/p2/assets/sprites/environnement/gazoune.png")
         painter.setBrush(QColor("#138510"))
         painter.drawRect(rect)
+        # painter.drawImage(rect, gazon)
 
     def __dessinerPoints(self, painter: QPainter, state : VolailleState) -> None:
         painter.setBrush(QColor("#818181"))
@@ -189,8 +213,10 @@ class QVolailleVue(QSimulationView[VolailleState]):
         self.__dessinerSol(painter, state)
         self.__dessinerSlingshot(painter, state)
         self.__dessinerOiseau(painter, state)
-        self.__dessinerPoints(painter,state)
-        self.__dessinerLiens(painter,state)
+        self.__dessinerPoints(painter, state)
+        self.__dessinerLiens(painter, state)
+        if self.__vitesseAffiche:
+            self.__dessinerVitesse(painter, state)
 
     @override
     def sizeHint(self) -> QSize:

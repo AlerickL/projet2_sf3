@@ -236,6 +236,9 @@ class QParams(QScrollArea):
         self.__ajouterSliderParametre("amortissementStructure", "Amortissement", "Ns/m²", description="Permet de stabiliser les ressorts agissant comme liaisons dans le bâtiment.", layout=building)
         self.__ajouterSliderParametre("massePoints", "Masse / point", "kg", description="La masse de chaque point dans le bâtiment simulé.", layout=building)
         self.__ajouterSliderParametre("restitutionStructure", "Restitution", description="Le coefficient de restitution du bâtiment simulé.", layout=building)
+        self.__ajouterSliderParametre("etirementCritique", "Etirement max", description="Le coefficient de restitution du bâtiment simulé.", layout=building)
+        self.__ajouterSliderParametre("forceCritique", "Impact max", "N", description="Le coefficient de restitution du bâtiment simulé.", layout=building)
+
 
         _, sol = self.__ajouterGroupe("Sol")
         self.__ajouterSliderParametre("frictionStatique", "Friction statique", description="La friction statique du sol.", layout=sol)
@@ -244,7 +247,7 @@ class QParams(QScrollArea):
         _, affichage = self.__ajouterGroupe("Affichage")
 
         vitesse_toggle = QRadioButton("Afficher")
-        vitesse_toggle.setChecked(True)
+        vitesse_toggle.setChecked(False)
         vitesse_toggle.toggled.connect(self.changerAffichageVitesse)
         affichage.addRow("Vitesse", vitesse_toggle)
 
