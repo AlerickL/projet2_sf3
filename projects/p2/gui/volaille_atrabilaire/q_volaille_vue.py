@@ -15,12 +15,15 @@ from projects.p2.model.volaille_atrabilaire.volaille_atrabilaire_sim import Vola
 import numpy as np
 from numpy.typing import NDArray
 
+from projects.p2.model.volaille_atrabilaire.volaille_params import VolailleParams
+
 class QVolailleVue(QSimulationView[VolailleState]):
     CENTRE_INITIAL : tuple[float, float] = (0, 4)
     ZOOM_INITIAL : float = 10
     VITESSE_CAMERA : float = 0.75
+    
 
-    RAYON_POINT_STRUCTURE : float =0.5
+    RAYON_POINT_STRUCTURE : float = VolailleParams.rayonPoints
 
     def __init__(self, parent:QWidget|None = None):
         super().__init__(VolailleState, parent)
@@ -32,12 +35,15 @@ class QVolailleVue(QSimulationView[VolailleState]):
         self.__centreCamera : tuple[float, float] = (self.CENTRE_INITIAL[0], self.CENTRE_INITIAL[1])
         self.__aspectRatio : float = self.width() / self.height()
         self.__zoom : float = self.ZOOM_INITIAL
+        self.__modifZoom : float = 1.0
         self.__tailleCamera : tuple[float, float] = (self.__zoom * self.__aspectRatio, self.__zoom)
 
         self.__slingshotTermine : bool = False
+        self.__vitesseAffiche : bool = False
 
         self.__volailleDeCouleursAssorties : QImage = QImage("projects/p2/assets/sprites/John.png")
 
+        
     def centreCamera(self) -> tuple[float, float]:
         return self.__centreCamera
 
@@ -59,6 +65,13 @@ class QVolailleVue(QSimulationView[VolailleState]):
     def setTailleCamera(self, value : tuple[float, float]) -> None:
         self.__tailleCamera = value
 
+    def modifZoom(self) -> float:
+        return self.__modifZoom
+
+    @Slot(float)
+    def setModifZoom(self, valeur : float) -> None:
+        self.__modifZoom = valeur
+
     def __zoomPourX(self, x : float, rayon : float = 0.0) -> float:
         return 2 * (abs(x - self.__centreCamera[0]) + rayon)
 
@@ -68,30 +81,31 @@ class QVolailleVue(QSimulationView[VolailleState]):
     def __avoirZoomVertical(self, state : VolailleState) -> float:
         zoom_oiseau = self.__zoomPourY(state.position_oiseau[0, 1], state.rayon_oiseau)
         zoom_slingshot = self.__zoomPourY(state.position_slingshot[1])
-        return max(zoom_oiseau, zoom_slingshot)
+        zoom_batiment = self.__zoomPourY(np.max(state.position_structure[:, 1]))
+        return max(zoom_oiseau, zoom_slingshot, zoom_batiment)
 
     def __avoirZoomHorizontal(self, state : VolailleState) -> float:
         zoom_oiseau = self.__zoomPourX((state.position_oiseau[0, 0]+np.mean(state.position_structure, axis=0)[0])/2, state.rayon_oiseau)
-        zoom_slingshot = self.__zoomPourX(state.position_slingshot[0]) if state.position_oiseau[0, 0] <= state.position_slingshot[0] else 0
+        zoom_slingshot = self.__zoomPourX(state.position_slingshot[0])
         centre_batiment = np.mean(state.position_structure[:, 0])
         zoom_batiment = self.__zoomPourX(centre_batiment, np.max(np.abs(state.position_structure[:, 0] - centre_batiment)))
         return max(zoom_oiseau, zoom_slingshot, zoom_batiment)
 
     def __avoirZoomOptimal(self, state : VolailleState) -> float:
-        return max(self.ZOOM_INITIAL, self.__avoirZoomHorizontal(state), self.__avoirZoomVertical(state))
+        return max(self.ZOOM_INITIAL, self.__avoirZoomHorizontal(state) / self.__aspectRatio + 4, self.__avoirZoomVertical(state) + 4)
 
     def __avoirCentreCamera(self, state : VolailleState) -> tuple[float, float]:
         def lerp(a : float, b : float, t : float) -> float:
             return a + (b - a) * t
         centre_batiment = np.mean(state.position_structure[:, 0])
-        centre_scene = (centre_batiment + state.position_oiseau[0, 0]) / 2
+        centre_scene = centre_batiment * 0.25 + state.position_slingshot[0] * 0.25 + state.position_oiseau[0, 0] * 0.5
         x = lerp(self.__centreCamera[0], centre_scene, self.VITESSE_CAMERA)
-        y = lerp(self.__centreCamera[1], self.CENTRE_INITIAL[1] + (self.__zoom - self.ZOOM_INITIAL) / 2, self.VITESSE_CAMERA)
+        y = lerp(self.__centreCamera[1], self.CENTRE_INITIAL[1] + (self.__zoom - self.ZOOM_INITIAL) / 2.5, self.VITESSE_CAMERA)
         return (x, y)
 
     def __updateEcran(self, state : VolailleState) -> None:
         self.__aspectRatio : float = self.width() / self.height()
-        self.__zoom : float = self.__avoirZoomOptimal(state)
+        self.__zoom : float = self.__avoirZoomOptimal(state) / self.__modifZoom
         self.__tailleCamera = (self.__zoom * self.__aspectRatio, self.__zoom)
         self.__centreCamera = self.__avoirCentreCamera(state)
 
@@ -132,6 +146,25 @@ class QVolailleVue(QSimulationView[VolailleState]):
         rect : QRectF = self.transformerRectangle(state.position_oiseau[0, 0], state.position_oiseau[0, 1], state.rayon_oiseau * 2, state.rayon_oiseau * 2)
         painter.drawImage(rect, self.__volailleDeCouleursAssorties)
 
+    def __dessinerVitesse(self, painter : QPainter, state : VolailleState) -> None:
+
+        boutModele : tuple[float] = (state.position_oiseau[0, 0] + state.vitesse_oiseau[0, 0], 
+                                state.position_oiseau[0, 1] + state.vitesse_oiseau[0, 1])
+        bout : QPointF = self.transformerCoordonnees(boutModele[0], boutModele[1])
+        centreOiseau : QPointF = self.transformerCoordonnees(state.position_oiseau[0, 0], state.position_oiseau[0, 1])
+        diametreBout : float = state.rayon_oiseau / 3
+        rect : QRectF = self.transformerRectangle(boutModele[0], boutModele[1], diametreBout, diametreBout)
+
+        couleur : QColor = QColor("#138510")
+        painter.setBrush(couleur)
+        painter.setPen(couleur)
+        painter.drawLine(centreOiseau, bout)
+        painter.drawEllipse(rect)
+
+    @Slot()
+    def afficherVitesse(self) -> None:
+        self.__vitesseAffiche = not self.__vitesseAffiche
+
     def __dessinerSlingshot(self, painter : QPainter, state : VolailleState) -> None:
         """Dessine le slingshot et sa corde"""
         rect : QRectF = self.transformerRectangle(state.position_slingshot[0], state.position_slingshot[1] / 2, 0.25, state.position_slingshot[1])
@@ -151,12 +184,14 @@ class QVolailleVue(QSimulationView[VolailleState]):
         """Dessine un gros rectangle qui prend toute la place d'en bas"""
         pos : QPointF = self.transformerCoordonnees(0, 0)
         rect : QRectF = QRectF(0, pos.y(), self.width(), self.height() - pos.y())
+        gazon : QImage = QImage("projects/p2/assets/sprites/environnement/gazoune.png")
         painter.setBrush(QColor("#138510"))
         painter.drawRect(rect)
+        # painter.drawImage(rect, gazon)
 
     def __dessinerPoints(self, painter: QPainter, state : VolailleState) -> None:
         painter.setBrush(QColor("#818181"))
-        tailles : NDArray[np.float64] = np.full((state.position_structure.shape[0]), self.RAYON_POINT_STRUCTURE, dtype=np.float64)
+        tailles : NDArray[np.float64] = np.full((state.position_structure.shape[0]), 2 * self.RAYON_POINT_STRUCTURE, dtype=np.float64)
         rectangles : NDArray[np.float64] = self.transformerRectangleNumpy(state.position_structure[:, 0], state.position_structure[:, 1], tailles, tailles)
         for i in range(state.position_structure.shape[0]):
             rect: QRectF = QRectF(*rectangles[i, :])
@@ -178,8 +213,10 @@ class QVolailleVue(QSimulationView[VolailleState]):
         self.__dessinerSol(painter, state)
         self.__dessinerSlingshot(painter, state)
         self.__dessinerOiseau(painter, state)
-        self.__dessinerPoints(painter,state)
-        self.__dessinerLiens(painter,state)
+        self.__dessinerPoints(painter, state)
+        self.__dessinerLiens(painter, state)
+        if self.__vitesseAffiche:
+            self.__dessinerVitesse(painter, state)
 
     @override
     def sizeHint(self) -> QSize:

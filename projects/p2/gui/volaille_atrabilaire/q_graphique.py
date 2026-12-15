@@ -32,8 +32,8 @@ class QGraphique(pg.PlotWidget):
         legend : pg.LegendItem = pg.LegendItem(colCount=self.__nombreCourbe, labelTextSize="10pt")
 
         self.setSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Maximum)
-        self.setMinimumWidth(350)
-        self.setMinimumHeight(200)
+        self.setMinimumSize(350, 200)
+        self.setMaximumWidth(500)
 
         self.__temps:NDArray[np.float64] = np.zeros(self.MAX_VALEURS, dtype=np.float64)
         self.__valeursVisuelles:NDArray[np.float64] = np.zeros((self.MAX_VALEURS, self.__nombreCourbe), dtype=np.float64)
@@ -47,13 +47,20 @@ class QGraphique(pg.PlotWidget):
             legend.addItem(self.__courbes[i], noms[i])
         self.__viewBox : pg.ViewBox = self.getViewBox()
 
-        if yrange is not None:
-            self.__viewBox.setYRange(yrange[0], yrange[1])
+        self.__yrange : tuple[float, float] = yrange if yrange else (0, 100)
+        self.__viewBox.setYRange(self.__yrange[0], self.__yrange[1])
         self.__viewBox.disableAutoRange()
 
         for i in range(self.__nombreCourbe):
             self.addItem(self.__courbes[i])
         legend.setParentItem(self.getPlotItem())
+
+    def rangeY(self) -> tuple[float, float]:
+        return self.__yrange
+
+    def setRangeY(self, min : float, max : float) -> None:
+        self.__yrange = (min, max)
+        self.__viewBox.setYRange(min, max)
 
     def valeurs(self) -> NDArray[np.float64]:
         return self.__valeurs[:self.__nbreValeurs, :]

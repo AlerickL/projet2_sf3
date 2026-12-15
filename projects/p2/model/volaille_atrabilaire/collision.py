@@ -18,8 +18,8 @@ class InfoCollision:
     masque : NDArray[np.bool] | None = None
     """Le masque des objets B concernés."""
 
-    def calculer_vitesse_separation(self, v0 : NDArray[np.float64], v1 : NDArray[np.float64] | float = 0) -> float:
-        if self.masque:
+    def calculer_vitesse_separation(self, v0 : NDArray[np.float64], v1 : NDArray[np.float64] | float = 0) -> float | NDArray[np.float64]:
+        if self.masque is not None:
             vitesse_relative = v0[:, np.newaxis] - v1
         else:
             vitesse_relative = v0 - v1
@@ -40,7 +40,7 @@ class DetectionCollision:
         masque : NDArray[np.bool] = cy - h <= r
         if not np.any(masque):
             return None
-        return InfoCollision(np.array([0, 1]), r - (cy - h), masque)
+        return InfoCollision(np.array([0, 1], np.float64), r - (cy - h), masque)
 
     @staticmethod
     def collision_segment_segments(x1 : float, y1 : float, x2 : float, y2 : float, x3 : NDArray[np.float64], y3 : NDArray[np.float64], x4 : NDArray[np.float64], y4 : NDArray[np.float64]) -> InfoCollision | None:
@@ -70,45 +70,43 @@ class DetectionCollision:
             return InfoCollision(np.array([x2 - x1, y2 - y1]) / np.sqrt((x2 - x1)**2 + (y2 - y1)**2), np.abs(u_a - 0.5))
 
     @staticmethod
-    def point_plus_proche(cx : float, cy : float, x1 : float|NDArray[np.float64], y1 : float|NDArray[np.float64], x2 : float|NDArray[np.float64], y2 : float|NDArray[np.float64]) -> NDArray[np.float64]:
-        A1 : float|NDArray[np.float64] = y2 - y1
-        B1 : float|NDArray[np.float64] = x1 - x2
-        C1 : float|NDArray[np.float64] = A1 * x1 + B1 * y1
-        C2 : float|NDArray[np.float64] = -B1*cx + A1*cy
-        det : float|NDArray[np.float64] = A1*A1 - B1*B1
+    def points_plus_proches(cx : float, cy : float, x1 : NDArray[np.float64], y1 : NDArray[np.float64], x2 : NDArray[np.float64], y2 : NDArray[np.float64]) -> NDArray[np.float64]:
+        a1 : NDArray[np.float64] = y2 - y1
+        b1 : NDArray[np.float64] = x1 - x2
+        c1 : NDArray[np.float64] = a1 * x1 + b1 * y1
+        c2 : NDArray[np.float64] = -b1*cx + a1*cy
+        det : NDArray[np.float64] = a1*a1 - b1*b1
 
-        if det != 0:
-            x = (A1 * C1 - B1 * C2) / det
-            y = (A1 * C2 + B1 * C1) / det
-            return np.array([x, y])
-        else:
-            return np.array([cx, cy])
-
-    @staticmethod
-    def points_plus_proches(cx : NDArray[np.float64], cy : NDArray[np.float64], x1 : NDArray[np.float64], y1 : NDArray[np.float64], x2 : NDArray[np.float64], y2 : NDArray[np.float64]) -> NDArray[np.float64]:
-        A1 : NDArray[np.float64] = y2 - y1
-        B1 : NDArray[np.float64] = x1 - x2
-        C1 : NDArray[np.float64] = A1 * x1 + B1 * y1
-        C2 : NDArray[np.float64] = -B1*cx[:, np.newaxis] + A1*cy[:, np.newaxis]
-        det : NDArray[np.float64] = A1*A1 - B1*B1
-
-        masque : NDArray[np.bool] = det != 0
-        pts = np.empty((cx.shape[0], 2))
-
-        pts[masque, 0] = (A1 * C1 - B1 * C2) / det
-        pts[masque, 1] = (A1 * C2 + B1 * C1) / det
-        pts[~masque, 0] = cx
-        pts[~masque, 1] = cy
-        return pts
+        masque = det != 0
+        resultat : NDArray[np.float64] = np.empty((x1.shape[0], 2), np.float64)
+        resultat[masque, 0] = (a1[masque] * c1[masque] - b1[masque] * c2[masque]) / det[masque]
+        resultat[masque, 1] = (a1[masque] * c2[masque] + b1[masque] * c1[masque]) / det[masque]
+        resultat[np.logical_not(masque), 0] = cx
+        resultat[np.logical_not(masque), 1] = cy
+        return resultat
 
     @staticmethod
     def collision_cercle_segments(cx : float, cy : float, r : float, x1 : NDArray[np.float64], y1 : NDArray[np.float64], x2 : NDArray[np.float64], y2 : NDArray[np.float64]) -> InfoCollision | None:
-        pt : NDArray[np.float64] = DetectionCollision.point_plus_proche(cx, cy, x1, y1, x2, y2)
-        u = (cx - x1) / (x2 - x1)
+        """Detecte les collisions entre un cercle et un groupe de segments.
+        Un segment est compose de deux points extremes.
+        Args:
+            - cx (float) : Centre du cercle en x
+            - cy (float) : Centre du cercle en y
+            - r (float) : Rayon du cercle
+            - x1 (NDArray[np.float64]) : Les positions en x des premiers points des segments
+            - y1 (NDArray[np.float64]) : Les positions en y des premiers points des segments
+            - x2 (NDArray[np.float64]) : Les positions en x des seconds points des segments
+            - y2 (NDArray[np.float64]) : Les positions en y des seconds points des segments
+        Returns:
+            InfoCollision : L'information des collisions ou None s'il y en a aucune."""
+        pt : NDArray[np.float64] = DetectionCollision.points_plus_proches(cx, cy, x1, y1, x2, y2)
+        v = np.c_[cx - x1, cy - y1]
+        u = np.c_[x2 - x1, y2 - y1] / np.sqrt((x2 - x1)**2 + (y2 - y1)**2)[:, np.newaxis]
+        v_u = np.vecdot(v, u, dtype=np.float64)
         dp : NDArray[np.float64] = np.array([cx, cy])[:, np.newaxis] - pt
-        d : NDArray[np.float64] = np.linalg.vector_norm(dp, axis=1)
+        d : NDArray[np.float64] = np.linalg.vector_norm(dp)
 
-        masque : NDArray[np.bool] = np.logical_and(d <= r, u >= 0, u <= 1)
+        masque : NDArray[np.bool] = np.logical_and(d <= r, v_u >= 0, v_u <= 1)
         if not np.any(masque):
             return None
 

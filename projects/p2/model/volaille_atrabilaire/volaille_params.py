@@ -18,7 +18,7 @@ class VolailleParams:
     graviteMin : ClassVar[float] = -50.0
     dtMin : ClassVar[float] = 0.001
     dtMax : ClassVar[float] = 0.1
-    rayonOiseauMax : ClassVar[float] = 5.0
+    rayonOiseauMax : ClassVar[float] = 2.0
     rayonOiseauMin : ClassVar[float] = 0.3
     graisseOiseauMax : ClassVar[float] = 10
     graisseOiseauMin : ClassVar[float] = 0.01
@@ -26,20 +26,32 @@ class VolailleParams:
     densiteAirMin : ClassVar[float] = 0.0
     ventMin : ClassVar[float] = 0.0
     ventMax : ClassVar[float] = 100.0
-    massePointsMax:ClassVar[float] = 1000.0
-    massePointsMin : ClassVar[float] = 0.01
-    constanteRappelMax : ClassVar[float] = 200.0
-    constanteRappelMin : ClassVar[float] = 0.01
+    massePointsMax:ClassVar[float] = 10.0
+    massePointsMin : ClassVar[float] = 0.5
+    rappelSlingshotMax : ClassVar[float] = 200.0
+    rappelSlingshotMin : ClassVar[float] = 0.01
     distanceSlingshotMin : ClassVar[float] = 1.0
-    distanceSlingshotMax : ClassVar[float] = 10.0
-    hauteurSlingshotMin : ClassVar[float] = 1.0
-    hauteurSlingshotMax : ClassVar[float] = 10.0
+    distanceSlingshotMax : ClassVar[float] = 15.0
+    hauteurSlingshotMin : ClassVar[float] = 2.0
+    hauteurSlingshotMax : ClassVar[float] = 15.0
     hauteurSol : ClassVar[float] = 0.0
+    rayonPoints : ClassVar[float] = 0.25
     restitutionOiseauMin : ClassVar[float] = 0.0
     restitutionOiseauMax : ClassVar[float] = 1.0
     restitutionStructureMin : ClassVar[float] = 0.0
     restitutionStructureMax : ClassVar[float] = 1.0
-
+    frictionStatiqueMin : ClassVar[float] = 0.0
+    frictionStatiqueMax : ClassVar[float] = 10.0
+    frictionCinetiqueMin : ClassVar[float] = 0.0
+    frictionCinetiqueMax : ClassVar[float] = 10.0
+    rappelStructureMin : ClassVar[float] = 0.0
+    rappelStructureMax : ClassVar[float] = 500.0
+    amortissementStructureMin : ClassVar[float] = 0.0
+    amortissementStructureMax : ClassVar[float] = 50.0
+    etirementCritiqueMax : ClassVar[float] = 100.0
+    etirementCritiqueMin : ClassVar[float] = 1.0
+    forceCritiqueMax : ClassVar[float] = 100.0
+    forceCritiqueMin : ClassVar[float] = 1.0
 
     gravite:float = 9.81
     """La gravité qui s'applique ; quand elle est positive, elle est dirigée vers le bas."""
@@ -58,13 +70,17 @@ class VolailleParams:
     restitutionStructure : float = 0.5
     """Correspond au coefficient de restitution du batiment."""
 
+    rappelStructure : float = 200.0
+
+    amortissementStructure : float = 1.0
+
     massePoints:float = 1.0
     """masse partagée par l'intégralité des points"""
 
     dt:float = field(default=0.01,metadata={"reset":True})
     """pas de temps"""
 
-    constanteRappel : float = 10.0
+    rappelSlingshot : float = 10.0
     """La constante de rappel du slingshot."""
 
     distanceSlingshot : float = field(default=5.0, metadata={"reset":True})
@@ -72,6 +88,17 @@ class VolailleParams:
 
     hauteurSlingshot : float = field(default=3.5, metadata={"reset":True})
     """La hauteur du slingshot depuis le sol."""
+
+    frictionStatique : float = 0.54
+    """Le coefficient de friction statique du sol."""
+
+    frictionCinetique : float = 0.32
+    """Le coefficient de friction cinétique du sol."""
+    etirementCritique : float = field(default=5.0, metadata={"reset":True})
+    """Étirement critique avant la déchirure"""
+
+    forceCritique : float = field(default=5.0, metadata={"reset":True})
+    """Force critique exercé sur un lien avant qu'il brise"""
 
     def __post_init__(self) -> None:
         def check_parametre(nom : str):
@@ -87,11 +114,16 @@ class VolailleParams:
         check_parametre("rayonOiseau")
         check_parametre("restitutionOiseau")
         check_parametre("restitutionStructure")
+        check_parametre("amortissementStructure")
         check_parametre("massePoints")
         check_parametre("dt")
-        check_parametre("constanteRappel")
+        check_parametre("rappelSlingshot")
         check_parametre("distanceSlingshot")
         check_parametre("hauteurSlingshot")
+        check_parametre("frictionStatique")
+        check_parametre("frictionCinetique")
+        check_parametre("etirementCritique")
+        check_parametre('forceCritique')
 
-        if not (self.ventMin <= (self.vent[0] ** 2 + self.vent[1]**2)**0.5 <= self.ventMax):
+        if not (self.ventMin - 0.001 <= (self.vent[0] ** 2 + self.vent[1]**2)**0.5 <= self.ventMax + 0.001):
             raise ValueError(f"La norme de vent doit rester dans l'intervale [{self.ventMin}, {self.ventMax}]. A reçu {self.vent} avec une norme de {(self.vent[0] ** 2 + self.vent[1] ** 2) ** 0.5}")

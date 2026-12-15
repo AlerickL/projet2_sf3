@@ -3,16 +3,14 @@ from numpy.typing import NDArray
 from projects.p2.model.volaille_atrabilaire.points import Points
 from projects.p2.model.volaille_atrabilaire.volaille_params import VolailleParams
 
-class Liens: 
+class Liens:
     def __init__(self, liaisons : NDArray[np.int32]):
-        self.__liaisons : NDArray[np.int32] = liaisons
+        self.__liaison_initiales : NDArray[np.int32] = liaisons
+        self.__liaisons : NDArray[np.int32] = liaisons.copy()
 
     @property
     def liaisons(self) -> NDArray[np.int32]:
         return self.__liaisons
 
-    def appliquer(self, points : Points, params : VolailleParams) -> None:
-        pass
-
     def reset(self) -> None:
-        pass
+        self.__liaisons = self.__liaison_initiales.copy()
