@@ -26,8 +26,8 @@ class VolailleParams:
     densiteAirMin : ClassVar[float] = 0.0
     ventMin : ClassVar[float] = 0.0
     ventMax : ClassVar[float] = 100.0
-    massePointsMax:ClassVar[float] = 1000.0
-    massePointsMin : ClassVar[float] = 1.0
+    massePointsMax:ClassVar[float] = 100.0
+    massePointsMin : ClassVar[float] = 0.5
     rappelSlingshotMax : ClassVar[float] = 200.0
     rappelSlingshotMin : ClassVar[float] = 0.01
     distanceSlingshotMin : ClassVar[float] = 1.0
@@ -45,9 +45,9 @@ class VolailleParams:
     frictionCinetiqueMin : ClassVar[float] = 0.0
     frictionCinetiqueMax : ClassVar[float] = 10.0
     rappelStructureMin : ClassVar[float] = 0.0
-    rappelStructureMax : ClassVar[float] = 150.0
+    rappelStructureMax : ClassVar[float] = 500.0
     amortissementStructureMin : ClassVar[float] = 0.0
-    amortissementStructureMax : ClassVar[float] = 0.6
+    amortissementStructureMax : ClassVar[float] = 0.2
     etirementCritiqueMax : ClassVar[float] = 100.0
     etirementCritiqueMin : ClassVar[float] = 1.0
     forceCritiqueMax : ClassVar[float] = 100.0
@@ -70,9 +70,9 @@ class VolailleParams:
     restitutionStructure : float = 0.5
     """Correspond au coefficient de restitution du batiment."""
 
-    rappelStructure : float = 100.0
+    rappelStructure : float = 200.0
 
-    amortissementStructure : float = 0.5
+    amortissementStructure : float = 0.05
 
     massePoints:float = 1.0
     """masse partagée par l'intégralité des points"""

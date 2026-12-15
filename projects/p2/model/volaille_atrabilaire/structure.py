@@ -59,6 +59,23 @@ class Structure:
         return Structure(Points(pts), Liens(liens), "")
 
     @staticmethod
+    def construire_structure(colonnes : int, rangees : int, origine_x : float, origine_y : float, taille_bloc : float) -> Structure:
+        # Holy numpy hell
+
+        # Meshgrid -> points en grille
+        pts = np.array(np.meshgrid(np.arange(origine_x, origine_x + colonnes * taille_bloc, taille_bloc, dtype=np.float64), np.arange(origine_y, origine_y + rangees * taille_bloc, taille_bloc, dtype=np.float64))).T.reshape(-1, 2)
+        # i <-> i + 1 à l'intérieur de chaque colonne. Prochaine colonne : i' = i + rangees
+        liens_colonnes = np.c_[np.arange(0, rangees - 1, dtype=np.int32).repeat(colonnes), np.arange(1, rangees, dtype=np.int32).repeat(colonnes)] + (np.arange(0, (rangees - 1) * colonnes, dtype=np.int32) % colonnes * rangees)[:, np.newaxis]
+        # i <-> i + rangees à l'intérieur de chaque rangée. Prochaine rangée : i' = i + 1
+        liens_rangees = np.c_[(np.arange(0, colonnes - 1, dtype=np.int32) * rangees).repeat(rangees), (np.arange(1, colonnes, dtype=np.int32) * rangees).repeat(rangees)] + (np.arange(0, (colonnes - 1) * rangees, dtype=np.int32) % rangees)[:, np.newaxis]
+        # i <-> i + rangees + 1 à l'intérieur de chaque colonne. Prochaine colonne : i' = i + rangees
+        liens_diagonals1 = np.c_[np.arange(0, rangees - 1, dtype=np.int32).repeat(colonnes - 1), np.arange(rangees + 1, 2 * rangees, dtype=np.int32).repeat(colonnes - 1)] + (np.arange(0, (colonnes - 1) * (rangees - 1), dtype=np.int32) % (colonnes - 1) * rangees)[:, np.newaxis]
+        # i + 1 <-> i + rangees à l'intérieur de chaque colonne. Prochaine colonne : i' = i + rangees
+        liens_diagonals2 = np.c_[np.arange(1, rangees, dtype=np.int32).repeat(colonnes - 1), np.arange(rangees, 2 * rangees - 1, dtype=np.int32).repeat(colonnes - 1)] + (np.arange(0, (colonnes - 1) * (rangees - 1), dtype=np.int32) % (colonnes - 1) * rangees)[:, np.newaxis]
+        liens = np.r_[liens_colonnes, liens_rangees, liens_diagonals1[1::2, :], liens_diagonals2[:-1:2, :]]
+        return Structure(Points(pts), Liens(liens), "")
+
+    @staticmethod
     def construire_base() -> Structure:
         pts = np.array([[50,10],[50,50],[10,50],[10,10]], dtype = np.float64)
         liens = np.array([[0,1],[1,2],[2,3],[3,0],[1,3]], dtype = np.int32)
@@ -80,11 +97,13 @@ class Structure:
         pos_points_b = self.points.position[seconds_points]
         variation = pos_points_b - pos_points_a
         distance = np.linalg.vector_norm(pos_points_b-pos_points_a,axis=1)
-        vecteur_unitaire = variation / distance[:, np.newaxis]
+        masque = distance != 0
+        vecteur_unitaire = np.zeros_like(variation, dtype=np.float64)
+        vecteur_unitaire[masque, :] = variation[masque] / distance[masque, np.newaxis]
         etirement = self.__donnees - distance
-        vitesse_rel1 = np.vecdot(self.points.vitesse[premiers_points, :], vecteur_unitaire)
-        vitesse_rel2 = np.vecdot(self.points.vitesse[seconds_points, :], vecteur_unitaire)
+        vitesse_rel1 = np.vecdot(self.points.vitesse[premiers_points, :], vecteur_unitaire, dtype=np.float64)
+        vitesse_rel2 = np.vecdot(self.points.vitesse[seconds_points, :], vecteur_unitaire, dtype=np.float64)
         vitesse_rel = vitesse_rel2 - vitesse_rel1
         Fr = (etirement - vitesse_rel * params.amortissementStructure)[:, np.newaxis] * vecteur_unitaire * params.rappelStructure
-        self.points.forces[premiers_points, :] -= Fr
-        self.points.forces[seconds_points, :] += Fr
+        np.add.at(self.points.forces, premiers_points, -Fr)
+        np.add.at(self.points.forces, seconds_points, Fr)

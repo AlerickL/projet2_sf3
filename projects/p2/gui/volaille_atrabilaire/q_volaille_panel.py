@@ -152,6 +152,9 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
     def __actualiser(self,snapshot:Snapshot):
         etat:VolailleState = snapshot.state
 
+        if not np.all(np.isfinite(etat.position_structure)):
+            self.engine().reset()
+
         temps = snapshot.time
         energiePotentielle = etat.energie_potentielle()
         energieCinetique = etat.energie_cinetique()

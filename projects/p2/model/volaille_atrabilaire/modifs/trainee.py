@@ -8,7 +8,7 @@ from projects.p2.model.volaille_atrabilaire.oiseau import Oiseau
 class Trainee(Modificateur):
     @override
     def appliquer(self, params : VolailleParams, sujet : ObjetSimule) -> None:
-        vitesse_relative = (np.array(params.vent) - sujet.vitesse) / 1000.0
+        vitesse_relative = (np.array([params.vent]) - sujet.vitesse) / 1000.0
         V = np.linalg.vector_norm(vitesse_relative, axis=1)
         mask = V != 0
         if not np.any(mask):
