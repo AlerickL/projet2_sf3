@@ -8,6 +8,8 @@ from dataclasses import dataclass
 from typing import override
 from projects.p2.model.volaille_atrabilaire.modificateur import Modificateur
 from projects.p2.model.volaille_atrabilaire.modificateurs_concrets import *
+from projects.p2.model.volaille_atrabilaire.collision import InfoCollision, DetectionCollision
+from projects.p2.model.volaille_atrabilaire.objet_simule import ObjetSimule
 
 @dataclass(frozen=True)
 class VolailleState:
@@ -28,9 +30,49 @@ class VolailleState:
         return self.masse_oiseau * self.gravite * (self.position_oiseau[0,1] - self.rayon_oiseau)
 
 
+class AppliquerCollision:
+    def __init__(self, sim : VolailleAtrabilaireSim) -> None:
+        self.__sim : VolailleAtrabilaireSim = sim
+
+    @property
+    def sim(self) -> VolailleAtrabilaireSim:
+        return self.__sim
+
+    def __appliquer_sol(self, objet : ObjetSimule, r : float, restitution : float, params : VolailleParams) -> None:
+        collision : InfoCollision | None = DetectionCollision.collision_cercles_sol(objet.position[:, 1], r, params.hauteurSol)
+        if collision is None:
+            return
+
+        vitesse_sep : NDArray[np.float64] = np.ravel(collision.calculer_vitesse_separation(objet.vitesse))
+        masque = (vitesse_sep < 0) & (collision.masque)
+        if not np.any(masque):
+            return
+        sep = -vitesse_sep[masque] * restitution
+        delta_v = sep - vitesse_sep[masque]
+        impulsion = delta_v[:, np.newaxis] * collision.normale + collision.normale * collision.penetration[masque, np.newaxis]
+        objet.vitesse[masque, :] += impulsion
+        objet.position[masque, :] += collision.normale * collision.penetration[masque, np.newaxis]
+
+        masque_us = masque & (np.abs(objet.vitesse[:, 0]) < 1) & (np.abs(objet.forces[:, 0]) <= params.frictionStatique) # Friction statique
+        masque_uc = masque & (np.abs(objet.vitesse[:, 0]) > 0) # Friction cinétique
+
+        objet.vitesse[masque_us, 0] = 0
+        objet.forces[masque_us, 0] = 0
+        objet.forces[masque_uc, 0] -= np.sign(objet.vitesse[masque_uc, 0]) * params.frictionCinetique * objet.masse(params) * params.gravite
+
+    def appliquer_sol(self, params : VolailleParams) -> None:
+        self.__appliquer_sol(self.sim.oiseau, params.rayonOiseau, params.restitutionOiseau, params)
+        self.__appliquer_sol(self.sim.structure.points, params.rayonPoints, params.restitutionStructure, params)
+
+    def appliquer_oiseau_murs(self, params : VolailleParams) -> None:
+        pass
+
+    def appliquer_murs_murs(self, params : VolailleParams) -> None:
+        pass
+
+
 class VolailleAtrabilaireSim(Simulation[VolailleState, VolailleParams]):
     def __init__(self, parametres : VolailleParams = VolailleParams()):
-        from projects.p2.model.volaille_atrabilaire.application_collision import AppliquerCollision
         super().__init__(parametres)
         self.__structure : Structure = Structure.construire_structure(3, 7, 15, parametres.rayonPoints, 5)
         self.__oiseau : Oiseau = Oiseau(np.array([[0, 2]], np.float64))
