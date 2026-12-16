@@ -74,7 +74,7 @@ class AppliquerCollision:
 class VolailleAtrabilaireSim(Simulation[VolailleState, VolailleParams]):
     def __init__(self, parametres : VolailleParams = VolailleParams()):
         super().__init__(parametres)
-        self.__structure : Structure = Structure.construire_structure(25, 25, 15, parametres.rayonPoints, 5)
+        self.__structure : Structure = Structure.construire_structure(3, 5, 15, parametres.rayonPoints, 5)
         self.__oiseau : Oiseau = Oiseau(np.array([[0, 2]], np.float64))
         self.__modificateurs : list[Modificateur] = [Gravite(), Trainee(), Slingshot()]
         self.__collisions : AppliquerCollision = AppliquerCollision(self)

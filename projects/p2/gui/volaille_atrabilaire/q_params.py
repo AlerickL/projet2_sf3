@@ -302,8 +302,7 @@ class QParams(QScrollArea):
         for item in avoirListeSprites():
             i += 1
             item = item.removesuffix(".png")
-            item = item.removeprefix("projects\\p2\\assets\\sprites\\")
-            item = item.removeprefix("projects/p2/assets/sprites/")
+            item = item.removeprefix("projects\\p2\\assets\\sprites\\oiseau\\")
             comboBox.addItem(item)
 
             if item == "John":
@@ -364,11 +363,10 @@ class QParams(QScrollArea):
 def avoirListeSprites() -> list[str]:
     """Retourne la liste des sprites disponibles pour l'oiseau"""
 
-    fichiersSprites : Path = Path("projects/p2/assets/sprites")
+    fichiersSprites : Path = Path("projects/p2/assets/sprites/oiseau")
     listeSprites : list[str] = []
 
     for fichier in fichiersSprites.iterdir():
-
         listeSprites.append(str(fichier))
 
     return listeSprites
