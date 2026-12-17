@@ -6,7 +6,10 @@ class VolailleState <<dataclass>> {
     + position_oiseau : np.ndarray[2d, float]
     + vitesse_oiseau : np.ndarray[1d, float]
     + acceleration_oiseau : np.ndarray[1d, float]
-    + temps : np.ndarray[1d, float]
+    + masse_oiseau : float
+    + gravite : float
+    + rayon_oiseau : float
+    + position_Slingshot : tuple[float, float]
     + E_k() : float
     + E_p() : float
 }
@@ -17,14 +20,28 @@ class VolailleParams <<dataclass>> {
     ...
 }
 
+abstract Simulation <S, P | None> {
+    + params : P | None
+    + <<property>> dt() : float
+    + <<property>> {abstract} step() : None
+    + <<property>> {abstract} reset() : None
+    + {abstract} frozen_state() : S
+    + PARAMETERS() : P
+    + engineConfig() : EngineConfig 
+    + <<property>> finished() : bool
+}
+
+
 class VolailleAtrabilaireSim <VolailleState, VolailleParams> {
     + <<property>> dt : float {readonly}
     + <<property>> structure : Structure
     + <<property>> oiseau : Oiseau
+    + modificateur : list[Modificateur]
+    + collisions : ApplicationCollision
     + frozen_state() : EtatSimulation
-    + step() : None
-    + reset() : None
 }
+
+VolailleAtrabilaireSim -^ Simulation
 
 VolailleAtrabilaireSim *-- Structure
 VolailleAtrabilaireSim *-- Oiseau
@@ -137,12 +154,14 @@ DetectionCollision *-- InfoCollision
 class ApplicationCollision {
     + <<property>> sim : VolailleAtrabilaireSim
     + ApplicationCollision(sim : VolailleAtrabilaireSim)
-    - appliquer_sol(params : VolailleParams) : None
+    - appliquer_sol(objet : ObjetSimule, rayon : float, restitution : float, params : VolailleParams) : None
     + appliquer_sol(params : VolailleParams) : None
     + appliquer_oiseau_murs(params : VolailleParams) : None
+    - appliquer_oiseau_murs(params : VolailleParams) : None
+    
     + appliquer_murs_murs(params : VolailleParams) : None
 }
 
 ApplicationCollision <-- DetectionCollision
-
+ApplicationCollision --- VolailleAtrabilaireSim
 @enduml

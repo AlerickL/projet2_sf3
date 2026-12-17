@@ -14,18 +14,13 @@ Les diagrammes sont des fichiers image déposés dans le dossier `doc/out/assets
 
 Remplacez le contenu des sections par le vôtre, puis retirez les consignes en italique.
 
-## Version initiale
+## Première Version 
 
-*Insérez ici les diagrammes produits avant le début de la programmation. Ils ne doivent pas être parfaits. Une fois la programmation commencée, ne les modifiez plus : le rapport final demande d'expliquer les écarts entre cette version et le logiciel remis.*
+![Diagramme du modèle, version initiale](../assets/VolailleAtrabilaire_v1.svg)
 
-### Simulation et état
+## Deuxième Version 
+![Diagramme du modèle, version plus tard](../assets/VolailleAtrabilaire_v2.svg)
 
-*Présentez la classe de votre simulation, ses paramètres, son état figé et leur lien avec la classe `Simulation` fournie.*
-
-### Physique et intégration
-
-*Présentez les classes qui portent les objets simulés, les forces, les contraintes et l'intégration temporelle.*
-
-## Version finale
+## Dernière Version
 
 *Insérez ici les diagrammes mis à jour à la fin du projet. Ils doivent correspondre au code remis.*

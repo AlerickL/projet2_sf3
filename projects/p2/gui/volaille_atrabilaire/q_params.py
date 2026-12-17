@@ -222,7 +222,7 @@ class QParams(QScrollArea):
 
         _, oiseau = self.__ajouterGroupe("Oiseau")
         self.__ajouterComboBoxSprites("Carcasse", description="Le sprite(l'image) représentant l'oiseau.", layout=oiseau)
-        self.__ajouterSliderParametre("graisseOiseau", "Taux de graisse", "kg/m³", description="Correspond à la masse volumique de l'oiseau, car nous avons approximé les oiseaux comme des boules remplies de graisses.En réalité, c'est une autre approximation, car ils sont en réalité rempli de bile.", layout=oiseau)
+        self.__ajouterSliderParametre("graisseOiseau", "Graisse", "kg/m³", description="Correspond à la masse volumique de l'oiseau, car nous avons approximé les oiseaux comme des boules remplies de graisses.En réalité, c'est une autre approximation, car ils sont en réalité rempli de bile.", layout=oiseau)
         self.__ajouterSliderParametre("rayonOiseau", "Rayon", "m", description="Le rayon de l'oiseau en mètres, car un oiseau est une boule de graisse.", layout=oiseau)
         self.__ajouterSliderParametre("restitutionOiseau", "Restitution", description="Le coefficient de restitution de l'oiseau.", layout=oiseau)
 
@@ -236,6 +236,8 @@ class QParams(QScrollArea):
         self.__ajouterSliderParametre("amortissementStructure", "Amortissement", "Ns/m²", description="Permet de stabiliser les ressorts agissant comme liaisons dans le bâtiment.", layout=building)
         self.__ajouterSliderParametre("massePoints", "Masse / point", "kg", description="La masse de chaque point dans le bâtiment simulé.", layout=building)
         self.__ajouterSliderParametre("restitutionStructure", "Restitution", description="Le coefficient de restitution du bâtiment simulé.", layout=building)
+        self.__ajouterSliderParametre("etirementCritique", "Etirement max", description="Le coefficient de restitution du bâtiment simulé.", layout=building)
+        self.__ajouterSliderParametre("forceCritique", "Impact max", "N", description="Le coefficient de restitution du bâtiment simulé.", layout=building)
 
         _, sol = self.__ajouterGroupe("Sol")
         self.__ajouterSliderParametre("frictionStatique", "Friction statique", description="La friction statique du sol.", layout=sol)
@@ -244,7 +246,7 @@ class QParams(QScrollArea):
         _, affichage = self.__ajouterGroupe("Affichage")
 
         vitesse_toggle = QRadioButton("Afficher")
-        vitesse_toggle.setChecked(True)
+        vitesse_toggle.setChecked(False)
         vitesse_toggle.toggled.connect(self.changerAffichageVitesse)
         affichage.addRow("Vitesse", vitesse_toggle)
 
@@ -293,14 +295,18 @@ class QParams(QScrollArea):
 
     def __ajouterComboBoxSprites(self, nom : str, description : str = "", layout : QFormLayout | None = None) -> QComboBox:
         comboBox = QComboBox()
-        comboBox.setCurrentIndex(0)
         comboBox.setMinimumWidth(250)
 
+        i : int = 0
         for item in avoirListeSprites():
+            i += 1
             item = item.removesuffix(".png")
-            item = item.removeprefix("projects\\p2\\assets\\sprites\\")
-            item = item.removeprefix("projects/p2/assets/sprites/")
+            item = item.removeprefix("projects\\p2\\assets\\sprites\\oiseau\\")
             comboBox.addItem(item)
+
+            if item == "John":
+                comboBox.setCurrentIndex(i)
+                comboBox.setCurrentText(item)
 
         if description: comboBox.setToolTip(panelToolTip(nom, description))
         (self.__principalLayout if layout is None else layout).addRow(nom, comboBox)
@@ -356,11 +362,10 @@ class QParams(QScrollArea):
 def avoirListeSprites() -> list[str]:
     """Retourne la liste des sprites disponibles pour l'oiseau"""
 
-    fichiersSprites : Path = Path("projects/p2/assets/sprites")
+    fichiersSprites : Path = Path("projects/p2/assets/sprites/oiseau")
     listeSprites : list[str] = []
 
     for fichier in fichiersSprites.iterdir():
-
         listeSprites.append(str(fichier))
 
     return listeSprites

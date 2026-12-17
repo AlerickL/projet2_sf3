@@ -5,12 +5,22 @@ from projects.p2.model.volaille_atrabilaire.volaille_params import VolailleParam
 
 class Liens:
     def __init__(self, liaisons : NDArray[np.int32]):
-        self.__liaison_initiales : NDArray[np.int32] = liaisons
+        self.__masque : NDArray[np.bool] = np.full((liaisons.shape[0],), True, dtype=np.bool)
         self.__liaisons : NDArray[np.int32] = liaisons.copy()
 
     @property
     def liaisons(self) -> NDArray[np.int32]:
-        return self.__liaisons
+        return self.__liaisons[self.__masque]
+
+    @property
+    def masque(self) -> NDArray[np.bool]:
+        return self.__masque
+
+    def detruire_liaisons(self, masque : NDArray[np.bool]) -> None:
+        self.__masque[self.masque] = ~masque
+
+    def garder_liaisons(self, masque : NDArray[np.bool]) -> None:
+        self.__masque[self.masque] = masque
 
     def reset(self) -> None:
-        self.__liaisons = self.__liaison_initiales.copy()
+        self.__masque[:] = True

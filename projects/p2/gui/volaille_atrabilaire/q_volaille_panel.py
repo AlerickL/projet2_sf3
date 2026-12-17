@@ -48,6 +48,7 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
         self.__params = QParams(engine)
         self.__params.changerVolaille.connect(self.changerVolaille)
         self.__params.changerZoom.connect(self.__vue.setModifZoom)
+        self.__params.changerAffichageVitesse.connect(self.__vue.afficherVitesse)
 
         self.__rafraichissementTemps = QTimer(self)
         self.__rafraichissementTemps.setInterval(round(1000/15))
@@ -91,7 +92,7 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
         pixmap = QPixmap(64,64)
         with QPainter(pixmap) as painter:
             painter.fillRect(QRect(0, 0, 64, 64), QColor("#87CEEB"))
-            painter.drawImage(QRect(QPoint(0, 0), QSize(64, 64)), QImage("projects/p2/assets/sprites/petit_monsieur_rouge.png"))
+            painter.drawImage(QRect(QPoint(0, 0), QSize(64, 64)), QImage("projects/p2/assets/sprites/oiseau/John.png"))
         return QIcon(pixmap)
 
     @override
@@ -135,7 +136,8 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
 
     @override
     def exportView(self) -> dict[str, object] | None:
-        pass # À faire plus tard
+      pass
+
 
     @override
     def importView(self, values: dict[str, object]) -> None:
