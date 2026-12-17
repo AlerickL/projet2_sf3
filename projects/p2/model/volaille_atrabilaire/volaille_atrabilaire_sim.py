@@ -130,7 +130,7 @@ class VolailleAtrabilaireSim(Simulation[VolailleState, VolailleParams]):
         for mod in self.__modificateurs:
             mod.ajouter_sujet(self.oiseau)
             mod.ajouter_sujet(self.structure.points)
-        self.__modificateurs[0].ajouter_sujet(self.__structure.points)
+        # self.__modificateurs[0].ajouter_sujet(self.__structure.points)
         self.reset()
 
     @property
