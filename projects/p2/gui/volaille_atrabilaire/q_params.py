@@ -239,7 +239,6 @@ class QParams(QScrollArea):
         self.__ajouterSliderParametre("etirementCritique", "Etirement max", description="Le coefficient de restitution du bâtiment simulé.", layout=building)
         self.__ajouterSliderParametre("forceCritique", "Impact max", "N", description="Le coefficient de restitution du bâtiment simulé.", layout=building)
 
-
         _, sol = self.__ajouterGroupe("Sol")
         self.__ajouterSliderParametre("frictionStatique", "Friction statique", description="La friction statique du sol.", layout=sol)
         self.__ajouterSliderParametre("frictionCinetique", "Friction cinétique", description="La friction cinétique du sol.", layout=sol)
@@ -308,7 +307,7 @@ class QParams(QScrollArea):
             if item == "John":
                 comboBox.setCurrentIndex(i)
                 comboBox.setCurrentText(item)
-        
+
         if description: comboBox.setToolTip(panelToolTip(nom, description))
         (self.__principalLayout if layout is None else layout).addRow(nom, comboBox)
         comboBox.currentIndexChanged.connect(self.changerVolaille)

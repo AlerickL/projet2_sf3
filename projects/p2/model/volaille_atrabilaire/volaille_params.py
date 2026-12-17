@@ -50,8 +50,8 @@ class VolailleParams:
     amortissementStructureMax : ClassVar[float] = 50.0
     etirementCritiqueMax : ClassVar[float] = 100.0
     etirementCritiqueMin : ClassVar[float] = 1.0
-    forceCritiqueMax : ClassVar[float] = 100.0
-    forceCritiqueMin : ClassVar[float] = 1.0
+    forceCritiqueMax : ClassVar[float] = 5000.0
+    forceCritiqueMin : ClassVar[float] = 50.0
 
     gravite:float = 9.81
     """La gravité qui s'applique ; quand elle est positive, elle est dirigée vers le bas."""
@@ -67,7 +67,7 @@ class VolailleParams:
     restitutionOiseau : float = 0.5
     """Correspond au coefficient de restitution de l'oiseau lors des collisions."""
 
-    restitutionStructure : float = 0.5
+    restitutionStructure : float = 0.05
     """Correspond au coefficient de restitution du batiment."""
 
     rappelStructure : float = 200.0
@@ -94,10 +94,10 @@ class VolailleParams:
 
     frictionCinetique : float = 0.32
     """Le coefficient de friction cinétique du sol."""
-    etirementCritique : float = field(default=5.0, metadata={"reset":True})
+    etirementCritique : float = field(default=2.0, metadata={"reset":True})
     """Étirement critique avant la déchirure"""
 
-    forceCritique : float = field(default=5.0, metadata={"reset":True})
+    forceCritique : float = field(default=600.0, metadata={"reset":True})
     """Force critique exercé sur un lien avant qu'il brise"""
 
     def __post_init__(self) -> None:

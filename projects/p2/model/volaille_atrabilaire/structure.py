@@ -19,6 +19,7 @@ class Structure:
         """
         self.__points : Points = points
         self.__liens : Liens = liens
+        self.__masque : NDArray[np.bool] = liens.masque
         self.__chemin : str = chemin
         self.__donnees : NDArray[np.float64] = np.linalg.norm(self.__points.position[self.__liens.liaisons[:,1]]-self.__points.position[self.__liens.liaisons[:,0]], axis=1)
 
@@ -85,25 +86,36 @@ class Structure:
         self.points.step(params)
         self.appliquer_liens(params)
 
-    def reset(self) -> None:
-        self.points.reset()
-        self.liens.reset()
-
     def appliquer_liens(self, params : VolailleParams) -> None:
         """en cour"""
         premiers_points = self.liens.liaisons[:,0]
         seconds_points = self.liens.liaisons[:,1]
         pos_points_a = self.points.position[premiers_points]
         pos_points_b = self.points.position[seconds_points]
+
         variation = pos_points_b - pos_points_a
         distance = np.linalg.vector_norm(pos_points_b-pos_points_a,axis=1)
         masque = distance != 0
         vecteur_unitaire = np.zeros_like(variation, dtype=np.float64)
         vecteur_unitaire[masque, :] = variation[masque] / distance[masque, np.newaxis]
-        etirement = self.__donnees - distance
+
+        etirement = self.__donnees[self.__masque] - distance
+
+        masque_0dechirure = distance / self.__donnees[self.__masque] <= params.etirementCritique
+        premiers_points = premiers_points[masque_0dechirure]
+        seconds_points = seconds_points[masque_0dechirure]
+        vecteur_unitaire = vecteur_unitaire[masque_0dechirure]
+
         vitesse_rel1 = np.vecdot(self.points.vitesse[premiers_points, :], vecteur_unitaire, dtype=np.float64)
         vitesse_rel2 = np.vecdot(self.points.vitesse[seconds_points, :], vecteur_unitaire, dtype=np.float64)
         vitesse_rel = vitesse_rel2 - vitesse_rel1
-        Fr = (etirement * params.rappelStructure - vitesse_rel * params.amortissementStructure)[:, np.newaxis] * vecteur_unitaire
+
+        Fr = (etirement[masque_0dechirure] * params.rappelStructure - vitesse_rel * params.amortissementStructure)[:, np.newaxis] * vecteur_unitaire
         np.add.at(self.points.forces, premiers_points, -Fr)
         np.add.at(self.points.forces, seconds_points, Fr)
+
+        self.liens.garder_liaisons(masque_0dechirure)
+
+    def reset(self) -> None:
+        self.points.reset()
+        self.liens.reset()

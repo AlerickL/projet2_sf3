@@ -1,3 +1,5 @@
+from optparse import make_option
+
 import numpy as np
 from numpy.typing import NDArray
 from projects.p2.model.volaille_atrabilaire.structure import Structure
@@ -31,6 +33,9 @@ class VolailleState:
 
 
 class AppliquerCollision:
+    FACTEUR_OISEAU : float = 5.0
+    """Facteur avec lequel l'oiseau à une priorité sur le bâtiment lors du déplacement durant les collisions entre l'oiseau et le mur."""
+
     def __init__(self, sim : VolailleAtrabilaireSim) -> None:
         self.__sim : VolailleAtrabilaireSim = sim
 
@@ -43,7 +48,7 @@ class AppliquerCollision:
         if collision is None:
             return
 
-        vitesse_separation : NDArray[np.float64] = np.ravel(collision.calculer_vitesse_separation(objet.vitesse))
+        vitesse_separation : NDArray[np.float64] = np.dot(objet.vitesse, collision.normale)
         masque = (vitesse_separation < 0) & (collision.masque)
         if not np.any(masque):
             return
@@ -65,7 +70,51 @@ class AppliquerCollision:
         self.__appliquer_sol(self.sim.structure.points, params.rayonPoints, params.restitutionStructure, params)
 
     def appliquer_oiseau_murs(self, params : VolailleParams) -> None:
-        pass
+        liens = self.sim.structure.liens.liaisons
+        points = self.sim.structure.points
+        oiseau = self.sim.oiseau
+        collision : InfoCollision | None = DetectionCollision.collision_cercle_segments(oiseau.position[0, :], params.rayonOiseau, points.position[liens[:, 0]], points.position[liens[:, 1]])
+        if collision is None:
+            return
+
+        m_points = points.masse(params)
+        m_oiseau = oiseau.masse(params)
+        # print(collision.penetration)
+
+        deplacement = collision.normale * collision.penetration[:, np.newaxis] * (m_oiseau * self.FACTEUR_OISEAU + m_points)
+
+        deplacement_points = deplacement / m_points
+        points.position[liens[collision.masque, 0], :] -= deplacement_points
+        points.position[liens[collision.masque, 1], :] -= deplacement_points
+
+        deplacement_oiseau = np.sum(deplacement, axis=0) / (m_oiseau * self.FACTEUR_OISEAU)
+        oiseau.position[:, :] += deplacement_oiseau
+
+        vitesses_liens = (points.position[liens[collision.masque, 0]] + points.position[liens[collision.masque, 1]]) / 2
+        vitesses_separation = np.sum((oiseau.vitesse - vitesses_liens) * collision.normale, axis=1)
+        masque_vsep = (vitesses_separation > 0)
+
+        if not np.any(masque_vsep):
+            return
+
+        nouvelle_separation = -vitesses_separation[masque_vsep] / max(params.restitutionOiseau + params.restitutionStructure, 0.01)
+        delta_v = nouvelle_separation - vitesses_separation[masque_vsep]
+        impulsion = delta_v[:, np.newaxis] * collision.normale[masque_vsep] * (m_oiseau + m_points)
+
+        impulsion_points = impulsion * params.restitutionStructure / m_points
+        masque_0bris = np.linalg.vector_norm(impulsion_points, axis=1) / params.dt < params.forceCritique
+        masque_total = collision.masque.copy()
+        masque_vsep_0bris = masque_vsep.copy()
+        masque_vsep_0bris[masque_vsep] = masque_0bris
+        masque_total[collision.masque] = masque_vsep_0bris
+        points.vitesse[liens[masque_total, 0], :] += impulsion_points[masque_0bris]
+        points.vitesse[liens[masque_total, 1], :] += impulsion_points[masque_0bris]
+
+        masque_vsep[masque_vsep] = ~masque_0bris
+        masque_total[collision.masque] = masque_vsep
+        self.sim.structure.liens.detruire_liaisons(masque_total)
+
+        oiseau.vitesse[:, :] -= np.sum(impulsion, axis=0) * params.restitutionOiseau / m_oiseau
 
     def appliquer_murs_murs(self, params : VolailleParams) -> None:
         pass
@@ -128,7 +177,7 @@ class VolailleAtrabilaireSim(Simulation[VolailleState, VolailleParams]):
         for modificateur in self.__modificateurs:
             modificateur.appliquer_tout(params)
         self.__collisions.appliquer_sol(params)
-        self.__collisions.appliquer_mur(params)
+        self.__collisions.appliquer_oiseau_murs(params)
         self.oiseau.step(params)
         self.structure.step(params)
 
