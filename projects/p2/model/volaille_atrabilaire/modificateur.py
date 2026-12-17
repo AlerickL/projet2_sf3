@@ -9,7 +9,6 @@ class Modificateur(ABC):
     @property
     def sujets(self) -> list[ObjetSimule]:
         return self.__sujets
-
     
     def appliquer_tout(self, params : VolailleParams) -> None:
         for sujet in self.sujets:

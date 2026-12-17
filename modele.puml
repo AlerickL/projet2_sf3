@@ -49,6 +49,7 @@ VolailleAtrabilaireSim ..> VolailleState
 VolailleAtrabilaireSim *-- VolailleParams
 
 abstract ObjetSimule {
+    - position_de_base : np.ndarray[2d, float]
     # position : np.ndarray[2d, float]
     # vitesse : np.ndarray[2d, float]
     # forces : np.ndarray[2d, float]
@@ -76,26 +77,30 @@ Oiseau --^ ObjetSimule
 class Structure {
     + <<property>> points : Points {readonly}
     + <<property>> liens : Liens {readonly}
+    + masque : NDArray[bool]
+    + <<property>> chemin : str
+    + donnees : NDArray[float] {readonly}
     + Structure(points : np.ndarray[2d, float], liens : np.ndarray[2d, int])
     + {static} charger(chemin : str) : Structure
+    + {static} vide() : Structure
+    + {static} construire_structure(colonnes : int, rangees : int, origine_x : float, origin y : float, taile_bloc : float) : Structure
+    + {static} construire_base() : Structure
     + step(params : VolailleParams) : None
+    + appliquer_liens(params : VolailleParams) : None 
     + reset() : None
 }
 
 class Points {
-    - positions_initiales : np.ndarray[2d, float] {readonly}
-    + masse(params : VolailleParams) : float
-    + Points(pos : np.ndarray[...])
-    + reset() : None
 }
 
 Points --^ ObjetSimule
 
 class Liens {
     + <<property>> liaisons : np.ndarray[2d, int] {readonly}
-    + <<property>> data : np.ndarray[?, float] | None
+    + <<property>> masque : np.ndarray[bool]
     + Liens(liaisons : np.ndarray[2d, int], points : Points)
-    + appliquer(points : Points, params : VolailleParams) : None
+    + detruire_liaisons(masque : NDArray[bool]) : None
+    + garder_liaisons(masque : NDArray[bool]) : None
     + reset() : None
 }
 
@@ -106,8 +111,8 @@ abstract Modificateur {
     + <<property>> sujets : list[ObjetSimule] {readonly}
     + ajouter_sujet(objet : ObjetSimule) : None
     + retirer_sujet(objet : ObjetSimule) : None
-    + Modificateur()
     + {abstract} appliquer(params : VolailleParams) : None
+    + appliquer_tout(params : VolailleParams) : None
     + reset() : None
 }
 
@@ -119,10 +124,6 @@ class Trainee {
     + appliquer(...) : None
 }
 
-class Flottaison {
-    + appliquer(...) : None
-}
-
 class Slingshot {
     + appliquer(...) : None
     + reset() : None
@@ -130,7 +131,6 @@ class Slingshot {
 
 Gravite --^ Modificateur
 Trainee --^ Modificateur
-Flottaison --^ Modificateur
 Slingshot --^ Modificateur
 
 class InfoCollision <<dataclass>> {
@@ -140,12 +140,8 @@ class InfoCollision <<dataclass>> {
 }
 
 class DetectionCollision {
-    + {static} collison_cercle_sol(cx : float, cy : float, h : float) : InfoCollision | None
     + {static} collision_cercles_sol(cy : NDArray[np.float64], r : float, h : float) : InfoCollision | None
     + {static} collision_segment_segments(x1 : float, y1 : float, x2 : float, y2 : float, x3 : NDArray[np.float64], y3 : NDArray[np.float64], x4 : NDArray[np.float64], y4 : NDArray[np.float64]) -> InfoCollision | None
-    + {static} collision_segment_segment(x1 : float, y1 : float, x2 : float, y2 : float, x3 : float, y3 : float, x4 : float, y4 : float) -> InfoCollision | None
-    + {static} point_plus_proche(cx : float, cy : float, x1 : float|NDArray[np.float64], y1 : float|NDArray[np.float64], x2 : float|NDArray[np.float64], y2 : float|NDArray[np.float64]) -> NDArray[np.float64]
-    + {static} points_plus_proches(cx : NDArray[np.float64], cy : NDArray[np.float64], x1 : NDArray[np.float64], y1 : NDArray[np.float64], x2 : NDArray[np.float64], y2 : NDArray[np.float64]) -> NDArray[np.float64]
     + {static} collision_cercle_segments(cx : float, cy : float, r : float, x1 : NDArray[np.float64], y1 : NDArray[np.float64], x2 : NDArray[np.float64], y2 : NDArray[np.float64]) -> InfoCollision | None
 }
 
@@ -157,11 +153,10 @@ class ApplicationCollision {
     - appliquer_sol(objet : ObjetSimule, rayon : float, restitution : float, params : VolailleParams) : None
     + appliquer_sol(params : VolailleParams) : None
     + appliquer_oiseau_murs(params : VolailleParams) : None
-    - appliquer_oiseau_murs(params : VolailleParams) : None
-    
     + appliquer_murs_murs(params : VolailleParams) : None
 }
 
 ApplicationCollision <-- DetectionCollision
 ApplicationCollision --- VolailleAtrabilaireSim
+
 @enduml

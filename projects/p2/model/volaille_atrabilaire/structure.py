@@ -66,7 +66,8 @@ class Structure:
         # Meshgrid -> points en grille
         pts = np.array(np.meshgrid(np.arange(origine_x, origine_x + colonnes * taille_bloc, taille_bloc, dtype=np.float64), np.arange(origine_y, origine_y + rangees * taille_bloc, taille_bloc, dtype=np.float64))).T.reshape(-1, 2)
         # i <-> i + 1 à l'intérieur de chaque colonne. Prochaine colonne : i' = i + rangees
-        liens_colonnes = np.c_[np.arange(0, rangees - 1, dtype=np.int32).repeat(colonnes), np.arange(1, rangees, dtype=np.int32).repeat(colonnes)] + (np.arange(0, (rangees - 1) * colonnes, dtype=np.int32) % colonnes * rangees)[:, np.newaxis]
+        liens_colonnes = np.c_[np.arange(0, rangees - 1, dtype=np.int32).repeat(colonnes), 
+                               np.arange(1, rangees, dtype=np.int32).repeat(colonnes)] + (np.arange(0, (rangees - 1) * colonnes, dtype=np.int32) % colonnes * rangees)[:, np.newaxis]
         # i <-> i + rangees à l'intérieur de chaque rangée. Prochaine rangée : i' = i + 1
         liens_rangees = np.c_[(np.arange(0, colonnes - 1, dtype=np.int32) * rangees).repeat(rangees), (np.arange(1, colonnes, dtype=np.int32) * rangees).repeat(rangees)] + (np.arange(0, (colonnes - 1) * rangees, dtype=np.int32) % rangees)[:, np.newaxis]
         # i <-> i + rangees + 1 à l'intérieur de chaque colonne. Prochaine colonne : i' = i + rangees
@@ -87,7 +88,6 @@ class Structure:
         self.appliquer_liens(params)
 
     def appliquer_liens(self, params : VolailleParams) -> None:
-        """en cour"""
         premiers_points = self.liens.liaisons[:,0]
         seconds_points = self.liens.liaisons[:,1]
         pos_points_a = self.points.position[premiers_points]

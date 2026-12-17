@@ -53,5 +53,3 @@ Voici une liste de modificateurs proposés:
     - Applique une force de flottaison sur l'oiseau selon son volume submergé. Ce volume sera calculable à l'aide d'intégrale définies.
     - Applique une force de flottaison aux masses ponctuelles du bâtiment afin
     - Le niveau vertical auquel la simulation sera submergé sera un paramètre modifiable.
-
-

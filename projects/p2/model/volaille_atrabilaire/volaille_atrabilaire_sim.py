@@ -79,7 +79,6 @@ class AppliquerCollision:
 
         m_points = points.masse(params)
         m_oiseau = oiseau.masse(params)
-        # print(collision.penetration)
 
         deplacement = collision.normale * collision.penetration[:, np.newaxis] * (m_oiseau * self.FACTEUR_OISEAU + m_points)
 
