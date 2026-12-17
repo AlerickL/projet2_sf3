@@ -30,7 +30,8 @@ L'état est composé de la masse de l'oiseau, de la masse des points du bâtimen
 
 
 ## II. Les hypothèses
-
+Nous approximons le slingshot comme un ressort. Nous considérons que nous pouvons le faire, car un slingshot est élastique.à
+Nous approximons le bâtiment comme un ensemble de masses ponctuelles connectées par des ressorts. De cette façon, l'objet peut subir des coups.
 
 ## III. Le modèle
 
@@ -62,9 +63,16 @@ $$ F_{g} = m_bg $$
 Pour l'oiseau, nous utilisons :
 $$ F_{g} = m_vg $$
 Où la masse de la volaille est déterminé par la formule :
-$$ m_v = v_vt_v $$
+$$ m_v = V_vt_v $$
 Où le volume de la volaille est déterminé par la formule :
-$$ v_v = \frac{4\pi  r_v^3}{3} $$
+$$ V_v = \frac{4\pi  r_v^3}{3} $$
+
+### L'énergie total du système
+
+L'énergie mécanique et potentiel de la volaille sont évalués. Nous partons de la formule : 
+$$ K = \frac{1}{2}mv^2$$ ,  $$ U_g = mgh$$ et $$ E = K + U_g $$
+Nous remplaçons les valeurs par les caractéristiques de la volaille. Nous obtenons :
+$$ K_v = \frac{1}{2}m_vv_v^2$$ ,  $$ {U_g}_v = m_vgh_v$$ et $$ E_v = K_v + {U_g}_v $$
 
 
 ## IV. La résolution numérique
