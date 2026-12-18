@@ -1,4 +1,4 @@
-from PySide6.QtWidgets import QWidget, QHBoxLayout, QVBoxLayout, QFormLayout, QDoubleSpinBox, QGroupBox, QSizePolicy, QLabel, QFrame, QScrollArea, QComboBox, QRadioButton
+from PySide6.QtWidgets import QWidget, QHBoxLayout, QVBoxLayout, QFormLayout, QDoubleSpinBox, QGroupBox, QSizePolicy, QLabel, QFrame, QScrollArea, QComboBox, QRadioButton, QCheckBox
 from PySide6.QtCore import QEvent, QPointF, QSize, QRect, Qt, QTimer, Slot, Signal
 from PySide6.QtGui import QColor, QHideEvent, QIcon, QImage, QPainter, QPalette, QPen, QPixmap, QShowEvent
 
@@ -193,6 +193,7 @@ class QParams(QScrollArea):
     changerVolaille = Signal(int)
     changerZoom : Signal = Signal(float)
     changerAffichageVitesse : Signal = Signal(bool)
+    changerAffichageArrierePlan : Signal = Signal(bool)
 
     def __init__(self,engine:QSimulationEngine,parent:QWidget|None = None):
         super().__init__(parent)
@@ -247,17 +248,22 @@ class QParams(QScrollArea):
 
         _, affichage = self.__ajouterGroupe("Affichage")
 
-        vitesse_toggle = QRadioButton("Afficher")
-        vitesse_toggle.setChecked(False)
-        vitesse_toggle.toggled.connect(self.changerAffichageVitesse)
-        affichage.addRow("Vitesse", vitesse_toggle)
+        vitesseToggle = QCheckBox(" Afficher")
+        vitesseToggle.setChecked(False)
+        vitesseToggle.toggled.connect(self.changerAffichageVitesse)
+        affichage.addRow("Vitesse", vitesseToggle)
 
-        zoom_slider = QRealSliderSpinBox()
-        zoom_slider.setSuffix("x")
-        zoom_slider.setRange(0.01, 10.0)
-        zoom_slider.setValue(1.0)
-        zoom_slider.valueChanged.connect(self.changerZoom)
-        affichage.addRow("Zoom", zoom_slider)
+        arrierePlanToggle = QCheckBox(" Afficher")
+        arrierePlanToggle.setChecked(True)
+        arrierePlanToggle.toggled.connect(self.changerAffichageArrierePlan)
+        affichage.addRow("Arrière plan", arrierePlanToggle)
+
+        zoomSlider = QRealSliderSpinBox()
+        zoomSlider.setSuffix("x")
+        zoomSlider.setRange(0.01, 10.0)
+        zoomSlider.setValue(1.0)
+        zoomSlider.valueChanged.connect(self.changerZoom)
+        affichage.addRow("Zoom", zoomSlider)
 
         self.__engine.simulationReset.connect(self.chargerParametres)
         self.setMinimumWidth(widget.sizeHint().width())

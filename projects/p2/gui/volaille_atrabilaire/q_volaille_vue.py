@@ -40,8 +40,9 @@ class QVolailleVue(QSimulationView[VolailleState]):
 
         self.__volailleDeCouleursAssorties : QImage = QImage("projects/p2/assets/sprites/oiseau/John.png")
         self.__arrierePlan : QImage = QImage("projects/p2/assets/sprites/environnement/en_djarierre.jpg")
+        self.__afficherArrierePlan : bool = True
         self.__slingshot : QImage = QImage("projects/p2/assets/sprites/environnement/Slingshot_Classic.webp")
-        
+
     def centreCamera(self) -> tuple[float, float]:
         return self.__centreCamera
 
@@ -62,6 +63,14 @@ class QVolailleVue(QSimulationView[VolailleState]):
     @Slot(tuple)
     def setTailleCamera(self, value : tuple[float, float]) -> None:
         self.__tailleCamera = value
+
+    @Slot(bool)
+    def setArrierePlanVisible(self, visible : bool) -> None:
+        self.__afficherArrierePlan = visible
+
+    @Slot(bool)
+    def setVitesseVisible(self, visible : bool) -> None:
+        self.__vitesseAffiche = visible
 
     def modifZoom(self) -> float:
         return self.__modifZoom
@@ -145,8 +154,7 @@ class QVolailleVue(QSimulationView[VolailleState]):
         painter.drawImage(rect, self.__volailleDeCouleursAssorties)
 
     def __dessinerVitesse(self, painter : QPainter, state : VolailleState) -> None:
-
-        boutModele : tuple[float] = (state.position_oiseau[0, 0] + state.vitesse_oiseau[0, 0], 
+        boutModele : tuple[float, float] = (state.position_oiseau[0, 0] + state.vitesse_oiseau[0, 0],
                                 state.position_oiseau[0, 1] + state.vitesse_oiseau[0, 1])
         bout : QPointF = self.transformerCoordonnees(boutModele[0], boutModele[1])
         centreOiseau : QPointF = self.transformerCoordonnees(state.position_oiseau[0, 0], state.position_oiseau[0, 1])
@@ -159,9 +167,6 @@ class QVolailleVue(QSimulationView[VolailleState]):
         painter.drawLine(centreOiseau, bout)
         painter.drawEllipse(rect)
 
-    @Slot()
-    def afficherVitesse(self) -> None:
-        self.__vitesseAffiche = not self.__vitesseAffiche
 
     def __dessinerSlingshot(self, painter : QPainter, state : VolailleState) -> None:
         """Dessine le slingshot et sa corde"""
@@ -169,7 +174,7 @@ class QVolailleVue(QSimulationView[VolailleState]):
         slingshotLargeur = self.__slingshot.width() / self.__slingshot.height() * state.position_slingshot[1]
         rect : QRectF = self.transformerRectangle(state.position_slingshot[0], state.position_slingshot[1] / 2, slingshotLargeur, state.position_slingshot[1])
         painter.drawImage(rect, self.__slingshot)
-        
+
 
         if state.position_oiseau[0, 0] < state.position_slingshot[0] and not self.__slingshotTermine:
             painter.setPen(QColor("#91042f"))
@@ -203,8 +208,11 @@ class QVolailleVue(QSimulationView[VolailleState]):
             painter.drawLine(QPointF(*positions_a[i, :]), QPointF(*positions_b[i, :]))
 
     def __dessinerArrierePlan(self, painter:QPainter) -> None:
-        aspectRatio = self.__arrierePlan.width() / self.__arrierePlan.height()
-        painter.drawImage(QRectF(-self.width() * aspectRatio / 4, 0, self.width() * aspectRatio, self.height() * 1.25), self.__arrierePlan)
+        if self.__afficherArrierePlan:
+            aspectRatio = self.__arrierePlan.width() / self.__arrierePlan.height()
+            painter.drawImage(QRectF(-self.width() * aspectRatio / 4, 0, self.width() * aspectRatio, self.height() * 1.25), self.__arrierePlan)
+        else:
+            painter.fillRect(QRect(0, 0, self.width(), self.height()), QColor("#87CEFA"))
 
     @override
     def paintState(self, painter:QPainter, state:VolailleState):
