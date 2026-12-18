@@ -1,4 +1,4 @@
-# Volaille Atrabillaire
+# Volaille Atrabilaire
 
 Le projet porte sur la simulation d'oiseau projeté sur des structures. Nous cherchons à observer plusieurs choses. Premièrement, nous voulons voire la physique des projectiles lancé à partir d'un élastique. Secondement, nous nous intéressons à la physique des objets solides. Troisièmement, nous analysons la physique des collisions.
 
@@ -78,7 +78,20 @@ $$ K_v = \frac{1}{2}m_vv_v^2$$ ,  $$ {U_g}_v = m_vgh_v$$ et $$ E_v = K_v + {U_g}
 ## IV. La résolution numérique
 
 ## V. Les paramètres et les grandeurs observées
-
+Symbole| Unité| Valeur de référence| Domaine| Effet
+| :--- | :--- | :--- | :--- | :--- |
+| $$g$$ | $$m/s^2$$ | $$9.8$$ | -50 à 50 | modifie de sa grandeur l'accélération verticale  
+| $$t_{v}$$ | $$kg / m^3$$| $$1$$ | 0.01 à 10 | Se multiplie au volume pour donner la masse de l'oiseau
+| $$r_{v}$$ |  $$m$$| $$1 $$| 0.3 à 2 | Permet de calculer le volume de l'oiseau
+| $$e_{v}$$ |  $$ aucune $$|$$ 0.5 $$| 0 à 1 | 
+| $$k_{s}$$ |  $$N/m $$|$$10$$|0.01 à 200 | Ajoute de l'accélération à l'oiseau
+| $$d_{s}$$  | $$m $$| $$5$$ | 1 à 15 | Modifie la trajectoire de l'oiseau dans le slingshot
+| $$h_{s}$$ |$$m $$| $$3.5$$| 2 à 15 | Modifie la trajectoire de l'oiseau dans le slingshot
+| $$k_{b}$$ |  $$N/m $$|$$ 200$$ | 0 à 500 | Modifie l'élasticité du bâtiment
+| $$m_{b}$$ | $$kg$$| $$1 $$| 0.5 à 10 | Modifie la masse total du bâtiment
+| $$e_{b}$$ |  $$ aucune $$| $$0.05$$ | 0 à 1 
+| $$\mu_{s}$$ | $$ aucune $$| $$0.54$$ | 0 à 10 | 
+| $$\mu_{c}$$  | $$ aucune $$| $$0.32$$ | 0 à 10
 ## VI. La vérification et la validation
 
 ## VII. Conclusion
