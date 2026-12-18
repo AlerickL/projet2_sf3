@@ -1,4 +1,4 @@
-# Volaille Atrabillaire
+# Volaille Atrabilaire
 
 Le projet porte sur la simulation d'oiseau projeté sur des structures. Nous cherchons à observer plusieurs choses. Premièrement, nous voulons voire la physique des projectiles lancé à partir d'un élastique. Secondement, nous nous intéressons à la physique des objets solides. Troisièmement, nous analysons la physique des collisions.
 
@@ -33,6 +33,12 @@ L'état est composé de la masse de l'oiseau, de la masse des points du bâtimen
 ## II. Les hypothèses
 Nous approximons le slingshot comme un ressort. Nous considérons que nous pouvons le faire, car un slingshot est élastique.à
 Nous approximons le bâtiment comme un ensemble de masses ponctuelles connectées par des ressorts. De cette façon, l'objet peut subir des coups.
+
+Hypothèse| Justification| Ce qu'elle exclut| Domaine de validité
+|:--- |:--- |:--- |:--- |
+|le slingshot est un ressort|Les slingshots sont élastiques |||
+|le bâtiment est un ensemble de masses ponctuelles connectées par des ressorts | L'approximation permet de faire subir au bâtiment des collisions | Nous ne pouvons pas appliquer la physique des objets solides||
+
 
 ## III. Le modèle
 
@@ -75,11 +81,61 @@ $$ K = \frac{1}{2}mv^2$$ ,  $$ U_g = mgh$$ et $$ E = K + U_g $$
 Nous remplaçons les valeurs par les caractéristiques de la volaille. Nous obtenons :
 $$ K_v = \frac{1}{2}m_vv_v^2$$ ,  $$ {U_g}_v = m_vgh_v$$ et $$ E_v = K_v + {U_g}_v $$
 
+### Formule de l'évolution du temps continu
+
+Nous utilisons la première loi de Newton :
+$$ \sum_i{\vec{F_i}} = m\vec{a}$$
+Nous faisons la somme de toutes les forces que nous avons calculés. Nous isolons l'accélération. Il reste à résoudre l'équation différentielle :
+$$ \frac{d^2\vec{x}}{dt^2} = \vec{a}$$
+
 
 ## IV. La résolution numérique
 
-## V. Les paramètres et les grandeurs observées
+Nous utilisons la méthode de résolution numérique de Euler-Cromer.
+:
+$$ \Delta{\vec{v}}_i= \vec{a}_i\Delta{t} $$
+et
+$$ \Delta{\vec{x}_{i}}= \Delta{\vec{v}_i}\Delta{t} $$
+Pour lequel $$\vec{x}$$ est la position et $$\Delta{t}$$ est le pas de temps. L'indice i signifie la i-ièm valeur calculée.
 
+Étape| Calcul| Utilise
+|:--- |:--- |:---|
+|1| $$ \vec{F}= 0 $$ | Réinitialise la valeur de force pour pouvoir la recalculer
+|2 | $$ F_y += -mg $$ | Applique la gravité
+|3 | $$ \vec{F} += -k\vec{x} $$| Applique le slingshot
+|4 | $$ \vec{F} += F_{vent} $$ | Applique le vent
+|5 | $$ \frac{\sum_i{\vec{F}}}{m} = \vec{a}$$ | Trouve l'accélération
+|6 | $$ \vec{v} += \vec{a}\Delta{t} $$ | Trouve la vitesse à partir de l'accélération
+|7 | $$ \vec{x} += \vec{v}\Delta{t} $$ | Trouve la position à partir de la vitesse
+
+Nous avons choisis comme pas de temps par défaut 0.01 s
+
+## V. Les paramètres et les grandeurs observées
+### Les paramètres
+Symbole| Unité| Valeur de référence| Domaine| Effet
+| :--- | :--- | :--- | :--- | :--- |
+| $$g$$ | $$m/s^2$$ | $$9.8$$ | -50 à 50 | modifie de sa grandeur l'accélération verticale  
+| $$t_{v}$$ | $$kg / m^3$$| $$1$$ | 0.01 à 10 | Se multiplie au volume pour donner la masse de l'oiseau
+| $$r_{v}$$ |  $$m$$| $$1 $$| 0.3 à 2 | Permet de calculer le volume de l'oiseau
+| $$e_{v}$$ |  $$ aucune $$|$$ 0.5 $$| 0 à 1 | 
+| $$k_{s}$$ |  $$N/m $$|$$10$$|0.01 à 200 | Ajoute de l'accélération à l'oiseau
+| $$d_{s}$$  | $$m $$| $$5$$ | 1 à 15 | Modifie la trajectoire de l'oiseau dans le slingshot
+| $$h_{s}$$ |$$m $$| $$3.5$$| 2 à 15 | Modifie la trajectoire de l'oiseau dans le slingshot
+| $$k_{b}$$ |  $$N/m $$|$$ 200$$ | 0 à 500 | Modifie l'élasticité du bâtiment
+| $$a_{b}$$ | $$N{kg}/m $$| 1 | 0 à 50 | Stabilise les ressorts du bâtiment
+| $$m_{b}$$ | $$kg$$| $$1 $$| 0.5 à 10 | Modifie la masse total du bâtiment
+| $$e_{b}$$ |  $$ aucune $$| $$0.05$$ | 0 à 1 
+| $$\mu_{s}$$ | $$ aucune $$| $$0.54$$ | 0 à 10 | 
+| $$\mu_{c}$$  | $$ aucune $$| $$0.32$$ | 0 à 10
+
+### Les grandeurs observés
+|Grandeur| Calcul| Ce qu'elle montre|
+|:--- |:--- |:--- |
+|Énergie cinétique | $$\frac{1}{2}mv_{v}^2$$ | L'énergie cinétique de l'oiseau
+|Énergie potentielle  | $$m_vgh_{v}$$ | L'énergie potentielle de l'oiseau
+|Énergie totale| $$K + U_g$$ | L'énergie totale de l'oiseau. Constant avant de toucher quelque chose. Sert de repert 
+|Hauteur | $$ h_v $$ | Hauteur de l'oiseau
+|distance | $$ x_v $$ | distance de l'oiseau avec l'origine
 ## VI. La vérification et la validation
 
 ## VII. Conclusion

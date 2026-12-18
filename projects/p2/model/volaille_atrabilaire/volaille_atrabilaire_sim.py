@@ -33,6 +33,9 @@ class VolailleState:
 
 
 class AppliquerCollision:
+    FACTEUR_OISEAU : float = 5.0
+    """Facteur avec lequel l'oiseau à une priorité sur le bâtiment lors du déplacement durant les collisions entre l'oiseau et le mur."""
+
     def __init__(self, sim : VolailleAtrabilaireSim) -> None:
         self.__sim : VolailleAtrabilaireSim = sim
 

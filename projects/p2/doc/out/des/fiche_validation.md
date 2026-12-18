@@ -34,11 +34,11 @@ Cette fiche présente le sujet que votre équipe propose à l'enseignant. Elle s
 
 <div class="reponse-etudiant">
 
-- Titre court du sujet : ...
+- Titre court du sujet : Volaille Atrabilaire
 - Membres de l'équipe :
-    - Nom, Prénom [matricule] de l'étudiant 1
-    - Nom, Prénom [matricule] de l'étudiant 2
-    - ...
+    - Laurin Ruiz, William [???????] 
+    - Langlois, Alérick [???????]
+    - Delcourt, Arthur [2541195] 
 
 </div>
 
@@ -51,9 +51,9 @@ Décrivez le phénomène physique à simuler et les éléments qui y participent
 
 <div class="reponse-etudiant">
 
-- Phénomène : ...
-- Éléments simulés : ...
-- Ce que l'utilisateur observe : ...
+- Phénomène : Projeter de volaille sur des structures
+- Éléments simulés : La gravité, des projectiles, des collisions, des structures
+- Ce que l'utilisateur observe : il observe un oiseau qui collisionne avec une structure qui est une collision de masses pocntuelles.
 
 </div>
 
@@ -79,11 +79,11 @@ Donnez au moins cinq *paramètres d'entrée* : trois du modèle, un de l'afficha
 
 | Sorte | Paramètre | Symbole | Unité | Effet attendu |
 | :--- | :--- | :---: | :---: | :--- |
-| Modèle | ... | ... | ... | ... |
-| Modèle | ... | ... | ... | ... |
-| Modèle | ... | ... | ... | ... |
-| Affichage | ... | ... | ... | ... |
-| Au choix | ... | ... | ... | ... |
+| Modèle | gravité| $$g$$ | $$m/s^2$$| Les objets simulés déscendrons |
+| Modèle | constante de rappel du slinghot| $$k_s$$ | $$N/m$$ | Propulse l'oiseau quand il est dans le slingshot |
+| Modèle | constante de rappel du bâtiment | $$k_b$$| $$N/m$$ | Maintient les masses ponctuelles qui composent le bâtiment ensemble|
+| Affichage | Zoom |  |  | Zoom l'écran de la situation |
+| Modèle | coefficient de restitution de l'oiseau | $$e$$ |$$aucune$$ | Détermine l'élasticité de l'oiseau dans ses collisions|
 
 </div>
 
@@ -93,12 +93,11 @@ Insérez vos croquis : la vue dessinée avec `QPainter` et ses marqueurs, les gr
 
 <div class="reponse-etudiant">
 
-- Vue et marqueurs : ...
-- Graphique 1 : ...
-- Graphique 2 : ...
-- Valeurs affichées, s'il y a lieu : ...
+- Vue et marqueurs : Montre l'oiseau, les masses ponctuelles du bâtiment, les élastiques entre eux, le sol, le slingshot et le vecteur vitesse (optionel)
+- Graphique 1 : L'énergie cinétique, l'énergie potentiel et l'énergie total
+- Graphique 2 : la hauteur à partir du sol de l'oiseau et la distance à l'origine de l'oiseau
 
-Croquis : ...
+Croquis : 
 
 </div>
 
@@ -110,15 +109,15 @@ Pour chaque condition d'acceptation de l'énoncé (section III), dites en une li
 
 | Condition d'acceptation | Comment le sujet la remplit |
 | :--- | :--- |
-| Pertinence | ... |
-| Physique acquise | ... |
-| Sujets exclus | ... |
-| Pas à pas | ... |
-| Difficulté | ... |
-| Paramètres | ... |
-| Observabilité | ... |
-| Taille | ... |
-| Angle distinct | ... |
+| Pertinence | La situation n'a pas de solution analytique |
+| Physique acquise | La collision et la gravité |
+| Sujets exclus | La physique des matériaux avancé |
+| Pas à pas | Chaque force est déterminé à chaque pas |
+| Difficulté | Il faut approfondir les physiques de collision et de bâtiment |
+| Paramètres | Un très grand nombre de paramètre possible pour chaque élément de la situation |
+| Observabilité | Il est possible de voir l'oiseau et sa collision avec les bâtiments  |
+| Taille | C'est un gros projet avec plusieurs objets à simuler qui ont chacun leurs particularités. De plus, ils intéragissent entre eux par des collisions |
+| Angle distinct | Il y a la physique des projectiles, la physique des matériaux et la physique des collisions |
 
 </div>
 
@@ -130,13 +129,13 @@ Pour chaque dimension de l'envergure (feuille « Envergure » du [classeur des g
 
 | Dimension | Niveau visé | Ce qui le fera atteindre |
 | :--- | :---: | :--- |
-| D1. Modèle physique | ... | ... |
-| D2. Résolution numérique | ... | ... |
-| D3. Interaction | ... | ... |
-| D4. Paramètres d'entrée | ... | ... |
-| D5. Rétroaction visuelle | ... | ... |
-| D6. Graphiques de sortie | ... | ... |
-| D7. Originalité | ... | ... |
+| D1. Modèle physique | 3 | Le modèle physique prend en compte beaucoup d'éléments différents et développe la matière pour ce qui est des collisions|
+| D2. Résolution numérique | 2 | Nous avons un résolution numérique convenable (Euler-Crown) |
+| D3. Interaction | 2 | Nous avons beaucoup de paramètres qui permettent de contrôler beacuoup de chose dans la situation, mais il est impossible d'interragir avec ça souris. |
+| D4. Paramètres d'entrée | 3 | Il a beacoup de paramètre |
+| D5. Rétroaction visuelle | 2 | On est capable de voir la réaction des changements des paramètre |
+| D6. Graphiques de sortie | 3 | il y a plusieurs fichié png chargeable et il y a un zoom adaptable |
+| D7. Originalité | 2 | C'est une simulation mêlant plusieurs aspects, mais il est fortement inspiré de la franchise Angry Bird |
 
 </div>
 
