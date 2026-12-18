@@ -236,7 +236,7 @@ class QParams(QScrollArea):
 
         _, building = self.__ajouterGroupe("Bâtiment")
         self.__ajouterSliderParametre("rappelStructure", "Rappel", "N/m", description="La constante de rappel des liens du bâtiment. Une plus haute constante de rappel crée des redressements plus rapides mais plus violents. Une constante de rappel petite crée des bâtiment mous et lents à se rétablir.", layout=building)
-        self.__ajouterSliderParametre("amortissementStructure", "Amortissement", "Ns/m²", description="Permet de stabiliser les liaisons du bâtiment. Une haute constante d'amortissement crée un bâtiment raide, alors qu'une basse constante crée un bâtiment flexible et gellatineux.", layout=building)
+        self.__ajouterSliderParametre("amortissementStructure", "Amortissement", "N²", description="Permet de stabiliser les liaisons du bâtiment. Une haute constante d'amortissement crée un bâtiment raide, alors qu'une basse constante crée un bâtiment flexible et gellatineux.", layout=building)
         self.__ajouterSliderParametre("massePoints", "Masse / point", "kg", description="La masse de chaque point dans le bâtiment simulé.", layout=building)
         self.__ajouterSliderParametre("restitutionStructure", "Restitution", description="Le coefficient de restitution du bâtiment simulé. Lorsque la restitution est élevée, le bâtiment devient rebondissant.", layout=building)
         self.__ajouterSliderParametre("etirementCritique", "Etirement max", "x", description="Le taux d'étirement maximal d'un lien avant qu'il se brise.", layout=building)
