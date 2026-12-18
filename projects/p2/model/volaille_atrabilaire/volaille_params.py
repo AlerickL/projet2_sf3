@@ -47,7 +47,7 @@ class VolailleParams:
     rappelStructureMin : ClassVar[float] = 0.0
     rappelStructureMax : ClassVar[float] = 1000.0
     amortissementStructureMin : ClassVar[float] = 0.0
-    amortissementStructureMax : ClassVar[float] = 25.0
+    amortissementStructureMax : ClassVar[float] = 0.25
     etirementCritiqueMax : ClassVar[float] = 10.0
     etirementCritiqueMin : ClassVar[float] = 1.0
     forceCritiqueMax : ClassVar[float] = 10000.0
@@ -72,7 +72,7 @@ class VolailleParams:
 
     rappelStructure : float = 500.0
 
-    amortissementStructure : float = 20.0
+    amortissementStructure : float = 0.2
 
     massePoints:float = 1.0
     """masse partagée par l'intégralité des points"""
