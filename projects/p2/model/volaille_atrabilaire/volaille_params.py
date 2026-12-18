@@ -45,13 +45,13 @@ class VolailleParams:
     frictionCinetiqueMin : ClassVar[float] = 0.0
     frictionCinetiqueMax : ClassVar[float] = 10.0
     rappelStructureMin : ClassVar[float] = 0.0
-    rappelStructureMax : ClassVar[float] = 500.0
+    rappelStructureMax : ClassVar[float] = 1000.0
     amortissementStructureMin : ClassVar[float] = 0.0
-    amortissementStructureMax : ClassVar[float] = 50.0
-    etirementCritiqueMax : ClassVar[float] = 100.0
+    amortissementStructureMax : ClassVar[float] = 25.0
+    etirementCritiqueMax : ClassVar[float] = 10.0
     etirementCritiqueMin : ClassVar[float] = 1.0
-    forceCritiqueMax : ClassVar[float] = 5000.0
-    forceCritiqueMin : ClassVar[float] = 50.0
+    forceCritiqueMax : ClassVar[float] = 10000.0
+    forceCritiqueMin : ClassVar[float] = 500.0
 
     gravite:float = 9.81
     """La gravité qui s'applique ; quand elle est positive, elle est dirigée vers le bas."""
@@ -70,9 +70,9 @@ class VolailleParams:
     restitutionStructure : float = 0.05
     """Correspond au coefficient de restitution du batiment."""
 
-    rappelStructure : float = 200.0
+    rappelStructure : float = 500.0
 
-    amortissementStructure : float = 1.0
+    amortissementStructure : float = 20.0
 
     massePoints:float = 1.0
     """masse partagée par l'intégralité des points"""

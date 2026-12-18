@@ -33,9 +33,6 @@ class VolailleState:
 
 
 class AppliquerCollision:
-    FACTEUR_OISEAU : float = 5.0
-    """Facteur avec lequel l'oiseau à une priorité sur le bâtiment lors du déplacement durant les collisions entre l'oiseau et le mur."""
-
     def __init__(self, sim : VolailleAtrabilaireSim) -> None:
         self.__sim : VolailleAtrabilaireSim = sim
 
@@ -80,40 +77,47 @@ class AppliquerCollision:
         m_points = points.masse(params)
         m_oiseau = oiseau.masse(params)
 
-        deplacement = collision.normale * collision.penetration[:, np.newaxis] * (m_oiseau * self.FACTEUR_OISEAU + m_points)
+        deplacement = collision.normale * collision.penetration[:, np.newaxis]
+        
+        # Enlevé car sinon rend la simulation instable
+        #deplacement_points = deplacement / m_points
+        #points.position[liens[collision.masque, 0], :] -= deplacement_points
+        #points.position[liens[collision.masque, 1], :] -= deplacement_points
 
-        deplacement_points = deplacement / m_points
-        points.position[liens[collision.masque, 0], :] -= deplacement_points
-        points.position[liens[collision.masque, 1], :] -= deplacement_points
-
-        deplacement_oiseau = np.sum(deplacement, axis=0) / (m_oiseau * self.FACTEUR_OISEAU)
+        deplacement_oiseau = np.sum(deplacement, axis=0)
         oiseau.position[:, :] += deplacement_oiseau
 
-        vitesses_liens = (points.position[liens[collision.masque, 0]] + points.position[liens[collision.masque, 1]]) / 2
+        vitesses_liens = (points.vitesse[liens[collision.masque, 0]] + points.vitesse[liens[collision.masque, 1]]) / 2
         vitesses_separation = np.sum((oiseau.vitesse - vitesses_liens) * collision.normale, axis=1)
-        masque_vsep = (vitesses_separation > 0)
+        masque_vsep = (vitesses_separation < 0)
 
         if not np.any(masque_vsep):
             return
 
-        nouvelle_separation = -vitesses_separation[masque_vsep] / max(params.restitutionOiseau + params.restitutionStructure, 0.01)
-        delta_v = nouvelle_separation - vitesses_separation[masque_vsep]
-        impulsion = delta_v[:, np.newaxis] * collision.normale[masque_vsep] * (m_oiseau + m_points)
+        nouvelle_sep = -vitesses_separation[masque_vsep] * (m_oiseau * params.restitutionOiseau + m_points * params.restitutionStructure)
+        delta_v_points = nouvelle_sep / m_points - vitesses_separation[masque_vsep]
+        delta_v_oiseau = nouvelle_sep / m_oiseau - vitesses_separation[masque_vsep]
+        impulsion_points = -delta_v_points[:, np.newaxis]  * collision.normale[masque_vsep]
+        impulsion_oiseau = delta_v_oiseau[:, np.newaxis] * collision.normale[masque_vsep]
 
-        impulsion_points = impulsion * params.restitutionStructure / m_points
-        masque_0bris = np.linalg.vector_norm(impulsion_points, axis=1) / params.dt < params.forceCritique
+        force_impact = np.linalg.vector_norm(impulsion_points, axis=1) / params.dt
+        masque_0bris = force_impact < params.forceCritique
         masque_total = collision.masque.copy()
         masque_vsep_0bris = masque_vsep.copy()
         masque_vsep_0bris[masque_vsep] = masque_0bris
         masque_total[collision.masque] = masque_vsep_0bris
-        points.vitesse[liens[masque_total, 0], :] += impulsion_points[masque_0bris]
-        points.vitesse[liens[masque_total, 1], :] += impulsion_points[masque_0bris]
+        np.add.at(points.vitesse, liens[masque_total, 0], impulsion_points[masque_0bris])
+        np.add.at(points.vitesse, liens[masque_total, 1], impulsion_points[masque_0bris])
 
-        masque_vsep[masque_vsep] = ~masque_0bris
+        masque_bris = ~masque_0bris
+        masque_vsep[masque_vsep] = masque_bris
         masque_total[collision.masque] = masque_vsep
+        impulsion_restante = impulsion_points[masque_bris, :] / force_impact[masque_bris, np.newaxis] * (force_impact[masque_bris, np.newaxis] - params.forceCritique)
+        np.add.at(points.vitesse, liens[masque_total, 0], impulsion_restante)
+        np.add.at(points.vitesse, liens[masque_total, 1], impulsion_restante)
         self.sim.structure.liens.detruire_liaisons(masque_total)
 
-        oiseau.vitesse[:, :] -= np.sum(impulsion, axis=0) * params.restitutionOiseau / m_oiseau
+        oiseau.vitesse[0, :] += np.sum(impulsion_oiseau, axis=0)
 
     def appliquer_murs_murs(self, params : VolailleParams) -> None:
         pass
@@ -129,7 +133,6 @@ class VolailleAtrabilaireSim(Simulation[VolailleState, VolailleParams]):
         for mod in self.__modificateurs:
             mod.ajouter_sujet(self.oiseau)
             mod.ajouter_sujet(self.structure.points)
-        # self.__modificateurs[0].ajouter_sujet(self.__structure.points)
         self.reset()
 
     @property

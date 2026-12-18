@@ -2,7 +2,7 @@ from typing import override
 
 from PySide6.QtWidgets import QWidget, QSizePolicy
 from PySide6.QtCore import QPointF, QRectF, QSizeF, QSize, Qt, Slot, QRect
-from PySide6.QtGui import QColor, QFont, QFontDatabase, QPainter, QPainterPath, QImage, QPalette, QPen, QPolygonF, QStaticText, QTextItem
+from PySide6.QtGui import QColor, QPainter, QImage, QTransform
 
 from edustem.pyside6.simulab.core.q_simulation_engine import QSimulationEngine
 from edustem.pyside6.simulab.core.simulation_contract import Snapshot
@@ -21,9 +21,6 @@ class QVolailleVue(QSimulationView[VolailleState]):
     CENTRE_INITIAL : tuple[float, float] = (0, 4)
     ZOOM_INITIAL : float = 10
     VITESSE_CAMERA : float = 0.75
-    
-
-    RAYON_POINT_STRUCTURE : float = VolailleParams.rayonPoints
 
     def __init__(self, parent:QWidget|None = None):
         super().__init__(VolailleState, parent)
@@ -42,7 +39,8 @@ class QVolailleVue(QSimulationView[VolailleState]):
         self.__vitesseAffiche : bool = False
 
         self.__volailleDeCouleursAssorties : QImage = QImage("projects/p2/assets/sprites/oiseau/John.png")
-
+        self.__arrierePlan : QImage = QImage("projects/p2/assets/sprites/environnement/en_djarierre.jpg")
+        self.__slingshot : QImage = QImage("projects/p2/assets/sprites/environnement/Slingshot_Classic.webp")
         
     def centreCamera(self) -> tuple[float, float]:
         return self.__centreCamera
@@ -167,9 +165,11 @@ class QVolailleVue(QSimulationView[VolailleState]):
 
     def __dessinerSlingshot(self, painter : QPainter, state : VolailleState) -> None:
         """Dessine le slingshot et sa corde"""
-        rect : QRectF = self.transformerRectangle(state.position_slingshot[0], state.position_slingshot[1] / 2, 0.25, state.position_slingshot[1])
-        painter.setBrush(QColor("#D7BA89"))
-        painter.drawRect(rect)
+
+        slingshotLargeur = self.__slingshot.width() / self.__slingshot.height() * state.position_slingshot[1]
+        rect : QRectF = self.transformerRectangle(state.position_slingshot[0], state.position_slingshot[1] / 2, slingshotLargeur, state.position_slingshot[1])
+        painter.drawImage(rect, self.__slingshot)
+        
 
         if state.position_oiseau[0, 0] < state.position_slingshot[0] and not self.__slingshotTermine:
             painter.setPen(QColor("#91042f"))
@@ -184,31 +184,32 @@ class QVolailleVue(QSimulationView[VolailleState]):
         """Dessine un gros rectangle qui prend toute la place d'en bas"""
         pos : QPointF = self.transformerCoordonnees(0, 0)
         rect : QRectF = QRectF(0, pos.y(), self.width(), self.height() - pos.y())
-        gazon : QImage = QImage("projects/p2/assets/sprites/environnement/gazoune.png")
         painter.setBrush(QColor("#138510"))
         painter.drawRect(rect)
-        # painter.drawImage(rect, gazon)
 
     def __dessinerPoints(self, painter: QPainter, state : VolailleState) -> None:
         painter.setBrush(QColor("#818181"))
-        tailles : NDArray[np.float64] = np.full((state.position_structure.shape[0]), 2 * self.RAYON_POINT_STRUCTURE, dtype=np.float64)
+        tailles : NDArray[np.float64] = np.full((state.position_structure.shape[0]), 2 * VolailleParams.rayonPoints, dtype=np.float64)
         rectangles : NDArray[np.float64] = self.transformerRectangleNumpy(state.position_structure[:, 0], state.position_structure[:, 1], tailles, tailles)
         for i in range(state.position_structure.shape[0]):
             rect: QRectF = QRectF(*rectangles[i, :])
             painter.drawEllipse(rect)
 
     def __dessinerLiens(self,painter:QPainter,state:VolailleState) -> None:
-        painter.setPen(QColor("#818181"))
+        painter.setPen(QColor("#494949"))
         positions_a : NDArray[np.float64] = self.transformerCoordonneesNumpy(state.position_structure[state.liens_structure[:, 0], 0], state.position_structure[state.liens_structure[:, 0], 1])
         positions_b : NDArray[np.float64] = self.transformerCoordonneesNumpy(state.position_structure[state.liens_structure[:, 1], 0], state.position_structure[state.liens_structure[:, 1], 1])
         for i in range(state.liens_structure.shape[0]):
             painter.drawLine(QPointF(*positions_a[i, :]), QPointF(*positions_b[i, :]))
 
+    def __dessinerArrierePlan(self, painter:QPainter) -> None:
+        aspectRatio = self.__arrierePlan.width() / self.__arrierePlan.height()
+        painter.drawImage(QRectF(-self.width() * aspectRatio / 4, 0, self.width() * aspectRatio, self.height() * 1.25), self.__arrierePlan)
 
     @override
     def paintState(self, painter:QPainter, state:VolailleState):
-        painter.fillRect(QRect(0, 0, self.width(), self.height()), QColor("#87CEEB"))
         painter.setPen(QColor(0, 0, 0, 0))
+        self.__dessinerArrierePlan(painter)
         self.__updateEcran(state)
         self.__dessinerSol(painter, state)
         self.__dessinerSlingshot(painter, state)

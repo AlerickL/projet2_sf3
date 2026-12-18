@@ -74,7 +74,7 @@ class Structure:
         liens_diagonals1 = np.c_[np.arange(0, rangees - 1, dtype=np.int32).repeat(colonnes - 1), np.arange(rangees + 1, 2 * rangees, dtype=np.int32).repeat(colonnes - 1)] + (np.arange(0, (colonnes - 1) * (rangees - 1), dtype=np.int32) % (colonnes - 1) * rangees)[:, np.newaxis]
         # i + 1 <-> i + rangees à l'intérieur de chaque colonne. Prochaine colonne : i' = i + rangees
         liens_diagonals2 = np.c_[np.arange(1, rangees, dtype=np.int32).repeat(colonnes - 1), np.arange(rangees, 2 * rangees - 1, dtype=np.int32).repeat(colonnes - 1)] + (np.arange(0, (colonnes - 1) * (rangees - 1), dtype=np.int32) % (colonnes - 1) * rangees)[:, np.newaxis]
-        liens = np.r_[liens_colonnes, liens_rangees, liens_diagonals1[1::2, :], liens_diagonals2[:-1:2, :]]
+        liens = np.r_[liens_colonnes, liens_rangees, liens_diagonals1, liens_diagonals2]
         return Structure(Points(pts), Liens(liens), "")
 
     @staticmethod
@@ -110,7 +110,7 @@ class Structure:
         vitesse_rel2 = np.vecdot(self.points.vitesse[seconds_points, :], vecteur_unitaire, dtype=np.float64)
         vitesse_rel = vitesse_rel2 - vitesse_rel1
 
-        Fr = (etirement[masque_0dechirure] * params.rappelStructure - vitesse_rel * params.amortissementStructure)[:, np.newaxis] * vecteur_unitaire
+        Fr = (etirement[masque_0dechirure] * params.rappelStructure - vitesse_rel * params.amortissementStructure * self.points.masse(params))[:, np.newaxis] * vecteur_unitaire
         np.add.at(self.points.forces, premiers_points, -Fr)
         np.add.at(self.points.forces, seconds_points, Fr)
 

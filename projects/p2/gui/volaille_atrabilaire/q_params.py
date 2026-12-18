@@ -22,6 +22,8 @@ from typing import Any, override
 from pathlib import Path
 from abc import abstractmethod
 
+from os import path
+
 class QCustomParamWidget[T](QAbstractWidget):
     valueChanged : Signal = Signal(Any)
 
@@ -233,11 +235,11 @@ class QParams(QScrollArea):
 
         _, building = self.__ajouterGroupe("Bâtiment")
         self.__ajouterSliderParametre("rappelStructure", "Rappel", "N/m", description="La constante de rappel des liens du bâtiment. Une plus haute constante de rappel crée des redressements plus rapides mais plus violents. Une constante de rappel petite crée des bâtiment mous et lents à se rétablir.", layout=building)
-        self.__ajouterSliderParametre("amortissementStructure", "Amortissement", "Ns/m²", description="Permet de stabiliser les ressorts agissant comme liaisons dans le bâtiment.", layout=building)
+        self.__ajouterSliderParametre("amortissementStructure", "Amortissement", "Ns/m²", description="Permet de stabiliser les liaisons du bâtiment. Une haute constante d'amortissement crée un bâtiment raide, alors qu'une basse constante crée un bâtiment flexible et gellatineux.", layout=building)
         self.__ajouterSliderParametre("massePoints", "Masse / point", "kg", description="La masse de chaque point dans le bâtiment simulé.", layout=building)
-        self.__ajouterSliderParametre("restitutionStructure", "Restitution", description="Le coefficient de restitution du bâtiment simulé.", layout=building)
-        self.__ajouterSliderParametre("etirementCritique", "Etirement max", description="Le coefficient de restitution du bâtiment simulé.", layout=building)
-        self.__ajouterSliderParametre("forceCritique", "Impact max", "N", description="Le coefficient de restitution du bâtiment simulé.", layout=building)
+        self.__ajouterSliderParametre("restitutionStructure", "Restitution", description="Le coefficient de restitution du bâtiment simulé. Lorsque la restitution est élevée, le bâtiment devient rebondissant.", layout=building)
+        self.__ajouterSliderParametre("etirementCritique", "Etirement max", "x", description="Le taux d'étirement maximal d'un lien avant qu'il se brise.", layout=building)
+        self.__ajouterSliderParametre("forceCritique", "Impact max", "N", description="La force d'impact maximale qu'un lien peut survivre sans de briser.", layout=building)
 
         _, sol = self.__ajouterGroupe("Sol")
         self.__ajouterSliderParametre("frictionStatique", "Friction statique", description="La friction statique du sol.", layout=sol)
@@ -287,8 +289,11 @@ class QParams(QScrollArea):
         # On utilise getattr et le standard de nomenclature adopté pour avoir les valeurs drette là
         slider.setRange(getattr(self.__engine.parameters(), membre+"Min"),getattr(self.__engine.parameters(), membre+"Max"))
         slider.setValue(getattr(self.__engine.parameters(), membre))
-        if description: slider.setToolTip(panelToolTip(nom, description, slider, default=getattr(self.__engine.parameters(), membre)))
         (self.__principalLayout if layout is None else layout).addRow(nom, slider)
+        if description:
+            tooltip = panelToolTip(nom, description, slider, default=getattr(self.__engine.parameters(), membre))
+            slider.setToolTip(tooltip)
+            (self.__principalLayout if layout is None else layout).labelForField(slider).setToolTip(tooltip)
         slider.valueChanged.connect(self.__changerParametres)
         self.__parametres[membre] = slider
         return slider
@@ -300,8 +305,7 @@ class QParams(QScrollArea):
         i : int = 0
         for item in avoirListeSprites():
             i += 1
-            item = item.removesuffix(".png")
-            item = item.removeprefix("projects\\p2\\assets\\sprites\\oiseau\\")
+            item = path.basename(item).partition(".")[0]
             comboBox.addItem(item)
 
             if item == "John":
@@ -320,9 +324,12 @@ class QParams(QScrollArea):
         if suffixe: spinbox.setSuffix(" "+suffixe)
         spinbox.setRange(getattr(self.__engine.parameters(), membre+"Min"),getattr(self.__engine.parameters(), membre+"Max"))
         spinbox.setValue(getattr(self.__engine.parameters(), membre))
-        if description: spinbox.setToolTip(panelToolTip(nom, description, spinbox, default=getattr(self.__engine.parameters(), membre)))
         spinbox.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
         (self.__principalLayout if layout is None else layout).addRow(nom, spinbox)
+        if description:
+            tooltip = panelToolTip(nom, description, spinbox, default=getattr(self.__engine.parameters(), membre))
+            spinbox.setToolTip(tooltip)
+            (self.__principalLayout if layout is None else layout).labelForField(spinbox).setToolTip(tooltip)
         spinbox.valueChanged.connect(self.__changerParametres)
         self.__parametres[membre] = spinbox
         return spinbox
@@ -332,10 +339,13 @@ class QParams(QScrollArea):
         if suffixe: dial.setSuffix(suffixe)
         dial.setRange(getattr(self.__engine.parameters(), membre+"Min"),getattr(self.__engine.parameters(), membre+"Max"))
         dial.setValue(getattr(self.__engine.parameters(), membre))
-        if description: dial.setToolTip(panelToolTip(nom, description, dial, default=getattr(self.__engine.parameters(), membre)))
         dial.setDecimals(decimales)
         dial.setWrapping(wrap)
         (self.__principalLayout if layout is None else layout).addRow(nom, dial)
+        if description:
+            tooltip = panelToolTip(nom, description, dial, default=getattr(self.__engine.parameters(), membre))
+            dial.setToolTip(tooltip)
+            (self.__principalLayout if layout is None else layout).labelForField(dial).setToolTip(tooltip)
         dial.valueChanged.connect(self.__changerParametres)
         self.__parametres[membre] = dial
         return dial
