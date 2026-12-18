@@ -23,6 +23,7 @@ L'état est composé de la masse de l'oiseau, de la masse des points du bâtimen
 | $$d_{s}$$ | La distance entre le centre et le slingshot  | $$m $$|
 | $$h_{s}$$ | La hauteur du slingshot | $$m $$|
 | $$k_{b}$$ | La constante de rappel du bâtiment, c'est celle entre les points qui le compose | $$N/m $$|
+| $$a_{b}$$ | La constante d'amortissement du bâtiment | $$N{kg}/m $$|
 | $$m_{b}$$ | La masse des points qui composent le bâtiment | $$kg$$|
 | $$e_{b}$$ | Le coefficient de restitution du bâtiment | $$ aucune $$|
 | $$\mu_{s}$$ | Le coefficient de friction statique du sol | $$ aucune $$|
