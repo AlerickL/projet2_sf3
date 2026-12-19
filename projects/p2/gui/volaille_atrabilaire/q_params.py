@@ -309,7 +309,7 @@ class QParams(QScrollArea):
         comboBox.setMinimumWidth(250)
 
         i : int = 0
-        for item in avoirListeSprites():
+        for item in QParams.avoirListeSprites():
             i += 1
             item = path.basename(item).partition(".")[0]
             comboBox.addItem(item)
@@ -374,14 +374,14 @@ class QParams(QScrollArea):
     def __ajouterSeparation(self) -> None:
         self.__principalLayout.addRow(QFrame(frameShape=QFrame.Shape.HLine, frameShadow=QFrame.Shadow.Raised))
 
-@staticmethod
-def avoirListeSprites() -> list[str]:
-    """Retourne la liste des sprites disponibles pour l'oiseau"""
+    @staticmethod
+    def avoirListeSprites() -> list[str]:
+        """Retourne la liste des sprites disponibles pour l'oiseau"""
 
-    fichiersSprites : Path = Path("projects/p2/assets/sprites/oiseau")
-    listeSprites : list[str] = []
+        fichiersSprites : Path = Path("projects/p2/assets/sprites/oiseau")
+        listeSprites : list[str] = []
 
-    for fichier in fichiersSprites.iterdir():
-        listeSprites.append(str(fichier))
+        for fichier in fichiersSprites.iterdir():
+            listeSprites.append(str(fichier))
 
-    return listeSprites
+        return listeSprites

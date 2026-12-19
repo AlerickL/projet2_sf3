@@ -51,12 +51,12 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
         self.__params.changerAffichageVitesse.connect(self.__vue.setVitesseVisible)
         self.__params.changerAffichageArrierePlan.connect(self.__vue.setArrierePlanVisible)
 
-        self.__rafraichissementTemps = QTimer(self)
-        self.__rafraichissementTemps.setInterval(round(1000/15))
+#        self.__rafraichissementTemps = QTimer(self)
+#        self.__rafraichissementTemps.setInterval(round(1000/15))
         # self.__rafraichissementTemps.timeout.connect(self.__rafraichirPlots)
         self.__faireLayout()
 
-        self.showParameters(self.engine().parameters())
+ #       self.showParameters(self.engine().parameters())
 
     def __faireLayout(self):
         principalLayout = QHBoxLayout(self)

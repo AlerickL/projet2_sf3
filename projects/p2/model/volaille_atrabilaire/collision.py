@@ -19,7 +19,7 @@ class InfoCollision:
     """Le masque des objets B concernés."""
 
 class DetectionCollision:
-    """Classe utilitaire qui contient plusieurs staticmethod. Chacune revoit une InfoCollision.
+    """Classe utilitaire qui contient plusieurs staticmethod. Chacune renvoit une InfoCollision.
     La nomenclature est la suivante : collision_(sujet)_(objet).
     le nom est au pluriel si il y a plusieurs choses."""
 
