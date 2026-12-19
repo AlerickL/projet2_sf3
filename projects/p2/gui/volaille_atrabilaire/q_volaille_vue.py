@@ -20,6 +20,7 @@ from projects.p2.model.volaille_atrabilaire.volaille_params import VolailleParam
 class QVolailleVue(QSimulationView[VolailleState]):
     CENTRE_INITIAL : tuple[float, float] = (0, 4)
     ZOOM_INITIAL : float = 10
+    ZOOM_MAX : float = 1000
     VITESSE_CAMERA : float = 0.75
 
     def __init__(self, parent:QWidget|None = None):
@@ -95,17 +96,17 @@ class QVolailleVue(QSimulationView[VolailleState]):
         zoom_oiseau = self.__zoomPourX((state.position_oiseau[0, 0]+np.mean(state.position_structure, axis=0)[0])/2, state.rayon_oiseau)
         zoom_slingshot = self.__zoomPourX(state.position_slingshot[0])
         centre_batiment = np.mean(state.position_structure[:, 0])
-        zoom_batiment = self.__zoomPourX(centre_batiment, np.max(np.abs(state.position_structure[:, 0] - centre_batiment)))
+        zoom_batiment = self.__zoomPourX(centre_batiment, min(np.max(np.abs(state.position_structure[:, 0] - centre_batiment)), 200))
         return max(zoom_oiseau, zoom_slingshot, zoom_batiment)
 
     def __avoirZoomOptimal(self, state : VolailleState) -> float:
-        return max(self.ZOOM_INITIAL, self.__avoirZoomHorizontal(state) / self.__aspectRatio + 4, self.__avoirZoomVertical(state) + 4)
+        return min(max(self.ZOOM_INITIAL, self.__avoirZoomHorizontal(state) / self.__aspectRatio + 4, self.__avoirZoomVertical(state) + 4), self.ZOOM_MAX)
 
     def __avoirCentreCamera(self, state : VolailleState) -> tuple[float, float]:
         def lerp(a : float, b : float, t : float) -> float:
             return a + (b - a) * t
         centre_batiment = np.mean(state.position_structure[:, 0])
-        centre_scene = centre_batiment * 0.25 + state.position_slingshot[0] * 0.25 + state.position_oiseau[0, 0] * 0.5
+        centre_scene = centre_batiment * 0.25 + state.position_slingshot[0] * 0.1 + state.position_oiseau[0, 0] * 0.5
         x = lerp(self.__centreCamera[0], centre_scene, self.VITESSE_CAMERA)
         y = lerp(self.__centreCamera[1], self.CENTRE_INITIAL[1] + (self.__zoom - self.ZOOM_INITIAL) / 2.5, self.VITESSE_CAMERA)
         return (x, y)
