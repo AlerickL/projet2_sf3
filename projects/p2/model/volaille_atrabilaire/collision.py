@@ -72,19 +72,16 @@ class DetectionCollision:
         masque[masque] = masque_vn0
         v_normalise = v / v_norme[masque_vn0, np.newaxis]                               # utilise masque_vn0
         p1_centre = np.array([centre], np.float64) - p1s[masque, :]                     # utilise masque_vn0
-        u_norme = np.sum(p1_centre * v_normalise, axis=1)                               # utilise masque_vn0
-        masque_interieur = (u_norme >= 0) & (u_norme <= v_norme[masque_vn0])            # Masque u à l'intérieur
-        if not np.any(masque_interieur):
-            return
-        masque[masque] = masque_interieur
+        u_norme = np.clip(np.sum(p1_centre * v_normalise, axis=1), 0, v_norme[masque_vn0]) # utilise masque_vn0
+        # Clip permet de s'assurer que si le point plus proche est borné par les extrémitées du segment.
 
         # On trouve p_u = p1 + u, qui nous donnera le point le plus proche du cercle
         # Si la distance ||centre - p_u|| <= r, on sait que le cercle rentre en collision avec le segment.
         # Soit la normale n = centre - p_u.
-        u = v_normalise[masque_interieur, :] * u_norme[masque_interieur, np.newaxis] # utilise masque_interieur
-        delta_p = p1_centre[masque_interieur, :] - u[:, :]
-        d = np.linalg.vector_norm(delta_p, axis=1)             # utilise masque_interieur
-        masque_collision = d <= r                                   # Masque collision
+        u = v_normalise[:, :] * u_norme[:, np.newaxis] # utilise masque_vn0
+        delta_p = p1_centre[:, :] - u[:, :]          # utikise masque_vn0
+        d = np.linalg.vector_norm(delta_p, axis=1)   # utilise masque_vn0
+        masque_collision = d <= r                    # Masque collision
         if not np.any(masque_collision):
             return
         masque[masque] = masque_collision
