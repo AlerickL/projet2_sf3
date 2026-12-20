@@ -1,4 +1,4 @@
-from PySide6.QtWidgets import QWidget, QHBoxLayout, QVBoxLayout, QFormLayout, QDoubleSpinBox, QGroupBox, QSizePolicy, QLabel, QFrame, QScrollArea, QComboBox, QRadioButton
+from PySide6.QtWidgets import QWidget, QHBoxLayout, QVBoxLayout, QFormLayout, QDoubleSpinBox, QGroupBox, QSizePolicy, QLabel, QFrame, QScrollArea, QComboBox, QRadioButton, QCheckBox
 from PySide6.QtCore import QEvent, QPointF, QSize, QRect, Qt, QTimer, Slot, Signal
 from PySide6.QtGui import QColor, QHideEvent, QIcon, QImage, QPainter, QPalette, QPen, QPixmap, QShowEvent
 
@@ -193,6 +193,7 @@ class QParams(QScrollArea):
     changerVolaille = Signal(int)
     changerZoom : Signal = Signal(float)
     changerAffichageVitesse : Signal = Signal(bool)
+    changerAffichageArrierePlan : Signal = Signal(bool)
 
     def __init__(self,engine:QSimulationEngine,parent:QWidget|None = None):
         super().__init__(parent)
@@ -212,11 +213,11 @@ class QParams(QScrollArea):
 
         self.__parametres : dict[str, QGeneralParamWidget] = {}
 
-        self.__ajouterSpinBoxParametre("dt", "Délai", suffixe="s", description="Le délai de temps entre chaque étape de simulation.", decimales=3)
+        self.__ajouterSpinBoxParametre("dt", "Délai", unite="s", description="Le délai de temps entre chaque étape de simulation.", decimales=3)
         self.__ajouterSeparation()
 
         self.__ajouterSliderParametre("gravite", "Gravité", "m/s²", description="L'accélération gravitationelle verticale de la simulation.")
-        self.__ajouterSliderParametre("densiteAir", "Densité de l'air", "kg/m³", description="La densité de l'air, utilisé pour la trainée et le vent.", decimales=4)
+        self.__ajouterSliderParametre("densiteAir", "Densité de l'air", "kg/m³", description="La densité de l'air, utilisé pour la trainée et le vent. La valeur par défaut est la densité de l'air aux conditions normales au niveau de la mer.", decimales=4)
 
         _, vent = self.__ajouterGroupe("Vent")
         ventParam : QVentEditor = self.__ajouterParametreCustom("vent", QVentEditor(), layout=vent)
@@ -235,29 +236,37 @@ class QParams(QScrollArea):
 
         _, building = self.__ajouterGroupe("Bâtiment")
         self.__ajouterSliderParametre("rappelStructure", "Rappel", "N/m", description="La constante de rappel des liens du bâtiment. Une plus haute constante de rappel crée des redressements plus rapides mais plus violents. Une constante de rappel petite crée des bâtiment mous et lents à se rétablir.", layout=building)
-        self.__ajouterSliderParametre("amortissementStructure", "Amortissement", "Ns/m²", description="Permet de stabiliser les liaisons du bâtiment. Une haute constante d'amortissement crée un bâtiment raide, alors qu'une basse constante crée un bâtiment flexible et gellatineux.", layout=building)
+        self.__ajouterSliderParametre("amortissementStructure", "Amortissement", "N²", description="Permet de stabiliser les liaisons du bâtiment. Une haute constante d'amortissement crée un bâtiment raide, alors qu'une basse constante crée un bâtiment flexible et gellatineux.", layout=building)
         self.__ajouterSliderParametre("massePoints", "Masse / point", "kg", description="La masse de chaque point dans le bâtiment simulé.", layout=building)
         self.__ajouterSliderParametre("restitutionStructure", "Restitution", description="Le coefficient de restitution du bâtiment simulé. Lorsque la restitution est élevée, le bâtiment devient rebondissant.", layout=building)
-        self.__ajouterSliderParametre("etirementCritique", "Etirement max", "x", description="Le taux d'étirement maximal d'un lien avant qu'il se brise.", layout=building)
+        self.__ajouterSliderParametre("etirementCritique", "Etirement max", description="Le taux d'étirement maximal d'un lien avant qu'il se brise.", layout=building)
         self.__ajouterSliderParametre("forceCritique", "Impact max", "N", description="La force d'impact maximale qu'un lien peut survivre sans de briser.", layout=building)
 
         _, sol = self.__ajouterGroupe("Sol")
-        self.__ajouterSliderParametre("frictionStatique", "Friction statique", description="La friction statique du sol.", layout=sol)
+        self.__ajouterSliderParametre("frictionStatique", "Friction statique", description="La friction statique du sol. La valeur par défaut est", layout=sol)
         self.__ajouterSliderParametre("frictionCinetique", "Friction cinétique", description="La friction cinétique du sol.", layout=sol)
 
-        _, affichage = self.__ajouterGroupe("Affichage")
+        _, affichage = self.__ajouterGroupe(self.tr("Affichage"))
 
-        vitesse_toggle = QRadioButton("Afficher")
-        vitesse_toggle.setChecked(False)
-        vitesse_toggle.toggled.connect(self.changerAffichageVitesse)
-        affichage.addRow("Vitesse", vitesse_toggle)
+        vitesseToggle = QCheckBox(self.tr(" Afficher"))
+        vitesseToggle.setChecked(False)
+        vitesseToggle.toggled.connect(self.changerAffichageVitesse)
+        affichage.addRow(self.tr("Vitesse"), vitesseToggle)
 
-        zoom_slider = QRealSliderSpinBox()
-        zoom_slider.setSuffix("x")
-        zoom_slider.setRange(0.01, 10.0)
-        zoom_slider.setValue(1.0)
-        zoom_slider.valueChanged.connect(self.changerZoom)
-        affichage.addRow("Zoom", zoom_slider)
+        arrierePlanToggle = QCheckBox(self.tr(" Afficher"))
+        arrierePlanToggle.setChecked(True)
+        arrierePlanToggle.toggled.connect(self.changerAffichageArrierePlan)
+        affichage.addRow(self.tr("Arrière plan"), arrierePlanToggle)
+
+        zoomSlider = QRealSliderSpinBox()
+        zoomSlider.setSuffix("x")
+        zoomSlider.setRange(0.01, 10.0)
+        zoomSlider.setValue(1.0)
+        zoomSlider.valueChanged.connect(self.changerZoom)
+        tooltip = panelToolTip("Zoom", self.tr("Contrôle la magnification de l'affichage de la simulation."), zoomSlider, default=1.0)
+        zoomSlider.setToolTip(tooltip)
+        affichage.addRow("Zoom", zoomSlider)
+        affichage.labelForField(zoomSlider).setToolTip(tooltip)
 
         self.__engine.simulationReset.connect(self.chargerParametres)
         self.setMinimumWidth(widget.sizeHint().width())
@@ -282,16 +291,17 @@ class QParams(QScrollArea):
             reset : bool = VolailleParams.__dataclass_fields__[param].metadata.get("reset", False)
             if reset: self.__parametres[param].setEnabled(not simulation_roule)
 
-    def __ajouterSliderParametre(self, membre : str, nom : str, suffixe : str = "", description : str = "", decimales : int = 2, layout : QFormLayout | None = None) -> QRealSliderSpinBox:
+    def __ajouterSliderParametre(self, membre : str, nom : str, unite : str = "", description : str = "", decimales : int = 2, layout : QFormLayout | None = None) -> QRealSliderSpinBox:
         slider = QRealSliderSpinBox()
         slider.setDecimals(decimales)
-        if suffixe: slider.setSuffix(" "+suffixe)
+        nom = self.tr(nom)
+        if unite: slider.setSuffix(" "+unite)
         # On utilise getattr et le standard de nomenclature adopté pour avoir les valeurs drette là
         slider.setRange(getattr(self.__engine.parameters(), membre+"Min"),getattr(self.__engine.parameters(), membre+"Max"))
         slider.setValue(getattr(self.__engine.parameters(), membre))
         (self.__principalLayout if layout is None else layout).addRow(nom, slider)
         if description:
-            tooltip = panelToolTip(nom, description, slider, default=getattr(self.__engine.parameters(), membre))
+            tooltip = panelToolTip(nom, self.tr(description), slider, default=getattr(self.__engine.parameters(), membre))
             slider.setToolTip(tooltip)
             (self.__principalLayout if layout is None else layout).labelForField(slider).setToolTip(tooltip)
         slider.valueChanged.connect(self.__changerParametres)
@@ -301,6 +311,7 @@ class QParams(QScrollArea):
     def __ajouterComboBoxSprites(self, nom : str, description : str = "", layout : QFormLayout | None = None) -> QComboBox:
         comboBox = QComboBox()
         comboBox.setMinimumWidth(250)
+        nom = self.tr(nom)
 
         i : int = 0
         for item in QParams.avoirListeSprites():
@@ -312,38 +323,40 @@ class QParams(QScrollArea):
                 comboBox.setCurrentIndex(i)
                 comboBox.setCurrentText(item)
 
-        if description: comboBox.setToolTip(panelToolTip(nom, description))
+        if description: comboBox.setToolTip(panelToolTip(nom, self.tr(description)))
         (self.__principalLayout if layout is None else layout).addRow(nom, comboBox)
         comboBox.currentIndexChanged.connect(self.changerVolaille)
 
         return comboBox
 
-    def __ajouterSpinBoxParametre(self, membre : str, nom : str, prefixe : str = "", suffixe : str = "", description : str = "", decimales : int = 2, layout : QFormLayout | None = None) -> QDoubleSpinBox:
+    def __ajouterSpinBoxParametre(self, membre : str, nom : str, prefixe : str = "", unite : str = "", description : str = "", decimales : int = 2, layout : QFormLayout | None = None) -> QDoubleSpinBox:
         spinbox = QDoubleSpinBox(decimals=decimales)
         if prefixe: spinbox.setPrefix(prefixe + " ")
-        if suffixe: spinbox.setSuffix(" "+suffixe)
+        if unite: spinbox.setSuffix(" "+unite)
+        nom = self.tr(nom)
         spinbox.setRange(getattr(self.__engine.parameters(), membre+"Min"),getattr(self.__engine.parameters(), membre+"Max"))
         spinbox.setValue(getattr(self.__engine.parameters(), membre))
         spinbox.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
         (self.__principalLayout if layout is None else layout).addRow(nom, spinbox)
         if description:
-            tooltip = panelToolTip(nom, description, spinbox, default=getattr(self.__engine.parameters(), membre))
+            tooltip = panelToolTip(nom, self.tr(description), spinbox, default=getattr(self.__engine.parameters(), membre))
             spinbox.setToolTip(tooltip)
             (self.__principalLayout if layout is None else layout).labelForField(spinbox).setToolTip(tooltip)
         spinbox.valueChanged.connect(self.__changerParametres)
         self.__parametres[membre] = spinbox
         return spinbox
 
-    def __ajouterDialParametre(self, membre : str, nom : str, suffixe : str = "", description : str = "", decimales : int = 2, wrap : bool = False, layout : QFormLayout | None = None) -> QRealDialSpinBox:
+    def __ajouterDialParametre(self, membre : str, nom : str, unite : str = "", description : str = "", decimales : int = 2, wrap : bool = False, layout : QFormLayout | None = None) -> QRealDialSpinBox:
         dial = QRealDialSpinBox()
-        if suffixe: dial.setSuffix(suffixe)
+        if unite: dial.setSuffix(unite)
+        nom = self.tr(nom)
         dial.setRange(getattr(self.__engine.parameters(), membre+"Min"),getattr(self.__engine.parameters(), membre+"Max"))
         dial.setValue(getattr(self.__engine.parameters(), membre))
         dial.setDecimals(decimales)
         dial.setWrapping(wrap)
         (self.__principalLayout if layout is None else layout).addRow(nom, dial)
         if description:
-            tooltip = panelToolTip(nom, description, dial, default=getattr(self.__engine.parameters(), membre))
+            tooltip = panelToolTip(nom, self.tr(description), dial, default=getattr(self.__engine.parameters(), membre))
             dial.setToolTip(tooltip)
             (self.__principalLayout if layout is None else layout).labelForField(dial).setToolTip(tooltip)
         dial.valueChanged.connect(self.__changerParametres)
