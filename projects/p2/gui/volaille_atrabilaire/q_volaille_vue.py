@@ -41,6 +41,12 @@ class QVolailleVue(QSimulationView[VolailleState]):
         self.__volailleDeCouleursAssorties : QImage = QImage("projects/p2/assets/sprites/oiseau/John.png")
         self.__arrierePlan : QImage = QImage("projects/p2/assets/sprites/environnement/en_djarierre.jpg")
         self.__slingshot : QImage = QImage("projects/p2/assets/sprites/environnement/Slingshot_Classic.webp")
+
+    def vitesseChanger(self) -> bool : 
+        return self.__vitesseAffiche
+
+    def mettreVitesseChanger(self,valeur) ->None:
+        self.__vitesseAffiche = valeur
         
     def centreCamera(self) -> tuple[float, float]:
         return self.__centreCamera
