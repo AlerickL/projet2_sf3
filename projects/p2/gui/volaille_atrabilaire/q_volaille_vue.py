@@ -69,6 +69,9 @@ class QVolailleVue(QSimulationView[VolailleState]):
     def setArrierePlanVisible(self, visible : bool) -> None:
         self.__afficherArrierePlan = visible
 
+    def arrierePlanVisible(self) -> bool:
+        return self.__afficherArrierePlan
+
     @Slot(bool)
     def setVitesseVisible(self, visible : bool) -> None:
         self.__vitesseAffiche = visible
@@ -162,7 +165,7 @@ class QVolailleVue(QSimulationView[VolailleState]):
         diametreBout : float = state.rayon_oiseau / 3
         rect : QRectF = self.transformerRectangle(boutModele[0], boutModele[1], diametreBout, diametreBout)
 
-        couleur : QColor = QColor("#138510")
+        couleur : QColor = QColor("#9500FF")
         painter.setBrush(couleur)
         painter.setPen(couleur)
         painter.drawLine(centreOiseau, bout)

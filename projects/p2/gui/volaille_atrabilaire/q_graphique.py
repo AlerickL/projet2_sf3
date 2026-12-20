@@ -14,7 +14,7 @@ from edustem.pyside6.simulab.core.simulation_contract import Snapshot
 
 
 class QGraphique(pg.PlotWidget):
-    MAX_VALEURS : int = 1024
+    MAX_VALEURS : int = 512
 
     def __init__(self, titre:str, noms:list[str], yrange : tuple[float, float] | None = None):
         super().__init__()
