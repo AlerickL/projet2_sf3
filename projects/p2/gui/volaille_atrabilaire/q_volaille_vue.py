@@ -44,6 +44,12 @@ class QVolailleVue(QSimulationView[VolailleState]):
         self.__afficherArrierePlan : bool = True
         self.__slingshot : QImage = QImage("projects/p2/assets/sprites/environnement/Slingshot_Classic.webp")
 
+    def vitesseChanger(self) -> bool : 
+        return self.__vitesseAffiche
+
+    def mettreVitesseChanger(self,valeur) ->None:
+        self.__vitesseAffiche = valeur
+        
     def centreCamera(self) -> tuple[float, float]:
         return self.__centreCamera
 

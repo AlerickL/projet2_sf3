@@ -131,12 +131,29 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
 
     @override
     def exportView(self) -> dict[str, object] | None:
-      pass
+        """L'option d'affichage afficherVitesse"""
+        return {"afficherVitesse": self.__vue.vitesseChanger()}
 
 
     @override
-    def importView(self, values: dict[str, object]) -> None:
-        pass
+    def importView(self, valeur: dict[str, object]) -> None:
+        """Applique des options d'affichage, après les avoir toutes vérifiées : une erreur n'en applique aucune.
+
+        Args:
+            valeur: Les options, telles que les rend `exportView`, complètes
+                ou partielles.
+
+        Raises:
+            ValueError: Une clé est inconnue, ou une valeur n'est pas un
+                booléen.
+        """
+        for cle, valeurCle in valeur.items():
+            if cle not in ("showTrace", "showForces"):
+                raise ValueError(f"Une clé est inconnu")
+            if not isinstance(valeurCle, bool):
+                raise ValueError(f"La valeurCle doit être un bool")
+        if "afficherVitesse" in valeur:
+            self.__vue.mettreVitesseChanger(bool(valeur["afficherVitesse"]))
 
     @Slot(int)
     def changerVolaille(self, i : int) -> None:
