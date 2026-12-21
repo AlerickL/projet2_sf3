@@ -22,5 +22,4 @@ Remplacez le contenu des sections par le vôtre, puis retirez les consignes en i
 ![Diagramme du modèle, version plus tard](../assets/VolailleAtrabilaire_v2.svg)
 
 ## Dernière Version
-
-*Insérez ici les diagrammes mis à jour à la fin du projet. Ils doivent correspondre au code remis.*
+![Diagramme du modèle, version plus tard](../assets/VolailleAtrabilaire_v3.svg)
