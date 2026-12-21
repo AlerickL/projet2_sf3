@@ -2,14 +2,14 @@
 
 Le projet porte sur la simulation d'oiseau projeté sur des structures. Nous cherchons à observer plusieurs choses. Premièrement, nous voulons voire la physique des projectiles lancé à partir d'un élastique. Secondement, nous nous intéressons à la physique des objets solides. Troisièmement, nous analysons la physique des collisions.
 
-Plusieurs choses peuvent varier dans la simulation. Pour ce qui est des constantes dans le milieu de la simulation, il y a la constante gravitationnelle et la densité de l'air. Pour le vent, il y a sa norme et sa force. Pour l'oiseau, il y a son taux de graisse, son rayon et sa restitution. Il est à noter que le taux de graisse est en réalité la masse volumique. Le slingshot a pour sa part une constante de rappel, une distance à partir du centre et une hauteur. le bâtiment possède une constante de rappel, un amortissement, la masse des points qui le composent et un coefficient de restitution. Le sol possède une friction statistique et une friction cinétique. Le pas de temps peut également être changé.
+Plusieurs choses peuvent varier dans la simulation. Pour ce qui est des constantes dans le milieu de la simulation, il y a la constante gravitationnelle et la densité de l'air. Pour le vent, il y a sa norme et sa force. Pour l'oiseau, il y a son taux de graisse, son rayon et sa restitution. Il est à noter que le taux de graisse est en réalité la masse volumique. Le slingshot a pour sa part une constante de rappel, une distance à partir du centre et une hauteur. Le bâtiment possède une constante de rappel, un amortissement, la masse des points qui le composent et un coefficient de restitution. Le sol possède une friction statistique et une friction cinétique. Le pas de temps peut également être changé.
 
 ## I. Le problème
 ### Système
 Le système contient un slingshot, un oiseau et un bâtiment lui-même composé de masses ponctuels reliés par des ressorts.
+
 ### État
 L'état est composé de la masse de l'oiseau, de la masse des points du bâtiment, de la vitesse de la volaille, de la vitesse de chaque masses ponctuels qui composent le bâtiment et des paramètres physiques de la simulation. Ces paramètres sont présenté dans le tableau suivant : 
-
 
 
 |Notation | Sens | Unité SI |
@@ -17,12 +17,13 @@ L'état est composé de la masse de l'oiseau, de la masse des points du bâtimen
 | $$g$$ | La constante gravitationnelle, elle est dirigé vers le bas lorsqu'elle est positive | $$m/s^2$$
 | $$t_{v}$$ | Le taux de graisse de la volaille. C'est en réalité sa masse volumique | $$kg / m^3$$|
 | $$r_{v}$$ | Le rayon de la volaille | $$m$$|
+| $$t_{v}$$ | Le taux de graisse de la volaille. C'est en réalité sa masse volumique | $$kg / m^3$$|
 | $$e_{v}$$ | Le coefficient de restitution de la volaille | $$ aucune $$|
 | $$k_{s}$$ | La constante de rappel du slingshot | $$N/m $$|
 | $$d_{s}$$ | La distance entre le centre et le slingshot  | $$m $$|
 | $$h_{s}$$ | La hauteur du slingshot | $$m $$|
 | $$k_{b}$$ | La constante de rappel du bâtiment, c'est celle entre les points qui le compose | $$N/m $$|
-| $$a_{b}$$ | La constante d'amortissement du bâtiment | $$ aucun $$ |
+| $$a_{b}$$ | La constante d'amortissement du bâtiment | $$N{kg}/m $$|
 | $$m_{b}$$ | La masse des points qui composent le bâtiment | $$kg$$|
 | $$e_{b}$$ | Le coefficient de restitution du bâtiment | $$ aucune $$|
 | $$\mu_{s}$$ | Le coefficient de friction statique du sol | $$ aucune $$|
@@ -38,8 +39,8 @@ Nous approximons l'oiseau comme une boule avec une densité constante. Comme ça
 
 Hypothèse| Justification| Ce qu'elle exclut| Domaine de validité
 |:--- |:--- |:--- |:--- |
-|le slingshot est un ressort|Les slingshots sont élastiques |||
-|le bâtiment est un ensemble de masses ponctuelles connectées par des ressorts | L'approximation permet de faire subir au bâtiment des collisions | Nous ne pouvons pas appliquer la physique des objets solides||
+| Le slingshot est un ressort avec une longueur de repos nulle.| Le slingshot agit comme un ressort qui tire jusqu'à ce qu'il atteint sa longueur initiale (0m). | Les physiques d'un élastique qui arrête de tirer lorsqu'il atteint sa longueur de repos. | Ne marche que si on considère que le ressort n'a pas de longueur où il est incompressible. Il n'est pas un ressort avec une longueur minimale physique. |
+|Le bâtiment est un ensemble de masses ponctuelles connectées par des ressorts. | L'approximation permet de faire subir au bâtiment des collisions, des bris et des déformations. | Nous ne pouvons pas appliquer la physique des objets rigides. | Ne marche que si on considère le bâtiment comme étant dense en certains points et que les liens entre eux sont idépendants. |
 
 
 ## III. Le modèle
@@ -49,12 +50,16 @@ Hypothèse| Justification| Ce qu'elle exclut| Domaine de validité
 Nous utilisons la loi de Hooke :
 $$ - k\Delta{x} = F_{rappel} $$
 Dans plusiques contextes.
+
 Pour le bâtiment, nous utilisons: 
 $$ -k_{b}\Delta{\vec{x}} = \vec{F}_{rappel} $$
 Où la force est-celle entre deux masses ponctuelles. La variation de position est celle entre la longueur originelle et la nouvelle.
+
 Pour la projection de l'oiseau par le slingshot, nous utilisons : 
 $$ - k_{s}\Delta{\vec{x}} = \vec{F}_{rappel}$$
 Où la force est-celle que fait subir le slinghot à l'oiseau. La variation de position est celle entre le haut du slingshot et l'oiseau.
+
+Pour les ressorts composés 
 
 ### La loi de gravitation universelle
 
@@ -93,20 +98,91 @@ $$\vec{V} = \vec{v}_{vent} - \vec{v}_{objet}$$
 On peut observer que la trainée est proportionelle à la vitesse relative au carré. Cela implique qu'un objet doublant sa vitesse relative, sera freiné quatre fois plus par l'air.
 
 ### Collision
-Une collision implique deux objets qui sont superposés. Dans une simulation idéale, aucun objet devrait être superposé à un autre. Cependant, puisque nous travaillons avec un simulation à étapes discrètes, nous ne pouvons pas détecter les collisions exactement au moment où elles adviennent. Alors, nous devons compenser pour le fait que ces objets soient légèrement inter-imbriqués.
+Une collision implique deux objets qui sont superposés. Dans une simulation idéale, aucun objet devrait être superposé à un autre. Cependant, puisque nous travaillons avec une simulation à étapes discrètes, nous ne pouvons pas détecter les collisions exactement au moment où elles adviennent. Alors, nous devons compenser pour le fait que ces objets soient légèrement inter-imbriqués.
 
-Voici les informations nécessaires pour résoudre une collision entre deux objets, en assumant qu'ils n'ont pas de rotation:
-- Soit $\vec{n}$, la normale de la collision
-- Soient $\vec{p}_a$ et $\vec{p}_b$, positions des 1 et 2
-- Soient $\vec{v}_a$ et $\vec{v}_b$, vitesses des deux objets
-- Soient $\vec{}$
+Voici les informations nécessaires pour résoudre une collision entre deux objets, $a$ et $b$, en assumant qu'ils n'ont pas de rotation:
+- Soit $\hat{n}$, la normale unitaire de la collision. Elle correspond à la normale de la surface de $b$ qui a touché $a$.
+- Soit $p$, la pénétration des deux objets. $p > 0$ si les objets sont inter-imbriqués.
+- Soient $m_a$ et $m_b$, masses des deux objets.
+- Soient $\vec{x}_a$ et $\vec{x}_b$, positions des deux objets.
+- Soient $\vec{v}_a$ et $\vec{v}_b$, vitesses des deux objets.
+- Soient $e_a$ et $e_b$, restitutions de collision des deux objets.
+
+Avant de rentrer dans les détails de la résolution, nous devons définir ce qu'est une *impulsion*. Une impulsion est une force appliquée quasi-instantanément. Cependant, comme notre simulation a un pas de temps définit et qui est grand relativement à une valeur infinitesimale, nous approximons cette impulsion en la définissant comme un changement instantané de vitesse:
+$$\vec{I} = m\Delta\vec{v}$$
+et que 
+$$\sum{\vec{I}} = m\Delta\vec{v}$$
+
+Cette formule provient de la première loi de Newton, si l'on considère que $\Delta\vec{v} = \vec{a}\Delta t$.
+
+La raison pourquoi nous utilisons des impulsions au lieu de forces est qu'elles permettent d'appliquer un changement de vitesse $\Delta v$ directement et instantanément.
+
+Finalement, une collision engendre deux réponses chez les deux objets:
+- Un déplacement inversement proportionel à la masse pour résoudre l'imbrication des deux objets.
+- Une impulsion inversement proportionelle à la masse et proportionelle à la restitution pour résoudre la vitesse de rapprochement relatif des deux objets.
+
+#### Déplacement
+Soient $\Delta \vec{x}_a$ et $\Delta \vec{x}_b$, les déplacements appliqués aux deux objets, inversement proportionels à la masse des objets respectifs.
+$$\Delta \vec{x} = p\hat{n}(m_a + m_b)$$
+$$\Delta \vec{x}_a = {\Delta \vec{x} \over m_a}$$
+$$\Delta \vec{x}_b = -{\Delta \vec{x} \over m_b}$$
+
+Notez que nous multiplions $\Delta x$ par $(m_a + m_b)$ afin de *normaliser la répartition du déplacement*. C'est-à-dire le répartir de manière qu'il n'y ait aucune perte ou augmentation de celui-ci globalement.
+
+Géométriquement, le déplacement sert seulement d'éloigner les deux objets juste assez pour qu'ils ne se touchent plus, avec la normale et la pénétration. Pour appliquer le déplacement, il faut simplement l'ajouter à la position des objets.
+
+*Il est important de savoir que dans le cas de collision entre la volaille et un mur, nous appliquons le déplacement sur la volaille seulement, car selon nos observations, déplacer les points du bâtiment le rend instable.*
+
+#### Impulsion
+Avant d'appliquer une impulsion sur les objets, il faut d'abord déterminer si les objets se rapprochent ou s'éloignent. Si les objets se rapprochent, ils vont rentrer en collision encore à la prochaine étape de simulation. Alors, il faut les faire rebondir entre eux selon la normale de collision $\hat{n}$. Cependant, si les objets se séparent déjà sans intervention, il n'est pas nécessaire d'appliquer une impulsion pour changer leur trajectoire.
+
+Soit $v_s$, la vitesse de séparation des objets. Si $v_s < 0$, les objets se rapprochent. On ignore alors les $v_s > 0$.
+
+$$v_s = (\vec{v}_a - \vec{v}_b) \cdot \hat{n}$$
+
+Puis, nous devons trouver la nouvelle vitesse de séparation à imposer pour que les deux objets rebondissent, proportionellement à leur restitution et inversement proportionellement à leur masse. L'objet le plus léger a moins d'inertie, alors il rebondira plus que l'objet le plus lourd si les deux ont une retitution égale.
+
+Soit $v'_{sa}$ et $v'_{sb}$, la nouvelle vitesse de séparation désirée pour l'objet $a$ et $b$.
+
+$$
+v'_s = \begin{cases}
+    {-v_s(m_a + m_b) \over e_a + e_b}, &\quad\text{si $e_a + e_b \neq 0$}\\
+    {0}, &\quad\text{sinon}
+\end{cases}
+$$
+$$v'_{sa} = {v'_s e_a \over m_a}$$
+$$v'_{sb} = {v'_s e_b \over m_b}$$
+
+Comme le déplacement, il faut aussi *normaliser* la vitesse de séparation en multipliant par $(m_a + m_b)$ et en divisant par $(e_a + e_b)$ si $e_a + e_b \neq 0$.
+
+Ensuite, nous devons trouver le $\Delta v$ (variation de vitesse) nécessaire pour obtenir la vitesse de séparation désirée chez les deux objets.
+
+$$\Delta v_a = v_sa' - v_s$$
+$$\Delta v_b = v_sb' - v_s$$
+
+Pour avoir l'impulsion de chaque objet:
+$$\vec{I}_a = \Delta v_a\hat{n} \times m_a$$
+$$\vec{I}_b = -\Delta v_b\hat{n} \times m_b$$
+
+Par contre, lors de l'application de l'impulsion, $m_a$ et $m_b$ seront annulés, donc pour appliquer plus efficacement l'impulsion, nous pouvons faire ceci:
+$$\vec{v}' = \vec{v} \pm {\Delta v \hat{n} \times m \over m} = \vec{v} \pm {\Delta v\hat{n}}$$
+$$\rarr \vec{v}'_a = \vec{v}_a + \Delta v_a\hat{n}$$
+$$\rarr \vec{v}'_b = \vec{v}_b - \Delta v_b\hat{n}$$
+
+#### Détails d'implémentation
+Dans la simulation, le sol a un coefficient de restituion de $1$, pour permettre un rebondissement entièrement élastique pour $e_v = 1$. De plus, le sol, ayant une masse infinie, subit ni un déplacement, ni une impulsion. L'entiereté du déplacement est alors consacré à l'autre objet à l'étude. La friction est aussi appliquée sur les objets en collision avec le sol.
+
 
 ### L'énergie totale du système
 
 L'énergie cinétique et potentielle de la volaille sont évalués. Nous partons de la formule : 
-$$ K = \frac{1}{2}mv^2$$, $$ U_g = mgh$$ et $$ E = K + U_g $$
+$$ K = \frac{1}{2}mv^2 $$
+,$$ U_g = mgh $$
+et $$ E = K + U_g $$
 Nous remplaçons les valeurs par les caractéristiques de la volaille. Nous obtenons :
-$$ K_v = \frac{1}{2}m_vv_v^2$$ ,  $$ {U_g}_v = m_vgh_v$$ et $$ E_v = K_v + {U_g}_v $$
+$$ K_v = \frac{1}{2}m_vv_v^2$$
+,$$ {U_g}_v = m_vgh_v$$
+et $$ E_v = K_v + {U_g}_v $$
 
 ### Formule de l'évolution du temps continu
 
@@ -126,7 +202,7 @@ $$\vec{x}_{i+1} = \vec{x}_i + \vec{v}_{i+1} \Delta{t}$$
 Étape| Calcul | Action | Utilise
 |:--- |:--- |:---|:---|
 |1| $$ \sum{\vec{F}}= 0 $$ | Réinitialise la valeur de force pour pouvoir la recalculer | $\sum{\vec{F}}$, somme des forces
-|2 | $$ \sum{\vec{F}} \mathrel{+}= -mg \vec{j} $$ | Applique la gravité | $\sum{\vec{F}}$, masse $m$ et gravité $g$
+|2 | $$ \sum{\vec{F}} \mathrel{+}= -mg \hat{j} $$ | Applique la gravité | $\sum{\vec{F}}$, masse $m$ et gravité $g$
 |3 | $$ \sum{\vec{F}} \mathrel{+}= -k\vec{x} $$| Applique le slingshot | $\sum{\vec{F}}$ et $k$, constante de rappel
 |4 | $$\sum{\vec{F}} \mathrel{+}= {1\over2}\rho S C_x \vec{V}^2 $$ | Applique le vent et la trainée | $\sum{\vec{F}}$, densité de l'air $\rho$ et vitesse relative au vent $\vec{V}$<br>($S$ et $C_x$ sont constants)
 |5 | $$ \frac{\sum{\vec{F}}}{m} = \vec{a}$$ | Trouve l'accélération | $\sum{\vec{F}}$, masse $m$ et accélération $\vec{a}$

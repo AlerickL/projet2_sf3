@@ -185,10 +185,18 @@ class VolailleAtrabilaireSim(Simulation[VolailleState, VolailleParams]):
     @override
     def step(self) -> None:
         params = self.parameters()
+
+        # On applique les forces en premier pour que les collisions
+        # puissent les prendre en compte
         for modificateur in self.__modificateurs:
             modificateur.appliquer_tout(params)
-        self.__collisions.appliquer_sol(params)
+        self.structure.appliquer_liens(params)
+
+        # On applique les collisions
         self.__collisions.appliquer_oiseau_murs(params)
+        self.__collisions.appliquer_sol(params)
+
+        # On calcule l'étape
         self.oiseau.step(params)
         self.structure.step(params)
 

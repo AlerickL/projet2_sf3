@@ -132,8 +132,7 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
     @override
     def exportView(self) -> dict[str, object] | None:
         """L'option d'affichage afficherVitesse"""
-        return {"afficherVitesse": self.__vue.vitesseChanger()}
-
+        return {"afficherVitesse": self.__vue.vitesseVisible(), "afficherArrierePlan": self.__vue.arrierePlanVisible()}
 
     @override
     def importView(self, valeur: dict[str, object]) -> None:
@@ -148,12 +147,14 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
                 booléen.
         """
         for cle, valeurCle in valeur.items():
-            if cle not in ("showTrace", "showForces"):
-                raise ValueError(f"Une clé est inconnu")
+            if cle not in ("afficherVitesse", "afficherArrierePlan"):
+                raise ValueError(f"La clé {cle} est inconnu")
             if not isinstance(valeurCle, bool):
                 raise ValueError(f"La valeurCle doit être un bool")
         if "afficherVitesse" in valeur:
-            self.__vue.mettreVitesseChanger(bool(valeur["afficherVitesse"]))
+            self.__vue.setVitesseVisible(valeur["afficherVitesse"])
+        if "afficherArrierePlan" in valeur:
+            self.__vue.setArrierePlanVisible(valeur["afficherArrierePlan"])
 
     @Slot(int)
     def changerVolaille(self, i : int) -> None:

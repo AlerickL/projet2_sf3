@@ -1,0 +1,1 @@
+[GeoGebra - Collision Cercle-Segment](https://www.geogebra.org/calculator/uvfwxqxq)
