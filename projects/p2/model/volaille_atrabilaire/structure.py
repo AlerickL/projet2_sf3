@@ -85,7 +85,6 @@ class Structure:
 
     def step(self, params : VolailleParams) -> None:
         self.points.step(params)
-        self.appliquer_liens(params)
 
     def appliquer_liens(self, params : VolailleParams) -> None:
         premiers_points = self.liens.liaisons[:,0]

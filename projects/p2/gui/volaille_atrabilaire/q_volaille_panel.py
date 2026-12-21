@@ -51,12 +51,12 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
         self.__params.changerAffichageVitesse.connect(self.__vue.setVitesseVisible)
         self.__params.changerAffichageArrierePlan.connect(self.__vue.setArrierePlanVisible)
 
-#        self.__rafraichissementTemps = QTimer(self)
-#        self.__rafraichissementTemps.setInterval(round(1000/15))
+        # self.__rafraichissementTemps = QTimer(self)
+        # self.__rafraichissementTemps.setInterval(round(1000/15))
         # self.__rafraichissementTemps.timeout.connect(self.__rafraichirPlots)
         self.__faireLayout()
 
- #       self.showParameters(self.engine().parameters())
+        # self.showParameters(self.engine().parameters())
 
     def __faireLayout(self):
         principalLayout = QHBoxLayout(self)
@@ -122,24 +122,17 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
     @override
     def exportStateTable(self, state : VolailleState) -> dict[str, np.ndarray] | None:
         return {
-            "oiseau_pos":state.position_oiseau[0, :],
-            "oiseau_vitesse":state.vitesse_oiseau[0, :],
-            "oiseau_acceleration":state.acceleration_oiseau[0, :],
-            "oiseau_masse":np.array([state.masse_oiseau], np.float64),
-            "oiseau_rayon":np.array([state.masse_oiseau], np.float64),
-            "structure_x":state.position_structure[:, 0],
-            "structure_y":state.position_structure[:, 1],
-            "liens_a":state.liens_structure[:, 0],
-            "liens_b":state.liens_structure[:, 1],
-            "slingshot_pos":np.array(state.position_slingshot, np.float64),
-            "gravite":np.array([state.gravite], np.float64)
+            "oiseau_x" : self.__graphTraj.valeurs()[:, 1],
+            "oiseau_h" : self.__graphTraj.valeurs()[:, 0],
+            "energie_cinetique" : self.__graphEnergie.valeurs()[:, 0],
+            "energie_potentielle" : self.__graphEnergie.valeurs()[:, 1],
+            "energie_totale" : self.__graphEnergie.valeurs()[:, 2]
         }
 
     @override
     def exportView(self) -> dict[str, object] | None:
         """L'option d'affichage afficherVitesse"""
-        return {"afficherVitesse": self.__vue.vitesseChanger()}
-
+        return {"afficherVitesse": self.__vue.vitesseVisible(), "afficherArrierePlan": self.__vue.arrierePlanVisible()}
 
     @override
     def importView(self, valeur: dict[str, object]) -> None:
@@ -154,12 +147,14 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
                 booléen.
         """
         for cle, valeurCle in valeur.items():
-            if cle not in ("showTrace", "showForces"):
-                raise ValueError(f"Une clé est inconnu")
+            if cle not in ("afficherVitesse", "afficherArrierePlan"):
+                raise ValueError(f"La clé {cle} est inconnu")
             if not isinstance(valeurCle, bool):
                 raise ValueError(f"La valeurCle doit être un bool")
         if "afficherVitesse" in valeur:
-            self.__vue.mettreVitesseChanger(bool(valeur["afficherVitesse"]))
+            self.__vue.setVitesseVisible(valeur["afficherVitesse"])
+        if "afficherArrierePlan" in valeur:
+            self.__vue.setArrierePlanVisible(valeur["afficherArrierePlan"])
 
     @Slot(int)
     def changerVolaille(self, i : int) -> None:

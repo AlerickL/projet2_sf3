@@ -55,7 +55,9 @@ class VolailleParams:
 
     gravite:float = 9.81
     """La gravité qui s'applique ; quand elle est positive, elle est dirigée vers le bas."""
+    
     densiteAir:float = 0.123
+    """La densité (masse volumique) de l'air."""
 
     vent:tuple[float, float] = (0.0, 0.0)
     """Vecteur représentant la direction du vent"""

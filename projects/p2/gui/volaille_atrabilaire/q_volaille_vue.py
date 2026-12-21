@@ -44,11 +44,6 @@ class QVolailleVue(QSimulationView[VolailleState]):
         self.__afficherArrierePlan : bool = True
         self.__slingshot : QImage = QImage("projects/p2/assets/sprites/environnement/Slingshot_Classic.webp")
 
-    def vitesseChanger(self) -> bool : 
-        return self.__vitesseAffiche
-
-    def mettreVitesseChanger(self,valeur) ->None:
-        self.__vitesseAffiche = valeur
         
     def centreCamera(self) -> tuple[float, float]:
         return self.__centreCamera
@@ -75,9 +70,15 @@ class QVolailleVue(QSimulationView[VolailleState]):
     def setArrierePlanVisible(self, visible : bool) -> None:
         self.__afficherArrierePlan = visible
 
+    def arrierePlanVisible(self) -> bool:
+        return self.__afficherArrierePlan
+
     @Slot(bool)
     def setVitesseVisible(self, visible : bool) -> None:
         self.__vitesseAffiche = visible
+    
+    def vitesseVisible(self) -> bool:
+        return self.__vitesseAffiche
 
     def modifZoom(self) -> float:
         return self.__modifZoom
@@ -168,7 +169,7 @@ class QVolailleVue(QSimulationView[VolailleState]):
         diametreBout : float = state.rayon_oiseau / 3
         rect : QRectF = self.transformerRectangle(boutModele[0], boutModele[1], diametreBout, diametreBout)
 
-        couleur : QColor = QColor("#138510")
+        couleur : QColor = QColor("#9500FF")
         painter.setBrush(couleur)
         painter.setPen(couleur)
         painter.drawLine(centreOiseau, bout)
