@@ -66,7 +66,7 @@ class Structure:
         # Meshgrid -> points en grille
         pts = np.array(np.meshgrid(np.arange(origine_x, origine_x + colonnes * taille_bloc, taille_bloc, dtype=np.float64), np.arange(origine_y, origine_y + rangees * taille_bloc, taille_bloc, dtype=np.float64))).T.reshape(-1, 2)
         # i <-> i + 1 à l'intérieur de chaque colonne. Prochaine colonne : i' = i + rangees
-        liens_colonnes = np.c_[np.arange(0, rangees - 1, dtype=np.int32).repeat(colonnes), 
+        liens_colonnes = np.c_[np.arange(0, rangees - 1, dtype=np.int32).repeat(colonnes),
                                np.arange(1, rangees, dtype=np.int32).repeat(colonnes)] + (np.arange(0, (rangees - 1) * colonnes, dtype=np.int32) % colonnes * rangees)[:, np.newaxis]
         # i <-> i + rangees à l'intérieur de chaque rangée. Prochaine rangée : i' = i + 1
         liens_rangees = np.c_[(np.arange(0, colonnes - 1, dtype=np.int32) * rangees).repeat(rangees), (np.arange(1, colonnes, dtype=np.int32) * rangees).repeat(rangees)] + (np.arange(0, (colonnes - 1) * rangees, dtype=np.int32) % rangees)[:, np.newaxis]
@@ -110,7 +110,7 @@ class Structure:
         vitesse_rel2 = np.vecdot(self.points.vitesse[seconds_points, :], vecteur_unitaire, dtype=np.float64)
         vitesse_rel = vitesse_rel2 - vitesse_rel1
 
-        Fr = (etirement[masque_0dechirure] * params.rappelStructure - vitesse_rel * params.amortissementStructure * self.points.masse(params))[:, np.newaxis] * vecteur_unitaire
+        Fr = (etirement[masque_0dechirure] * params.rappelStructure - vitesse_rel * params.amortissementStructure * self.points.masse(params) / params.dt)[:, np.newaxis] * vecteur_unitaire
         np.add.at(self.points.forces, premiers_points, -Fr)
         np.add.at(self.points.forces, seconds_points, Fr)
 

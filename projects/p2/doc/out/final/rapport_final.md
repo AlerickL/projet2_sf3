@@ -48,7 +48,7 @@ Voici les directives importantes pour la rédaction de votre rapport :
 
 <div class="reponse-etudiant">
 
-- Nom, Prénom [matricule] de l'étudiant 1
+- Langlois, Alérick [2546596]
 - Nom, Prénom [matricule] de l'étudiant 2
 - Pignon, François [12345678]
 - ...
@@ -69,16 +69,7 @@ Identifiez quelles sont les exigences du projet qui sont partiellement ou aucune
 Si toutes les exigences sont fonctionnelles, indiquez simplement : `Toutes les exigences sont fonctionnelles`.
 
 <div class="reponse-etudiant">
-
-Liste des exigences partiellement fonctionnelles ou non fonctionnelles :
-- Titre 1 :
-    - Description :
-    - Raison principale :
-- Titre 2 :
-    - Description :
-    - Raison principale :
-- ...
-
+Toutes les exigences sont fonctionnelles
 </div>
 
 <br>
@@ -96,13 +87,13 @@ La réalisation du projet repose sur une première étape consistant à rédiger
 
 <div class="reponse-etudiant">
 
-Réponse aux questions sur la conception et la modélisation :
-1. ...
-1. ...
-1. ...
+Réponse aux questions sur la conception et la modélisation :  
+1. JAI UN BLANC JSP HELPPPPPP
+1. Le diagramme UML a été utile pour mieux séparer le travail et être efficace. Tout le monde pouvait se concentrer sur sa partie, tout en faisant référence à d'autres méthodes dans d'autres classes. Sans UML, nous n'aurrions pas été capable de produire un prototype si rapidement.
+1. Nous avons pu nous séparer le travail d'affichage. Soit, une personne a travaillé sur l'affichage de l'oiseau, et une autre sur l'affichage du Slingshot. Ensuite, nous avons fait les modifications nécessaires pour lier ces deux éléments visuels (l'élastique) sans problèmes vu que nos parties étaient cohérentes avec la maquette.
 1. Écarts entre la conception initiale et le logiciel remis :
-    - Écart 1 : ... Raison : ...
-    - Écart 2 : ... Raison : ...
+    - Écart 1 : Classes de collision Raison : Nous n'avions pas envisagé que les collisions auraient demandé autant de code et de méthodes différentes. Nous avons donc décidé de créer des classes qui appliquent les collisions, un peu comme un pseudo-modificaiteur, mais dépendamment du contenu de notre objet d'InfoCollision.
+    - Écart 2 : la classe ObjetSimule qui englobe ObjetPhysique Raison : Nous avons réalisés qu'en pratique, tout était un objet simulé, et que nous n'avions pas besoin d'objets sans paramètres ou modificateurs.
     - ...
 
 Usage de l'IA, s'il y a lieu : outil et date ; demande faite ; partie touchée ; ce que vous avez retenu.
@@ -118,8 +109,8 @@ Parmi les cinq *paramètres d'entrée*, un est laissé au choix de l'équipe. R�
 <div class="reponse-etudiant">
 
 Réponse aux questions sur le paramètre au choix :
-1. Paramètre : ... Effet observable : ...
-1. ...
+1. Paramètre : Paramètre pour le vent Effet observable : Il vient directement modifier un de nos modificateurs sur l'oiseau,.
+1. Ce paramètre affiche le vecteur vent à côté pour que l'utilisateur puisse mieux visualiser la brise.
 
 Usage de l'IA, s'il y a lieu : outil et date ; demande faite ; partie touchée ; ce que vous avez retenu.
 
@@ -161,8 +152,8 @@ Le calcul d'un pas doit être vectorisé avec `NumPy` autant que possible. Répo
 <div class="reponse-etudiant">
 
 Réponse aux questions sur la vectorisation :
-1. Calcul vectorisé : ... Emplacement : ... Tableaux : ... Boucle remplacée : ...
-1. ...
+1. **Calcul vectorisé** : Le calcul du pas pour un objet (par exemple, la volaille atrabilaire) **Emplacement** : projects\p2\model\volaille_atrabilaire\objet_simule.py **Tableaux** : Les tableaux de 2 par 2 pour la vitesse, la position, et les forces. **Boucle remplacée** : Nous aurions premièrement besoin d'une liste d'objets simulés, puis d'utiliser un boucle for pour itérer chaque objet de la liste, accéder sa position, sa vitesse, ses forces, et les modifier.
+1. Il reste la boucle python pour appliquer tous nos modificateurs différents. Celle-ci ne peut pas être remplacé par Numpy, car les opérations sont des appels de méthodes dans des objets différents, et non de simples opérations de matrices
 
 Usage de l'IA, s'il y a lieu : outil et date ; demande faite ; partie touchée ; ce que vous avez retenu.
 
@@ -178,9 +169,9 @@ Outre l'utilisation de `NumPy` pour les calculs numériques, identifiez une stru
 <div class="reponse-etudiant">
 
 Réponse aux questions sur les structures de données :
-1. ...
-1. ...
-1. ...
+1. La liste
+1. Pour contenir nos modificateurs
+1. Numpy n'était pas necéssaire, car aucun calcul n'est fait sur les modificateurs. Grâce à la liste, nous pouvons facilement ajouter ou retirer le modificateur vent
 
 Usage de l'IA, s'il y a lieu : outil et date ; demande faite ; partie touchée ; ce que vous avez retenu.
 
@@ -200,14 +191,14 @@ Dans le but de consolider vos compétences en programmation orientée objet (POO
 
 Réponse aux questions sur la POO :
 1. Utilisation des concepts de la POO dans le code produit :
-    - Encapsulation : ...
-    - Héritage : ...
-    - Polymorphisme : ...
+    - Encapsulation : La fonction avoir_liste_sprites a été créée pour réduire la répétition du code, car elle est utilisée à deux endroits du code (pour l'affichage de l'oiseau, dans QVue et pour la création de son paramètre dans QParams)
+    - Héritage : La classe modificateur permet de définir le patron de base pour tous les modificateurs du code.
+    - Polymorphisme : 
 1. Modélisation de la classe abstraite `QSimulationPanel` :
-    1. Avantage 1 : ...
+    1. Avantage 1 : l'implémantation facile des simulations dans l'application (onglets différents)
     1. Avantage 2 : ...
     1. Inconvénient : ... 
-1. Utilité du polymorphisme : ...
+1. Utilité du polymorphisme : L'essence du moteur (soit, le step, les snapshots, etc.) est basé sur le polymorphisme. 
 
 Usage de l'IA, s'il y a lieu : outil et date ; demande faite ; partie touchée ; ce que vous avez retenu.
 
@@ -222,7 +213,7 @@ Le mandat du projet présente volontairement quelques zones d'ombre que votre é
 <div class="reponse-etudiant">
 
 Réponse aux questions sur l'interprétation du mandat :
-1. Zone d'ombre identifiée : ...
+1. Zone d'ombre identifiée : JAI UN BLANC (et aucun noir :( )
 1. Décision prise et raison : ...
 
 Usage de l'IA, s'il y a lieu : outil et date ; demande faite ; partie touchée ; ce que vous avez retenu.
@@ -261,11 +252,11 @@ Cette section décrit une contribution individuelle au projet par chaque membre 
 <div class="reponse-etudiant">
 
 Évaluation individuelle par étudiant :
-- Prénom et nom de l'étudiant 1
-    1. ...
-    1. ...
-    1. ...
-    1. ...
+- Alérick Langlois
+    1. Nous avons fait beaucoup de pair programming, donc j'ai rarement programmé seul. Cependant, j'ai produit une bonne partie de la première version du modèle dans les premiers jours pour qu'on puisse avoir une base à améliorer. 
+    1. La création et l'envoit du snapshot a été le plus difficile pour moi. J'ai dû passer un bon moment à analyser les autres simulations pour comprendre quoi faire.
+    1. La compréhension, et non juste l'implémentation, du contrat de simulation. Soit, comprendre comment le moteur utilise l'information donnée pour fonctionner.
+    1. S'assurer que tout le monde est sur la même page/ a la même compréhension du projet. Nous avons passé beaucoup de temps à essayer de comprendre le code des autres, et à expliquer notre propre code aux autres.
 - Prénom et nom de l'étudiant 2
     1. ...
     1. ...

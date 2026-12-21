@@ -14,7 +14,7 @@ from edustem.pyside6.simulab.core.simulation_contract import Snapshot
 
 
 class QGraphique(pg.PlotWidget):
-    MAX_VALEURS : int = 150
+    MAX_VALEURS : int = 1024
 
     def __init__(self, titre:str, noms:list[str], yrange : tuple[float, float] | None = None):
         super().__init__()
@@ -37,7 +37,7 @@ class QGraphique(pg.PlotWidget):
 
         self.__temps:NDArray[np.float64] = np.zeros(self.MAX_VALEURS, dtype=np.float64)
         self.__valeursVisuelles:NDArray[np.float64] = np.zeros((self.MAX_VALEURS, self.__nombreCourbe), dtype=np.float64)
-        self.__valeurs : NDArray[np.float64] = np.empty((512, self.__nombreCourbe), dtype=np.float64)
+        self.__valeurs : NDArray[np.float64] = np.empty((self.MAX_VALEURS, self.__nombreCourbe), dtype=np.float64)
         self.__nbreValeurs : int = 0
         self.__courbes : list[pg.PlotDataItem] = []
         for i in range(self.__nombreCourbe):
@@ -48,6 +48,7 @@ class QGraphique(pg.PlotWidget):
         self.__viewBox : pg.ViewBox = self.getViewBox()
 
         self.__yrange : tuple[float, float] = yrange if yrange else (0, 100)
+        self.__yrangeInital : tuple[float, float] = yrange
         self.__viewBox.setYRange(self.__yrange[0], self.__yrange[1])
         self.__viewBox.disableAutoRange()
 
@@ -72,7 +73,7 @@ class QGraphique(pg.PlotWidget):
         for i in range(self.__nombreCourbe):
             if self.__valeurs.shape[0] == self.__nbreValeurs:
                 temp = self.__valeurs
-                self.__valeurs = np.empty((512 + self.__nbreValeurs, self.__nombreCourbe), dtype=np.float64)
+                self.__valeurs = np.empty((self.MAX_VALEURS + self.__nbreValeurs, self.__nombreCourbe), dtype=np.float64)
                 self.__valeurs[:self.__nbreValeurs, :] = temp[:, :]
             self.__valeurs[self.__nbreValeurs] = valeurs[i]
             self.__valeursVisuelles[-1, i] = valeurs[i]
@@ -91,5 +92,6 @@ class QGraphique(pg.PlotWidget):
     def reset(self):
         self.__nbreValeurs = 0
         self.__temps[:] = 0
-        self.__valeurs = np.empty((512, self.__nombreCourbe), dtype=np.float64)
+        self.__valeurs = np.empty((self.MAX_VALEURS, self.__nombreCourbe), dtype=np.float64)
         self.__valeursVisuelles[:, :] = 0
+        self.setRangeY(self.__yrangeInital[0], self.__yrangeInital[1])

@@ -58,12 +58,15 @@ class AppliquerCollision:
         objet.vitesse[masque, :] += impulsion
         objet.position[masque, :] += collision.normale * collision.penetration[masque, np.newaxis]
 
-        masque_us = masque & (np.abs(objet.vitesse[:, 0]) < 1) & (np.abs(objet.forces[:, 0]) <= params.frictionStatique) # Friction statique
-        masque_uc = masque & (np.abs(objet.vitesse[:, 0]) > 0) # Friction cinétique
+        forces_uc = np.zeros((masque.shape[0],), dtype=np.float64)
+        forces_uc[masque] = params.frictionCinetique * -objet.forces[masque, 1]
+
+        masque_us = masque & (np.abs(objet.vitesse[:, 0]) < forces_uc * params.dt) & (np.abs(objet.forces[:, 0]) <= params.frictionStatique) # Friction statique
+        masque_uc = masque & (np.abs(objet.vitesse[:, 0]) > 0) & (~masque_us) # Friction cinétique
 
         objet.vitesse[masque_us, 0] = 0
         objet.forces[masque_us, 0] = 0
-        objet.forces[masque_uc, 0] -= np.sign(objet.vitesse[masque_uc, 0]) * params.frictionCinetique * objet.masse(params) * params.gravite
+        objet.forces[masque_uc, 0] += -np.sign(objet.vitesse[masque_uc, 0]) * forces_uc[masque_uc]
 
     def appliquer_sol(self, params : VolailleParams) -> None:
         self.__appliquer_sol(self.sim.oiseau, params.rayonOiseau, params.restitutionOiseau, params)
@@ -87,8 +90,10 @@ class AppliquerCollision:
         #points.position[liens[collision.masque, 0], :] -= deplacement_points
         #points.position[liens[collision.masque, 1], :] -= deplacement_points
 
-        deplacement_oiseau = np.sum(deplacement, axis=0)
-        oiseau.position[:, :] += deplacement_oiseau
+        deplacement_oiseau_x = deplacement[np.abs(deplacement[:, 0]).argmax(), 0]
+        deplacement_oiseau_y = deplacement[np.abs(deplacement[:, 1]).argmax(), 1]
+        oiseau.position[:, 0] += deplacement_oiseau_x
+        oiseau.position[:, 1] += deplacement_oiseau_y
 
         vitesses_liens = (points.vitesse[liens[collision.masque, 0]] + points.vitesse[liens[collision.masque, 1]]) / 2
         vitesses_separation = np.sum((oiseau.vitesse - vitesses_liens) * collision.normale, axis=1)
@@ -97,9 +102,10 @@ class AppliquerCollision:
         if not np.any(masque_vsep):
             return
 
-        nouvelle_sep = -vitesses_separation[masque_vsep] * (m_oiseau * params.restitutionOiseau + m_points * params.restitutionStructure)
-        delta_v_points = nouvelle_sep / m_points - vitesses_separation[masque_vsep]
-        delta_v_oiseau = nouvelle_sep / m_oiseau - vitesses_separation[masque_vsep]
+        somme_resitution = max(params.restitutionStructure + params.restitutionOiseau, 0.01)
+        nouvelle_sep = -vitesses_separation[masque_vsep] * (m_oiseau + m_points) / somme_resitution
+        delta_v_points = nouvelle_sep * params.restitutionStructure / m_points - vitesses_separation[masque_vsep]
+        delta_v_oiseau = nouvelle_sep * params.restitutionOiseau / m_oiseau - vitesses_separation[masque_vsep]
         impulsion_points = -delta_v_points[:, np.newaxis]  * collision.normale[masque_vsep]
         impulsion_oiseau = delta_v_oiseau[:, np.newaxis] * collision.normale[masque_vsep]
 
@@ -122,8 +128,8 @@ class AppliquerCollision:
 
         oiseau.vitesse[0, :] += np.sum(impulsion_oiseau, axis=0)
 
-    def appliquer_murs_murs(self, params : VolailleParams) -> None:
-        pass
+    # def appliquer_murs_murs(self, params : VolailleParams) -> None:
+    #     pass
 
 
 class VolailleAtrabilaireSim(Simulation[VolailleState, VolailleParams]):
