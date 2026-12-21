@@ -54,7 +54,7 @@ class AppliquerCollision:
             return
         nouvelle_separation = -vitesse_separation[masque] * restitution
         delta_v = nouvelle_separation - vitesse_separation[masque]
-        impulsion = delta_v[:, np.newaxis] * collision.normale + collision.normale * collision.penetration[masque, np.newaxis]
+        impulsion = delta_v[:, np.newaxis] * collision.normale
         objet.vitesse[masque, :] += impulsion
         objet.position[masque, :] += collision.normale * collision.penetration[masque, np.newaxis]
 
@@ -84,7 +84,7 @@ class AppliquerCollision:
         m_oiseau = oiseau.masse(params)
 
         deplacement = collision.normale * collision.penetration[:, np.newaxis]
-        
+
         # Enlevé car sinon rend la simulation instable
         #deplacement_points = deplacement / m_points
         #points.position[liens[collision.masque, 0], :] -= deplacement_points
