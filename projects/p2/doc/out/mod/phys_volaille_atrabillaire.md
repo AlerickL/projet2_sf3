@@ -1,4 +1,4 @@
-# Volaille Atrabilaire
+# Modèle de physique du projet volaille atrabilaire
 
 Le projet porte sur la simulation d'oiseau projeté sur des structures. Nous cherchons à observer plusieurs choses. Premièrement, nous voulons voire la physique des projectiles lancé à partir d'un élastique. Secondement, nous nous intéressons à la physique des objets solides. Troisièmement, nous analysons la physique des collisions.
 
@@ -105,6 +105,8 @@ $$S_v = {4\pi {r_v}^2 \over 2} = {2 \pi {r_v}^2}$$
 La surface normale d'un mur composé des points $\vec{p}_a$ et $\vec{p}_b$ est décrite comme:
 $$S_{ab} = |(\vec{p}_a - \vec{p}_a) \cdot \hat{V}| \times L$$
 où $L$ correspond à la largeur (dans la troisième dimension) du mur.
+
+**Il est importante de noter que nous n'avons pas implémenté ces dernières formules de surface. Nous utilisons plutôt une constante pour les deux types d'objetSimule.**
 
 ### Collision
 Une collision implique deux objets qui sont superposés. Dans une simulation idéale, aucun objet devrait être superposé à un autre. Cependant, puisque nous travaillons avec une simulation à étapes discrètes, nous ne pouvons pas détecter les collisions exactement au moment où elles adviennent. Alors, nous devons compenser pour le fait que ces objets soient légèrement inter-imbriqués.
@@ -256,5 +258,40 @@ Symbole | Nom | Unité| Valeur de référence| Domaine | Effet
 |Distance | $$ x_v $$ | Distance horizontale de l'oiseau sa position initiale
 
 ## VI. La vérification et la validation
+|Témoins| Ce qui doit coincider | Résultat| Comparaison | Explication |
+|:--- |:--- |:--- |:--- |:--- |
+|La volaille avec une restitution de 1 et qui rebondit sur le sol|La variation d'énergie totale (On s'attend à ce que ce soit constant)|Oscille et diminue légèrement au cours du temps. Ça diminue environ de 0.096% par seconde (ça oscille, mais ça finit par diminuer avec le temps) |Dans la réalité, l'énergie de la volaille est parfaitement constante. Ce n'est pas le cas dans notre simulation. |Notre méthode d'intégration numérique créer une légère erreur à chaque étape. Celle-ci s'accumule et se répercute dans l'évaluation de l'énergie du système. C'est pour cela que cela oscille légèrement avec le temps (surestime puis sous-estime en boucle).|
+|La volaille à ras du sol est lancé sur le bâtiment avec les deux ayant une restitution nulle. Le rayon de la volaille est de 2|Les deux énergies totales (celle de l'anlayse et celle numérique) doivent devenir nul. |L'énergie total st de 1.73 |Il y a une légère variation entre les deux, de 1.73 J|Nous ne faisons qu'une approximation numérique de la collision, donc il y aura toujours une légère erreur.|
+
 
 ## VII. Conclusion
+Le modèle explique bien les collisions entre un objet circulaire et un segement. Il explique bien également l'application de la gravité et de la friction. Les lois du vent et du ressort amortie sont des approximations pratiques de phénomènes physique très complexes. La méthode d'intégration numérique utilisé amène certaines erreur, notamment pour ce qui est de la conservation de l'énergie totale.
+## Référence
+
+### Collision
+
+- **Collision entre deux segments:**  
+[Intersection point of two lines (2 dimensions) - Paul Bourke, 1989](https://web.archive.org/web/20060911055655/http://local.wasp.uwa.edu.au/%7Epbourke/geometry/lineline2d/)
+
+- **Collision entre cercle et segment**  
+*avec mouvement*  
+[Circle-Line Collision Tutorial ](https://ericleong.me/research/circle-line/#the-closest-point-on-a-line-to-a-point-algorithm)
+
+
+- **Résolution de collision entre masses ponctuelles**  
+[Collisions of Point Masses in Two Dimensions - Andrew Morrison](https://phys.libretexts.org/Courses/Joliet_Junior_College/JJC_-_PHYS_110/College_Physics_for_Health_Professions/08%3A_Linear_Momentum_and_Collisions/8.07%3A_Collisions_of_Point_Masses_in_Two_Dimensions)
+
+- **Résolution de contacts entre masses ponctuelles**  
+*Game physics engine development* -- *Ian Millington*, Chapitre 7 (*page 103*)
+
+
+### Modificateurs
+
+- **Trainée**  
+[Trainée - Wikipedia](https://fr.wikipedia.org/wiki/Tra%C3%AEn%C3%A9e)
+
+- **Gravitation**
+[Gravitation - Wikipedia](https://fr.wikipedia.org/wiki/Gravitation)
+
+- **Amortissement physique**
+[Amortissement physique - wikipedia](https://fr.wikipedia.org/wiki/Amortissement_physique)
