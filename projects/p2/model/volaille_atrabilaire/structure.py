@@ -64,7 +64,7 @@ class Structure:
         # Holy numpy hell
 
         # Meshgrid -> points en grille
-        pts = np.array(np.meshgrid(np.arange(origine_x, origine_x + colonnes * taille_bloc, taille_bloc, dtype=np.float64), np.arange(origine_y, origine_y + rangees * taille_bloc, taille_bloc, dtype=np.float64))).T.reshape(-1, 2)
+        pts = np.array(np.meshgrid(origine_x + np.arange(0, colonnes, dtype=np.float64) * taille_bloc, origine_y + np.arange(0, rangees, dtype=np.float64) * taille_bloc)).T.reshape(-1, 2)
         # i <-> i + 1 à l'intérieur de chaque colonne. Prochaine colonne : i' = i + rangees
         liens_colonnes = np.c_[np.arange(0, rangees - 1, dtype=np.int32).repeat(colonnes),
                                np.arange(1, rangees, dtype=np.int32).repeat(colonnes)] + (np.arange(0, (rangees - 1) * colonnes, dtype=np.int32) % colonnes * rangees)[:, np.newaxis]

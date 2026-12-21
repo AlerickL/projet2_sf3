@@ -183,7 +183,7 @@ Dans le but de consolider vos compétences en programmation orientée objet (POO
 
 Réponse aux questions sur la POO :
 1. Utilisation des concepts de la POO dans le code produit :
-    - Encapsulation : La fonction avoir_liste_sprites a été créée pour réduire la répétition du code, car elle est utilisée à deux endroits du code (pour l'affichage de l'oiseau, dans QVolailleVue et pour la création de son paramètre dans QParams)
+    - Encapsulation : Les liens et les points dans la structure sont séparés et ne se connaisseront jamais, afin qu'ils soient indépendants. Grâce à cela, ils n'ont qu'à interagir entre eux depuis la structure parente. En plus, ils sont read-only, donc cela assure qu'un bâtiment restera lui-même, et ne sera pas modifié au milieu de la simulation, hors des opérations possibles.
     - Héritage : La classe modificateur permet de définir le patron de base (intéractions avec le reste du projet), pour tous les modificateurs du code, puis d'ajouter chaque loi dans son modificateur respectif. 
     - Polymorphisme : La classe ObjetSimule définit plusieurs types d'objets (oiseau et points) qui ont un comportement identique mais des utilités différentes.
 1. Modélisation de la classe abstraite `QSimulationPanel` :
@@ -243,11 +243,11 @@ Cette section décrit une contribution individuelle au projet par chaque membre 
     1. La création et l'envoit du snapshot a été le plus difficile pour moi. J'ai dû passer un bon moment à analyser les autres simulations pour comprendre quoi faire.
     1. La compréhension, et non juste l'implémentation, du contrat de simulation. Soit, comprendre comment le moteur utilise l'information donnée pour fonctionner.
     1. S'assurer que tout le monde est sur la même page/ a la même compréhension du projet. Nous avons passé beaucoup de temps à essayer de comprendre le code des autres, et à expliquer notre propre code aux autres.
-- Prénom et nom de l'étudiant 2
-    1. ...
-    1. ...
-    1. ...
-    1. ...
+- William Laurin Ruiz
+    1. Les physiques, car je me suis occupé seulement de la détection et l'application des collisions, en plus des modificateurs appliqués sur la simulation.
+    1. Le défi le plus important était de faire des physiques qui étaient vraisemblables sans faire des calculs trop lourds ou compliqués. Un enjeu important était l'optimization des calculs vectorizés avec plusieurs objets en même temps. Les masques ont nécessité de longues périodes de pensée intense chez moi.
+    1. Cependant, la tâche la plus difficile serait de calculer les collisions. Les collisions sont techniquement le sujet le plus compliqué du projet, car il y a plusieurs aspects à prendre en compte pour s'assurer que la simulation reste stable et énergétiquement constante. Non seulement cela, mais il y a avait peu de ressources sur lesquelles je pouvais me baser dessus, car elles proposaient toutes des version légèrement différentes de formules trop simples de collision.
+    1. J'attribue le code le plus complexe que j'ai écrit à mon code numpy qui a servi à générer le bâtiment paramétriquement, puisqu'il est horriblement complexe et incompréhensible. Cependant, encore une fois, je crois que les collisions sont la partie la plus difficile en exécution et technicalité en général.
 - ...
 
 </div>
