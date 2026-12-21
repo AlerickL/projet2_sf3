@@ -1,4 +1,4 @@
-# Volaille Atrabilaire
+# Modèle de physique du projet volaille atrabilaire
 
 Le projet porte sur la simulation d'oiseau projeté sur des structures. Nous cherchons à observer plusieurs choses. Premièrement, nous voulons voire la physique des projectiles lancé à partir d'un élastique. Secondement, nous nous intéressons à la physique des objets solides. Troisièmement, nous analysons la physique des collisions.
 
