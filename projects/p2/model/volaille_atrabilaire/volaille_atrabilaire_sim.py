@@ -135,13 +135,11 @@ class AppliquerCollision:
 class VolailleAtrabilaireSim(Simulation[VolailleState, VolailleParams]):
     def __init__(self, parametres : VolailleParams = VolailleParams()):
         super().__init__(parametres)
-        self.__structure : Structure = Structure.construire_structure(3, 5, 15, parametres.rayonPoints, 5)
+        self.__structure : Structure = Structure.construire_structure(parametres.longueurBatiment + 1, parametres.hauteurBatiment, 20, parametres.rayonPoints, parametres.tailleBoite)
         self.__oiseau : Oiseau = Oiseau(np.array([[0, 2]], np.float64))
         self.__modificateurs : list[Modificateur] = [Gravite(), Trainee(), Slingshot()]
         self.__collisions : AppliquerCollision = AppliquerCollision(self)
-        for mod in self.__modificateurs:
-            mod.ajouter_sujet(self.oiseau)
-            mod.ajouter_sujet(self.structure.points)
+        self.__appliquerModificateursSurTout()
         self.reset()
 
     @property
@@ -203,6 +201,13 @@ class VolailleAtrabilaireSim(Simulation[VolailleState, VolailleParams]):
     @override
     def reset(self) -> None:
         self.__oiseau.reset()
-        self.__structure.reset()
+        self.__structure : Structure = Structure.construire_structure(self.parameters().longueurBatiment + 1, self.parameters().hauteurBatiment + 1, 20, self.parameters().rayonPoints, self.parameters().tailleBoite)
         for mod in self.__modificateurs:
             mod.reset()
+        self.__appliquerModificateursSurTout()
+
+    def __appliquerModificateursSurTout(self) -> None:
+        for mod in self.__modificateurs:
+            mod.ajouter_sujet(self.oiseau)
+            mod.ajouter_sujet(self.structure.points)
+

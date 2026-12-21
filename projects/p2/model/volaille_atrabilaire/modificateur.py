@@ -28,6 +28,6 @@ class Modificateur(ABC):
         if not isinstance(sujet, ObjetSimule):
             raise TypeError("sujet doit être de type ObjetSimule")
         self.__sujets.remove(sujet)
-    
+
     def reset(self) -> None:
-        pass
+        self.__sujets : list[ObjetSimule] = []
