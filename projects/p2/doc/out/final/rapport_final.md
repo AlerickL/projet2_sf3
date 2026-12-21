@@ -89,7 +89,7 @@ La réalisation du projet repose sur une première étape consistant à rédiger
 
 Réponse aux questions sur la conception et la modélisation :  
 1. Les documents de modélisation de physique ont aidé, par exemple, l'écriture du modificateur Slingshot. Nous avons implémenté la loi de hooke (vectorisé) dans celui-ci.
-1. Le diagramme UML a été utile pour mieux séparer le travail et être efficace. Tout le monde pouvait se concentrer sur sa partie, tout en faisant référence à d'autres méthodes dans d'autres classes. Sans UML, nous n'aurrions pas été capable de produire un prototype si rapidement.
+1. Le diagramme UML a été utile pour mieux séparer le travail et être efficace. Tout le monde pouvait se concentrer sur sa partie, tout en faisant référence à d'autres méthodes dans d'autres classes. Sans UML, nous n'aurrions pas été capable de produire un prototype si rapidement. Par exemple, quelqu'un à pu s'occuper de l'application des modificateurs sur les objetSimule sans avoir du les programmer précédemment par lui-même, car il savait comment les position était supposément stocké (ndarray de 2 dimension).
 1. Nous avons pu nous séparer le travail d'affichage. Soit, une personne a travaillé sur l'affichage de l'oiseau, et une autre sur l'affichage du Slingshot. Ensuite, nous avons fait les modifications nécessaires pour lier ces deux éléments visuels (l'élastique) sans problèmes vu que nos parties étaient cohérentes avec la maquette. En effet, nous avions le même système de référence.
 1. Écarts entre la conception initiale et le logiciel remis :
     - Écart 1 : Classes de collision Raison : Nous n'avions pas envisagé que les collisions auraient demandé autant de code et de méthodes différentes. Nous avons donc décidé de créer des classes qui appliquent les collisions, un peu comme un pseudo-modificateur dépendant du contenu de notre objet d'InfoCollision.
@@ -109,7 +109,7 @@ Parmi les cinq *paramètres d'entrée*, un est laissé au choix de l'équipe. R�
 
 Réponse aux questions sur le paramètre au choix :
 1. Paramètre : les paramètres du vent Effet observable : Ils viennent directement modifier un de nos modificateurs sur l'oiseau (la force du vent) et met à jour le dessin du vent.
-1. Ce paramètre affiche le vecteur vent à côté pour que l'utilisateur puisse mieux visualiser la brise.
+1. Ce paramètre affiche le vecteur vent à côté pour que l'utilisateur puisse mieux visualiser la brise. Aussi, cela nous permet de comprendre comment bouge un projectile dans un milieu qui possède du vent (comme il en est dans la vrai vie pour les projectiles).
 
 
 </div>
@@ -126,14 +126,15 @@ La simulation n'a de valeur que si son résultat est juste et qu'elle tient le t
 
 Réponse aux questions sur l'intégration, la configuration du moteur et la validation :
 1. Méthode d'intégration : Euleur-Crown Raison : Elle est simple et donne de bons résultats 
-1. Pas $\Delta t$ par défaut : 10 ms Choix : Ce pas est stable et permet à la simulation de fonctionner avec la vitesse de base.
+1. Pas $\Delta t$ par défaut : 10 ms Choix : Ce pas est stable et permet à la simulation de fonctionner avec la vitesse de base. Par exemple, la volaille ne traverse normalement pas le mur.
 1. Configuration du moteur par défaut :
     - Vitesse : x 1.00 Tic : 10 ms
     - Charge mesurée : 40% Vitesse effective : x 1.00
     - Défaut du flux et de la livraison : Convient, car la simulation roule sans problème
 1. Mécanismes de validation :
-    - Mécanisme 1 : Vérification de la conservation de l'énergie. Ce qu'il vérifie : Vérifie que l'énergie totale (cinétique + potentielle) de l'oiseau est conservée Emplacement : Section 6 du document de modélisation.
-    - Mécanisme 2 : Vérification du coefficient de restitution. Ce qu'il vérifie : L'oiseau perd tout son énergie lors des collisions. Emplacement : Section 6 du document de modélisation.
+    - Mécanisme 1 (comparaison avec une solution connue) : Vérification de la conservation de l'énergie. Ce qu'il vérifie : Vérifie que l'énergie totale (cinétique + potentielle) de l'oiseau est conservée Emplacement : Section 6 du document de modélisation.
+    - Mécanisme 2 (comparaison avec une solution connue): Vérification du coefficient de restitution. Ce qu'il vérifie : L'oiseau perd tout son énergie lors des collisions. Emplacement : Section 6 du document de modélisation.
+    - Mécanisme 3 (test) : On vérifie la validité de notre classe QVolailleParams avec la fonction construite par nous : check_parametre.
 
 </div>
 
@@ -146,7 +147,7 @@ Le calcul d'un pas doit être vectorisé avec `NumPy` autant que possible. Répo
 <div class="reponse-etudiant">
 
 Réponse aux questions sur la vectorisation :
-1. **Calcul vectorisé** : Le calcul du pas pour un objet (par exemple, la volaille atrabilaire) **Emplacement** : projects\p2\model\volaille_atrabilaire\objet_simule.py **Tableaux** : Les tableaux de 2 par 2 pour la vitesse, la position, et les forces. **Boucle remplacée** : Nous aurions premièrement besoin d'une liste d'objets simulés, puis d'utiliser un boucle for pour itérer chaque objet de la liste, accéder sa position, sa vitesse, ses forces, et les modifier.
+1. **Calcul vectorisé** : Le calcul du pas pour un objet (par exemple, la volaille atrabilaire) **Emplacement** : projects\p2\model\volaille_atrabilaire\objet_simule.py **Tableaux** : Les tableaux de 2 par n pour la vitesse, la position, et les forces. **Boucle remplacée** : Nous aurions premièrement besoin d'une liste d'objets simulés, puis d'utiliser un boucle for pour itérer chaque objet de la liste, accéder sa position, sa vitesse, ses forces, et les modifier.
 1. Il reste la boucle python pour appliquer tous nos modificateurs différents. Celle-ci ne peut pas être remplacé par Numpy, car les opérations sont des appels de méthodes dans des objets différents, et non de simples opérations de matrices
 
 
@@ -190,7 +191,7 @@ Réponse aux questions sur la POO :
     1. Avantage 1 : l'implémantation facile des simulations dans l'application (onglets différents)
     1. Avantage 2 : La gestion de la charge du dessin, du calcul, et de l'affichage est gérée par QSimulationPanel.
     1. Inconvénient : Vu qu'un seul moteur est créé par QSimulationPanel, cette classe ne permet pas d'utiliser plusieurs fils pour le modèle de la simulation.
-1. Utilité du polymorphisme : L'essence du moteur (soit, le step, les snapshots, etc.) est basé sur le polymorphisme. 
+1. Utilité du polymorphisme : L'essence du moteur (soit, le step, les snapshots, etc.) est basé sur le polymorphisme. Les mêmes contrats pour la création d'une simulation sont utilisé pour toutes les simulations.
 
 </div>
 
@@ -243,11 +244,11 @@ Cette section décrit une contribution individuelle au projet par chaque membre 
     1. La création et l'envoit du snapshot a été le plus difficile pour moi. J'ai dû passer un bon moment à analyser les autres simulations pour comprendre quoi faire.
     1. La compréhension, et non juste l'implémentation, du contrat de simulation. Soit, comprendre comment le moteur utilise l'information donnée pour fonctionner.
     1. S'assurer que tout le monde est sur la même page/ a la même compréhension du projet. Nous avons passé beaucoup de temps à essayer de comprendre le code des autres, et à expliquer notre propre code aux autres.
-- Prénom et nom de l'étudiant 2
-    1. ...
-    1. ...
-    1. ...
-    1. ...
+- Arthur Delcourt
+    1. Ma contribution la plus importante est le commencement et l'avancement du document de modélisation de physique.
+    1. Le plus grand défis était de comprendre certaines formulations du guide de création du modèle physique. Je l'ai surmonté en relisant le texte à plusieurs reprise et en débatant à propos de celui-ci avec mes autres collègues.
+    1. Ce qui me semble la partie la plus difficile pour ce qui est des aspects techniques est la vectorisation. Plus spécifiquement, c'est le code relié aux collisions et aux bâtiments (la détection, la construction du bâtiment, etc...)
+    1. Selon moi, la partie la plus difficile pour ce qui est du travail en équipe est de s'assurer que tout le monde comprennent la conception du projet. En effet, il m'a été personnellement difficile d'avancer autonomement à un certain moment ; je voulais commencer la classe d'application des collisions, mais je ne savais pas ce qu'étais supposé être la conception (le fait que je n'avais pas beaucoup d'expérience dans le calcul des collisions ne m'a pas aidé à me faire une idée claire de ce que je devais programmer). Il m'a fallut prendre du temps pour lire attentivement le code et ainsi régler cette lacune.
 - ...
 
 </div>
