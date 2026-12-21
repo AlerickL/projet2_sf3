@@ -9,7 +9,7 @@ Plusieurs choses peuvent varier dans la simulation. Pour ce qui est des constant
 Le système contient un slingshot, un oiseau et un bâtiment lui-même composé de masses ponctuels reliés par des ressorts.
 
 ### État
-L'état est composé de la masse de l'oiseau, de la masse des points du bâtiment, de la vitesse de la volaille, de la vitesse de chaque masses ponctuels qui composent le bâtiment et des paramètres physiques de la simulation. Ces paramètres sont présenté dans le tableau suivant : 
+L'état est composé de la masse de l'oiseau, de la masse des points du bâtiment, de la vitesse de la volaille, de la vitesse de chaque masses ponctuels qui composent le bâtiment et des paramètres physiques de la simulation. Ces paramètres sont présenté dans le tableau suivant:
 
 
 |Notation | Sens | Unité SI |
@@ -88,14 +88,23 @@ La formule de la trainée (et du vent) est comme suit:
 $$\vec{F}_x = {1\over2}\rho{SC_xV\vec{V}}$$
 où
 - $\rho$ est la densité de l'air (en $kg/m^3$)
-- $\vec{V}$ est la vitesse relative au vent
+- $\vec{V}$ est la vitesse relative au vent et $V$ est sa norme
 - $S$ est la surface de référence, normale à la vitesse relative (en $m^2$)
 - $C_x$ est le coefficient de trainée de l'objet (pas d'unité)
 
 D'ailleurs
 $$\vec{V} = \vec{v}_{vent} - \vec{v}_{objet}$$
 
-On peut observer que la trainée est proportionelle à la vitesse relative au carré. Cela implique qu'un objet doublant sa vitesse relative, sera freiné quatre fois plus par l'air.
+Naturellement, le vent sera appliqué, car la la vitesse relative sera nulle que lorsque $\vec{v}_{vent} = \vec{v}_{objet}$. La trainée sera alors appliquée afin que $\vec{V} \to \vec{0}$, donc que ${\vec{v}_{objet} \to \vec{v}_{vent}}$.
+
+On peut aussi observer que la trainée est proportionelle à la vitesse relative, au carré. Cela implique qu'un objet doublant sa vitesse relative, sera freiné quatre fois plus par l'air.
+
+La surface normale de la volaille est décrite comme:
+$$S_v = {4\pi {r_v}^2 \over 2} = {2 \pi {r_v}^2}$$
+
+La surface normale d'un mur composé des points $\vec{p}_a$ et $\vec{p}_b$ est décrite comme:
+$$S_{ab} = |(\vec{p}_a - \vec{p}_a) \cdot \hat{V}| \times L$$
+où $L$ correspond à la largeur (dans la troisième dimension) du mur.
 
 ### Collision
 Une collision implique deux objets qui sont superposés. Dans une simulation idéale, aucun objet devrait être superposé à un autre. Cependant, puisque nous travaillons avec une simulation à étapes discrètes, nous ne pouvons pas détecter les collisions exactement au moment où elles adviennent. Alors, nous devons compenser pour le fait que ces objets soient légèrement inter-imbriqués.
@@ -157,8 +166,8 @@ Comme le déplacement, il faut aussi *normaliser* la vitesse de séparation en m
 
 Ensuite, nous devons trouver le $\Delta v$ (variation de vitesse) nécessaire pour obtenir la vitesse de séparation désirée chez les deux objets.
 
-$$\Delta v_a = v_sa' - v_s$$
-$$\Delta v_b = v_sb' - v_s$$
+$$\Delta v_a = v_{sa}' - v_s$$
+$$\Delta v_b = v_{sb}' - v_s$$
 
 Pour avoir l'impulsion de chaque objet:
 $$\vec{I}_a = \Delta v_a\hat{n} \times m_a$$
@@ -172,6 +181,9 @@ $$\rarr \vec{v}'_b = \vec{v}_b - \Delta v_b\hat{n}$$
 #### Détails d'implémentation
 Dans la simulation, le sol a un coefficient de restituion de $1$, pour permettre un rebondissement entièrement élastique pour $e_v = 1$. De plus, le sol, ayant une masse infinie, subit ni un déplacement, ni une impulsion. L'entiereté du déplacement est alors consacré à l'autre objet à l'étude. La friction est aussi appliquée sur les objets en collision avec le sol.
 
+#### Détection des collisions
+Pour la détection des collisions, consultez le document
+[Détection des collisions](./detection_collision.md).
 
 ### L'énergie totale du système
 
