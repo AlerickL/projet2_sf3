@@ -125,18 +125,15 @@ La simulation n'a de valeur que si son résultat est juste et qu'elle tient le t
 <div class="reponse-etudiant">
 
 Réponse aux questions sur l'intégration, la configuration du moteur et la validation :
-1. Méthode d'intégration : Euleur-Crown Raison : 
+1. Méthode d'intégration : Euleur-Crown Raison : Elle est simple et donne de bons résultats 
 1. Pas $\Delta t$ par défaut : 10 ms Choix : Ce pas est stable et permet à la simulation de fonctionner avec la vitesse de base.
 1. Configuration du moteur par défaut :
     - Vitesse : x 1.00 Tic : 10 ms
     - Charge mesurée : 40% Vitesse effective : x 1.00
     - Défaut du flux et de la livraison : Convient, car la simulation roule sans problème
 1. Mécanismes de validation :
-    - Mécanisme 1 : ... Ce qu'il vérifie : ... Emplacement : ...
-    - Mécanisme 2 : ... Ce qu'il vérifie : ... Emplacement : ...
-    - ...
-
-
+    - Mécanisme 1 : Vérification de la conservation de l'énergie. Ce qu'il vérifie : Vérifie que l'énergie totale (cinétique + potentielle) de l'oiseau est conservée Emplacement : Section 6 du document de modélisation.
+    - Mécanisme 2 : Vérification du coefficient de restitution. Ce qu'il vérifie : L'oiseau perd tout son énergie lors des collisions. Emplacement : Section 6 du document de modélisation.
 
 </div>
 
@@ -186,16 +183,14 @@ Dans le but de consolider vos compétences en programmation orientée objet (POO
 
 Réponse aux questions sur la POO :
 1. Utilisation des concepts de la POO dans le code produit :
-    - Encapsulation : La fonction avoir_liste_sprites a été créée pour réduire la répétition du code, car elle est utilisée à deux endroits du code (pour l'affichage de l'oiseau, dans QVue et pour la création de son paramètre dans QParams)
-    - Héritage : La classe modificateur permet de définir le patron de base pour tous les modificateurs du code.
-    - Polymorphisme : 
+    - Encapsulation : La fonction avoir_liste_sprites a été créée pour réduire la répétition du code, car elle est utilisée à deux endroits du code (pour l'affichage de l'oiseau, dans QVolailleVue et pour la création de son paramètre dans QParams)
+    - Héritage : La classe modificateur permet de définir le patron de base (intéractions avec le reste du projet), pour tous les modificateurs du code, puis d'ajouter chaque loi dans son modificateur respectif. 
+    - Polymorphisme : La classe ObjetSimule définit plusieurs types d'objets (oiseau et points) qui ont un comportement identique mais des utilités différentes.
 1. Modélisation de la classe abstraite `QSimulationPanel` :
     1. Avantage 1 : l'implémantation facile des simulations dans l'application (onglets différents)
-    1. Avantage 2 : ...
-    1. Inconvénient : ... 
+    1. Avantage 2 : La gestion de la charge du dessin, du calcul, et de l'affichage est gérée par QSimulationPanel.
+    1. Inconvénient : Vu qu'un seul moteur est créé par QSimulationPanel, cette classe ne permet pas d'utiliser plusieurs fils pour le modèle de la simulation.
 1. Utilité du polymorphisme : L'essence du moteur (soit, le step, les snapshots, etc.) est basé sur le polymorphisme. 
-
-Usage de l'IA, s'il y a lieu : outil et date ; demande faite ; partie touchée ; ce que vous avez retenu.
 
 </div>
 
@@ -208,10 +203,9 @@ Le mandat du projet présente volontairement quelques zones d'ombre que votre é
 <div class="reponse-etudiant">
 
 Réponse aux questions sur l'interprétation du mandat :
-1. Zone d'ombre identifiée : JAI UN BLANC (et aucun noir :( )
-1. Décision prise et raison : ...
+1. Zone d'ombre identifiée : La gestion des paramètres.
+1. Décision prise et raison : Nous avons décidé de créer notre propre classe volaille_params et de l'injecté dans le modèle, au lieu de gérer les paramètres à l'extérieur de celui-ci.
 
-Usage de l'IA, s'il y a lieu : outil et date ; demande faite ; partie touchée ; ce que vous avez retenu.
 
 </div>
 
@@ -222,16 +216,13 @@ Pour chaque ajout présenté pour des points bonis, indiquez ce qu'il est, où i
 <div class="reponse-etudiant">
 
 Ajouts présentés pour des points bonis :
-- Ajout 1 (boni visé : ...) :
-    - Ce qu'il est : ...
-    - Emplacement : ...
-    - Raison : ...
-    - Ce qu'il apporte de nouveau : ...
-    - Usage de l'IA, s'il y a lieu : outil et date ; demande faite ; partie touchée ; ce que vous avez retenu.
-- ...
+- Système de caméra :
+    - Caméra qui s'ajuste dynamiquement en fonction de la position de la volaille et de la structure.
+    - projet2_sf3\projects\p2\gui\volaille_atrabilaire\q_volaille_vue.py
+    - Permet de voir tous les éléments pertinents.
+    - Sans caméra dynamique, la fenêtre aurait été trop petite pour certains cas de simulations (ex. grosse collision)
 
 </div>
-
 
 <br>
 <br>
