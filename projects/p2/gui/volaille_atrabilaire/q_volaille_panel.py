@@ -160,7 +160,7 @@ class QVolaillePanel(QSimulationPanel[VolailleAtrabilaireSim]):
     def changerVolaille(self, i : int) -> None:
         """Change le sprite de l'oiseau"""
 
-        self.__vue.changerVolaille(q_params.avoirListeSprites()[i])
+        self.__vue.changerVolaille(QParams.avoirListeSprites()[i])
         self.engine().reset()
 
     @Slot(Snapshot)

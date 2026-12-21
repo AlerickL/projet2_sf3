@@ -88,15 +88,14 @@ La réalisation du projet repose sur une première étape consistant à rédiger
 <div class="reponse-etudiant">
 
 Réponse aux questions sur la conception et la modélisation :  
-1. JAI UN BLANC JSP HELPPPPPP
+1. Les documents de modélisation de physique ont aidé, par exemple, l'écriture du modificateur Slingshot. Nous avons implémenté la loi de hooke (vectorisé) dans celui-ci.
 1. Le diagramme UML a été utile pour mieux séparer le travail et être efficace. Tout le monde pouvait se concentrer sur sa partie, tout en faisant référence à d'autres méthodes dans d'autres classes. Sans UML, nous n'aurrions pas été capable de produire un prototype si rapidement.
-1. Nous avons pu nous séparer le travail d'affichage. Soit, une personne a travaillé sur l'affichage de l'oiseau, et une autre sur l'affichage du Slingshot. Ensuite, nous avons fait les modifications nécessaires pour lier ces deux éléments visuels (l'élastique) sans problèmes vu que nos parties étaient cohérentes avec la maquette.
+1. Nous avons pu nous séparer le travail d'affichage. Soit, une personne a travaillé sur l'affichage de l'oiseau, et une autre sur l'affichage du Slingshot. Ensuite, nous avons fait les modifications nécessaires pour lier ces deux éléments visuels (l'élastique) sans problèmes vu que nos parties étaient cohérentes avec la maquette. En effet, nous avions le même système de référence.
 1. Écarts entre la conception initiale et le logiciel remis :
-    - Écart 1 : Classes de collision Raison : Nous n'avions pas envisagé que les collisions auraient demandé autant de code et de méthodes différentes. Nous avons donc décidé de créer des classes qui appliquent les collisions, un peu comme un pseudo-modificaiteur, mais dépendamment du contenu de notre objet d'InfoCollision.
-    - Écart 2 : la classe ObjetSimule qui englobe ObjetPhysique Raison : Nous avons réalisés qu'en pratique, tout était un objet simulé, et que nous n'avions pas besoin d'objets sans paramètres ou modificateurs.
-    - ...
+    - Écart 1 : Classes de collision Raison : Nous n'avions pas envisagé que les collisions auraient demandé autant de code et de méthodes différentes. Nous avons donc décidé de créer des classes qui appliquent les collisions, un peu comme un pseudo-modificateur dépendant du contenu de notre objet d'InfoCollision.
+    - Écart 2 : la classe ObjetSimule qui englobe ObjetPhysique Raison : Suite au changement du cher professeur de la logique des paramètres avec la dataclass VolailleParams, nous avons réalisé qu'en pratique, tout était un objet simulé, et que nous n'avions pas besoin d'objets sans paramètres ni modificateurs.
 
-Usage de l'IA, s'il y a lieu : outil et date ; demande faite ; partie touchée ; ce que vous avez retenu.
+
 
 </div>
 
@@ -109,10 +108,9 @@ Parmi les cinq *paramètres d'entrée*, un est laissé au choix de l'équipe. R�
 <div class="reponse-etudiant">
 
 Réponse aux questions sur le paramètre au choix :
-1. Paramètre : Paramètre pour le vent Effet observable : Il vient directement modifier un de nos modificateurs sur l'oiseau,.
+1. Paramètre : les paramètres du vent Effet observable : Ils viennent directement modifier un de nos modificateurs sur l'oiseau (la force du vent) et met à jour le dessin du vent.
 1. Ce paramètre affiche le vecteur vent à côté pour que l'utilisateur puisse mieux visualiser la brise.
 
-Usage de l'IA, s'il y a lieu : outil et date ; demande faite ; partie touchée ; ce que vous avez retenu.
 
 </div>
 
@@ -127,19 +125,18 @@ La simulation n'a de valeur que si son résultat est juste et qu'elle tient le t
 <div class="reponse-etudiant">
 
 Réponse aux questions sur l'intégration, la configuration du moteur et la validation :
-1. Méthode d'intégration : ... Raison : ...
-1. Pas $\Delta t$ par défaut : ... Choix : ...
+1. Méthode d'intégration : Euleur-Crown Raison : 
+1. Pas $\Delta t$ par défaut : 10 ms Choix : Ce pas est stable et permet à la simulation de fonctionner avec la vitesse de base.
 1. Configuration du moteur par défaut :
-    - Vitesse : ... Tic : ...
-    - Charge mesurée : ... Vitesse effective : ...
-    - Défaut du flux et de la livraison : convient ou non, et pourquoi : ...
-    - Ajustement fait : ...
+    - Vitesse : x 1.00 Tic : 10 ms
+    - Charge mesurée : 40% Vitesse effective : x 1.00
+    - Défaut du flux et de la livraison : Convient, car la simulation roule sans problème
 1. Mécanismes de validation :
     - Mécanisme 1 : ... Ce qu'il vérifie : ... Emplacement : ...
     - Mécanisme 2 : ... Ce qu'il vérifie : ... Emplacement : ...
     - ...
 
-Usage de l'IA, s'il y a lieu : outil et date ; demande faite ; partie touchée ; ce que vous avez retenu.
+
 
 </div>
 
@@ -155,7 +152,6 @@ Réponse aux questions sur la vectorisation :
 1. **Calcul vectorisé** : Le calcul du pas pour un objet (par exemple, la volaille atrabilaire) **Emplacement** : projects\p2\model\volaille_atrabilaire\objet_simule.py **Tableaux** : Les tableaux de 2 par 2 pour la vitesse, la position, et les forces. **Boucle remplacée** : Nous aurions premièrement besoin d'une liste d'objets simulés, puis d'utiliser un boucle for pour itérer chaque objet de la liste, accéder sa position, sa vitesse, ses forces, et les modifier.
 1. Il reste la boucle python pour appliquer tous nos modificateurs différents. Celle-ci ne peut pas être remplacé par Numpy, car les opérations sont des appels de méthodes dans des objets différents, et non de simples opérations de matrices
 
-Usage de l'IA, s'il y a lieu : outil et date ; demande faite ; partie touchée ; ce que vous avez retenu.
 
 </div>
 
@@ -173,7 +169,6 @@ Réponse aux questions sur les structures de données :
 1. Pour contenir nos modificateurs
 1. Numpy n'était pas necéssaire, car aucun calcul n'est fait sur les modificateurs. Grâce à la liste, nous pouvons facilement ajouter ou retirer le modificateur vent
 
-Usage de l'IA, s'il y a lieu : outil et date ; demande faite ; partie touchée ; ce que vous avez retenu.
 
 </div>
 

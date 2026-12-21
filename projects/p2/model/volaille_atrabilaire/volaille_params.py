@@ -52,6 +52,13 @@ class VolailleParams:
     etirementCritiqueMin : ClassVar[float] = 1.0
     forceCritiqueMax : ClassVar[float] = 10000.0
     forceCritiqueMin : ClassVar[float] = 500.0
+    longueurBatimentMin : ClassVar[int] = 1
+    longueurBatimentMax : ClassVar[int] = 4
+    hauteurBatimentMin : ClassVar[int] = 1
+    hauteurBatimentMax : ClassVar[int] = 4
+    tailleBoiteMin : ClassVar[float] = 1
+    tailleBoiteMax : ClassVar[float] = 10
+
 
     gravite:float = 9.81
     """La gravité qui s'applique ; quand elle est positive, elle est dirigée vers le bas."""
@@ -102,6 +109,15 @@ class VolailleParams:
 
     forceCritique : float = field(default=600.0, metadata={"reset":True})
     """Force critique exercé sur un lien avant qu'il brise"""
+
+    tailleBoite : float = field(default=4, metadata={"reset":True})
+    """Taille de chaque boite du batiment"""
+
+    longueurBatiment : int = field(default=2, metadata={"reset":True})
+    """Le nombre de boites horizontales"""
+
+    hauteurBatiment : int = field(default=3, metadata={"reset":True})
+    """Le nombre de boites verticales"""
 
     def __post_init__(self) -> None:
         def check_parametre(nom : str):
