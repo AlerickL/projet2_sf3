@@ -70,13 +70,13 @@ class QGraphique(pg.PlotWidget):
         self.__temps[:-1] = self.__temps[1:]
         self.__valeursVisuelles[:-1, :] = self.__valeursVisuelles[1:, :]
         self.__temps[-1] = temps
+        if self.__valeurs.shape[0] == self.__nbreValeurs:
+            temp = self.__valeurs
+            self.__valeurs = np.empty((self.MAX_VALEURS + self.__nbreValeurs, self.__nombreCourbe), dtype=np.float64)
+            self.__valeurs[:self.__nbreValeurs, :] = temp[:, :]
+        self.__valeurs[self.__nbreValeurs, :] = valeurs
+        self.__valeursVisuelles[-1, :] = valeurs
         for i in range(self.__nombreCourbe):
-            if self.__valeurs.shape[0] == self.__nbreValeurs:
-                temp = self.__valeurs
-                self.__valeurs = np.empty((self.MAX_VALEURS + self.__nbreValeurs, self.__nombreCourbe), dtype=np.float64)
-                self.__valeurs[:self.__nbreValeurs, :] = temp[:, :]
-            self.__valeurs[self.__nbreValeurs] = valeurs[i]
-            self.__valeursVisuelles[-1, i] = valeurs[i]
             self.__viewBox.setXRange(self.__temps[0], self.__temps[-1])
             self.__courbes[i].setData(self.__temps[:], self.__valeursVisuelles[:, i])
         self.__nbreValeurs += 1
