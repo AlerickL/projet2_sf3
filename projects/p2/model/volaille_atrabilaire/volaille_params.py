@@ -110,7 +110,7 @@ class VolailleParams:
     forceCritique : float = field(default=600.0, metadata={"reset":True})
     """Force critique exercé sur un lien avant qu'il brise"""
 
-    tailleBoite : float = field(default=4, metadata={"reset":True})
+    tailleBoite : float = field(default=4.0, metadata={"reset":True})
     """Taille de chaque boite du batiment"""
 
     longueurBatiment : int = field(default=2, metadata={"reset":True})
@@ -126,7 +126,7 @@ class VolailleParams:
             min, max = getattr(self, nom+"Min"), getattr(self, nom+"Max")
             if not (min <= valeur <= max):
                 raise ValueError(f"{nom} ne peut pas être hors de l'intervale [{min}, {max}]. A reçu {valeur!r}")
-
+        
         check_parametre("gravite")
         check_parametre("densiteAir")
         check_parametre("graisseOiseau")
@@ -143,6 +143,9 @@ class VolailleParams:
         check_parametre("frictionCinetique")
         check_parametre("etirementCritique")
         check_parametre('forceCritique')
+        check_parametre("tailleBoite")
+        check_parametre("hauteurBatiment")
+        check_parametre("longueurBatiment")
 
         if not (self.ventMin - 0.001 <= (self.vent[0] ** 2 + self.vent[1]**2)**0.5 <= self.ventMax + 0.001):
             raise ValueError(f"La norme de vent doit rester dans l'intervale [{self.ventMin}, {self.ventMax}]. A reçu {self.vent} avec une norme de {(self.vent[0] ** 2 + self.vent[1] ** 2) ** 0.5}")
