@@ -9,38 +9,41 @@ Plusieurs choses peuvent varier dans la simulation. Pour ce qui est des constant
 Le système contient un slingshot, un oiseau et un bâtiment lui-même composé de masses ponctuels reliés par des ressorts.
 
 ### État
-L'état est composé de la masse de l'oiseau, de la masse des points du bâtiment, de la vitesse de la volaille, de la vitesse de chaque masses ponctuels qui composent le bâtiment et des paramètres physiques de la simulation. Ces paramètres sont présenté dans le tableau suivant:
+L'état est composé des positions, vitesses, masse et forces appliquées sur chaque objet de la simulation, donc la volaille (*aka* l'oiseau) et le bâtiment:
 
 
 |Notation | Sens | Unité SI |
 | :--- | :--- | :--- |
-| $$g$$ | La constante gravitationnelle, elle est dirigé vers le bas lorsqu'elle est positive | $$m/s^2$$
-| $$t_{v}$$ | Le taux de graisse de la volaille. C'est en réalité sa masse volumique | $$kg / m^3$$|
-| $$r_{v}$$ | Le rayon de la volaille | $$m$$|
-| $$t_{v}$$ | Le taux de graisse de la volaille. C'est en réalité sa masse volumique | $$kg / m^3$$|
-| $$e_{v}$$ | Le coefficient de restitution de la volaille | $$ aucune $$|
-| $$k_{s}$$ | La constante de rappel du slingshot | $$N/m $$|
-| $$d_{s}$$ | La distance entre le centre et le slingshot  | $$m $$|
-| $$h_{s}$$ | La hauteur du slingshot | $$m $$|
-| $$k_{b}$$ | La constante de rappel du bâtiment, c'est celle entre les points qui le compose | $$N/m $$|
-| $$a_{b}$$ | La constante d'amortissement du bâtiment | $$N{kg}/m $$|
-| $$m_{b}$$ | La masse des points qui composent le bâtiment | $$kg$$|
-| $$e_{b}$$ | Le coefficient de restitution du bâtiment | $$ aucune $$|
-| $$\mu_{s}$$ | Le coefficient de friction statique du sol | $$ aucune $$|
-| $$\mu_{c}$$ | Le coefficient de friction cinétique du sol | $$ aucune $$|
+| $$\vec{x}_v$$ | Position du centre de la volaille | $m$
+| $$h_v$$ | Hauteur de la volaille | $m$
+| $$\vec{v}_v$$ | Vitesse de la volaille | $m/s$
+| $$\sum\vec{F}_v$$ | La somme des forces appliquées sur la volaille | $N$ 
+| $$\vec{a}_v$$ | L'accélération de l'oiseau | $m/s^2$
+| $$m_v$$ | La masse de la volaille | $kg$
+| $$x_b = \{\vec{x}_i\}$$ | Positions de tous les points dans le bâtiment | $m$
+| $$v_b = \{\vec{v}_i\}$$ | Vitesses de tous les points dans le bâtiment | $m/s$
+| $$\sum{F_b} = \{\sum\vec{F}_i\}$$ | La somme des forces appliquées sur chaque point du bâtiment | $N$
+| $$\Delta x_b = \{\Delta x_i\}$$ | Étirements de chaque liaison dans le bâtiment | $m$
+| $$S_l = \{S_i\}$$ | La surface des liens par rapport au vent\* | $m^2$
+| $$K_v$$ | Énergie cinétique de la volaille | $J$
+| $$U_{gv}$$ | Énergie potentielle gravitationelle de la volaille | $J$
+| $$E_v$$ | Énergie totale de la volaille | $J$
 
+*\* : Dans la version finale du projet, la surface est plutôt une constante assignée à chaque point du bâtiment.*
 
 ## II. Les hypothèses
 Nous approximons le slingshot comme un ressort. Nous considérons que nous pouvons le faire, car un slingshot est élastique.
 
-Nous approximons le bâtiment comme un ensemble de masses ponctuelles connectées par des ressorts. De cette façon, l'objet peut subir des coups.
+Nous approximons le bâtiment comme un ensemble de masses ponctuelles connectées par des ressorts. De cette façon, l'objet peut subir des coups et subir des déformations complexees.
 
 Nous approximons l'oiseau comme une boule avec une densité constante. Comme ça, les collisions sur le plan de la simulation, son volume et sa masse sont faciles à calculer.
 
 Hypothèse| Justification| Ce qu'elle exclut| Domaine de validité
 |:--- |:--- |:--- |:--- |
 | Le slingshot est un ressort avec une longueur de repos nulle.| Le slingshot agit comme un ressort qui tire jusqu'à ce qu'il atteint sa longueur initiale (0m). | Les physiques d'un élastique qui arrête de tirer lorsqu'il atteint sa longueur de repos. | Ne marche que si on considère que le ressort n'a pas de longueur où il est incompressible. Il n'est pas un ressort avec une longueur minimale physique. |
-|Le bâtiment est un ensemble de masses ponctuelles connectées par des ressorts. | L'approximation permet de faire subir au bâtiment des collisions, des bris et des déformations. | Nous ne pouvons pas appliquer la physique des objets rigides. | Ne marche que si on considère le bâtiment comme étant dense en certains points et que les liens entre eux sont idépendants. |
+| Le bâtiment est un ensemble de masses ponctuelles connectées par des ressorts. | L'approximation permet de faire subir au bâtiment des collisions, des bris et des déformations. | Nous ne pouvons pas appliquer la physique des objets rigides. | Ne marche que si on considère le bâtiment comme étant dense en certains points et que les liens entre eux sont idépendants. |
+| Les liens du bâtiment sont des ressorts amortis | Afin que les liaisons entre les points du bâtiment soient stables, elles doivent être amorties, sinon le bâtiment subit des oscillations | Une simulation où la stabilisation des ressorts proviendrait des forces externes, comme en vraie vie. | Ces forces externes peuvent être approximées grâce à un amortissement basé sur la vitesse relative des deux points.
+| L'oiseau est une boule avec une densité constante | Il est plus facile de calculer le volume, l'aire, la masse et les collisions. | Une forme plus détaillée qui décrit un oiseau plus réaliste. | On peut ignorer les imperfections sur la surface de l'oiseau lorsqu'il ne comporte pas un relief trop extrême. Heureusement, les volailles atrabilaires sont obèses et leurs ailes ne sont pas assez développées pour se séparer de leurs corps.
 
 
 ## III. Le modèle
