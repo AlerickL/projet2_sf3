@@ -36,9 +36,9 @@ Cette fiche présente le sujet que votre équipe propose à l'enseignant. Elle s
 
 - Titre court du sujet : Volaille Atrabilaire
 - Membres de l'équipe :
-    - Laurin Ruiz, William [???????] 
-    - Langlois, Alérick [???????]
-    - Delcourt, Arthur [2541195] 
+    - Laurin Ruiz, William [2565025] 
+    - Langlois, Alérick [2546596]
+    - Delcourt, Arthur [2541195]
 
 </div>
 
@@ -63,11 +63,14 @@ Donnez l'état de la simulation et les lois qui le font évoluer. Écrivez les f
 
 <div class="reponse-etudiant">
 
-- État : ...
-- Lois d'évolution : ...
-- Calcul d'un pas : ...
+- État : L'état de la simulation consiste des positions, vitesses et des sommes des forces appliqués sur l'oiseau et le bâtiment. Chacun agit comme un objet indépendant.
+- Lois d'évolution : On utilise les équations de Newton et l'intégration selon la méthode d'Euler-Cromer (semi-implicite). On cherche à résoudre une équation différentielle trop complexe pour la résoudre analytiquement.
+- Calcul d'un pas : On utilise l'intégration d'Euler semi-implicite. On calcule d'abord les forces, puis les collisions, puis on applique l'accélération et finalement la vitesse selon la nouvelle accélération.
 - Noyau du modèle, en cinq lignes :
-    1. ...
+    1. Des objets simulés avec chacun leurs propres positions, vitesses et somme des forces appliquées
+    1. Des "modificateurs", qui appliquent des forces sur tous les objets simulés
+    1. L'application des liens du bâtiment avec des ressorts amortis
+    1. Des détections de collisions *objet-sol* et *oiseau-mur*, puis leurs applications
 
 </div>
 
@@ -96,8 +99,6 @@ Insérez vos croquis : la vue dessinée avec `QPainter` et ses marqueurs, les gr
 - Vue et marqueurs : Montre l'oiseau, les masses ponctuelles du bâtiment, les élastiques entre eux, le sol, le slingshot et le vecteur vitesse (optionel)
 - Graphique 1 : L'énergie cinétique, l'énergie potentiel et l'énergie total
 - Graphique 2 : la hauteur à partir du sol de l'oiseau et la distance à l'origine de l'oiseau
-
-Croquis : 
 
 </div>
 
@@ -148,11 +149,6 @@ Notez chaque rencontre avec l'enseignant : sa date, sa décision et les ajusteme
 
 <div class="reponse-etudiant">
 
-- Rencontre 1 :
-    - Date : ...
-    - Décision : sujet accepté, ou ajustement demandé
-    - Ajustements demandés : ...
-- ...
-- Cote provisoire de l'envergure, s'il y a lieu : ...
+Nous n'avons pas pris de notes sur quand nous avons rencontré l'enseignant. Cependant, il peut se rappeler que nous l'avons parlé plusieurs fois durant le cours du projet 2.
 
 </div>

@@ -49,10 +49,8 @@ Voici les directives importantes pour la rédaction de votre rapport :
 <div class="reponse-etudiant">
 
 - Langlois, Alérick [2546596]
-- Nom, Prénom [matricule] de l'étudiant 2
-- Pignon, François [12345678]
-- ...
-- mettre le nom de tous les étudiants et retirer cette ligne
+- Laurin Ruiz, William [2565025]
+- Delcourt, Arthur [2541195]
 
 </div>
 

@@ -22,10 +22,18 @@ Remplacez le contenu des sections par le vôtre, puis retirez les consignes en i
 
 *Présentez votre panneau et la disposition de ses zones : les réglages de la simulation, la vue de la simulation et les graphiques ou les mesures affichés.*
 
+![Maquette générale](../assets/maquette.svg)
+
 ### Composants
 
 *Ajoutez une maquette par composant lorsque la vue d'ensemble ne suffit pas à en montrer le détail.*
 
+#### QVentEditor
+![Maquette de QVentEditor](../assets/MaquetteQVentEditor.drawio.svg)
+
 ## Version finale
 
 *Insérez ici les maquettes mises à jour à la fin du projet, si l'interface a changé en cours de route. Si elle n'a pas changé, indiquez-le simplement.*
+
+![Nouvelle version de la vue globale](../assets/GUIVueGenerale.png)
+![Version finale de QVentEditor](../assets/QVentEditor.png)
